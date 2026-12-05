@@ -85,3 +85,9 @@ subagentes dentro del sandbox, `engram-guard`, sistemas con AppArmor que restrin
 sandbox. 6. El prototipo no implementa `next`, `anulacion`/`--sin-interrogar`, rotación de claves ni respaldo del estado del controlador:
 pérdida del directorio del controlador = proyecto sin clave (decidir política de respaldo en E4a). 7. La verificación de que quien responde a
 la TTY no es hijo del agente se apoya solo en el sandbox. 8. Un kernel o bwrap vulnerables anulan la garantía.
+
+## 9. Decisiones de la revisión (2026-12-05, persona)
+- **D52** Red compartida documentada como límite en 0.1.0 (riesgo P1 abierto; filtrado al backlog).
+- **D53** `evol-driven backup-key` con TTY, cifrado, en E4a.
+- **D54** Sin userns: fallo cerrado, sin degradado.
+Aprobación formal de la arquitectura: **PENDIENTE** (se pide al cerrar esta revisión).
