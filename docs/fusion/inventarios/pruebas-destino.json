@@ -1,0 +1,3297 @@
+[
+  {
+    "ruta": "tests/agent-home.test.ts",
+    "llamadas": 4,
+    "lineas": 125
+  },
+  {
+    "ruta": "tests/agent-model-resolution.test.ts",
+    "llamadas": 7,
+    "lineas": 114
+  },
+  {
+    "ruta": "tests/agent-profiles-workflow.test.ts",
+    "llamadas": 14,
+    "lineas": 266
+  },
+  {
+    "ruta": "tests/agent-profiles.test.ts",
+    "llamadas": 57,
+    "lineas": 806
+  },
+  {
+    "ruta": "tests/agent-prompt-diet-contract.test.ts",
+    "llamadas": 7,
+    "lineas": 102
+  },
+  {
+    "ruta": "tests/agent-risk-escalation.test.ts",
+    "llamadas": 13,
+    "lineas": 166
+  },
+  {
+    "ruta": "tests/agent-status.test.ts",
+    "llamadas": 9,
+    "lineas": 144
+  },
+  {
+    "ruta": "tests/agent-tool-overlay-acceptance.test.ts",
+    "llamadas": 3,
+    "lineas": 159
+  },
+  {
+    "ruta": "tests/agent-tool-overlay.test.ts",
+    "llamadas": 5,
+    "lineas": 90
+  },
+  {
+    "ruta": "tests/agents-completion-delivery.test.ts",
+    "llamadas": 11,
+    "lineas": 112
+  },
+  {
+    "ruta": "tests/agents-config.test.ts",
+    "llamadas": 29,
+    "lineas": 436
+  },
+  {
+    "ruta": "tests/agents-grouping.test.ts",
+    "llamadas": 11,
+    "lineas": 237
+  },
+  {
+    "ruta": "tests/agents-history.test.ts",
+    "llamadas": 7,
+    "lineas": 96
+  },
+  {
+    "ruta": "tests/agents-integration.test.ts",
+    "llamadas": 1,
+    "lineas": 101
+  },
+  {
+    "ruta": "tests/agents-jobs-frames.test.ts",
+    "llamadas": 9,
+    "lineas": 94
+  },
+  {
+    "ruta": "tests/agents-message-delivery.test.ts",
+    "llamadas": 12,
+    "lineas": 143
+  },
+  {
+    "ruta": "tests/agents-messaging.test.ts",
+    "llamadas": 4,
+    "lineas": 95
+  },
+  {
+    "ruta": "tests/agents-prompt-lifecycle-runtime.test.ts",
+    "llamadas": 7,
+    "lineas": 377
+  },
+  {
+    "ruta": "tests/agents-protocol.test.ts",
+    "llamadas": 16,
+    "lineas": 380
+  },
+  {
+    "ruta": "tests/agents-queries.test.ts",
+    "llamadas": 17,
+    "lineas": 331
+  },
+  {
+    "ruta": "tests/agents-report-cap.test.ts",
+    "llamadas": 12,
+    "lineas": 127
+  },
+  {
+    "ruta": "tests/agents-responsive.test.ts",
+    "llamadas": 2,
+    "lineas": 44
+  },
+  {
+    "ruta": "tests/agents-rpc-publisher.test.ts",
+    "llamadas": 21,
+    "lineas": 474
+  },
+  {
+    "ruta": "tests/agents-runner-drain.test.ts",
+    "llamadas": 9,
+    "lineas": 194
+  },
+  {
+    "ruta": "tests/agents-runner-process.test.ts",
+    "llamadas": 3,
+    "lineas": 143
+  },
+  {
+    "ruta": "tests/agents-runner.test.ts",
+    "llamadas": 113,
+    "lineas": 2728
+  },
+  {
+    "ruta": "tests/agents-session-transport-process.test.ts",
+    "llamadas": 5,
+    "lineas": 250
+  },
+  {
+    "ruta": "tests/agents-session-transport.test.ts",
+    "llamadas": 50,
+    "lineas": 908
+  },
+  {
+    "ruta": "tests/agents-thread-view.test.ts",
+    "llamadas": 3,
+    "lineas": 46
+  },
+  {
+    "ruta": "tests/agents-transcript.test.ts",
+    "llamadas": 2,
+    "lineas": 31
+  },
+  {
+    "ruta": "tests/agents-view-thread-identity.test.ts",
+    "llamadas": 3,
+    "lineas": 170
+  },
+  {
+    "ruta": "tests/agents-view.test.ts",
+    "llamadas": 29,
+    "lineas": 729
+  },
+  {
+    "ruta": "tests/agents-widget.test.ts",
+    "llamadas": 36,
+    "lineas": 671
+  },
+  {
+    "ruta": "tests/always-on-prompt-verdicts-contract.test.ts",
+    "llamadas": 11,
+    "lineas": 189
+  },
+  {
+    "ruta": "tests/animation-policy.test.ts",
+    "llamadas": 2,
+    "lineas": 43
+  },
+  {
+    "ruta": "tests/append-system-prompt-route.test.ts",
+    "llamadas": 3,
+    "lineas": 205
+  },
+  {
+    "ruta": "tests/append-system-prompt.test.ts",
+    "llamadas": 6,
+    "lineas": 47
+  },
+  {
+    "ruta": "tests/approved-text-leftovers-contract.test.ts",
+    "llamadas": 7,
+    "lineas": 137
+  },
+  {
+    "ruta": "tests/artifact-language.test.ts",
+    "llamadas": 5,
+    "lineas": 87
+  },
+  {
+    "ruta": "tests/ask-user-choice.test.ts",
+    "llamadas": 27,
+    "lineas": 821
+  },
+  {
+    "ruta": "tests/ask-user-question.test.ts",
+    "llamadas": 35,
+    "lineas": 876
+  },
+  {
+    "ruta": "tests/asset-installation-runtime.test.ts",
+    "llamadas": 1,
+    "lineas": 98
+  },
+  {
+    "ruta": "tests/audit-leftovers-contract.test.ts",
+    "llamadas": 2,
+    "lineas": 52
+  },
+  {
+    "ruta": "tests/auto-mode-human-answers.test.ts",
+    "llamadas": 1,
+    "lineas": 69
+  },
+  {
+    "ruta": "tests/auto-mode-invariants.test.ts",
+    "llamadas": 10,
+    "lineas": 277
+  },
+  {
+    "ruta": "tests/auto-mode-sdk.test.ts",
+    "llamadas": 1,
+    "lineas": 85
+  },
+  {
+    "ruta": "tests/auto-mode.test.ts",
+    "llamadas": 4,
+    "lineas": 67
+  },
+  {
+    "ruta": "tests/auto-permission-answers.test.ts",
+    "llamadas": 9,
+    "lineas": 182
+  },
+  {
+    "ruta": "tests/auto-permission-classifier.test.ts",
+    "llamadas": 32,
+    "lineas": 635
+  },
+  {
+    "ruta": "tests/auto-permission-compound.test.ts",
+    "llamadas": 1,
+    "lineas": 25
+  },
+  {
+    "ruta": "tests/auto-permission-evidence.test.ts",
+    "llamadas": 6,
+    "lineas": 89
+  },
+  {
+    "ruta": "tests/auto-permission-memory-diagnostics.test.ts",
+    "llamadas": 3,
+    "lineas": 57
+  },
+  {
+    "ruta": "tests/auto-permission-memory.test.ts",
+    "llamadas": 2,
+    "lineas": 47
+  },
+  {
+    "ruta": "tests/auto-permission-public-regressions.test.ts",
+    "llamadas": 7,
+    "lineas": 112
+  },
+  {
+    "ruta": "tests/auto-permission-runtime.test.ts",
+    "llamadas": 40,
+    "lineas": 539
+  },
+  {
+    "ruta": "tests/autonomous-guard.test.ts",
+    "llamadas": 72,
+    "lineas": 1269
+  },
+  {
+    "ruta": "tests/background-cache-warming.test.ts",
+    "llamadas": 3,
+    "lineas": 62
+  },
+  {
+    "ruta": "tests/background-jobs.test.ts",
+    "llamadas": 14,
+    "lineas": 240
+  },
+  {
+    "ruta": "tests/background-monitor.test.ts",
+    "llamadas": 12,
+    "lineas": 196
+  },
+  {
+    "ruta": "tests/background-subagents-default-mode.test.ts",
+    "llamadas": 9,
+    "lineas": 129
+  },
+  {
+    "ruta": "tests/background-subagents.test.ts",
+    "llamadas": 41,
+    "lineas": 840
+  },
+  {
+    "ruta": "tests/bounded-scan-contract.test.ts",
+    "llamadas": 2,
+    "lineas": 40
+  },
+  {
+    "ruta": "tests/bounded-stop-contract.test.ts",
+    "llamadas": 14,
+    "lineas": 235
+  },
+  {
+    "ruta": "tests/bounded-writer-admission.test.ts",
+    "llamadas": 9,
+    "lineas": 155
+  },
+  {
+    "ruta": "tests/branch-pr-skill.test.ts",
+    "llamadas": 6,
+    "lineas": 53
+  },
+  {
+    "ruta": "tests/bridge-cost.test.ts",
+    "llamadas": 2,
+    "lineas": 48
+  },
+  {
+    "ruta": "tests/bridge-wake-lifecycle.test.ts",
+    "llamadas": 1,
+    "lineas": 130
+  },
+  {
+    "ruta": "tests/bridge-wake-rendering.test.ts",
+    "llamadas": 1,
+    "lineas": 57
+  },
+  {
+    "ruta": "tests/build-distribution.test.ts",
+    "llamadas": 3,
+    "lineas": 270
+  },
+  {
+    "ruta": "tests/built-web-guard.test.ts",
+    "llamadas": 1,
+    "lineas": 33
+  },
+  {
+    "ruta": "tests/builtin-codemode-optout.test.ts",
+    "llamadas": 14,
+    "lineas": 243
+  },
+  {
+    "ruta": "tests/bundled-install.test.ts",
+    "llamadas": 24,
+    "lineas": 1705
+  },
+  {
+    "ruta": "tests/bundled-wizard.test.ts",
+    "llamadas": 19,
+    "lineas": 506
+  },
+  {
+    "ruta": "tests/card-content-policy.test.ts",
+    "llamadas": 6,
+    "lineas": 79
+  },
+  {
+    "ruta": "tests/card-style-policy.test.ts",
+    "llamadas": 5,
+    "lineas": 88
+  },
+  {
+    "ruta": "tests/chained-pr-skill.test.ts",
+    "llamadas": 9,
+    "lineas": 127
+  },
+  {
+    "ruta": "tests/change-diff.test.ts",
+    "llamadas": 5,
+    "lineas": 76
+  },
+  {
+    "ruta": "tests/child-context-files.test.ts",
+    "llamadas": 20,
+    "lineas": 312
+  },
+  {
+    "ruta": "tests/child-package-entrypoints.test.ts",
+    "llamadas": 4,
+    "lineas": 66
+  },
+  {
+    "ruta": "tests/child-package-injection.test.ts",
+    "llamadas": 6,
+    "lineas": 75
+  },
+  {
+    "ruta": "tests/child-safety.test.ts",
+    "llamadas": 9,
+    "lineas": 145
+  },
+  {
+    "ruta": "tests/child-skills-catalog.test.ts",
+    "llamadas": 4,
+    "lineas": 57
+  },
+  {
+    "ruta": "tests/child-ui-extensions.test.ts",
+    "llamadas": 9,
+    "lineas": 126
+  },
+  {
+    "ruta": "tests/child-web-package.test.ts",
+    "llamadas": 10,
+    "lineas": 225
+  },
+  {
+    "ruta": "tests/ci-concurrency.test.ts",
+    "llamadas": 1,
+    "lineas": 12
+  },
+  {
+    "ruta": "tests/ci-merge-base-identity.test.ts",
+    "llamadas": 2,
+    "lineas": 115
+  },
+  {
+    "ruta": "tests/clipboard-image.test.ts",
+    "llamadas": 9,
+    "lineas": 115
+  },
+  {
+    "ruta": "tests/codemode-rendering.test.ts",
+    "llamadas": 27,
+    "lineas": 620
+  },
+  {
+    "ruta": "tests/codex-turn-continuation.test.ts",
+    "llamadas": 11,
+    "lineas": 184
+  },
+  {
+    "ruta": "tests/command-palette.test.ts",
+    "llamadas": 49,
+    "lineas": 732
+  },
+  {
+    "ruta": "tests/commit-slice-signal.test.ts",
+    "llamadas": 12,
+    "lineas": 166
+  },
+  {
+    "ruta": "tests/committed-range-untracked-exclusion.test.ts",
+    "llamadas": 2,
+    "lineas": 19
+  },
+  {
+    "ruta": "tests/context-backstop.test.ts",
+    "llamadas": 11,
+    "lineas": 226
+  },
+  {
+    "ruta": "tests/context-threshold.test.ts",
+    "llamadas": 3,
+    "lineas": 32
+  },
+  {
+    "ruta": "tests/controlled-engineering-editor.test.ts",
+    "llamadas": 7,
+    "lineas": 193
+  },
+  {
+    "ruta": "tests/controlled-engineering-launch.test.ts",
+    "llamadas": 4,
+    "lineas": 137
+  },
+  {
+    "ruta": "tests/controlled-engineering.test.ts",
+    "llamadas": 11,
+    "lineas": 367
+  },
+  {
+    "ruta": "tests/decision-routing-contract.test.ts",
+    "llamadas": 17,
+    "lineas": 391
+  },
+  {
+    "ruta": "tests/delegate-for-reason-contract.test.ts",
+    "llamadas": 23,
+    "lineas": 419
+  },
+  {
+    "ruta": "tests/delegated-key-learnings-contract.test.ts",
+    "llamadas": 5,
+    "lineas": 159
+  },
+  {
+    "ruta": "tests/delivered-test-lint.test.ts",
+    "llamadas": 7,
+    "lineas": 106
+  },
+  {
+    "ruta": "tests/delivery-b-rendered-surfaces.test.ts",
+    "llamadas": 2,
+    "lineas": 33
+  },
+  {
+    "ruta": "tests/delivery-conflict-markers.test.ts",
+    "llamadas": 17,
+    "lineas": 348
+  },
+  {
+    "ruta": "tests/design-canvas-all-sizes.test.ts",
+    "llamadas": 22,
+    "lineas": 632
+  },
+  {
+    "ruta": "tests/design-canvas-allowlist.test.ts",
+    "llamadas": 3,
+    "lineas": 33
+  },
+  {
+    "ruta": "tests/design-canvas-assets.test.ts",
+    "llamadas": 1,
+    "lineas": 27
+  },
+  {
+    "ruta": "tests/design-canvas-boards.test.ts",
+    "llamadas": 3,
+    "lineas": 78
+  },
+  {
+    "ruta": "tests/design-canvas-checks.test.ts",
+    "llamadas": 26,
+    "lineas": 656
+  },
+  {
+    "ruta": "tests/design-canvas-compare.test.ts",
+    "llamadas": 3,
+    "lineas": 80
+  },
+  {
+    "ruta": "tests/design-canvas-events.test.ts",
+    "llamadas": 2,
+    "lineas": 60
+  },
+  {
+    "ruta": "tests/design-canvas-export.test.ts",
+    "llamadas": 52,
+    "lineas": 1169
+  },
+  {
+    "ruta": "tests/design-canvas-focus.test.ts",
+    "llamadas": 4,
+    "lineas": 114
+  },
+  {
+    "ruta": "tests/design-canvas-handoffs.test.ts",
+    "llamadas": 3,
+    "lineas": 60
+  },
+  {
+    "ruta": "tests/design-canvas-i18n-review.test.ts",
+    "llamadas": 18,
+    "lineas": 514
+  },
+  {
+    "ruta": "tests/design-canvas-i18n-views.test.ts",
+    "llamadas": 7,
+    "lineas": 260
+  },
+  {
+    "ruta": "tests/design-canvas-i18n.test.ts",
+    "llamadas": 17,
+    "lineas": 529
+  },
+  {
+    "ruta": "tests/design-canvas-inspector.test.ts",
+    "llamadas": 40,
+    "lineas": 1005
+  },
+  {
+    "ruta": "tests/design-canvas-layout.test.ts",
+    "llamadas": 59,
+    "lineas": 1223
+  },
+  {
+    "ruta": "tests/design-canvas-minimap.test.ts",
+    "llamadas": 25,
+    "lineas": 414
+  },
+  {
+    "ruta": "tests/design-canvas-modules.test.ts",
+    "llamadas": 5,
+    "lineas": 92
+  },
+  {
+    "ruta": "tests/design-canvas-parts.test.ts",
+    "llamadas": 28,
+    "lineas": 722
+  },
+  {
+    "ruta": "tests/design-canvas-rail.test.ts",
+    "llamadas": 24,
+    "lineas": 800
+  },
+  {
+    "ruta": "tests/design-canvas-server.test.ts",
+    "llamadas": 93,
+    "lineas": 1939
+  },
+  {
+    "ruta": "tests/design-canvas-sizes.test.ts",
+    "llamadas": 21,
+    "lineas": 549
+  },
+  {
+    "ruta": "tests/design-canvas-store.test.ts",
+    "llamadas": 10,
+    "lineas": 190
+  },
+  {
+    "ruta": "tests/design-canvas-theme.test.ts",
+    "llamadas": 13,
+    "lineas": 199
+  },
+  {
+    "ruta": "tests/design-canvas-tokens.test.ts",
+    "llamadas": 40,
+    "lineas": 966
+  },
+  {
+    "ruta": "tests/design-canvas-view.test.ts",
+    "llamadas": 14,
+    "lineas": 300
+  },
+  {
+    "ruta": "tests/design-comments.test.ts",
+    "llamadas": 25,
+    "lineas": 402
+  },
+  {
+    "ruta": "tests/design-handoffs.test.ts",
+    "llamadas": 14,
+    "lineas": 303
+  },
+  {
+    "ruta": "tests/design-layout.test.ts",
+    "llamadas": 4,
+    "lineas": 101
+  },
+  {
+    "ruta": "tests/design-open-browser.test.ts",
+    "llamadas": 5,
+    "lineas": 71
+  },
+  {
+    "ruta": "tests/design-parts.test.ts",
+    "llamadas": 13,
+    "lineas": 261
+  },
+  {
+    "ruta": "tests/design-sources.test.ts",
+    "llamadas": 9,
+    "lineas": 133
+  },
+  {
+    "ruta": "tests/design-system-tokens.test.ts",
+    "llamadas": 16,
+    "lineas": 285
+  },
+  {
+    "ruta": "tests/desktop-feed-actions-guards.test.ts",
+    "llamadas": 20,
+    "lineas": 596
+  },
+  {
+    "ruta": "tests/desktop-feed-actions.test.ts",
+    "llamadas": 24,
+    "lineas": 762
+  },
+  {
+    "ruta": "tests/desktop-feed-live-work.test.ts",
+    "llamadas": 6,
+    "lineas": 210
+  },
+  {
+    "ruta": "tests/desktop-feed-performance.test.ts",
+    "llamadas": 10,
+    "lineas": 370
+  },
+  {
+    "ruta": "tests/desktop-feed-plan-profiles.test.ts",
+    "llamadas": 14,
+    "lineas": 510
+  },
+  {
+    "ruta": "tests/desktop-feed-send-prompt.test.ts",
+    "llamadas": 18,
+    "lineas": 304
+  },
+  {
+    "ruta": "tests/desktop-feed-tool-summaries.test.ts",
+    "llamadas": 5,
+    "lineas": 70
+  },
+  {
+    "ruta": "tests/desktop-feed-transcript.test.ts",
+    "llamadas": 2,
+    "lineas": 18
+  },
+  {
+    "ruta": "tests/desktop-feed.test.ts",
+    "llamadas": 32,
+    "lineas": 750
+  },
+  {
+    "ruta": "tests/desktop-liveness.test.ts",
+    "llamadas": 7,
+    "lineas": 126
+  },
+  {
+    "ruta": "tests/desktop-persona.test.ts",
+    "llamadas": 2,
+    "lineas": 18
+  },
+  {
+    "ruta": "tests/desktop-rpc-agent-definitions.test.ts",
+    "llamadas": 8,
+    "lineas": 222
+  },
+  {
+    "ruta": "tests/desktop-rpc-agents.test.ts",
+    "llamadas": 58,
+    "lineas": 1434
+  },
+  {
+    "ruta": "tests/desktop-rpc-auth.test.ts",
+    "llamadas": 16,
+    "lineas": 284
+  },
+  {
+    "ruta": "tests/desktop-rpc-background-subagents.test.ts",
+    "llamadas": 9,
+    "lineas": 189
+  },
+  {
+    "ruta": "tests/desktop-rpc-changes.test.ts",
+    "llamadas": 31,
+    "lineas": 686
+  },
+  {
+    "ruta": "tests/desktop-rpc-config-mcp-fidelity.test.ts",
+    "llamadas": 1,
+    "lineas": 107
+  },
+  {
+    "ruta": "tests/desktop-rpc-config-readonly-stores.test.ts",
+    "llamadas": 24,
+    "lineas": 459
+  },
+  {
+    "ruta": "tests/desktop-rpc-config-settings.test.ts",
+    "llamadas": 14,
+    "lineas": 235
+  },
+  {
+    "ruta": "tests/desktop-rpc-config-watch.test.ts",
+    "llamadas": 34,
+    "lineas": 1313
+  },
+  {
+    "ruta": "tests/desktop-rpc-config.test.ts",
+    "llamadas": 44,
+    "lineas": 1481
+  },
+  {
+    "ruta": "tests/desktop-rpc-design.test.ts",
+    "llamadas": 23,
+    "lineas": 706
+  },
+  {
+    "ruta": "tests/desktop-rpc-jobs.test.ts",
+    "llamadas": 43,
+    "lineas": 1206
+  },
+  {
+    "ruta": "tests/desktop-rpc-permissions.test.ts",
+    "llamadas": 9,
+    "lineas": 332
+  },
+  {
+    "ruta": "tests/desktop-rpc-profile-binding.test.ts",
+    "llamadas": 10,
+    "lineas": 196
+  },
+  {
+    "ruta": "tests/desktop-rpc-profiles.test.ts",
+    "llamadas": 5,
+    "lineas": 141
+  },
+  {
+    "ruta": "tests/desktop-rpc-review.test.ts",
+    "llamadas": 30,
+    "lineas": 681
+  },
+  {
+    "ruta": "tests/desktop-rpc-safety.test.ts",
+    "llamadas": 5,
+    "lineas": 120
+  },
+  {
+    "ruta": "tests/desktop-rpc-session-snapshot-commands.test.ts",
+    "llamadas": 1,
+    "lineas": 51
+  },
+  {
+    "ruta": "tests/desktop-rpc-session.test.ts",
+    "llamadas": 21,
+    "lineas": 645
+  },
+  {
+    "ruta": "tests/desktop-rpc-sessions.test.ts",
+    "llamadas": 27,
+    "lineas": 648
+  },
+  {
+    "ruta": "tests/desktop-rpc-stats.test.ts",
+    "llamadas": 16,
+    "lineas": 465
+  },
+  {
+    "ruta": "tests/desktop-rpc-status.test.ts",
+    "llamadas": 7,
+    "lineas": 198
+  },
+  {
+    "ruta": "tests/desktop-rpc-telemetry.test.ts",
+    "llamadas": 44,
+    "lineas": 996
+  },
+  {
+    "ruta": "tests/desktop-rpc-updates.test.ts",
+    "llamadas": 21,
+    "lineas": 528
+  },
+  {
+    "ruta": "tests/desktop-rpc-usage.test.ts",
+    "llamadas": 23,
+    "lineas": 720
+  },
+  {
+    "ruta": "tests/desktop-rpc.test.ts",
+    "llamadas": 10,
+    "lineas": 299
+  },
+  {
+    "ruta": "tests/desktop-session-switch.test.ts",
+    "llamadas": 3,
+    "lineas": 238
+  },
+  {
+    "ruta": "tests/desktop-target-session.test.ts",
+    "llamadas": 4,
+    "lineas": 105
+  },
+  {
+    "ruta": "tests/destructive-command-guard.test.ts",
+    "llamadas": 17,
+    "lineas": 408
+  },
+  {
+    "ruta": "tests/devbinary/native-review-parity.devtest.ts",
+    "llamadas": 8,
+    "lineas": 544
+  },
+  {
+    "ruta": "tests/devbinary/non-git-subagent-bootstrap.devtest.ts",
+    "llamadas": 1,
+    "lineas": 194
+  },
+  {
+    "ruta": "tests/devbinary/pi-host-relay.devtest.ts",
+    "llamadas": 6,
+    "lineas": 1209
+  },
+  {
+    "ruta": "tests/devbinary/review-session-consent.devtest.ts",
+    "llamadas": 1,
+    "lineas": 85
+  },
+  {
+    "ruta": "tests/double-esc-cancel-policy.test.ts",
+    "llamadas": 15,
+    "lineas": 195
+  },
+  {
+    "ruta": "tests/download-progress.test.ts",
+    "llamadas": 7,
+    "lineas": 72
+  },
+  {
+    "ruta": "tests/engram-safety.test.ts",
+    "llamadas": 35,
+    "lineas": 503
+  },
+  {
+    "ruta": "tests/execution-surface-guard.test.ts",
+    "llamadas": 5,
+    "lineas": 56
+  },
+  {
+    "ruta": "tests/exploration-budget.test.ts",
+    "llamadas": 6,
+    "lineas": 105
+  },
+  {
+    "ruta": "tests/external-editor.test.ts",
+    "llamadas": 6,
+    "lineas": 85
+  },
+  {
+    "ruta": "tests/feature-request-form.test.ts",
+    "llamadas": 3,
+    "lineas": 68
+  },
+  {
+    "ruta": "tests/foreign-target-grants.test.ts",
+    "llamadas": 4,
+    "lineas": 59
+  },
+  {
+    "ruta": "tests/full-delegation-closure.test.ts",
+    "llamadas": 12,
+    "lineas": 190
+  },
+  {
+    "ruta": "tests/full-delegation-notices.test.ts",
+    "llamadas": 7,
+    "lineas": 77
+  },
+  {
+    "ruta": "tests/gauge-theme.test.ts",
+    "llamadas": 10,
+    "lineas": 121
+  },
+  {
+    "ruta": "tests/generic-agent-tools.test.ts",
+    "llamadas": 4,
+    "lineas": 70
+  },
+  {
+    "ruta": "tests/gentle-agent-status.test.ts",
+    "llamadas": 5,
+    "lineas": 75
+  },
+  {
+    "ruta": "tests/gentle-agents-child-jobs.test.ts",
+    "llamadas": 8,
+    "lineas": 238
+  },
+  {
+    "ruta": "tests/gentle-agents.test.ts",
+    "llamadas": 285,
+    "lineas": 9625
+  },
+  {
+    "ruta": "tests/gentle-ai-binary-isolation.test.ts",
+    "llamadas": 6,
+    "lineas": 136
+  },
+  {
+    "ruta": "tests/gentle-ai-binary.test.ts",
+    "llamadas": 5,
+    "lineas": 334
+  },
+  {
+    "ruta": "tests/gentle-ai-child-guards.test.ts",
+    "llamadas": 10,
+    "lineas": 265
+  },
+  {
+    "ruta": "tests/gentle-ai-dev-binary-surfacing.test.ts",
+    "llamadas": 8,
+    "lineas": 306
+  },
+  {
+    "ruta": "tests/gentle-ai-dev-binary.test.ts",
+    "llamadas": 7,
+    "lineas": 160
+  },
+  {
+    "ruta": "tests/gentle-ai-doctor-herdr.test.ts",
+    "llamadas": 3,
+    "lineas": 95
+  },
+  {
+    "ruta": "tests/gentle-ai-elapsed-store.test.ts",
+    "llamadas": 5,
+    "lineas": 88
+  },
+  {
+    "ruta": "tests/gentle-ai-exploration-budget.test.ts",
+    "llamadas": 7,
+    "lineas": 153
+  },
+  {
+    "ruta": "tests/gentle-ai-installer.test.ts",
+    "llamadas": 57,
+    "lineas": 1500
+  },
+  {
+    "ruta": "tests/gentle-ai-prompt-model-routing.test.ts",
+    "llamadas": 4,
+    "lineas": 124
+  },
+  {
+    "ruta": "tests/gentle-ai-proxy.test.ts",
+    "llamadas": 15,
+    "lineas": 435
+  },
+  {
+    "ruta": "tests/gentle-ai-renderer.test.ts",
+    "llamadas": 35,
+    "lineas": 617
+  },
+  {
+    "ruta": "tests/gentle-ai.test.ts",
+    "llamadas": 189,
+    "lineas": 5640
+  },
+  {
+    "ruta": "tests/gentle-chat-read-failure.test.ts",
+    "llamadas": 2,
+    "lineas": 75
+  },
+  {
+    "ruta": "tests/gentle-chat-session-read.test.ts",
+    "llamadas": 4,
+    "lineas": 128
+  },
+  {
+    "ruta": "tests/gentle-design.test.ts",
+    "llamadas": 98,
+    "lineas": 1812
+  },
+  {
+    "ruta": "tests/gentle-fast.test.ts",
+    "llamadas": 5,
+    "lineas": 89
+  },
+  {
+    "ruta": "tests/gentle-guide.test.ts",
+    "llamadas": 11,
+    "lineas": 209
+  },
+  {
+    "ruta": "tests/gentle-herdr-activity.test.ts",
+    "llamadas": 9,
+    "lineas": 178
+  },
+  {
+    "ruta": "tests/gentle-herdr-agent.test.ts",
+    "llamadas": 3,
+    "lineas": 112
+  },
+  {
+    "ruta": "tests/gentle-herdr-desktop-status.test.ts",
+    "llamadas": 30,
+    "lineas": 596
+  },
+  {
+    "ruta": "tests/gentle-music.test.ts",
+    "llamadas": 26,
+    "lineas": 488
+  },
+  {
+    "ruta": "tests/gentle-notifications.test.ts",
+    "llamadas": 25,
+    "lineas": 466
+  },
+  {
+    "ruta": "tests/gentle-program-identity.test.ts",
+    "llamadas": 6,
+    "lineas": 198
+  },
+  {
+    "ruta": "tests/gentle-shell-bin.test.ts",
+    "llamadas": 154,
+    "lineas": 3662
+  },
+  {
+    "ruta": "tests/gentle-shell-bundled.test.ts",
+    "llamadas": 74,
+    "lineas": 1535
+  },
+  {
+    "ruta": "tests/gentle-shell-desktop-bin.test.ts",
+    "llamadas": 6,
+    "lineas": 126
+  },
+  {
+    "ruta": "tests/gentle-shell-desktop.test.ts",
+    "llamadas": 49,
+    "lineas": 1036
+  },
+  {
+    "ruta": "tests/gentle-shell-import-pi.test.ts",
+    "llamadas": 16,
+    "lineas": 263
+  },
+  {
+    "ruta": "tests/gentle-shell-launcher-auto-provision.test.ts",
+    "llamadas": 1,
+    "lineas": 153
+  },
+  {
+    "ruta": "tests/gentle-shell-launcher-machine-output.test.ts",
+    "llamadas": 24,
+    "lineas": 357
+  },
+  {
+    "ruta": "tests/gentle-shell-launcher-tower.test.ts",
+    "llamadas": 8,
+    "lineas": 111
+  },
+  {
+    "ruta": "tests/gentle-shell-launcher.test.ts",
+    "llamadas": 236,
+    "lineas": 2224
+  },
+  {
+    "ruta": "tests/gentle-shell-resume-hint.test.ts",
+    "llamadas": 19,
+    "lineas": 275
+  },
+  {
+    "ruta": "tests/gentle-shell-startup-flow.test.ts",
+    "llamadas": 6,
+    "lineas": 76
+  },
+  {
+    "ruta": "tests/gentle-shell-startup-update.test.ts",
+    "llamadas": 16,
+    "lineas": 162
+  },
+  {
+    "ruta": "tests/gentle-shell-uninstall.test.ts",
+    "llamadas": 58,
+    "lineas": 1068
+  },
+  {
+    "ruta": "tests/gentle-shell-update-panel.test.ts",
+    "llamadas": 10,
+    "lineas": 159
+  },
+  {
+    "ruta": "tests/gentle-shell.test.ts",
+    "llamadas": 336,
+    "lineas": 8632
+  },
+  {
+    "ruta": "tests/gentle-stats.test.ts",
+    "llamadas": 9,
+    "lineas": 166
+  },
+  {
+    "ruta": "tests/gentle-theme.test.ts",
+    "llamadas": 7,
+    "lineas": 360
+  },
+  {
+    "ruta": "tests/gentle-todo.test.ts",
+    "llamadas": 32,
+    "lineas": 891
+  },
+  {
+    "ruta": "tests/gentle-tower.test.ts",
+    "llamadas": 25,
+    "lineas": 579
+  },
+  {
+    "ruta": "tests/gentle-tps.test.ts",
+    "llamadas": 9,
+    "lineas": 181
+  },
+  {
+    "ruta": "tests/gentle-ui-design-skill.test.ts",
+    "llamadas": 5,
+    "lineas": 61
+  },
+  {
+    "ruta": "tests/headless-delivery-question.test.ts",
+    "llamadas": 3,
+    "lineas": 59
+  },
+  {
+    "ruta": "tests/herdr-activity.test.ts",
+    "llamadas": 19,
+    "lineas": 277
+  },
+  {
+    "ruta": "tests/herdr-busy.test.ts",
+    "llamadas": 7,
+    "lineas": 60
+  },
+  {
+    "ruta": "tests/herdr-desktop-status.test.ts",
+    "llamadas": 23,
+    "lineas": 286
+  },
+  {
+    "ruta": "tests/herdr-task-summary-policy.test.ts",
+    "llamadas": 6,
+    "lineas": 133
+  },
+  {
+    "ruta": "tests/hidden-tools.test.ts",
+    "llamadas": 5,
+    "lineas": 189
+  },
+  {
+    "ruta": "tests/history-agent-home.test.ts",
+    "llamadas": 2,
+    "lineas": 82
+  },
+  {
+    "ruta": "tests/history-atomic-write.test.ts",
+    "llamadas": 4,
+    "lineas": 58
+  },
+  {
+    "ruta": "tests/history-capture-policy.test.ts",
+    "llamadas": 7,
+    "lineas": 103
+  },
+  {
+    "ruta": "tests/history-child-guard.test.ts",
+    "llamadas": 2,
+    "lineas": 71
+  },
+  {
+    "ruta": "tests/history-command-registration.test.ts",
+    "llamadas": 9,
+    "lineas": 165
+  },
+  {
+    "ruta": "tests/history-dedupe-entries.test.ts",
+    "llamadas": 10,
+    "lineas": 124
+  },
+  {
+    "ruta": "tests/history-delete-backfill.test.ts",
+    "llamadas": 7,
+    "lineas": 191
+  },
+  {
+    "ruta": "tests/history-delete-confirm.test.ts",
+    "llamadas": 27,
+    "lineas": 461
+  },
+  {
+    "ruta": "tests/history-dispatch.test.ts",
+    "llamadas": 0,
+    "lineas": 181
+  },
+  {
+    "ruta": "tests/history-drain-hidden.test.ts",
+    "llamadas": 2,
+    "lineas": 111
+  },
+  {
+    "ruta": "tests/history-drain-order.test.ts",
+    "llamadas": 3,
+    "lineas": 99
+  },
+  {
+    "ruta": "tests/history-expanded-globals.test.ts",
+    "llamadas": 3,
+    "lineas": 63
+  },
+  {
+    "ruta": "tests/history-gc.test.ts",
+    "llamadas": 22,
+    "lineas": 833
+  },
+  {
+    "ruta": "tests/history-header-layout.test.ts",
+    "llamadas": 11,
+    "lineas": 266
+  },
+  {
+    "ruta": "tests/history-hide-prompts.test.ts",
+    "llamadas": 8,
+    "lineas": 276
+  },
+  {
+    "ruta": "tests/history-lazy-windowing.test.ts",
+    "llamadas": 19,
+    "lineas": 509
+  },
+  {
+    "ruta": "tests/history-legacy-migrate-v2.test.ts",
+    "llamadas": 14,
+    "lineas": 298
+  },
+  {
+    "ruta": "tests/history-load-shared-history.test.ts",
+    "llamadas": 7,
+    "lineas": 54
+  },
+  {
+    "ruta": "tests/history-max-results-cap.test.ts",
+    "llamadas": 3,
+    "lineas": 77
+  },
+  {
+    "ruta": "tests/history-multi-reader.test.ts",
+    "llamadas": 7,
+    "lineas": 204
+  },
+  {
+    "ruta": "tests/history-off-path.test.ts",
+    "llamadas": 7,
+    "lineas": 171
+  },
+  {
+    "ruta": "tests/history-openflow-integration.test.ts",
+    "llamadas": 9,
+    "lineas": 174
+  },
+  {
+    "ruta": "tests/history-overlay-margin.test.ts",
+    "llamadas": 14,
+    "lineas": 327
+  },
+  {
+    "ruta": "tests/history-preview-layout.test.ts",
+    "llamadas": 3,
+    "lineas": 94
+  },
+  {
+    "ruta": "tests/history-registry.test.ts",
+    "llamadas": 8,
+    "lineas": 144
+  },
+  {
+    "ruta": "tests/history-scope-delete.test.ts",
+    "llamadas": 16,
+    "lineas": 412
+  },
+  {
+    "ruta": "tests/history-search-caret-keys.test.ts",
+    "llamadas": 4,
+    "lineas": 143
+  },
+  {
+    "ruta": "tests/history-seed-bootstrap.test.ts",
+    "llamadas": 6,
+    "lineas": 171
+  },
+  {
+    "ruta": "tests/history-seed-regen.test.ts",
+    "llamadas": 4,
+    "lineas": 130
+  },
+  {
+    "ruta": "tests/history-selector-windowing.test.ts",
+    "llamadas": 13,
+    "lineas": 95
+  },
+  {
+    "ruta": "tests/history-session-scan-directory.test.ts",
+    "llamadas": 2,
+    "lineas": 88
+  },
+  {
+    "ruta": "tests/history-session-scan-extract.test.ts",
+    "llamadas": 14,
+    "lineas": 584
+  },
+  {
+    "ruta": "tests/history-session-writer.test.ts",
+    "llamadas": 17,
+    "lineas": 352
+  },
+  {
+    "ruta": "tests/history-store-paths.test.ts",
+    "llamadas": 8,
+    "lineas": 80
+  },
+  {
+    "ruta": "tests/history-store-private-mode.test.ts",
+    "llamadas": 1,
+    "lineas": 41
+  },
+  {
+    "ruta": "tests/history-tombstone-exact.test.ts",
+    "llamadas": 6,
+    "lineas": 140
+  },
+  {
+    "ruta": "tests/history-wheel-mouse.test.ts",
+    "llamadas": 5,
+    "lineas": 243
+  },
+  {
+    "ruta": "tests/image-attachments.test.ts",
+    "llamadas": 9,
+    "lineas": 120
+  },
+  {
+    "ruta": "tests/image-disk-cache.test.ts",
+    "llamadas": 14,
+    "lineas": 164
+  },
+  {
+    "ruta": "tests/image-paste-chips.test.ts",
+    "llamadas": 18,
+    "lineas": 279
+  },
+  {
+    "ruta": "tests/independent-recovery-delivery.test.ts",
+    "llamadas": 3,
+    "lineas": 112
+  },
+  {
+    "ruta": "tests/inprocess-reviewer.test.ts",
+    "llamadas": 54,
+    "lineas": 1090
+  },
+  {
+    "ruta": "tests/install-gentle-ai-failure.test.ts",
+    "llamadas": 3,
+    "lineas": 70
+  },
+  {
+    "ruta": "tests/install-tui-mode-guard.test.ts",
+    "llamadas": 11,
+    "lineas": 100
+  },
+  {
+    "ruta": "tests/install-tui-mode-setting.test.ts",
+    "llamadas": 28,
+    "lineas": 396
+  },
+  {
+    "ruta": "tests/install-wizard.test.ts",
+    "llamadas": 44,
+    "lineas": 1250
+  },
+  {
+    "ruta": "tests/installer-bundles.test.ts",
+    "llamadas": 7,
+    "lineas": 129
+  },
+  {
+    "ruta": "tests/installer-downloads.test.ts",
+    "llamadas": 2,
+    "lineas": 62
+  },
+  {
+    "ruta": "tests/installer-posix-bootstrap.test.ts",
+    "llamadas": 22,
+    "lineas": 1365
+  },
+  {
+    "ruta": "tests/installer-preflight.test.ts",
+    "llamadas": 60,
+    "lineas": 817
+  },
+  {
+    "ruta": "tests/installer-probes.test.ts",
+    "llamadas": 60,
+    "lineas": 1253
+  },
+  {
+    "ruta": "tests/installer-runner.test.ts",
+    "llamadas": 107,
+    "lineas": 2195
+  },
+  {
+    "ruta": "tests/installer-server.test.ts",
+    "llamadas": 64,
+    "lineas": 1779
+  },
+  {
+    "ruta": "tests/installer-windows-bootstrap.test.ts",
+    "llamadas": 86,
+    "lineas": 2522
+  },
+  {
+    "ruta": "tests/installer-windows-diagnostics.test.ts",
+    "llamadas": 7,
+    "lineas": 111
+  },
+  {
+    "ruta": "tests/issue-creation-skill.test.ts",
+    "llamadas": 11,
+    "lineas": 187
+  },
+  {
+    "ruta": "tests/job-turn-end-texts.test.ts",
+    "llamadas": 6,
+    "lineas": 58
+  },
+  {
+    "ruta": "tests/jobs-view.test.ts",
+    "llamadas": 17,
+    "lineas": 415
+  },
+  {
+    "ruta": "tests/jobs-widget.test.ts",
+    "llamadas": 11,
+    "lineas": 127
+  },
+  {
+    "ruta": "tests/judgment-day-dispatch-diagnostics.test.ts",
+    "llamadas": 5,
+    "lineas": 88
+  },
+  {
+    "ruta": "tests/judgment-day-severity-admission.test.ts",
+    "llamadas": 1,
+    "lineas": 47
+  },
+  {
+    "ruta": "tests/keymaps-customize.test.ts",
+    "llamadas": 6,
+    "lineas": 115
+  },
+  {
+    "ruta": "tests/keymaps.test.ts",
+    "llamadas": 7,
+    "lineas": 104
+  },
+  {
+    "ruta": "tests/lazy-module-contradictions-contract.test.ts",
+    "llamadas": 11,
+    "lineas": 181
+  },
+  {
+    "ruta": "tests/main-channel-upgrade.test.ts",
+    "llamadas": 34,
+    "lineas": 633
+  },
+  {
+    "ruta": "tests/main-channel.test.ts",
+    "llamadas": 24,
+    "lineas": 519
+  },
+  {
+    "ruta": "tests/maintainer/desktop-rpc.maintest.ts",
+    "llamadas": 13,
+    "lineas": 910
+  },
+  {
+    "ruta": "tests/maintainer/mcp-status.maintest.ts",
+    "llamadas": 1,
+    "lineas": 89
+  },
+  {
+    "ruta": "tests/maintainer/pi-update-source.maintest.ts",
+    "llamadas": 0,
+    "lineas": 147
+  },
+  {
+    "ruta": "tests/maintainer/provider-relay.maintest.ts",
+    "llamadas": 32,
+    "lineas": 561
+  },
+  {
+    "ruta": "tests/modal-mouse-boundaries.test.ts",
+    "llamadas": 3,
+    "lineas": 137
+  },
+  {
+    "ruta": "tests/model-fallback-notice.test.ts",
+    "llamadas": 3,
+    "lineas": 46
+  },
+  {
+    "ruta": "tests/model-fallback-policy.test.ts",
+    "llamadas": 9,
+    "lineas": 103
+  },
+  {
+    "ruta": "tests/model-fallback-store.test.ts",
+    "llamadas": 6,
+    "lineas": 112
+  },
+  {
+    "ruta": "tests/model-price-ratio.test.ts",
+    "llamadas": 10,
+    "lineas": 117
+  },
+  {
+    "ruta": "tests/model-profiles-preservation.test.ts",
+    "llamadas": 4,
+    "lineas": 154
+  },
+  {
+    "ruta": "tests/model-routing-authority.test.ts",
+    "llamadas": 9,
+    "lineas": 462
+  },
+  {
+    "ruta": "tests/model-routing-package.test.ts",
+    "llamadas": 1,
+    "lineas": 11
+  },
+  {
+    "ruta": "tests/nan-provider-runtime.test.ts",
+    "llamadas": 1,
+    "lineas": 171
+  },
+  {
+    "ruta": "tests/nan-provider.test.ts",
+    "llamadas": 27,
+    "lineas": 578
+  },
+  {
+    "ruta": "tests/native-binary-gate.test.ts",
+    "llamadas": 14,
+    "lineas": 148
+  },
+  {
+    "ruta": "tests/native-choice-list.test.ts",
+    "llamadas": 8,
+    "lineas": 291
+  },
+  {
+    "ruta": "tests/native-fullscreen-interaction.test.ts",
+    "llamadas": 5,
+    "lineas": 162
+  },
+  {
+    "ruta": "tests/native-pointer-region.test.ts",
+    "llamadas": 6,
+    "lineas": 246
+  },
+  {
+    "ruta": "tests/native-review-capability-contract.test.ts",
+    "llamadas": 35,
+    "lineas": 439
+  },
+  {
+    "ruta": "tests/native-review-cli-nonblocking-findings.test.ts",
+    "llamadas": 5,
+    "lineas": 91
+  },
+  {
+    "ruta": "tests/native-review-cli-windows-exit.test.ts",
+    "llamadas": 1,
+    "lineas": 65
+  },
+  {
+    "ruta": "tests/native-review-cli.test.ts",
+    "llamadas": 80,
+    "lineas": 1593
+  },
+  {
+    "ruta": "tests/native-review-consent.test.ts",
+    "llamadas": 17,
+    "lineas": 559
+  },
+  {
+    "ruta": "tests/native-review-parity-runtime.test.ts",
+    "llamadas": 3,
+    "lineas": 312
+  },
+  {
+    "ruta": "tests/native-review-parity.test.ts",
+    "llamadas": 23,
+    "lineas": 838
+  },
+  {
+    "ruta": "tests/native-review-start-escalation-real-binary.test.ts",
+    "llamadas": 1,
+    "lineas": 43
+  },
+  {
+    "ruta": "tests/native-risk-evidence-parity.test.ts",
+    "llamadas": 7,
+    "lineas": 113
+  },
+  {
+    "ruta": "tests/no-self-pause-contract.test.ts",
+    "llamadas": 8,
+    "lineas": 132
+  },
+  {
+    "ruta": "tests/notification-audio-native.test.ts",
+    "llamadas": 18,
+    "lineas": 401
+  },
+  {
+    "ruta": "tests/notification-audio-windows.test.ts",
+    "llamadas": 29,
+    "lineas": 582
+  },
+  {
+    "ruta": "tests/notification-audio.test.ts",
+    "llamadas": 29,
+    "lineas": 549
+  },
+  {
+    "ruta": "tests/notification-customize.test.ts",
+    "llamadas": 36,
+    "lineas": 692
+  },
+  {
+    "ruta": "tests/notification-events.test.ts",
+    "llamadas": 6,
+    "lineas": 116
+  },
+  {
+    "ruta": "tests/notification-policy.test.ts",
+    "llamadas": 13,
+    "lineas": 202
+  },
+  {
+    "ruta": "tests/notification-pulse-client.test.ts",
+    "llamadas": 20,
+    "lineas": 357
+  },
+  {
+    "ruta": "tests/notification-pulse-protocol.test.ts",
+    "llamadas": 19,
+    "lineas": 214
+  },
+  {
+    "ruta": "tests/notification-pulse-stream.test.ts",
+    "llamadas": 15,
+    "lineas": 321
+  },
+  {
+    "ruta": "tests/notification-scheduler.test.ts",
+    "llamadas": 20,
+    "lineas": 259
+  },
+  {
+    "ruta": "tests/notification-ui.test.ts",
+    "llamadas": 11,
+    "lineas": 158
+  },
+  {
+    "ruta": "tests/npm-pack-result.test.ts",
+    "llamadas": 5,
+    "lineas": 42
+  },
+  {
+    "ruta": "tests/odd-integration.test.ts",
+    "llamadas": 5,
+    "lineas": 89
+  },
+  {
+    "ruta": "tests/odd-phase-inference.test.ts",
+    "llamadas": 17,
+    "lineas": 214
+  },
+  {
+    "ruta": "tests/odd-phase-loader.test.ts",
+    "llamadas": 3,
+    "lineas": 254
+  },
+  {
+    "ruta": "tests/odd-phase.test.ts",
+    "llamadas": 29,
+    "lineas": 308
+  },
+  {
+    "ruta": "tests/odd-routing-canonical-ratchet.test.ts",
+    "llamadas": 4,
+    "lineas": 316
+  },
+  {
+    "ruta": "tests/odd-routing-contract.test.ts",
+    "llamadas": 22,
+    "lineas": 574
+  },
+  {
+    "ruta": "tests/odd-runtime-delegation-gate.test.ts",
+    "llamadas": 1,
+    "lineas": 37
+  },
+  {
+    "ruta": "tests/orchestrator-budget.test.ts",
+    "llamadas": 14,
+    "lineas": 556
+  },
+  {
+    "ruta": "tests/orchestrator-catalog.test.ts",
+    "llamadas": 2,
+    "lineas": 147
+  },
+  {
+    "ruta": "tests/orchestrator-consultation-sdk.test.ts",
+    "llamadas": 1,
+    "lineas": 641
+  },
+  {
+    "ruta": "tests/orchestrator-consultation.test.ts",
+    "llamadas": 4,
+    "lineas": 112
+  },
+  {
+    "ruta": "tests/orchestrator-delegation-mode.test.ts",
+    "llamadas": 11,
+    "lineas": 155
+  },
+  {
+    "ruta": "tests/orchestrator-discovery.test.ts",
+    "llamadas": 11,
+    "lineas": 299
+  },
+  {
+    "ruta": "tests/orchestrator-fallback.test.ts",
+    "llamadas": 6,
+    "lineas": 83
+  },
+  {
+    "ruta": "tests/orchestrator-helper-consent.test.ts",
+    "llamadas": 9,
+    "lineas": 172
+  },
+  {
+    "ruta": "tests/orchestrator-helper.test.ts",
+    "llamadas": 11,
+    "lineas": 298
+  },
+  {
+    "ruta": "tests/orchestrator-message-card.test.ts",
+    "llamadas": 8,
+    "lineas": 191
+  },
+  {
+    "ruta": "tests/orchestrator-mode-policy.test.ts",
+    "llamadas": 9,
+    "lineas": 176
+  },
+  {
+    "ruta": "tests/orchestrator-presence.test.ts",
+    "llamadas": 18,
+    "lineas": 511
+  },
+  {
+    "ruta": "tests/orchestrator-prompt-budget.test.ts",
+    "llamadas": 4,
+    "lineas": 144
+  },
+  {
+    "ruta": "tests/orchestrator-prompt-diet-contract.test.ts",
+    "llamadas": 13,
+    "lineas": 250
+  },
+  {
+    "ruta": "tests/orchestrator-rdd-ownership.test.ts",
+    "llamadas": 7,
+    "lineas": 117
+  },
+  {
+    "ruta": "tests/orchestrator-scope.test.ts",
+    "llamadas": 5,
+    "lineas": 188
+  },
+  {
+    "ruta": "tests/orchestrator-skills-inline-contract.test.ts",
+    "llamadas": 3,
+    "lineas": 27
+  },
+  {
+    "ruta": "tests/orchestrator-state.test.ts",
+    "llamadas": 5,
+    "lineas": 144
+  },
+  {
+    "ruta": "tests/orchestrator-status-publication-contract.test.ts",
+    "llamadas": 2,
+    "lineas": 39
+  },
+  {
+    "ruta": "tests/orchestrator-tool-card.test.ts",
+    "llamadas": 20,
+    "lineas": 399
+  },
+  {
+    "ruta": "tests/orchestrator-work-search.test.ts",
+    "llamadas": 12,
+    "lineas": 321
+  },
+  {
+    "ruta": "tests/orchestrator-work.test.ts",
+    "llamadas": 7,
+    "lineas": 148
+  },
+  {
+    "ruta": "tests/overlay-repaint.test.ts",
+    "llamadas": 4,
+    "lineas": 75
+  },
+  {
+    "ruta": "tests/package-files.test.ts",
+    "llamadas": 4,
+    "lineas": 59
+  },
+  {
+    "ruta": "tests/package-manifest.test.ts",
+    "llamadas": 65,
+    "lineas": 2015
+  },
+  {
+    "ruta": "tests/packaged-agent-codemode.test.ts",
+    "llamadas": 3,
+    "lineas": 80
+  },
+  {
+    "ruta": "tests/packed-runner-owned-path.test.ts",
+    "llamadas": 3,
+    "lineas": 81
+  },
+  {
+    "ruta": "tests/parallel-reason-contract.test.ts",
+    "llamadas": 1,
+    "lineas": 25
+  },
+  {
+    "ruta": "tests/parallel-writer-admission.test.ts",
+    "llamadas": 12,
+    "lineas": 211
+  },
+  {
+    "ruta": "tests/pasted-image-paths.test.ts",
+    "llamadas": 9,
+    "lineas": 119
+  },
+  {
+    "ruta": "tests/path-consent-fence.test.ts",
+    "llamadas": 33,
+    "lineas": 573
+  },
+  {
+    "ruta": "tests/path-consent-read-roots-launch.test.ts",
+    "llamadas": 2,
+    "lineas": 87
+  },
+  {
+    "ruta": "tests/permission-allowlist.test.ts",
+    "llamadas": 16,
+    "lineas": 373
+  },
+  {
+    "ruta": "tests/permission-mode-policy.test.ts",
+    "llamadas": 11,
+    "lineas": 204
+  },
+  {
+    "ruta": "tests/persona-config.test.ts",
+    "llamadas": 3,
+    "lineas": 43
+  },
+  {
+    "ruta": "tests/persona-neutral-voseo.test.ts",
+    "llamadas": 8,
+    "lineas": 120
+  },
+  {
+    "ruta": "tests/persona-reply-language.test.ts",
+    "llamadas": 4,
+    "lineas": 62
+  },
+  {
+    "ruta": "tests/persona-single-channel.test.ts",
+    "llamadas": 28,
+    "lineas": 628
+  },
+  {
+    "ruta": "tests/pi-pretty.test.ts",
+    "llamadas": 6,
+    "lineas": 107
+  },
+  {
+    "ruta": "tests/pi-routing-measured-values.test.ts",
+    "llamadas": 1,
+    "lineas": 25
+  },
+  {
+    "ruta": "tests/pi-update-launcher.test.ts",
+    "llamadas": 7,
+    "lineas": 149
+  },
+  {
+    "ruta": "tests/pi-update-source.test.ts",
+    "llamadas": 16,
+    "lineas": 316
+  },
+  {
+    "ruta": "tests/pi-update.test.ts",
+    "llamadas": 28,
+    "lineas": 562
+  },
+  {
+    "ruta": "tests/pnpm-workspace-config.test.ts",
+    "llamadas": 3,
+    "lineas": 59
+  },
+  {
+    "ruta": "tests/pnpm-workspace-policy.test.ts",
+    "llamadas": 3,
+    "lineas": 48
+  },
+  {
+    "ruta": "tests/primary-context-files.test.ts",
+    "llamadas": 9,
+    "lineas": 234
+  },
+  {
+    "ruta": "tests/primary-context-three-files.test.ts",
+    "llamadas": 4,
+    "lineas": 175
+  },
+  {
+    "ruta": "tests/primary-session-prompt.test.ts",
+    "llamadas": 9,
+    "lineas": 142
+  },
+  {
+    "ruta": "tests/profile-fast-tier.test.ts",
+    "llamadas": 21,
+    "lineas": 452
+  },
+  {
+    "ruta": "tests/profile-pin.test.ts",
+    "llamadas": 21,
+    "lineas": 398
+  },
+  {
+    "ruta": "tests/profile-tier-footer.test.ts",
+    "llamadas": 3,
+    "lineas": 85
+  },
+  {
+    "ruta": "tests/profiles-orchestrator.test.ts",
+    "llamadas": 9,
+    "lineas": 209
+  },
+  {
+    "ruta": "tests/profiles-panel-delegation-mode.test.ts",
+    "llamadas": 16,
+    "lineas": 423
+  },
+  {
+    "ruta": "tests/progress-rule-contract.test.ts",
+    "llamadas": 7,
+    "lineas": 55
+  },
+  {
+    "ruta": "tests/provider-configs.test.ts",
+    "llamadas": 6,
+    "lineas": 148
+  },
+  {
+    "ruta": "tests/provider-contract-bundle.test.ts",
+    "llamadas": 42,
+    "lineas": 580
+  },
+  {
+    "ruta": "tests/provider-contract-mirror.test.ts",
+    "llamadas": 11,
+    "lineas": 250
+  },
+  {
+    "ruta": "tests/provider-defect-handoff.test.ts",
+    "llamadas": 27,
+    "lineas": 271
+  },
+  {
+    "ruta": "tests/questionnaire-schema.test.ts",
+    "llamadas": 5,
+    "lineas": 275
+  },
+  {
+    "ruta": "tests/questionnaire-view.test.ts",
+    "llamadas": 29,
+    "lineas": 712
+  },
+  {
+    "ruta": "tests/quiet-bash-runtime.test.ts",
+    "llamadas": 1,
+    "lineas": 77
+  },
+  {
+    "ruta": "tests/quiet-tool-rendering.test.ts",
+    "llamadas": 66,
+    "lineas": 1817
+  },
+  {
+    "ruta": "tests/rdd-aware-verification-contract.test.ts",
+    "llamadas": 23,
+    "lineas": 313
+  },
+  {
+    "ruta": "tests/rdd-customize.test.ts",
+    "llamadas": 11,
+    "lineas": 288
+  },
+  {
+    "ruta": "tests/rdd-delivery-warning.test.ts",
+    "llamadas": 10,
+    "lineas": 110
+  },
+  {
+    "ruta": "tests/rdd-mode-cache.test.ts",
+    "llamadas": 10,
+    "lineas": 451
+  },
+  {
+    "ruta": "tests/rdd-mode-control.test.ts",
+    "llamadas": 16,
+    "lineas": 408
+  },
+  {
+    "ruta": "tests/rdd-mode-scope-regression.test.ts",
+    "llamadas": 1,
+    "lineas": 138
+  },
+  {
+    "ruta": "tests/rdd-off-independent-regression.test.ts",
+    "llamadas": 1,
+    "lineas": 70
+  },
+  {
+    "ruta": "tests/rdd-status-line.test.ts",
+    "llamadas": 32,
+    "lineas": 551
+  },
+  {
+    "ruta": "tests/render-cache-performance.test.ts",
+    "llamadas": 12,
+    "lineas": 218
+  },
+  {
+    "ruta": "tests/reply-language-anchor-placement.test.ts",
+    "llamadas": 7,
+    "lineas": 185
+  },
+  {
+    "ruta": "tests/reply-language-anchor.test.ts",
+    "llamadas": 14,
+    "lineas": 201
+  },
+  {
+    "ruta": "tests/request-context-append-only.test.ts",
+    "llamadas": 2,
+    "lineas": 219
+  },
+  {
+    "ruta": "tests/request-context-placement.test.ts",
+    "llamadas": 6,
+    "lineas": 149
+  },
+  {
+    "ruta": "tests/resume-hint-extension.test.ts",
+    "llamadas": 7,
+    "lineas": 123
+  },
+  {
+    "ruta": "tests/review-actor-tool-deny.test.ts",
+    "llamadas": 3,
+    "lineas": 144
+  },
+  {
+    "ruta": "tests/review-agent-end-preflight.test.ts",
+    "llamadas": 31,
+    "lineas": 1019
+  },
+  {
+    "ruta": "tests/review-assess-escalation-forwarding.test.ts",
+    "llamadas": 5,
+    "lineas": 100
+  },
+  {
+    "ruta": "tests/review-authority-recovery-docs.test.ts",
+    "llamadas": 2,
+    "lineas": 27
+  },
+  {
+    "ruta": "tests/review-authority.test.ts",
+    "llamadas": 1,
+    "lineas": 38
+  },
+  {
+    "ruta": "tests/review-base-ref-hint.test.ts",
+    "llamadas": 4,
+    "lineas": 40
+  },
+  {
+    "ruta": "tests/review-blocker.test.ts",
+    "llamadas": 16,
+    "lineas": 194
+  },
+  {
+    "ruta": "tests/review-candidate-owner-retry.test.ts",
+    "llamadas": 7,
+    "lineas": 85
+  },
+  {
+    "ruta": "tests/review-candidate-owner-sweep.test.ts",
+    "llamadas": 4,
+    "lineas": 94
+  },
+  {
+    "ruta": "tests/review-candidate-symlink-scan.test.ts",
+    "llamadas": 7,
+    "lineas": 158
+  },
+  {
+    "ruta": "tests/review-candidate-view.test.ts",
+    "llamadas": 151,
+    "lineas": 3412
+  },
+  {
+    "ruta": "tests/review-candidate-windows-boundary.test.ts",
+    "llamadas": 4,
+    "lineas": 132
+  },
+  {
+    "ruta": "tests/review-candidate-windows-probe.test.ts",
+    "llamadas": 3,
+    "lineas": 64
+  },
+  {
+    "ruta": "tests/review-canonical.test.ts",
+    "llamadas": 2,
+    "lineas": 24
+  },
+  {
+    "ruta": "tests/review-committed-restart-ack.test.ts",
+    "llamadas": 2,
+    "lineas": 130
+  },
+  {
+    "ruta": "tests/review-compact-contract.test.ts",
+    "llamadas": 4,
+    "lineas": 56
+  },
+  {
+    "ruta": "tests/review-consent-latch.test.ts",
+    "llamadas": 4,
+    "lineas": 68
+  },
+  {
+    "ruta": "tests/review-consent-ui.test.ts",
+    "llamadas": 7,
+    "lineas": 353
+  },
+  {
+    "ruta": "tests/review-continuation-registry.test.ts",
+    "llamadas": 7,
+    "lineas": 107
+  },
+  {
+    "ruta": "tests/review-contract-prompt.test.ts",
+    "llamadas": 10,
+    "lineas": 264
+  },
+  {
+    "ruta": "tests/review-controller-lock-status.test.ts",
+    "llamadas": 2,
+    "lineas": 163
+  },
+  {
+    "ruta": "tests/review-controller-native-recovery.test.ts",
+    "llamadas": 41,
+    "lineas": 793
+  },
+  {
+    "ruta": "tests/review-controller-native-routing.test.ts",
+    "llamadas": 122,
+    "lineas": 3972
+  },
+  {
+    "ruta": "tests/review-controller-retired-ops.test.ts",
+    "llamadas": 4,
+    "lineas": 55
+  },
+  {
+    "ruta": "tests/review-controller-workspace-root.test.ts",
+    "llamadas": 27,
+    "lineas": 998
+  },
+  {
+    "ruta": "tests/review-controller.test.ts",
+    "llamadas": 9,
+    "lineas": 501
+  },
+  {
+    "ruta": "tests/review-coordinator-correction-gate.test.ts",
+    "llamadas": 3,
+    "lineas": 102
+  },
+  {
+    "ruta": "tests/review-coordinator-findings.test.ts",
+    "llamadas": 9,
+    "lineas": 207
+  },
+  {
+    "ruta": "tests/review-coordinator-nonblocking-scope.test.ts",
+    "llamadas": 5,
+    "lineas": 170
+  },
+  {
+    "ruta": "tests/review-coordinator-runtime.test.ts",
+    "llamadas": 4,
+    "lineas": 119
+  },
+  {
+    "ruta": "tests/review-coordinator.test.ts",
+    "llamadas": 32,
+    "lineas": 477
+  },
+  {
+    "ruta": "tests/review-corrected-finalize-binding.test.ts",
+    "llamadas": 5,
+    "lineas": 135
+  },
+  {
+    "ruta": "tests/review-correction-lifecycle.test.ts",
+    "llamadas": 14,
+    "lineas": 176
+  },
+  {
+    "ruta": "tests/review-dispatch-hydration-gap.test.ts",
+    "llamadas": 1,
+    "lineas": 146
+  },
+  {
+    "ruta": "tests/review-due-compaction.test.ts",
+    "llamadas": 3,
+    "lineas": 32
+  },
+  {
+    "ruta": "tests/review-due-public-boundary.test.ts",
+    "llamadas": 2,
+    "lineas": 28
+  },
+  {
+    "ruta": "tests/review-failure-facts.test.ts",
+    "llamadas": 6,
+    "lineas": 88
+  },
+  {
+    "ruta": "tests/review-gate.test.ts",
+    "llamadas": 25,
+    "lineas": 983
+  },
+  {
+    "ruta": "tests/review-graph-schema.test.ts",
+    "llamadas": 4,
+    "lineas": 101
+  },
+  {
+    "ruta": "tests/review-host-relay-restart-parity.test.ts",
+    "llamadas": 4,
+    "lineas": 452
+  },
+  {
+    "ruta": "tests/review-host-relay-routing.test.ts",
+    "llamadas": 49,
+    "lineas": 1505
+  },
+  {
+    "ruta": "tests/review-host-relay.test.ts",
+    "llamadas": 47,
+    "lineas": 1086
+  },
+  {
+    "ruta": "tests/review-inspect-preflight.test.ts",
+    "llamadas": 11,
+    "lineas": 198
+  },
+  {
+    "ruta": "tests/review-integration-nonblocking-findings.test.ts",
+    "llamadas": 5,
+    "lineas": 106
+  },
+  {
+    "ruta": "tests/review-integration-v2-forward.test.ts",
+    "llamadas": 50,
+    "lineas": 966
+  },
+  {
+    "ruta": "tests/review-integration-v2.test.ts",
+    "llamadas": 44,
+    "lineas": 1247
+  },
+  {
+    "ruta": "tests/review-json-arguments.test.ts",
+    "llamadas": 15,
+    "lineas": 300
+  },
+  {
+    "ruta": "tests/review-last-event-closure.test.ts",
+    "llamadas": 25,
+    "lineas": 735
+  },
+  {
+    "ruta": "tests/review-ledger-contract.test.ts",
+    "llamadas": 16,
+    "lineas": 377
+  },
+  {
+    "ruta": "tests/review-legacy-check.test.ts",
+    "llamadas": 2,
+    "lineas": 39
+  },
+  {
+    "ruta": "tests/review-loadout-rdd-off-sdk.test.ts",
+    "llamadas": 4,
+    "lineas": 322
+  },
+  {
+    "ruta": "tests/review-lock.test.ts",
+    "llamadas": 10,
+    "lineas": 183
+  },
+  {
+    "ruta": "tests/review-object-store.test.ts",
+    "llamadas": 5,
+    "lineas": 100
+  },
+  {
+    "ruta": "tests/review-one-call-findings.test.ts",
+    "llamadas": 6,
+    "lineas": 133
+  },
+  {
+    "ruta": "tests/review-one-call-followups.test.ts",
+    "llamadas": 15,
+    "lineas": 309
+  },
+  {
+    "ruta": "tests/review-one-call-reviewer-requests.test.ts",
+    "llamadas": 1,
+    "lineas": 208
+  },
+  {
+    "ruta": "tests/review-one-call.test.ts",
+    "llamadas": 23,
+    "lineas": 509
+  },
+  {
+    "ruta": "tests/review-owner-identity.test.ts",
+    "llamadas": 4,
+    "lineas": 169
+  },
+  {
+    "ruta": "tests/review-policy-judgment-day.test.ts",
+    "llamadas": 5,
+    "lineas": 216
+  },
+  {
+    "ruta": "tests/review-policy-ordinary.test.ts",
+    "llamadas": 12,
+    "lineas": 520
+  },
+  {
+    "ruta": "tests/review-recovered-lineage-routing.test.ts",
+    "llamadas": 2,
+    "lineas": 200
+  },
+  {
+    "ruta": "tests/review-relay-contract.test.ts",
+    "llamadas": 2,
+    "lineas": 27
+  },
+  {
+    "ruta": "tests/review-relay-phase-timing.test.ts",
+    "llamadas": 7,
+    "lineas": 129
+  },
+  {
+    "ruta": "tests/review-relay-transport-agent.test.ts",
+    "llamadas": 17,
+    "lineas": 639
+  },
+  {
+    "ruta": "tests/review-reminder-receipt.test.ts",
+    "llamadas": 7,
+    "lineas": 139
+  },
+  {
+    "ruta": "tests/review-repository.test.ts",
+    "llamadas": 13,
+    "lineas": 249
+  },
+  {
+    "ruta": "tests/review-reviewer-evidence.test.ts",
+    "llamadas": 12,
+    "lineas": 224
+  },
+  {
+    "ruta": "tests/review-risk-assessment.test.ts",
+    "llamadas": 84,
+    "lineas": 1475
+  },
+  {
+    "ruta": "tests/review-risk.test.ts",
+    "llamadas": 4,
+    "lineas": 64
+  },
+  {
+    "ruta": "tests/review-run-escalate-forwarding.test.ts",
+    "llamadas": 5,
+    "lineas": 60
+  },
+  {
+    "ruta": "tests/review-run-statement-guidance-independent.test.ts",
+    "llamadas": 2,
+    "lineas": 55
+  },
+  {
+    "ruta": "tests/review-session-standing-permission-controller.test.ts",
+    "llamadas": 20,
+    "lineas": 719
+  },
+  {
+    "ruta": "tests/review-session-standing-permission-ipc.test.ts",
+    "llamadas": 10,
+    "lineas": 649
+  },
+  {
+    "ruta": "tests/review-session-standing-permission-runtime.test.ts",
+    "llamadas": 2,
+    "lineas": 213
+  },
+  {
+    "ruta": "tests/review-session-standing-permission.test.ts",
+    "llamadas": 8,
+    "lineas": 183
+  },
+  {
+    "ruta": "tests/review-sidebar-state.test.ts",
+    "llamadas": 17,
+    "lineas": 404
+  },
+  {
+    "ruta": "tests/review-snapshot.test.ts",
+    "llamadas": 9,
+    "lineas": 332
+  },
+  {
+    "ruta": "tests/review-start-context.test.ts",
+    "llamadas": 2,
+    "lineas": 20
+  },
+  {
+    "ruta": "tests/review-tool-prose-budget.test.ts",
+    "llamadas": 2,
+    "lineas": 123
+  },
+  {
+    "ruta": "tests/review-transaction.test.ts",
+    "llamadas": 12,
+    "lineas": 551
+  },
+  {
+    "ruta": "tests/review-triggers.test.ts",
+    "llamadas": 19,
+    "lineas": 302
+  },
+  {
+    "ruta": "tests/review-untracked-inventory-replay.test.ts",
+    "llamadas": 1,
+    "lineas": 182
+  },
+  {
+    "ruta": "tests/reviewer-stream.test.ts",
+    "llamadas": 12,
+    "lineas": 150
+  },
+  {
+    "ruta": "tests/rpc-host.test.ts",
+    "llamadas": 10,
+    "lineas": 78
+  },
+  {
+    "ruta": "tests/run-test-suite.test.ts",
+    "llamadas": 19,
+    "lineas": 417
+  },
+  {
+    "ruta": "tests/runtime-harness.mjs",
+    "llamadas": 0,
+    "lineas": 1938
+  },
+  {
+    "ruta": "tests/runtime-metrics-children.test.ts",
+    "llamadas": 8,
+    "lineas": 201
+  },
+  {
+    "ruta": "tests/runtime-metrics-delivery.test.ts",
+    "llamadas": 6,
+    "lineas": 86
+  },
+  {
+    "ruta": "tests/runtime-metrics-extension.test.ts",
+    "llamadas": 12,
+    "lineas": 197
+  },
+  {
+    "ruta": "tests/runtime-metrics-model.test.ts",
+    "llamadas": 8,
+    "lineas": 77
+  },
+  {
+    "ruta": "tests/runtime-metrics-native.test.ts",
+    "llamadas": 16,
+    "lineas": 306
+  },
+  {
+    "ruta": "tests/runtime-metrics-policy.test.ts",
+    "llamadas": 4,
+    "lineas": 63
+  },
+  {
+    "ruta": "tests/runtime-metrics.test.ts",
+    "llamadas": 12,
+    "lineas": 188
+  },
+  {
+    "ruta": "tests/selection-engine.test.ts",
+    "llamadas": 22,
+    "lineas": 482
+  },
+  {
+    "ruta": "tests/sensitive-path-tools.test.ts",
+    "llamadas": 29,
+    "lineas": 590
+  },
+  {
+    "ruta": "tests/session-change-capture.test.ts",
+    "llamadas": 6,
+    "lineas": 98
+  },
+  {
+    "ruta": "tests/session-changes-shell.test.ts",
+    "llamadas": 12,
+    "lineas": 260
+  },
+  {
+    "ruta": "tests/session-changes.test.ts",
+    "llamadas": 12,
+    "lineas": 109
+  },
+  {
+    "ruta": "tests/session-messaging-grants.test.ts",
+    "llamadas": 14,
+    "lineas": 256
+  },
+  {
+    "ruta": "tests/session-profile-append-controller-fork.test.ts",
+    "llamadas": 13,
+    "lineas": 459
+  },
+  {
+    "ruta": "tests/session-profile-append-controller-pi.test.ts",
+    "llamadas": 5,
+    "lineas": 320
+  },
+  {
+    "ruta": "tests/session-profile-append-controller.test.ts",
+    "llamadas": 34,
+    "lineas": 795
+  },
+  {
+    "ruta": "tests/session-profile-authority.test.ts",
+    "llamadas": 5,
+    "lineas": 260
+  },
+  {
+    "ruta": "tests/session-profile-binding-observers.test.ts",
+    "llamadas": 2,
+    "lineas": 48
+  },
+  {
+    "ruta": "tests/session-profile-binding.test.ts",
+    "llamadas": 15,
+    "lineas": 197
+  },
+  {
+    "ruta": "tests/session-profile-disk-reader-pi.test.ts",
+    "llamadas": 4,
+    "lineas": 226
+  },
+  {
+    "ruta": "tests/session-profile-disk-reader.test.ts",
+    "llamadas": 17,
+    "lineas": 312
+  },
+  {
+    "ruta": "tests/session-profile-extension.test.ts",
+    "llamadas": 28,
+    "lineas": 1019
+  },
+  {
+    "ruta": "tests/session-profile-freeze.test.ts",
+    "llamadas": 42,
+    "lineas": 601
+  },
+  {
+    "ruta": "tests/session-profile-integration.test.ts",
+    "llamadas": 23,
+    "lineas": 858
+  },
+  {
+    "ruta": "tests/session-profile-persistence.test.ts",
+    "llamadas": 21,
+    "lineas": 392
+  },
+  {
+    "ruta": "tests/session-profile-v1-compat.test.ts",
+    "llamadas": 19,
+    "lineas": 284
+  },
+  {
+    "ruta": "tests/session-scratch.test.ts",
+    "llamadas": 50,
+    "lineas": 1084
+  },
+  {
+    "ruta": "tests/session-subject-routing-contract.test.ts",
+    "llamadas": 2,
+    "lineas": 36
+  },
+  {
+    "ruta": "tests/session-worktree-registry.test.ts",
+    "llamadas": 16,
+    "lineas": 344
+  },
+  {
+    "ruta": "tests/shell-bar.test.ts",
+    "llamadas": 70,
+    "lineas": 1098
+  },
+  {
+    "ruta": "tests/shell-card.test.ts",
+    "llamadas": 31,
+    "lineas": 508
+  },
+  {
+    "ruta": "tests/shell-changes-idle-start.test.ts",
+    "llamadas": 18,
+    "lineas": 511
+  },
+  {
+    "ruta": "tests/shell-changes-untracked-bound.test.ts",
+    "llamadas": 13,
+    "lineas": 231
+  },
+  {
+    "ruta": "tests/shell-changes-view.test.ts",
+    "llamadas": 36,
+    "lineas": 902
+  },
+  {
+    "ruta": "tests/shell-changes.test.ts",
+    "llamadas": 44,
+    "lineas": 834
+  },
+  {
+    "ruta": "tests/shell-gauge.test.ts",
+    "llamadas": 4,
+    "lineas": 43
+  },
+  {
+    "ruta": "tests/shell-git-runner-stall.test.ts",
+    "llamadas": 4,
+    "lineas": 75
+  },
+  {
+    "ruta": "tests/shell-git-worker-fallback.test.ts",
+    "llamadas": 5,
+    "lineas": 141
+  },
+  {
+    "ruta": "tests/shell-git-worker-lifetime.test.ts",
+    "llamadas": 1,
+    "lineas": 92
+  },
+  {
+    "ruta": "tests/shell-hover.test.ts",
+    "llamadas": 2,
+    "lineas": 20
+  },
+  {
+    "ruta": "tests/shell-page.test.ts",
+    "llamadas": 5,
+    "lineas": 109
+  },
+  {
+    "ruta": "tests/shell-panel.test.ts",
+    "llamadas": 26,
+    "lineas": 361
+  },
+  {
+    "ruta": "tests/shell-prompt.test.ts",
+    "llamadas": 27,
+    "lineas": 358
+  },
+  {
+    "ruta": "tests/shell-render-cache-runtime.test.ts",
+    "llamadas": 6,
+    "lineas": 323
+  },
+  {
+    "ruta": "tests/shell-render-cache.test.ts",
+    "llamadas": 8,
+    "lineas": 268
+  },
+  {
+    "ruta": "tests/shell-sidebar-banner.test.ts",
+    "llamadas": 2,
+    "lineas": 24
+  },
+  {
+    "ruta": "tests/shell-sidebar-fullscreen.test.ts",
+    "llamadas": 3,
+    "lineas": 72
+  },
+  {
+    "ruta": "tests/shell-sidebar-layout.test.ts",
+    "llamadas": 67,
+    "lineas": 1564
+  },
+  {
+    "ruta": "tests/shell-sidebar-scroll-benchmark.test.ts",
+    "llamadas": 2,
+    "lineas": 265
+  },
+  {
+    "ruta": "tests/shell-sidebar.test.ts",
+    "llamadas": 7,
+    "lineas": 75
+  },
+  {
+    "ruta": "tests/shell-stats.test.ts",
+    "llamadas": 5,
+    "lineas": 91
+  },
+  {
+    "ruta": "tests/shell-surface-transparent.test.ts",
+    "llamadas": 4,
+    "lineas": 90
+  },
+  {
+    "ruta": "tests/shell-todo.test.ts",
+    "llamadas": 30,
+    "lineas": 515
+  },
+  {
+    "ruta": "tests/shell-untracked-cache.test.ts",
+    "llamadas": 10,
+    "lineas": 214
+  },
+  {
+    "ruta": "tests/shell-usage-view.test.ts",
+    "llamadas": 6,
+    "lineas": 210
+  },
+  {
+    "ruta": "tests/shell-usage.test.ts",
+    "llamadas": 50,
+    "lineas": 746
+  },
+  {
+    "ruta": "tests/short-check-routing-contract.test.ts",
+    "llamadas": 2,
+    "lineas": 54
+  },
+  {
+    "ruta": "tests/skill-collision-prefixes.test.ts",
+    "llamadas": 3,
+    "lineas": 58
+  },
+  {
+    "ruta": "tests/skill-contradictions-contract.test.ts",
+    "llamadas": 12,
+    "lineas": 125
+  },
+  {
+    "ruta": "tests/skill-references.test.ts",
+    "llamadas": 2,
+    "lineas": 40
+  },
+  {
+    "ruta": "tests/skill-registry-watcher.test.ts",
+    "llamadas": 4,
+    "lineas": 346
+  },
+  {
+    "ruta": "tests/skill-registry.test.ts",
+    "llamadas": 83,
+    "lineas": 2295
+  },
+  {
+    "ruta": "tests/small-task-inline-contract.test.ts",
+    "llamadas": 3,
+    "lineas": 38
+  },
+  {
+    "ruta": "tests/standalone-config-home.test.ts",
+    "llamadas": 17,
+    "lineas": 325
+  },
+  {
+    "ruta": "tests/star-prompt.test.ts",
+    "llamadas": 26,
+    "lineas": 471
+  },
+  {
+    "ruta": "tests/startup-banner.test.ts",
+    "llamadas": 14,
+    "lineas": 722
+  },
+  {
+    "ruta": "tests/startup-home-repo.test.ts",
+    "llamadas": 5,
+    "lineas": 207
+  },
+  {
+    "ruta": "tests/stats-collector.test.ts",
+    "llamadas": 20,
+    "lineas": 303
+  },
+  {
+    "ruta": "tests/stats-view.test.ts",
+    "llamadas": 9,
+    "lineas": 203
+  },
+  {
+    "ruta": "tests/status-timing-diagnostics.test.ts",
+    "llamadas": 11,
+    "lineas": 285
+  },
+  {
+    "ruta": "tests/t7-recovery-preservation.test.ts",
+    "llamadas": 4,
+    "lineas": 69
+  },
+  {
+    "ruta": "tests/task-size-routing-contract.test.ts",
+    "llamadas": 19,
+    "lineas": 383
+  },
+  {
+    "ruta": "tests/telemetry-trigger.test.ts",
+    "llamadas": 18,
+    "lineas": 439
+  },
+  {
+    "ruta": "tests/terminal-theme.test.ts",
+    "llamadas": 3,
+    "lineas": 23
+  },
+  {
+    "ruta": "tests/test-scratch-contract.test.ts",
+    "llamadas": 4,
+    "lineas": 103
+  },
+  {
+    "ruta": "tests/test-strength-contract.test.ts",
+    "llamadas": 11,
+    "lineas": 161
+  },
+  {
+    "ruta": "tests/theme-customization.test.ts",
+    "llamadas": 5,
+    "lineas": 73
+  },
+  {
+    "ruta": "tests/todo-request-append-only.test.ts",
+    "llamadas": 5,
+    "lineas": 215
+  },
+  {
+    "ruta": "tests/tool-batching-contract.test.ts",
+    "llamadas": 3,
+    "lineas": 67
+  },
+  {
+    "ruta": "tests/tower-actions.test.ts",
+    "llamadas": 17,
+    "lineas": 248
+  },
+  {
+    "ruta": "tests/tower-artifacts.test.ts",
+    "llamadas": 4,
+    "lineas": 115
+  },
+  {
+    "ruta": "tests/tower-open.test.ts",
+    "llamadas": 9,
+    "lineas": 122
+  },
+  {
+    "ruta": "tests/tower-pack.test.ts",
+    "llamadas": 2,
+    "lineas": 49
+  },
+  {
+    "ruta": "tests/tower-presence.test.ts",
+    "llamadas": 10,
+    "lineas": 176
+  },
+  {
+    "ruta": "tests/tower-server.test.ts",
+    "llamadas": 6,
+    "lineas": 123
+  },
+  {
+    "ruta": "tests/tower-snapshot.test.ts",
+    "llamadas": 15,
+    "lineas": 237
+  },
+  {
+    "ruta": "tests/tower-web-echo.test.ts",
+    "llamadas": 9,
+    "lineas": 126
+  },
+  {
+    "ruta": "tests/tower-web-hover.test.ts",
+    "llamadas": 5,
+    "lineas": 252
+  },
+  {
+    "ruta": "tests/tps-policy.test.ts",
+    "llamadas": 9,
+    "lineas": 97
+  },
+  {
+    "ruta": "tests/turn-end-rule-contract.test.ts",
+    "llamadas": 15,
+    "lineas": 156
+  },
+  {
+    "ruta": "tests/turn-end-scope.test.ts",
+    "llamadas": 3,
+    "lineas": 40
+  },
+  {
+    "ruta": "tests/update-agent-body-history.test.ts",
+    "llamadas": 4,
+    "lineas": 139
+  },
+  {
+    "ruta": "tests/verification-proportionality.test.ts",
+    "llamadas": 5,
+    "lineas": 47
+  },
+  {
+    "ruta": "tests/verification-scoped-stop-contract.test.ts",
+    "llamadas": 3,
+    "lineas": 33
+  },
+  {
+    "ruta": "tests/verification-tiers-contract.test.ts",
+    "llamadas": 17,
+    "lineas": 231
+  },
+  {
+    "ruta": "tests/verifier-admission.test.ts",
+    "llamadas": 12,
+    "lineas": 204
+  },
+  {
+    "ruta": "tests/verifier-preparation.test.ts",
+    "llamadas": 24,
+    "lineas": 408
+  },
+  {
+    "ruta": "tests/verifier-settle-reminder.test.ts",
+    "llamadas": 15,
+    "lineas": 282
+  },
+  {
+    "ruta": "tests/verify-agent-contract.test.ts",
+    "llamadas": 9,
+    "lineas": 109
+  },
+  {
+    "ruta": "tests/verify-first-launch-contract.test.ts",
+    "llamadas": 22,
+    "lineas": 354
+  },
+  {
+    "ruta": "tests/verify-installer-tap.test.ts",
+    "llamadas": 2,
+    "lineas": 58
+  },
+  {
+    "ruta": "tests/verify-package-files.test.ts",
+    "llamadas": 12,
+    "lineas": 238
+  },
+  {
+    "ruta": "tests/vim-editor-adapter-host-resolution.test.ts",
+    "llamadas": 1,
+    "lineas": 38
+  },
+  {
+    "ruta": "tests/vim-editor-adapter.test.ts",
+    "llamadas": 47,
+    "lineas": 841
+  },
+  {
+    "ruta": "tests/vim-normal-engine.test.ts",
+    "llamadas": 10,
+    "lineas": 102
+  },
+  {
+    "ruta": "tests/vim-operator-engine.test.ts",
+    "llamadas": 16,
+    "lineas": 216
+  },
+  {
+    "ruta": "tests/vim-policy.test.ts",
+    "llamadas": 1,
+    "lineas": 20
+  },
+  {
+    "ruta": "tests/vim-visual-engine.test.ts",
+    "llamadas": 3,
+    "lineas": 53
+  },
+  {
+    "ruta": "tests/visual-customization-policy.test.ts",
+    "llamadas": 15,
+    "lineas": 227
+  },
+  {
+    "ruta": "tests/visual-customize-view.test.ts",
+    "llamadas": 73,
+    "lineas": 1506
+  },
+  {
+    "ruta": "tests/visual-layout-preview.test.ts",
+    "llamadas": 2,
+    "lineas": 43
+  },
+  {
+    "ruta": "tests/visual-profiles.test.ts",
+    "llamadas": 5,
+    "lineas": 99
+  },
+  {
+    "ruta": "tests/voice-command.test.ts",
+    "llamadas": 32,
+    "lineas": 855
+  },
+  {
+    "ruta": "tests/voice-install.test.ts",
+    "llamadas": 14,
+    "lineas": 410
+  },
+  {
+    "ruta": "tests/voice-platform.test.ts",
+    "llamadas": 10,
+    "lineas": 177
+  },
+  {
+    "ruta": "tests/voice-push-to-talk.test.ts",
+    "llamadas": 24,
+    "lineas": 445
+  },
+  {
+    "ruta": "tests/voice-session.test.ts",
+    "llamadas": 10,
+    "lineas": 435
+  },
+  {
+    "ruta": "tests/voice-settings.test.ts",
+    "llamadas": 7,
+    "lineas": 131
+  },
+  {
+    "ruta": "tests/voice-ui.test.ts",
+    "llamadas": 6,
+    "lineas": 107
+  },
+  {
+    "ruta": "tests/voice-worker.test.ts",
+    "llamadas": 20,
+    "lineas": 517
+  },
+  {
+    "ruta": "tests/weak-model-economy-prompt.test.ts",
+    "llamadas": 3,
+    "lineas": 33
+  },
+  {
+    "ruta": "tests/windows-hidden-processes.test.ts",
+    "llamadas": 2,
+    "lineas": 299
+  },
+  {
+    "ruta": "tests/windows-session-bootstrap.test.ts",
+    "llamadas": 79,
+    "lineas": 1876
+  },
+  {
+    "ruta": "tests/windows-session-compile.test.ts",
+    "llamadas": 4,
+    "lineas": 171
+  },
+  {
+    "ruta": "tests/windows-session-transport.test.ts",
+    "llamadas": 40,
+    "lineas": 961
+  },
+  {
+    "ruta": "tests/work-continuity-contract.test.ts",
+    "llamadas": 8,
+    "lineas": 217
+  },
+  {
+    "ruta": "tests/writer-admission-messages.test.ts",
+    "llamadas": 12,
+    "lineas": 233
+  },
+  {
+    "ruta": "tests/writer-batch-admission.test.ts",
+    "llamadas": 6,
+    "lineas": 67
+  },
+  {
+    "ruta": "tests/writer-edit-surface-scope.test.ts",
+    "llamadas": 15,
+    "lineas": 459
+  },
+  {
+    "ruta": "tests/writer-feature-document-admission.test.ts",
+    "llamadas": 25,
+    "lineas": 433
+  },
+  {
+    "ruta": "tests/writer-rejection-next-step.test.ts",
+    "llamadas": 4,
+    "lineas": 56
+  },
+  {
+    "ruta": "tests/writer-surface-authority-contract.test.ts",
+    "llamadas": 10,
+    "lineas": 159
+  },
+  {
+    "ruta": "tests/writer-surfaces.test.ts",
+    "llamadas": 17,
+    "lineas": 202
+  },
+  {
+    "ruta": "tests/yolo-customize.test.ts",
+    "llamadas": 10,
+    "lineas": 318
+  },
+  {
+    "ruta": "tests/yolo-mode-runtime.test.ts",
+    "llamadas": 2,
+    "lineas": 191
+  },
+  {
+    "ruta": "tests/yolo-mode.test.ts",
+    "llamadas": 18,
+    "lineas": 371
+  },
+  {
+    "ruta": "tests/yolo-session-policy-capture.test.ts",
+    "llamadas": 5,
+    "lineas": 105
+  },
+  {
+    "ruta": "tests/yolo-session-policy.test.ts",
+    "llamadas": 12,
+    "lineas": 331
+  },
+  {
+    "ruta": "tests/yolo-temp-scratch.test.ts",
+    "llamadas": 4,
+    "lineas": 72
+  }
+]

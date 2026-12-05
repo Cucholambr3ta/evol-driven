@@ -1,0 +1,18 @@
+{
+  "generado": "ver git log; script determinista",
+  "origen": {
+    "archivos_ts": 146,
+    "lineas_ts": 23671,
+    "archivos_prueba": 77,
+    "llamadas_prueba": 1032,
+    "skills": 64,
+    "disciplinas": 35
+  },
+  "destino": {
+    "archivos_ts": 429,
+    "lineas_ts": 151341,
+    "archivos_prueba": 659,
+    "llamadas_prueba": 10608,
+    "skills": 16
+  }
+}

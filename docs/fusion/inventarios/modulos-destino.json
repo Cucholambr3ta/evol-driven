@@ -1,0 +1,1728 @@
+{
+  "extensions": [
+    {
+      "ruta": "extensions/ask-user-choice.ts",
+      "lineas": 360
+    },
+    {
+      "ruta": "extensions/ask-user-question.ts",
+      "lineas": 385
+    },
+    {
+      "ruta": "extensions/child-context.ts",
+      "lineas": 35
+    },
+    {
+      "ruta": "extensions/child-safety.ts",
+      "lineas": 29
+    },
+    {
+      "ruta": "extensions/gentle-agent-status.ts",
+      "lineas": 100
+    },
+    {
+      "ruta": "extensions/gentle-agents.ts",
+      "lineas": 3753
+    },
+    {
+      "ruta": "extensions/gentle-ai.ts",
+      "lineas": 14278
+    },
+    {
+      "ruta": "extensions/gentle-design.ts",
+      "lineas": 225
+    },
+    {
+      "ruta": "extensions/gentle-desktop-feed.ts",
+      "lineas": 789
+    },
+    {
+      "ruta": "extensions/gentle-desktop-rpc.ts",
+      "lineas": 355
+    },
+    {
+      "ruta": "extensions/gentle-fast.ts",
+      "lineas": 69
+    },
+    {
+      "ruta": "extensions/gentle-guide.ts",
+      "lineas": 178
+    },
+    {
+      "ruta": "extensions/gentle-herdr-activity.ts",
+      "lineas": 101
+    },
+    {
+      "ruta": "extensions/gentle-herdr-agent.ts",
+      "lineas": 145
+    },
+    {
+      "ruta": "extensions/gentle-herdr-desktop-status.ts",
+      "lineas": 276
+    },
+    {
+      "ruta": "extensions/gentle-music.ts",
+      "lineas": 367
+    },
+    {
+      "ruta": "extensions/gentle-notifications.ts",
+      "lineas": 113
+    },
+    {
+      "ruta": "extensions/gentle-program-identity.ts",
+      "lineas": 62
+    },
+    {
+      "ruta": "extensions/gentle-shell.ts",
+      "lineas": 3953
+    },
+    {
+      "ruta": "extensions/gentle-star-prompt.ts",
+      "lineas": 338
+    },
+    {
+      "ruta": "extensions/gentle-stats.ts",
+      "lineas": 131
+    },
+    {
+      "ruta": "extensions/gentle-todo.ts",
+      "lineas": 462
+    },
+    {
+      "ruta": "extensions/gentle-tower.ts",
+      "lineas": 306
+    },
+    {
+      "ruta": "extensions/gentle-tps.ts",
+      "lineas": 56
+    },
+    {
+      "ruta": "extensions/gentle-voice.ts",
+      "lineas": 12
+    },
+    {
+      "ruta": "extensions/history/atomic-write.ts",
+      "lineas": 39
+    },
+    {
+      "ruta": "extensions/history/hide-prompts.ts",
+      "lineas": 184
+    },
+    {
+      "ruta": "extensions/history/index.ts",
+      "lineas": 1425
+    },
+    {
+      "ruta": "extensions/history/load-shared-history.ts",
+      "lineas": 40
+    },
+    {
+      "ruta": "extensions/history/selector-helpers.ts",
+      "lineas": 539
+    },
+    {
+      "ruta": "extensions/history/session-scan.ts",
+      "lineas": 234
+    },
+    {
+      "ruta": "extensions/history/store.ts",
+      "lineas": 1126
+    },
+    {
+      "ruta": "extensions/nan-provider.ts",
+      "lineas": 7
+    },
+    {
+      "ruta": "extensions/pi-pretty.ts",
+      "lineas": 127
+    },
+    {
+      "ruta": "extensions/quiet-tools.ts",
+      "lineas": 908
+    },
+    {
+      "ruta": "extensions/resume-hint.ts",
+      "lineas": 61
+    },
+    {
+      "ruta": "extensions/runtime-metrics.ts",
+      "lineas": 122
+    },
+    {
+      "ruta": "extensions/session-scratch.ts",
+      "lineas": 438
+    },
+    {
+      "ruta": "extensions/skill-registry.ts",
+      "lineas": 1042
+    },
+    {
+      "ruta": "extensions/startup-banner.ts",
+      "lineas": 1170
+    }
+  ],
+  "lib": [
+    {
+      "ruta": "lib/agent-assets.ts",
+      "lineas": 686
+    },
+    {
+      "ruta": "lib/agent-home.ts",
+      "lineas": 31
+    },
+    {
+      "ruta": "lib/agent-model-resolution.ts",
+      "lineas": 81
+    },
+    {
+      "ruta": "lib/agent-profile-pin.ts",
+      "lineas": 349
+    },
+    {
+      "ruta": "lib/agent-profiles.ts",
+      "lineas": 805
+    },
+    {
+      "ruta": "lib/agent-status.ts",
+      "lineas": 106
+    },
+    {
+      "ruta": "lib/agent-tool-overlay.ts",
+      "lineas": 118
+    },
+    {
+      "ruta": "lib/agents-completion-delivery.ts",
+      "lineas": 81
+    },
+    {
+      "ruta": "lib/agents-config.ts",
+      "lineas": 533
+    },
+    {
+      "ruta": "lib/agents-history.ts",
+      "lineas": 101
+    },
+    {
+      "ruta": "lib/agents-keys.ts",
+      "lineas": 20
+    },
+    {
+      "ruta": "lib/agents-message-delivery.ts",
+      "lineas": 199
+    },
+    {
+      "ruta": "lib/agents-messaging.ts",
+      "lineas": 236
+    },
+    {
+      "ruta": "lib/agents-protocol.ts",
+      "lineas": 740
+    },
+    {
+      "ruta": "lib/agents-report-cap.ts",
+      "lineas": 116
+    },
+    {
+      "ruta": "lib/agents-rpc-publisher.ts",
+      "lineas": 370
+    },
+    {
+      "ruta": "lib/agents-runner.ts",
+      "lineas": 1583
+    },
+    {
+      "ruta": "lib/agents-session-transport.ts",
+      "lineas": 803
+    },
+    {
+      "ruta": "lib/agents-thread-view.ts",
+      "lineas": 58
+    },
+    {
+      "ruta": "lib/agents-transcript.ts",
+      "lineas": 88
+    },
+    {
+      "ruta": "lib/agents-view-layout.ts",
+      "lineas": 41
+    },
+    {
+      "ruta": "lib/agents-view.ts",
+      "lineas": 972
+    },
+    {
+      "ruta": "lib/agents-widget.ts",
+      "lineas": 456
+    },
+    {
+      "ruta": "lib/animation-policy.ts",
+      "lineas": 53
+    },
+    {
+      "ruta": "lib/append-system-prompt.ts",
+      "lineas": 22
+    },
+    {
+      "ruta": "lib/auto-permission-answers.ts",
+      "lineas": 135
+    },
+    {
+      "ruta": "lib/auto-permission-classifier.ts",
+      "lineas": 460
+    },
+    {
+      "ruta": "lib/auto-permission-evidence.ts",
+      "lineas": 89
+    },
+    {
+      "ruta": "lib/auto-permission-memory.ts",
+      "lineas": 100
+    },
+    {
+      "ruta": "lib/auto-permission-runtime.ts",
+      "lineas": 501
+    },
+    {
+      "ruta": "lib/auto-permission-tool-context.ts",
+      "lineas": 62
+    },
+    {
+      "ruta": "lib/background-cache-warming.ts",
+      "lineas": 39
+    },
+    {
+      "ruta": "lib/background-jobs-tools.ts",
+      "lineas": 216
+    },
+    {
+      "ruta": "lib/background-jobs.ts",
+      "lineas": 274
+    },
+    {
+      "ruta": "lib/background-monitor.ts",
+      "lineas": 155
+    },
+    {
+      "ruta": "lib/background-subagents-policy.ts",
+      "lineas": 149
+    },
+    {
+      "ruta": "lib/banner-config.ts",
+      "lineas": 70
+    },
+    {
+      "ruta": "lib/bounded-writer-admission.ts",
+      "lineas": 437
+    },
+    {
+      "ruta": "lib/bridge-cost.ts",
+      "lineas": 29
+    },
+    {
+      "ruta": "lib/builtin-codemode-optout.ts",
+      "lineas": 167
+    },
+    {
+      "ruta": "lib/card-content-policy.ts",
+      "lineas": 88
+    },
+    {
+      "ruta": "lib/card-style-policy.ts",
+      "lineas": 61
+    },
+    {
+      "ruta": "lib/change-diff.ts",
+      "lineas": 105
+    },
+    {
+      "ruta": "lib/child-context-files.ts",
+      "lineas": 182
+    },
+    {
+      "ruta": "lib/child-package-injection.ts",
+      "lineas": 63
+    },
+    {
+      "ruta": "lib/child-session.ts",
+      "lineas": 7
+    },
+    {
+      "ruta": "lib/claude-bridge-config.ts",
+      "lineas": 42
+    },
+    {
+      "ruta": "lib/clipboard-image.ts",
+      "lineas": 148
+    },
+    {
+      "ruta": "lib/codemode-renderer.ts",
+      "lineas": 213
+    },
+    {
+      "ruta": "lib/codex-turn-continuation.ts",
+      "lineas": 41
+    },
+    {
+      "ruta": "lib/command-palette-catalog.ts",
+      "lineas": 83
+    },
+    {
+      "ruta": "lib/command-palette.ts",
+      "lineas": 487
+    },
+    {
+      "ruta": "lib/commit-slice-signal.ts",
+      "lineas": 101
+    },
+    {
+      "ruta": "lib/compaction-threshold.ts",
+      "lineas": 47
+    },
+    {
+      "ruta": "lib/context-backstop.ts",
+      "lineas": 130
+    },
+    {
+      "ruta": "lib/context-threshold.ts",
+      "lineas": 27
+    },
+    {
+      "ruta": "lib/delivered-test-lint.ts",
+      "lineas": 81
+    },
+    {
+      "ruta": "lib/delivery-conflict-markers.ts",
+      "lineas": 350
+    },
+    {
+      "ruta": "lib/design-canvas-assets.ts",
+      "lineas": 39
+    },
+    {
+      "ruta": "lib/design-canvas-server.ts",
+      "lineas": 1166
+    },
+    {
+      "ruta": "lib/design-comments.ts",
+      "lineas": 528
+    },
+    {
+      "ruta": "lib/design-handoffs.ts",
+      "lineas": 315
+    },
+    {
+      "ruta": "lib/design-layout.ts",
+      "lineas": 126
+    },
+    {
+      "ruta": "lib/design-open-browser.ts",
+      "lineas": 59
+    },
+    {
+      "ruta": "lib/design-parts.ts",
+      "lineas": 282
+    },
+    {
+      "ruta": "lib/design-sources.ts",
+      "lineas": 121
+    },
+    {
+      "ruta": "lib/design-system-tokens.ts",
+      "lineas": 123
+    },
+    {
+      "ruta": "lib/desktop-agent-definitions-service.ts",
+      "lineas": 94
+    },
+    {
+      "ruta": "lib/desktop-agents-service.ts",
+      "lineas": 316
+    },
+    {
+      "ruta": "lib/desktop-auth-service.ts",
+      "lineas": 103
+    },
+    {
+      "ruta": "lib/desktop-background-subagents-service.ts",
+      "lineas": 156
+    },
+    {
+      "ruta": "lib/desktop-changes-service.ts",
+      "lineas": 172
+    },
+    {
+      "ruta": "lib/desktop-command-rpc.ts",
+      "lineas": 72
+    },
+    {
+      "ruta": "lib/desktop-design-service.ts",
+      "lineas": 234
+    },
+    {
+      "ruta": "lib/desktop-feed-actions.ts",
+      "lineas": 805
+    },
+    {
+      "ruta": "lib/desktop-feed-answers.ts",
+      "lineas": 130
+    },
+    {
+      "ruta": "lib/desktop-feed-sources.ts",
+      "lineas": 228
+    },
+    {
+      "ruta": "lib/desktop-feed-stats.ts",
+      "lineas": 99
+    },
+    {
+      "ruta": "lib/desktop-feed-store.ts",
+      "lineas": 125
+    },
+    {
+      "ruta": "lib/desktop-feed.ts",
+      "lineas": 801
+    },
+    {
+      "ruta": "lib/desktop-jobs-service.ts",
+      "lineas": 291
+    },
+    {
+      "ruta": "lib/desktop-review-service.ts",
+      "lineas": 188
+    },
+    {
+      "ruta": "lib/desktop-rpc-agent-definitions.ts",
+      "lineas": 120
+    },
+    {
+      "ruta": "lib/desktop-rpc-agents.ts",
+      "lineas": 445
+    },
+    {
+      "ruta": "lib/desktop-rpc-auth.ts",
+      "lineas": 104
+    },
+    {
+      "ruta": "lib/desktop-rpc-background-subagents.ts",
+      "lineas": 127
+    },
+    {
+      "ruta": "lib/desktop-rpc-changes.ts",
+      "lineas": 233
+    },
+    {
+      "ruta": "lib/desktop-rpc-config-watch.ts",
+      "lineas": 336
+    },
+    {
+      "ruta": "lib/desktop-rpc-config.ts",
+      "lineas": 1160
+    },
+    {
+      "ruta": "lib/desktop-rpc-design.ts",
+      "lineas": 139
+    },
+    {
+      "ruta": "lib/desktop-rpc-jobs.ts",
+      "lineas": 291
+    },
+    {
+      "ruta": "lib/desktop-rpc-permissions.ts",
+      "lineas": 329
+    },
+    {
+      "ruta": "lib/desktop-rpc-profile-binding.ts",
+      "lineas": 213
+    },
+    {
+      "ruta": "lib/desktop-rpc-profiles.ts",
+      "lineas": 199
+    },
+    {
+      "ruta": "lib/desktop-rpc-review.ts",
+      "lineas": 181
+    },
+    {
+      "ruta": "lib/desktop-rpc-session.ts",
+      "lineas": 204
+    },
+    {
+      "ruta": "lib/desktop-rpc-sessions.ts",
+      "lineas": 251
+    },
+    {
+      "ruta": "lib/desktop-rpc-stats.ts",
+      "lineas": 200
+    },
+    {
+      "ruta": "lib/desktop-rpc-status.ts",
+      "lineas": 104
+    },
+    {
+      "ruta": "lib/desktop-rpc-telemetry.ts",
+      "lineas": 94
+    },
+    {
+      "ruta": "lib/desktop-rpc-updates.ts",
+      "lineas": 144
+    },
+    {
+      "ruta": "lib/desktop-rpc-usage.ts",
+      "lineas": 230
+    },
+    {
+      "ruta": "lib/desktop-rpc.ts",
+      "lineas": 337
+    },
+    {
+      "ruta": "lib/desktop-session-service.ts",
+      "lineas": 224
+    },
+    {
+      "ruta": "lib/desktop-sessions-service.ts",
+      "lineas": 250
+    },
+    {
+      "ruta": "lib/desktop-stats-service.ts",
+      "lineas": 143
+    },
+    {
+      "ruta": "lib/desktop-status-service.ts",
+      "lineas": 87
+    },
+    {
+      "ruta": "lib/desktop-telemetry-service.ts",
+      "lineas": 153
+    },
+    {
+      "ruta": "lib/desktop-telemetry-watcher.ts",
+      "lineas": 213
+    },
+    {
+      "ruta": "lib/desktop-updates-service.ts",
+      "lineas": 269
+    },
+    {
+      "ruta": "lib/desktop-usage-service.ts",
+      "lineas": 311
+    },
+    {
+      "ruta": "lib/destructive-command-guard.ts",
+      "lineas": 375
+    },
+    {
+      "ruta": "lib/double-esc-cancel-policy.ts",
+      "lineas": 139
+    },
+    {
+      "ruta": "lib/execution-surface-guard.ts",
+      "lineas": 21
+    },
+    {
+      "ruta": "lib/exploration-budget.ts",
+      "lineas": 61
+    },
+    {
+      "ruta": "lib/external-editor.ts",
+      "lineas": 32
+    },
+    {
+      "ruta": "lib/foreign-target-grants.ts",
+      "lineas": 33
+    },
+    {
+      "ruta": "lib/gauge-theme.ts",
+      "lineas": 147
+    },
+    {
+      "ruta": "lib/gentle-ai-binary.ts",
+      "lineas": 437
+    },
+    {
+      "ruta": "lib/gentle-ai-elapsed-store.ts",
+      "lineas": 88
+    },
+    {
+      "ruta": "lib/gentle-ai-renderer.ts",
+      "lineas": 358
+    },
+    {
+      "ruta": "lib/gentle-design.ts",
+      "lineas": 723
+    },
+    {
+      "ruta": "lib/gentle-guide.ts",
+      "lineas": 202
+    },
+    {
+      "ruta": "lib/gentle-shell-bundled.ts",
+      "lineas": 734
+    },
+    {
+      "ruta": "lib/gentle-shell-desktop.ts",
+      "lineas": 1456
+    },
+    {
+      "ruta": "lib/gentle-shell-import-pi.ts",
+      "lineas": 234
+    },
+    {
+      "ruta": "lib/gentle-shell-launcher.ts",
+      "lineas": 1576
+    },
+    {
+      "ruta": "lib/gentle-shell-resume-hint.ts",
+      "lineas": 177
+    },
+    {
+      "ruta": "lib/gentle-shell-startup-flow.ts",
+      "lineas": 55
+    },
+    {
+      "ruta": "lib/gentle-shell-startup-update.ts",
+      "lineas": 145
+    },
+    {
+      "ruta": "lib/gentle-shell-uninstall.ts",
+      "lineas": 890
+    },
+    {
+      "ruta": "lib/gentle-shell-update-panel.ts",
+      "lineas": 232
+    },
+    {
+      "ruta": "lib/herdr-activity.ts",
+      "lineas": 226
+    },
+    {
+      "ruta": "lib/herdr-busy.ts",
+      "lineas": 46
+    },
+    {
+      "ruta": "lib/herdr-desktop-events.ts",
+      "lineas": 41
+    },
+    {
+      "ruta": "lib/herdr-desktop-status.ts",
+      "lineas": 230
+    },
+    {
+      "ruta": "lib/herdr-task-summary-policy.ts",
+      "lineas": 86
+    },
+    {
+      "ruta": "lib/hidden-tools.ts",
+      "lineas": 36
+    },
+    {
+      "ruta": "lib/history-capture-policy.ts",
+      "lineas": 96
+    },
+    {
+      "ruta": "lib/image-attachments.ts",
+      "lineas": 184
+    },
+    {
+      "ruta": "lib/image-disk-cache.ts",
+      "lineas": 138
+    },
+    {
+      "ruta": "lib/inprocess-reviewer.ts",
+      "lineas": 614
+    },
+    {
+      "ruta": "lib/jobs-sidebar-state.ts",
+      "lineas": 44
+    },
+    {
+      "ruta": "lib/jobs-view.ts",
+      "lineas": 349
+    },
+    {
+      "ruta": "lib/jobs-widget.ts",
+      "lineas": 77
+    },
+    {
+      "ruta": "lib/keymaps-customize.ts",
+      "lineas": 82
+    },
+    {
+      "ruta": "lib/keymaps.ts",
+      "lineas": 292
+    },
+    {
+      "ruta": "lib/mcp-config.ts",
+      "lineas": 215
+    },
+    {
+      "ruta": "lib/model-fallback-notice.ts",
+      "lineas": 62
+    },
+    {
+      "ruta": "lib/model-fallback-policy.ts",
+      "lineas": 151
+    },
+    {
+      "ruta": "lib/model-fallback-store.ts",
+      "lineas": 144
+    },
+    {
+      "ruta": "lib/model-price-ratio.ts",
+      "lineas": 84
+    },
+    {
+      "ruta": "lib/model-routing-authority.ts",
+      "lineas": 178
+    },
+    {
+      "ruta": "lib/nan-provider.ts",
+      "lineas": 293
+    },
+    {
+      "ruta": "lib/native-choice-list.ts",
+      "lineas": 218
+    },
+    {
+      "ruta": "lib/native-fullscreen-interaction.ts",
+      "lineas": 51
+    },
+    {
+      "ruta": "lib/native-pointer-region.ts",
+      "lineas": 165
+    },
+    {
+      "ruta": "lib/native-review-cli.ts",
+      "lineas": 2690
+    },
+    {
+      "ruta": "lib/notification-audio-native.ts",
+      "lineas": 299
+    },
+    {
+      "ruta": "lib/notification-audio-windows.ts",
+      "lineas": 400
+    },
+    {
+      "ruta": "lib/notification-audio.ts",
+      "lineas": 337
+    },
+    {
+      "ruta": "lib/notification-customize.ts",
+      "lineas": 239
+    },
+    {
+      "ruta": "lib/notification-events.ts",
+      "lineas": 114
+    },
+    {
+      "ruta": "lib/notification-policy.ts",
+      "lineas": 149
+    },
+    {
+      "ruta": "lib/notification-pulse-client.ts",
+      "lineas": 368
+    },
+    {
+      "ruta": "lib/notification-pulse-protocol.ts",
+      "lineas": 306
+    },
+    {
+      "ruta": "lib/notification-pulse-stream.ts",
+      "lineas": 214
+    },
+    {
+      "ruta": "lib/notification-pulse-worker.ts",
+      "lineas": 131
+    },
+    {
+      "ruta": "lib/notification-scheduler.ts",
+      "lineas": 174
+    },
+    {
+      "ruta": "lib/notification-service.ts",
+      "lineas": 207
+    },
+    {
+      "ruta": "lib/notification-ui.ts",
+      "lineas": 88
+    },
+    {
+      "ruta": "lib/odd-phase-inference.ts",
+      "lineas": 232
+    },
+    {
+      "ruta": "lib/odd-phase.ts",
+      "lineas": 142
+    },
+    {
+      "ruta": "lib/openai-fast-tier.ts",
+      "lineas": 24
+    },
+    {
+      "ruta": "lib/orchestrator-alias.ts",
+      "lineas": 21
+    },
+    {
+      "ruta": "lib/orchestrator-catalog.ts",
+      "lineas": 80
+    },
+    {
+      "ruta": "lib/orchestrator-consultation.ts",
+      "lineas": 62
+    },
+    {
+      "ruta": "lib/orchestrator-discovery.ts",
+      "lineas": 95
+    },
+    {
+      "ruta": "lib/orchestrator-fallback.ts",
+      "lineas": 76
+    },
+    {
+      "ruta": "lib/orchestrator-helper-consent.ts",
+      "lineas": 123
+    },
+    {
+      "ruta": "lib/orchestrator-helper.ts",
+      "lineas": 168
+    },
+    {
+      "ruta": "lib/orchestrator-message-card.ts",
+      "lineas": 106
+    },
+    {
+      "ruta": "lib/orchestrator-mode-policy.ts",
+      "lineas": 119
+    },
+    {
+      "ruta": "lib/orchestrator-presence.ts",
+      "lineas": 518
+    },
+    {
+      "ruta": "lib/orchestrator-scope.ts",
+      "lineas": 109
+    },
+    {
+      "ruta": "lib/orchestrator-state.ts",
+      "lineas": 116
+    },
+    {
+      "ruta": "lib/orchestrator-tool-card.ts",
+      "lineas": 281
+    },
+    {
+      "ruta": "lib/orchestrator-work-search.ts",
+      "lineas": 219
+    },
+    {
+      "ruta": "lib/orchestrator-work.ts",
+      "lineas": 80
+    },
+    {
+      "ruta": "lib/overlay-repaint.ts",
+      "lineas": 27
+    },
+    {
+      "ruta": "lib/pasted-image-paths.ts",
+      "lineas": 114
+    },
+    {
+      "ruta": "lib/path-consent-fence.ts",
+      "lineas": 209
+    },
+    {
+      "ruta": "lib/permission-mode-policy.ts",
+      "lineas": 60
+    },
+    {
+      "ruta": "lib/persona-config.ts",
+      "lineas": 78
+    },
+    {
+      "ruta": "lib/pi-settings.ts",
+      "lineas": 158
+    },
+    {
+      "ruta": "lib/pi-tui-keys.ts",
+      "lineas": 54
+    },
+    {
+      "ruta": "lib/profiles-orchestrator.ts",
+      "lineas": 204
+    },
+    {
+      "ruta": "lib/provider-configs.ts",
+      "lineas": 15
+    },
+    {
+      "ruta": "lib/provider-contract-bundle.ts",
+      "lineas": 833
+    },
+    {
+      "ruta": "lib/questionnaire/questionnaire-view.ts",
+      "lineas": 811
+    },
+    {
+      "ruta": "lib/questionnaire/schema.ts",
+      "lineas": 83
+    },
+    {
+      "ruta": "lib/questionnaire/validate.ts",
+      "lineas": 142
+    },
+    {
+      "ruta": "lib/quiet-tools-config.ts",
+      "lineas": 18
+    },
+    {
+      "ruta": "lib/rdd-mode-control.ts",
+      "lineas": 33
+    },
+    {
+      "ruta": "lib/reply-language-anchor.ts",
+      "lineas": 139
+    },
+    {
+      "ruta": "lib/request-context-placement.ts",
+      "lineas": 54
+    },
+    {
+      "ruta": "lib/review-blocker.ts",
+      "lineas": 93
+    },
+    {
+      "ruta": "lib/review-candidate-symlink-scan.ts",
+      "lineas": 137
+    },
+    {
+      "ruta": "lib/review-candidate-view-owner.ts",
+      "lineas": 546
+    },
+    {
+      "ruta": "lib/review-candidate-view.ts",
+      "lineas": 2063
+    },
+    {
+      "ruta": "lib/review-canonical.ts",
+      "lineas": 64
+    },
+    {
+      "ruta": "lib/review-compact-contract.ts",
+      "lineas": 176
+    },
+    {
+      "ruta": "lib/review-consent-component.ts",
+      "lineas": 248
+    },
+    {
+      "ruta": "lib/review-consent-latch.ts",
+      "lineas": 52
+    },
+    {
+      "ruta": "lib/review-consent-ui.ts",
+      "lineas": 111
+    },
+    {
+      "ruta": "lib/review-continuation-registry.ts",
+      "lineas": 100
+    },
+    {
+      "ruta": "lib/review-coordinator.ts",
+      "lineas": 419
+    },
+    {
+      "ruta": "lib/review-correction-lifecycle.ts",
+      "lineas": 171
+    },
+    {
+      "ruta": "lib/review-failure-facts.ts",
+      "lineas": 50
+    },
+    {
+      "ruta": "lib/review-graph-schema.ts",
+      "lineas": 98
+    },
+    {
+      "ruta": "lib/review-host-relay.ts",
+      "lineas": 896
+    },
+    {
+      "ruta": "lib/review-integration-v2.ts",
+      "lineas": 3050
+    },
+    {
+      "ruta": "lib/review-last-event-controller.ts",
+      "lineas": 40
+    },
+    {
+      "ruta": "lib/review-lock.ts",
+      "lineas": 239
+    },
+    {
+      "ruta": "lib/review-object-store.ts",
+      "lineas": 166
+    },
+    {
+      "ruta": "lib/review-policy-judgment-day.ts",
+      "lineas": 289
+    },
+    {
+      "ruta": "lib/review-policy-ordinary.ts",
+      "lineas": 517
+    },
+    {
+      "ruta": "lib/review-publication-gate.ts",
+      "lineas": 524
+    },
+    {
+      "ruta": "lib/review-relay-contract.ts",
+      "lineas": 28
+    },
+    {
+      "ruta": "lib/review-relay-phase-timing.ts",
+      "lineas": 46
+    },
+    {
+      "ruta": "lib/review-reminder-receipt.ts",
+      "lineas": 138
+    },
+    {
+      "ruta": "lib/review-repository.ts",
+      "lineas": 308
+    },
+    {
+      "ruta": "lib/review-risk-assessment.ts",
+      "lineas": 491
+    },
+    {
+      "ruta": "lib/review-risk.ts",
+      "lineas": 145
+    },
+    {
+      "ruta": "lib/review-session-standing-permission-ipc.ts",
+      "lineas": 310
+    },
+    {
+      "ruta": "lib/review-session-standing-permission.ts",
+      "lineas": 243
+    },
+    {
+      "ruta": "lib/review-sidebar-state.ts",
+      "lineas": 225
+    },
+    {
+      "ruta": "lib/review-snapshot.ts",
+      "lineas": 481
+    },
+    {
+      "ruta": "lib/review-start-context.ts",
+      "lineas": 19
+    },
+    {
+      "ruta": "lib/review-transaction.ts",
+      "lineas": 2036
+    },
+    {
+      "ruta": "lib/review-triggers.ts",
+      "lineas": 170
+    },
+    {
+      "ruta": "lib/reviewer-stream.ts",
+      "lineas": 88
+    },
+    {
+      "ruta": "lib/rpc-host.ts",
+      "lineas": 37
+    },
+    {
+      "ruta": "lib/runtime-metrics-children.ts",
+      "lineas": 198
+    },
+    {
+      "ruta": "lib/runtime-metrics-delivery.ts",
+      "lineas": 69
+    },
+    {
+      "ruta": "lib/runtime-metrics-native.ts",
+      "lineas": 176
+    },
+    {
+      "ruta": "lib/runtime-metrics-policy.ts",
+      "lineas": 52
+    },
+    {
+      "ruta": "lib/runtime-metrics.ts",
+      "lineas": 309
+    },
+    {
+      "ruta": "lib/selection-engine.ts",
+      "lineas": 531
+    },
+    {
+      "ruta": "lib/sensitive-paths.ts",
+      "lineas": 46
+    },
+    {
+      "ruta": "lib/session-change-capture.ts",
+      "lineas": 99
+    },
+    {
+      "ruta": "lib/session-changes.ts",
+      "lineas": 153
+    },
+    {
+      "ruta": "lib/session-messaging-grants.ts",
+      "lineas": 136
+    },
+    {
+      "ruta": "lib/session-profile-append-controller.ts",
+      "lineas": 729
+    },
+    {
+      "ruta": "lib/session-profile-authority.ts",
+      "lineas": 120
+    },
+    {
+      "ruta": "lib/session-profile-binding.ts",
+      "lineas": 162
+    },
+    {
+      "ruta": "lib/session-profile-disk-reader.ts",
+      "lineas": 183
+    },
+    {
+      "ruta": "lib/session-profile-freeze.ts",
+      "lineas": 404
+    },
+    {
+      "ruta": "lib/session-profile-integration.ts",
+      "lineas": 314
+    },
+    {
+      "ruta": "lib/session-profile-persistence.ts",
+      "lineas": 250
+    },
+    {
+      "ruta": "lib/session-scratch.ts",
+      "lineas": 526
+    },
+    {
+      "ruta": "lib/session-worktree-registry.ts",
+      "lineas": 210
+    },
+    {
+      "ruta": "lib/shell-bar.ts",
+      "lineas": 745
+    },
+    {
+      "ruta": "lib/shell-card.ts",
+      "lineas": 455
+    },
+    {
+      "ruta": "lib/shell-changes-view.ts",
+      "lineas": 669
+    },
+    {
+      "ruta": "lib/shell-changes.ts",
+      "lineas": 533
+    },
+    {
+      "ruta": "lib/shell-gauge.ts",
+      "lineas": 84
+    },
+    {
+      "ruta": "lib/shell-git-worker.ts",
+      "lineas": 159
+    },
+    {
+      "ruta": "lib/shell-hover.ts",
+      "lineas": 40
+    },
+    {
+      "ruta": "lib/shell-idle-changes.ts",
+      "lineas": 89
+    },
+    {
+      "ruta": "lib/shell-page.ts",
+      "lineas": 121
+    },
+    {
+      "ruta": "lib/shell-panel.ts",
+      "lineas": 164
+    },
+    {
+      "ruta": "lib/shell-prompt.ts",
+      "lineas": 305
+    },
+    {
+      "ruta": "lib/shell-sidebar-banner.ts",
+      "lineas": 12
+    },
+    {
+      "ruta": "lib/shell-sidebar-layout.ts",
+      "lineas": 552
+    },
+    {
+      "ruta": "lib/shell-sidebar.ts",
+      "lineas": 132
+    },
+    {
+      "ruta": "lib/shell-stats.ts",
+      "lineas": 124
+    },
+    {
+      "ruta": "lib/shell-todo.ts",
+      "lineas": 466
+    },
+    {
+      "ruta": "lib/shell-untracked-cache.ts",
+      "lineas": 143
+    },
+    {
+      "ruta": "lib/shell-untracked-lines.ts",
+      "lineas": 179
+    },
+    {
+      "ruta": "lib/shell-usage-view.ts",
+      "lineas": 177
+    },
+    {
+      "ruta": "lib/shell-usage.ts",
+      "lineas": 654
+    },
+    {
+      "ruta": "lib/star-prompt.ts",
+      "lineas": 198
+    },
+    {
+      "ruta": "lib/stats-collector.ts",
+      "lineas": 435
+    },
+    {
+      "ruta": "lib/stats-view.ts",
+      "lineas": 432
+    },
+    {
+      "ruta": "lib/status-timing-diagnostics.ts",
+      "lineas": 202
+    },
+    {
+      "ruta": "lib/telemetry-trigger.ts",
+      "lineas": 156
+    },
+    {
+      "ruta": "lib/terminal-theme.ts",
+      "lineas": 17
+    },
+    {
+      "ruta": "lib/theme-customization.ts",
+      "lineas": 53
+    },
+    {
+      "ruta": "lib/tower-actions.ts",
+      "lineas": 101
+    },
+    {
+      "ruta": "lib/tower-hub.ts",
+      "lineas": 74
+    },
+    {
+      "ruta": "lib/tower-launch.ts",
+      "lineas": 112
+    },
+    {
+      "ruta": "lib/tower-open.ts",
+      "lineas": 107
+    },
+    {
+      "ruta": "lib/tower-presence.ts",
+      "lineas": 71
+    },
+    {
+      "ruta": "lib/tower-server.ts",
+      "lineas": 235
+    },
+    {
+      "ruta": "lib/tower-snapshot.ts",
+      "lineas": 299
+    },
+    {
+      "ruta": "lib/tps-policy.ts",
+      "lineas": 86
+    },
+    {
+      "ruta": "lib/update-status.ts",
+      "lineas": 239
+    },
+    {
+      "ruta": "lib/verifier-admission.ts",
+      "lineas": 41
+    },
+    {
+      "ruta": "lib/verifier-settle-reminder.ts",
+      "lineas": 65
+    },
+    {
+      "ruta": "lib/vim-editor-adapter.ts",
+      "lineas": 431
+    },
+    {
+      "ruta": "lib/vim-normal-engine.ts",
+      "lineas": 155
+    },
+    {
+      "ruta": "lib/vim-operator-engine.ts",
+      "lineas": 417
+    },
+    {
+      "ruta": "lib/vim-policy.ts",
+      "lineas": 50
+    },
+    {
+      "ruta": "lib/vim-visual-engine.ts",
+      "lineas": 108
+    },
+    {
+      "ruta": "lib/visual-customization-policy.ts",
+      "lineas": 175
+    },
+    {
+      "ruta": "lib/visual-customize-view.ts",
+      "lineas": 815
+    },
+    {
+      "ruta": "lib/visual-layout-preview.ts",
+      "lineas": 48
+    },
+    {
+      "ruta": "lib/visual-profiles.ts",
+      "lineas": 229
+    },
+    {
+      "ruta": "lib/voice-artifacts.ts",
+      "lineas": 196
+    },
+    {
+      "ruta": "lib/voice-command.ts",
+      "lineas": 586
+    },
+    {
+      "ruta": "lib/voice-install.ts",
+      "lineas": 460
+    },
+    {
+      "ruta": "lib/voice-platform.ts",
+      "lineas": 100
+    },
+    {
+      "ruta": "lib/voice-push-to-talk.ts",
+      "lineas": 263
+    },
+    {
+      "ruta": "lib/voice-session.ts",
+      "lineas": 461
+    },
+    {
+      "ruta": "lib/voice-settings.ts",
+      "lineas": 80
+    },
+    {
+      "ruta": "lib/voice-ui.ts",
+      "lineas": 163
+    },
+    {
+      "ruta": "lib/windows-session-transport.ts",
+      "lineas": 938
+    },
+    {
+      "ruta": "lib/writer-batch-admission.ts",
+      "lineas": 56
+    },
+    {
+      "ruta": "lib/writer-surfaces.ts",
+      "lineas": 163
+    },
+    {
+      "ruta": "lib/yolo-session-policy.ts",
+      "lineas": 411
+    },
+    {
+      "ruta": "lib/yolo-temp-scratch.ts",
+      "lineas": 70
+    }
+  ],
+  "runtime": [
+    {
+      "ruta": "runtime/child-package-injection.mjs",
+      "lineas": 64
+    },
+    {
+      "ruta": "runtime/design-canvas-assets.mjs",
+      "lineas": 40
+    },
+    {
+      "ruta": "runtime/gentle-ai-binary.mjs",
+      "lineas": 438
+    },
+    {
+      "ruta": "runtime/gentle-shell-bundled.mjs",
+      "lineas": 735
+    },
+    {
+      "ruta": "runtime/gentle-shell-desktop.mjs",
+      "lineas": 1457
+    },
+    {
+      "ruta": "runtime/gentle-shell-import-pi.mjs",
+      "lineas": 235
+    },
+    {
+      "ruta": "runtime/gentle-shell-launcher.mjs",
+      "lineas": 1577
+    },
+    {
+      "ruta": "runtime/gentle-shell-resume-hint.mjs",
+      "lineas": 178
+    },
+    {
+      "ruta": "runtime/gentle-shell-startup-flow.mjs",
+      "lineas": 56
+    },
+    {
+      "ruta": "runtime/gentle-shell-startup-update.mjs",
+      "lineas": 146
+    },
+    {
+      "ruta": "runtime/gentle-shell-uninstall.mjs",
+      "lineas": 891
+    },
+    {
+      "ruta": "runtime/gentle-shell-update-panel.mjs",
+      "lineas": 233
+    },
+    {
+      "ruta": "runtime/nan-provider.mjs",
+      "lineas": 294
+    },
+    {
+      "ruta": "runtime/native-review-cli.mjs",
+      "lineas": 2691
+    },
+    {
+      "ruta": "runtime/provider-configs.mjs",
+      "lineas": 16
+    },
+    {
+      "ruta": "runtime/review-integration-v2.mjs",
+      "lineas": 3051
+    },
+    {
+      "ruta": "runtime/review-relay-contract.mjs",
+      "lineas": 29
+    },
+    {
+      "ruta": "runtime/review-risk-assessment.mjs",
+      "lineas": 492
+    },
+    {
+      "ruta": "runtime/sensitive-paths.mjs",
+      "lineas": 47
+    },
+    {
+      "ruta": "runtime/status-timing-diagnostics.mjs",
+      "lineas": 203
+    },
+    {
+      "ruta": "runtime/telemetry-trigger.mjs",
+      "lineas": 157
+    },
+    {
+      "ruta": "runtime/tower-actions.mjs",
+      "lineas": 102
+    },
+    {
+      "ruta": "runtime/tower-hub.mjs",
+      "lineas": 75
+    },
+    {
+      "ruta": "runtime/tower-launch.mjs",
+      "lineas": 113
+    },
+    {
+      "ruta": "runtime/tower-open.mjs",
+      "lineas": 108
+    },
+    {
+      "ruta": "runtime/tower-presence.mjs",
+      "lineas": 72
+    },
+    {
+      "ruta": "runtime/tower-server.mjs",
+      "lineas": 235
+    },
+    {
+      "ruta": "runtime/tower-snapshot.mjs",
+      "lineas": 300
+    }
+  ],
+  "scripts": [
+    {
+      "ruta": "scripts/build-distribution.mjs",
+      "lineas": 158
+    },
+    {
+      "ruta": "scripts/build-full-delegation-card.mjs",
+      "lineas": 160
+    },
+    {
+      "ruta": "scripts/build-installer-bundles.mjs",
+      "lineas": 137
+    },
+    {
+      "ruta": "scripts/build-runtime-modules.mjs",
+      "lineas": 102
+    },
+    {
+      "ruta": "scripts/bundled-engram-migration.mjs",
+      "lineas": 120
+    },
+    {
+      "ruta": "scripts/bundled-install.mjs",
+      "lineas": 1600
+    },
+    {
+      "ruta": "scripts/bundled-wizard.mjs",
+      "lineas": 400
+    },
+    {
+      "ruta": "scripts/check-provider-contract.mjs",
+      "lineas": 139
+    },
+    {
+      "ruta": "scripts/check-types.mjs",
+      "lineas": 124
+    },
+    {
+      "ruta": "scripts/download-progress.mjs",
+      "lineas": 69
+    },
+    {
+      "ruta": "scripts/gentle-ai-installer.mjs",
+      "lineas": 761
+    },
+    {
+      "ruta": "scripts/gentle-ai-proxy.mjs",
+      "lineas": 295
+    },
+    {
+      "ruta": "scripts/install-gentle-ai.mjs",
+      "lineas": 98
+    },
+    {
+      "ruta": "scripts/install-tui-mode-setting.mjs",
+      "lineas": 220
+    },
+    {
+      "ruta": "scripts/install-wizard-preview.mjs",
+      "lineas": 155
+    },
+    {
+      "ruta": "scripts/installer-downloads.mjs",
+      "lineas": 699
+    },
+    {
+      "ruta": "scripts/installer-preflight.mjs",
+      "lineas": 401
+    },
+    {
+      "ruta": "scripts/installer-probes.mjs",
+      "lineas": 585
+    },
+    {
+      "ruta": "scripts/installer-runner.mjs",
+      "lineas": 1118
+    },
+    {
+      "ruta": "scripts/installer-server.mjs",
+      "lineas": 922
+    },
+    {
+      "ruta": "scripts/installer-windows.mjs",
+      "lineas": 783
+    },
+    {
+      "ruta": "scripts/main-channel.mjs",
+      "lineas": 564
+    },
+    {
+      "ruta": "scripts/maintainer/provider-relay-matrix.mjs",
+      "lineas": 475
+    },
+    {
+      "ruta": "scripts/measure-native-authority-slimming.mjs",
+      "lineas": 112
+    },
+    {
+      "ruta": "scripts/mirror-provider-contract.mjs",
+      "lineas": 144
+    },
+    {
+      "ruta": "scripts/npm-pack-result.mjs",
+      "lineas": 32
+    },
+    {
+      "ruta": "scripts/pi-update.mjs",
+      "lineas": 509
+    },
+    {
+      "ruta": "scripts/prepare-verifier.mjs",
+      "lineas": 132
+    },
+    {
+      "ruta": "scripts/render-cache-host.mjs",
+      "lineas": 73
+    },
+    {
+      "ruta": "scripts/render-cache-performance-worker.mjs",
+      "lineas": 207
+    },
+    {
+      "ruta": "scripts/render-cache-performance.mjs",
+      "lineas": 121
+    },
+    {
+      "ruta": "scripts/run-test-suite.mjs",
+      "lineas": 141
+    },
+    {
+      "ruta": "scripts/shell-snapshot.mjs",
+      "lineas": 341
+    },
+    {
+      "ruta": "scripts/test-packed-runner.mjs",
+      "lineas": 1797
+    },
+    {
+      "ruta": "scripts/update-agent-body-history.mjs",
+      "lineas": 89
+    },
+    {
+      "ruta": "scripts/verify-installer-tap.mjs",
+      "lineas": 46
+    },
+    {
+      "ruta": "scripts/verify-package-files.mjs",
+      "lineas": 568
+    }
+  ],
+  "bin": [
+    {
+      "ruta": "bin/gentle-shell-install.mjs",
+      "lineas": 303
+    },
+    {
+      "ruta": "bin/gentle-shell.mjs",
+      "lineas": 2697
+    }
+  ]
+}

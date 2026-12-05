@@ -1,0 +1,387 @@
+[
+  {
+    "ruta": "tests/acceptance/adopcion-gradual.acceptance.test.ts",
+    "llamadas": 4,
+    "lineas": 98
+  },
+  {
+    "ruta": "tests/acceptance/adopcion-no-typescript.acceptance.test.ts",
+    "llamadas": 6,
+    "lineas": 152
+  },
+  {
+    "ruta": "tests/acceptance/adr-con-referencias.acceptance.test.ts",
+    "llamadas": 2,
+    "lineas": 56
+  },
+  {
+    "ruta": "tests/acceptance/agente-opencode.acceptance.test.ts",
+    "llamadas": 4,
+    "lineas": 75
+  },
+  {
+    "ruta": "tests/acceptance/aislamiento-proyecto.acceptance.test.ts",
+    "llamadas": 6,
+    "lineas": 127
+  },
+  {
+    "ruta": "tests/acceptance/aviso-version-nueva.acceptance.test.ts",
+    "llamadas": 4,
+    "lineas": 130
+  },
+  {
+    "ruta": "tests/acceptance/bloqueo-rutas-sensibles.acceptance.test.ts",
+    "llamadas": 2,
+    "lineas": 70
+  },
+  {
+    "ruta": "tests/acceptance/ciclo-siguiente.acceptance.test.ts",
+    "llamadas": 1,
+    "lineas": 137
+  },
+  {
+    "ruta": "tests/acceptance/copia-ensayo-deshacer.acceptance.test.ts",
+    "llamadas": 3,
+    "lineas": 84
+  },
+  {
+    "ruta": "tests/acceptance/documentacion-atomica.acceptance.test.ts",
+    "llamadas": 5,
+    "lineas": 72
+  },
+  {
+    "ruta": "tests/acceptance/dossier-investigacion.acceptance.test.ts",
+    "llamadas": 6,
+    "lineas": 88
+  },
+  {
+    "ruta": "tests/acceptance/historias-sprints.acceptance.test.ts",
+    "llamadas": 5,
+    "lineas": 83
+  },
+  {
+    "ruta": "tests/acceptance/identidad-claude-code.acceptance.test.ts",
+    "llamadas": 2,
+    "lineas": 36
+  },
+  {
+    "ruta": "tests/acceptance/instrucciones-segun-repo.acceptance.test.ts",
+    "llamadas": 2,
+    "lineas": 36
+  },
+  {
+    "ruta": "tests/acceptance/procedencia-version.acceptance.test.ts",
+    "llamadas": 5,
+    "lineas": 96
+  },
+  {
+    "ruta": "tests/acceptance/requisitos-atomicos.acceptance.test.ts",
+    "llamadas": 4,
+    "lineas": 91
+  },
+  {
+    "ruta": "tests/adapters.test.ts",
+    "llamadas": 21,
+    "lineas": 363
+  },
+  {
+    "ruta": "tests/agent-backup.test.ts",
+    "llamadas": 7,
+    "lineas": 101
+  },
+  {
+    "ruta": "tests/agents.test.ts",
+    "llamadas": 22,
+    "lineas": 317
+  },
+  {
+    "ruta": "tests/analysis.test.ts",
+    "llamadas": 18,
+    "lineas": 208
+  },
+  {
+    "ruta": "tests/auditor-quote.test.ts",
+    "llamadas": 8,
+    "lineas": 64
+  },
+  {
+    "ruta": "tests/auditor.test.ts",
+    "llamadas": 64,
+    "lineas": 1039
+  },
+  {
+    "ruta": "tests/checkpoint.test.ts",
+    "llamadas": 14,
+    "lineas": 209
+  },
+  {
+    "ruta": "tests/cli.test.ts",
+    "llamadas": 20,
+    "lineas": 316
+  },
+  {
+    "ruta": "tests/codeintel.test.ts",
+    "llamadas": 38,
+    "lineas": 464
+  },
+  {
+    "ruta": "tests/convivencia.test.ts",
+    "llamadas": 10,
+    "lineas": 112
+  },
+  {
+    "ruta": "tests/diagrams.test.ts",
+    "llamadas": 27,
+    "lineas": 322
+  },
+  {
+    "ruta": "tests/disciplines-cmd.test.ts",
+    "llamadas": 21,
+    "lineas": 358
+  },
+  {
+    "ruta": "tests/disciplines.test.ts",
+    "llamadas": 22,
+    "lineas": 270
+  },
+  {
+    "ruta": "tests/docbook.test.ts",
+    "llamadas": 10,
+    "lineas": 113
+  },
+  {
+    "ruta": "tests/docs-comando.test.ts",
+    "llamadas": 13,
+    "lineas": 177
+  },
+  {
+    "ruta": "tests/docs-evidencia.test.ts",
+    "llamadas": 22,
+    "lineas": 311
+  },
+  {
+    "ruta": "tests/docs-granular.test.ts",
+    "llamadas": 20,
+    "lineas": 266
+  },
+  {
+    "ruta": "tests/docs-lectura.test.ts",
+    "llamadas": 19,
+    "lineas": 197
+  },
+  {
+    "ruta": "tests/docs-markdown.test.ts",
+    "llamadas": 19,
+    "lineas": 172
+  },
+  {
+    "ruta": "tests/docs-requisitos.test.ts",
+    "llamadas": 14,
+    "lineas": 186
+  },
+  {
+    "ruta": "tests/docs-sprints.test.ts",
+    "llamadas": 10,
+    "lineas": 150
+  },
+  {
+    "ruta": "tests/e2e.test.ts",
+    "llamadas": 4,
+    "lineas": 152
+  },
+  {
+    "ruta": "tests/fixtures/sample/tests/c.test.ts",
+    "llamadas": 0,
+    "lineas": 4
+  },
+  {
+    "ruta": "tests/gate.test.ts",
+    "llamadas": 13,
+    "lineas": 135
+  },
+  {
+    "ruta": "tests/gitnexus.test.ts",
+    "llamadas": 10,
+    "lineas": 157
+  },
+  {
+    "ruta": "tests/improve.test.ts",
+    "llamadas": 6,
+    "lineas": 95
+  },
+  {
+    "ruta": "tests/init.test.ts",
+    "llamadas": 27,
+    "lineas": 409
+  },
+  {
+    "ruta": "tests/interrogation.test.ts",
+    "llamadas": 21,
+    "lineas": 383
+  },
+  {
+    "ruta": "tests/knowledge-search.test.ts",
+    "llamadas": 23,
+    "lineas": 504
+  },
+  {
+    "ruta": "tests/knowledge.test.ts",
+    "llamadas": 29,
+    "lineas": 555
+  },
+  {
+    "ruta": "tests/lessons.test.ts",
+    "llamadas": 11,
+    "lineas": 191
+  },
+  {
+    "ruta": "tests/mcp.test.ts",
+    "llamadas": 14,
+    "lineas": 278
+  },
+  {
+    "ruta": "tests/memory.test.ts",
+    "llamadas": 4,
+    "lineas": 76
+  },
+  {
+    "ruta": "tests/orchestration.test.ts",
+    "llamadas": 22,
+    "lineas": 374
+  },
+  {
+    "ruta": "tests/pilot-questions.test.ts",
+    "llamadas": 3,
+    "lineas": 51
+  },
+  {
+    "ruta": "tests/pipeline.test.ts",
+    "llamadas": 15,
+    "lineas": 220
+  },
+  {
+    "ruta": "tests/portability.test.ts",
+    "llamadas": 6,
+    "lineas": 149
+  },
+  {
+    "ruta": "tests/release.test.ts",
+    "llamadas": 8,
+    "lineas": 130
+  },
+  {
+    "ruta": "tests/repo.test.ts",
+    "llamadas": 8,
+    "lineas": 122
+  },
+  {
+    "ruta": "tests/report.test.ts",
+    "llamadas": 23,
+    "lineas": 440
+  },
+  {
+    "ruta": "tests/roles.test.ts",
+    "llamadas": 13,
+    "lineas": 219
+  },
+  {
+    "ruta": "tests/security-areas.test.ts",
+    "llamadas": 19,
+    "lineas": 558
+  },
+  {
+    "ruta": "tests/security-docs-aprobacion-fija.test.ts",
+    "llamadas": 2,
+    "lineas": 69
+  },
+  {
+    "ruta": "tests/security-docs-indice-json.test.ts",
+    "llamadas": 6,
+    "lineas": 57
+  },
+  {
+    "ruta": "tests/security-docs-limites.test.ts",
+    "llamadas": 8,
+    "lineas": 146
+  },
+  {
+    "ruta": "tests/security-docs-no-cita.test.ts",
+    "llamadas": 4,
+    "lineas": 61
+  },
+  {
+    "ruta": "tests/security-docs-rutas.test.ts",
+    "llamadas": 8,
+    "lineas": 125
+  },
+  {
+    "ruta": "tests/security.test.ts",
+    "llamadas": 30,
+    "lineas": 582
+  },
+  {
+    "ruta": "tests/setup-signing.test.ts",
+    "llamadas": 8,
+    "lineas": 118
+  },
+  {
+    "ruta": "tests/setup.test.ts",
+    "llamadas": 19,
+    "lineas": 357
+  },
+  {
+    "ruta": "tests/skills-audit.test.ts",
+    "llamadas": 65,
+    "lineas": 1130
+  },
+  {
+    "ruta": "tests/skills-evals.test.ts",
+    "llamadas": 7,
+    "lineas": 198
+  },
+  {
+    "ruta": "tests/skills-install.test.ts",
+    "llamadas": 15,
+    "lineas": 325
+  },
+  {
+    "ruta": "tests/skills-pending.test.ts",
+    "llamadas": 10,
+    "lineas": 183
+  },
+  {
+    "ruta": "tests/skills.test.ts",
+    "llamadas": 33,
+    "lineas": 443
+  },
+  {
+    "ruta": "tests/stacks.test.ts",
+    "llamadas": 7,
+    "lineas": 51
+  },
+  {
+    "ruta": "tests/status.test.ts",
+    "llamadas": 6,
+    "lineas": 74
+  },
+  {
+    "ruta": "tests/update.test.ts",
+    "llamadas": 12,
+    "lineas": 240
+  },
+  {
+    "ruta": "tests/verificacion-documentos.test.ts",
+    "llamadas": 8,
+    "lineas": 91
+  },
+  {
+    "ruta": "tests/verificacion-secciones.test.ts",
+    "llamadas": 14,
+    "lineas": 175
+  },
+  {
+    "ruta": "tests/version.test.ts",
+    "llamadas": 11,
+    "lineas": 179
+  }
+]

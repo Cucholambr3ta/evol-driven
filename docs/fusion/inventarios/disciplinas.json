@@ -1,0 +1,431 @@
+[
+  {
+    "archivo": "A11yDD.json",
+    "id": "A11yDD",
+    "nombre": "Accessibility-Driven Development",
+    "tipo": "extendida",
+    "rol": "analista",
+    "skill": "a11ydd",
+    "fases": [
+      "briefing",
+      "qa"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "ADD.json",
+    "id": "ADD",
+    "nombre": "Architecture-Driven Development",
+    "tipo": "base",
+    "rol": "arquitecto",
+    "skill": "add",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "APIVDD.json",
+    "id": "APIVDD",
+    "nombre": "API Versioning-Driven Development",
+    "tipo": "extendida",
+    "rol": "arquitecto",
+    "skill": "apivdd",
+    "fases": [
+      "plan"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "ATDD.json",
+    "id": "ATDD",
+    "nombre": "Acceptance Test-Driven Development",
+    "tipo": "base",
+    "rol": "verificador",
+    "skill": "atdd",
+    "fases": [
+      "briefing",
+      "qa"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "BDD.json",
+    "id": "BDD",
+    "nombre": "Behavior-Driven Development",
+    "tipo": "base",
+    "rol": "verificador",
+    "skill": "bdd",
+    "fases": [
+      "briefing",
+      "qa"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "CCDD.json",
+    "id": "CCDD",
+    "nombre": "Consumer-Driven Contract Testing",
+    "tipo": "extendida",
+    "rol": "verificador",
+    "skill": "ccdd",
+    "fases": [
+      "qa"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "CDCDD.json",
+    "id": "CDCDD",
+    "nombre": "Change Data Capture-Driven Development",
+    "tipo": "extendida",
+    "rol": "constructor",
+    "skill": "cdcdd",
+    "fases": [
+      "plan"
+    ],
+    "artefactos": 3
+  },
+  {
+    "archivo": "CHAOS.json",
+    "id": "CHAOS",
+    "nombre": "Resiliency-Driven Development (Chaos)",
+    "tipo": "extendida",
+    "rol": "verificador",
+    "skill": "chaos",
+    "fases": [
+      "qa"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "COMPLIANCE.json",
+    "id": "COMPLIANCE",
+    "nombre": "Compliance-Driven Development",
+    "tipo": "extendida",
+    "rol": "seguridad",
+    "skill": "compliance",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "DDD.json",
+    "id": "DDD",
+    "nombre": "Domain-Driven Design",
+    "tipo": "base",
+    "rol": "arquitecto",
+    "skill": "ddd",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "DebtBudgetDD.json",
+    "id": "DebtBudgetDD",
+    "nombre": "Tech Debt Budgeting",
+    "tipo": "extendida",
+    "rol": "constructor",
+    "skill": "debtbudgetdd",
+    "fases": [
+      "plan"
+    ],
+    "artefactos": 3
+  },
+  {
+    "archivo": "DeprecationDD.json",
+    "id": "DeprecationDD",
+    "nombre": "Deprecation-Driven Development",
+    "tipo": "extendida",
+    "rol": "arquitecto",
+    "skill": "deprecationdd",
+    "fases": [
+      "plan"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "EDA.json",
+    "id": "EDA",
+    "nombre": "Event-Driven Architecture",
+    "tipo": "extendida",
+    "rol": "arquitecto",
+    "skill": "eda",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 3
+  },
+  {
+    "archivo": "ESDD.json",
+    "id": "ESDD",
+    "nombre": "Event Sourcing-Driven Development",
+    "tipo": "extendida",
+    "rol": "arquitecto",
+    "skill": "esdd",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "FDD.json",
+    "id": "FDD",
+    "nombre": "Feature-Driven Development",
+    "tipo": "base",
+    "rol": "analista",
+    "skill": "fdd",
+    "fases": [
+      "briefing",
+      "plan"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "GRANULAR.json",
+    "id": "GRANULAR",
+    "nombre": "Documentación atómica por dominio",
+    "tipo": "base",
+    "rol": "arquitecto",
+    "skill": "granular",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "INVESTIGACION.json",
+    "id": "INVESTIGACION",
+    "nombre": "Investigación con índice de evidencia",
+    "tipo": "base",
+    "rol": "analista",
+    "skill": "investigacion",
+    "fases": [
+      "briefing",
+      "spec"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "IODD.json",
+    "id": "IODD",
+    "nombre": "Infrastructure-as-Code-Driven Development",
+    "tipo": "extendida",
+    "rol": "operaciones",
+    "skill": "iodd",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "MDD.json",
+    "id": "MDD",
+    "nombre": "Migration-Driven Development",
+    "tipo": "extendida",
+    "rol": "arquitecto",
+    "skill": "mdd",
+    "fases": [
+      "plan"
+    ],
+    "artefactos": 3
+  },
+  {
+    "archivo": "ODD_API.json",
+    "id": "ODD_API",
+    "nombre": "OpenAPI-Driven Development",
+    "tipo": "extendida",
+    "rol": "arquitecto",
+    "skill": "odd-api",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "ODD_OBS.json",
+    "id": "ODD_OBS",
+    "nombre": "Observability-Driven Development",
+    "tipo": "extendida",
+    "rol": "operaciones",
+    "skill": "odd-obs",
+    "fases": [
+      "qa"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "PDD.json",
+    "id": "PDD",
+    "nombre": "Performance-Driven Development",
+    "tipo": "extendida",
+    "rol": "verificador",
+    "skill": "pdd",
+    "fases": [
+      "qa"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "PIPELINE.json",
+    "id": "PIPELINE",
+    "nombre": "Pipeline-Driven Development",
+    "tipo": "extendida",
+    "rol": "operaciones",
+    "skill": "pipeline",
+    "fases": [
+      "build"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "PrivacyDD.json",
+    "id": "PrivacyDD",
+    "nombre": "Privacy by Design",
+    "tipo": "extendida",
+    "rol": "seguridad",
+    "skill": "privacydd",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 3
+  },
+  {
+    "archivo": "RDD.json",
+    "id": "RDD",
+    "nombre": "Refactoring-Driven Development",
+    "tipo": "extendida",
+    "rol": "constructor",
+    "skill": "rdd",
+    "fases": [
+      "build"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "REQDD.json",
+    "id": "REQDD",
+    "nombre": "Requisitos no funcionales, limitaciones y glosario",
+    "tipo": "base",
+    "rol": "analista",
+    "skill": "reqdd",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 3
+  },
+  {
+    "archivo": "SDD.json",
+    "id": "SDD",
+    "nombre": "Spec-Driven Development",
+    "tipo": "base",
+    "rol": "arquitecto",
+    "skill": "sdd",
+    "fases": [
+      "spec",
+      "plan",
+      "build",
+      "qa",
+      "retro"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "SLO.json",
+    "id": "SLO",
+    "nombre": "SLO/SLA-Driven Development",
+    "tipo": "extendida",
+    "rol": "operaciones",
+    "skill": "slo",
+    "fases": [
+      "qa"
+    ],
+    "artefactos": 2
+  },
+  {
+    "archivo": "SPRINTDD.json",
+    "id": "SPRINTDD",
+    "nombre": "Historias y sprints con su propia evidencia",
+    "tipo": "base",
+    "rol": "analista",
+    "skill": "sprintdd",
+    "fases": [
+      "plan"
+    ],
+    "artefactos": 7
+  },
+  {
+    "archivo": "STDD.json",
+    "id": "STDD",
+    "nombre": "Security-Test-Driven Development",
+    "tipo": "base",
+    "rol": "seguridad",
+    "skill": "stdd",
+    "fases": [
+      "build"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "SecDD.json",
+    "id": "SecDD",
+    "nombre": "Security-Driven Development",
+    "tipo": "base",
+    "rol": "seguridad",
+    "skill": "secdd",
+    "fases": [
+      "qa"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "TDD.json",
+    "id": "TDD",
+    "nombre": "Test-Driven Development",
+    "tipo": "base",
+    "rol": "constructor",
+    "skill": "tdd",
+    "fases": [
+      "build"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "THREAT.json",
+    "id": "THREAT",
+    "nombre": "Threat-Driven Development",
+    "tipo": "base",
+    "rol": "seguridad",
+    "skill": "threat",
+    "fases": [
+      "spec"
+    ],
+    "artefactos": 1
+  },
+  {
+    "archivo": "UDD.json",
+    "id": "UDD",
+    "nombre": "Use-Case-Driven Development",
+    "tipo": "extendida",
+    "rol": "analista",
+    "skill": "udd",
+    "fases": [
+      "briefing"
+    ],
+    "artefactos": 3
+  },
+  {
+    "archivo": "UXDD.json",
+    "id": "UXDD",
+    "nombre": "UX-Driven Development",
+    "tipo": "extendida",
+    "rol": "analista",
+    "skill": "uxdd",
+    "fases": [
+      "briefing"
+    ],
+    "artefactos": 3
+  }
+]

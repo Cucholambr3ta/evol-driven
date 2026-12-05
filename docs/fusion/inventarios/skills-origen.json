@@ -1,0 +1,514 @@
+[
+  {
+    "carpeta": "a11ydd",
+    "nombre": "a11ydd",
+    "licencia": "UNLICENSED",
+    "bytes": 2828,
+    "evals": true,
+    "sha256": "b0814dafec6ea58796a720abfc8659a3395ba8a09c15e166e490257ab5e7632d"
+  },
+  {
+    "carpeta": "add",
+    "nombre": "add",
+    "licencia": "UNLICENSED",
+    "bytes": 2926,
+    "evals": true,
+    "sha256": "08bd2d0741852f7225a332cd9f1c282b6acade93b0fbcd94b1fe5e47fbfb383a"
+  },
+  {
+    "carpeta": "afinar-idea",
+    "nombre": "afinar-idea",
+    "licencia": "UNLICENSED",
+    "bytes": 2741,
+    "evals": true,
+    "sha256": "65f3a589597892ddbae8d2ce353a91cc25637ce522f1514dbf3f3883c4420d82"
+  },
+  {
+    "carpeta": "analista",
+    "nombre": "analista",
+    "licencia": "UNLICENSED",
+    "bytes": 2741,
+    "evals": true,
+    "sha256": "89450706314da8354cb2b41f41aff323db7b6be5136ed154e34da34d2c2fa4fc"
+  },
+  {
+    "carpeta": "apivdd",
+    "nombre": "apivdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2689,
+    "evals": true,
+    "sha256": "3baceceb2af7841382b553af793a6a7709624c7aeef0f59253536378c776c5e5"
+  },
+  {
+    "carpeta": "arqueologia-codigo",
+    "nombre": "arqueologia-codigo",
+    "licencia": "UNLICENSED",
+    "bytes": 2695,
+    "evals": true,
+    "sha256": "8cce956055fdb0ed6b6e03cf534d91833bd5cf274ddc4e4eff8e09194d192e42"
+  },
+  {
+    "carpeta": "arquitecto",
+    "nombre": "arquitecto",
+    "licencia": "UNLICENSED",
+    "bytes": 2758,
+    "evals": true,
+    "sha256": "2c86a2b2155c72eb105e6a290b28c1788fbfe5d2f05e5c43c8ab0f29c3f39821"
+  },
+  {
+    "carpeta": "atdd",
+    "nombre": "atdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2761,
+    "evals": true,
+    "sha256": "2e09b83269444fa615db8928b20454e44670fc2b43cab56cf71d66e230ba0c80"
+  },
+  {
+    "carpeta": "bdd",
+    "nombre": "bdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2607,
+    "evals": true,
+    "sha256": "09873d2ce2c285529835a52a589505b371ff7af5108dc2e56350458d383dd072"
+  },
+  {
+    "carpeta": "ccdd",
+    "nombre": "ccdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2582,
+    "evals": true,
+    "sha256": "05ea6638ab6791d0d44f978ad897dd941f00fcab815b53f4b9e659b502ecca7c"
+  },
+  {
+    "carpeta": "cdcdd",
+    "nombre": "cdcdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2702,
+    "evals": true,
+    "sha256": "8bc120a249ab9e3404e484702198c8fb69f90f3446e06779e4e8fb7ae0f664ad"
+  },
+  {
+    "carpeta": "chaos",
+    "nombre": "chaos",
+    "licencia": "UNLICENSED",
+    "bytes": 2592,
+    "evals": true,
+    "sha256": "28d11797950f1f974f07dfd2c2249d3fa640ddee32ac8b05a956d390d89b8d45"
+  },
+  {
+    "carpeta": "compliance",
+    "nombre": "compliance",
+    "licencia": "UNLICENSED",
+    "bytes": 2644,
+    "evals": true,
+    "sha256": "d44b22d09b6c095aeb2932230a71f42c20fef8d6d6a5f69bef3da6d011c2c2b5"
+  },
+  {
+    "carpeta": "constructor",
+    "nombre": "constructor",
+    "licencia": "UNLICENSED",
+    "bytes": 2437,
+    "evals": true,
+    "sha256": "afffc0bcd7c43bc16a8ed8108b2d3388ecc1249b99a55ec2e11234b14847ab4b"
+  },
+  {
+    "carpeta": "construir-mcp",
+    "nombre": "construir-mcp",
+    "licencia": "UNLICENSED",
+    "bytes": 2912,
+    "evals": true,
+    "sha256": "f8761e2a9cb353162fac5e7eba6a2fc8ad733345739fd1520ea1561f86500a5d"
+  },
+  {
+    "carpeta": "costes-proyecto",
+    "nombre": "costes-proyecto",
+    "licencia": "UNLICENSED",
+    "bytes": 2465,
+    "evals": true,
+    "sha256": "8af6bc9dee39a8f329a83c67111a00954e817df5a90749553a0660c77e69d5af"
+  },
+  {
+    "carpeta": "ddd",
+    "nombre": "ddd",
+    "licencia": "UNLICENSED",
+    "bytes": 2674,
+    "evals": true,
+    "sha256": "b83fc017a42026653f22c40d9bd0b9853587b9bf41d81d1ff8610e2feecf352b"
+  },
+  {
+    "carpeta": "debtbudgetdd",
+    "nombre": "debtbudgetdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2500,
+    "evals": true,
+    "sha256": "9890ffd154fcda9f0f642d7d195c1ca23a20364dc775508f9878c936e7bb7af7"
+  },
+  {
+    "carpeta": "deprecationdd",
+    "nombre": "deprecationdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2410,
+    "evals": true,
+    "sha256": "8b34feb853a375d35a33351f6bcc0f5e46a27145671b0ce46543facdf93b1dd9"
+  },
+  {
+    "carpeta": "descubrir-necesidades",
+    "nombre": "descubrir-necesidades",
+    "licencia": "UNLICENSED",
+    "bytes": 2749,
+    "evals": true,
+    "sha256": "a1ce1d43f51af3903d628b3c6396d943e18e94c3e0ed3e145a98c41423fd7048"
+  },
+  {
+    "carpeta": "diseno-frontend",
+    "nombre": "diseno-frontend",
+    "licencia": "UNLICENSED",
+    "bytes": 2872,
+    "evals": true,
+    "sha256": "71d81cbc5e8badddad6628cddb36de46fadb03d6719cb46da7b78e82ec982f3e"
+  },
+  {
+    "carpeta": "documentacion",
+    "nombre": "documentacion",
+    "licencia": "UNLICENSED",
+    "bytes": 3942,
+    "evals": true,
+    "sha256": "f209f867e4dc7c265b5b0e1e558ff10674bf8a9335df2d2f2f9ec4b248e6a8e5"
+  },
+  {
+    "carpeta": "dominio-finanzas",
+    "nombre": "dominio-finanzas",
+    "licencia": "UNLICENSED",
+    "bytes": 2993,
+    "evals": true,
+    "sha256": "9cc6ecc674188bae9a382f2142c02beca1187c65c7d4836e7aaf3cdcae3b0676"
+  },
+  {
+    "carpeta": "dominio-marketing",
+    "nombre": "dominio-marketing",
+    "licencia": "UNLICENSED",
+    "bytes": 2802,
+    "evals": true,
+    "sha256": "e5474a2bc4d39c766396ba24d0a2f8331134e801421eb86f983583fb31d6e2bf"
+  },
+  {
+    "carpeta": "dominio-ventas",
+    "nombre": "dominio-ventas",
+    "licencia": "UNLICENSED",
+    "bytes": 2873,
+    "evals": true,
+    "sha256": "56b31b1512f8acb85b9a04b916537042c3bf6903a8f6f46b64ce4c32a890a546"
+  },
+  {
+    "carpeta": "eda",
+    "nombre": "eda",
+    "licencia": "UNLICENSED",
+    "bytes": 2605,
+    "evals": true,
+    "sha256": "b4cba47b8f15e1763c18ff06c4e8c52b3b3a52276d7fe156bfb8d2959b2ed398"
+  },
+  {
+    "carpeta": "effectcraft",
+    "nombre": "effectcraft",
+    "licencia": "UNLICENSED",
+    "bytes": 3137,
+    "evals": true,
+    "sha256": "06d8f1389502347d4d285a9d80118b6daeffdabf01a5f3ded58e96685488812e"
+  },
+  {
+    "carpeta": "esdd",
+    "nombre": "esdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2785,
+    "evals": true,
+    "sha256": "313d14152fea0811d0a66e2bc86a4dbf8b0161a2c919eb32fa8b7cf134856100"
+  },
+  {
+    "carpeta": "evaluar-skill",
+    "nombre": "evaluar-skill",
+    "licencia": "UNLICENSED",
+    "bytes": 2559,
+    "evals": true,
+    "sha256": "ead3aba688c3da6bc9171c944298023f8912ea145a1573c6bf48abb5b63a9f76"
+  },
+  {
+    "carpeta": "evol",
+    "nombre": "evol",
+    "licencia": "UNLICENSED",
+    "bytes": 8052,
+    "evals": true,
+    "sha256": "196383ebde3df7f4a299f1fd680d8393854e7396c12fc59f8a79e34e90d5d8d5"
+  },
+  {
+    "carpeta": "fdd",
+    "nombre": "fdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2645,
+    "evals": true,
+    "sha256": "c04b95de3245839264f68aed6ee0a1f3919d5f5a91f850bb20dcb2cebf6ea11d"
+  },
+  {
+    "carpeta": "filmcraft",
+    "nombre": "filmcraft",
+    "licencia": "UNLICENSED",
+    "bytes": 3137,
+    "evals": true,
+    "sha256": "9b744eb328e85c23cee3200491c0ca9658b0c1633ea90210b9ba7b80d7a8d711"
+  },
+  {
+    "carpeta": "granular",
+    "nombre": "granular",
+    "licencia": "UNLICENSED",
+    "bytes": 3375,
+    "evals": true,
+    "sha256": "cbde61a75633457b32e9d6839f4a22f60af6ae2f890f08aba898aa12392d2672"
+  },
+  {
+    "carpeta": "incorporar-dependencia",
+    "nombre": "incorporar-dependencia",
+    "licencia": "UNLICENSED",
+    "bytes": 3010,
+    "evals": true,
+    "sha256": "8ce55b7d78a98b803eab946a0280098f1e799f17c31b970a17bd8dd5c9ccb948"
+  },
+  {
+    "carpeta": "incorporar-skill",
+    "nombre": "incorporar-skill",
+    "licencia": "UNLICENSED",
+    "bytes": 3628,
+    "evals": true,
+    "sha256": "edfd88d74ffe0276bb55722881eb895d4255800f01a0add2cd60adee4101e715"
+  },
+  {
+    "carpeta": "interrogar-plan",
+    "nombre": "interrogar-plan",
+    "licencia": "UNLICENSED",
+    "bytes": 3219,
+    "evals": true,
+    "sha256": "1121bf95602e4bf7ad4a7892d4d8089a137051e442d906cbea2ebb9e5bf3c264"
+  },
+  {
+    "carpeta": "investigacion",
+    "nombre": "investigacion",
+    "licencia": "UNLICENSED",
+    "bytes": 3385,
+    "evals": true,
+    "sha256": "b12224c1194cc6c911464221fe99e4a768fe63d1aa6a814bb8c1de702349e77b"
+  },
+  {
+    "carpeta": "iodd",
+    "nombre": "iodd",
+    "licencia": "UNLICENSED",
+    "bytes": 2478,
+    "evals": true,
+    "sha256": "08f968213dab6b3af748e83ba65883f15580f4dc69cec146333d1cbce21834a6"
+  },
+  {
+    "carpeta": "mdd",
+    "nombre": "mdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2592,
+    "evals": true,
+    "sha256": "690d60e665d50b9b501f563f28896649e7a4ac413b01b809ad912ec66f185737"
+  },
+  {
+    "carpeta": "odd-api",
+    "nombre": "odd-api",
+    "licencia": "UNLICENSED",
+    "bytes": 2528,
+    "evals": true,
+    "sha256": "aae9a5da140332b03cab956a274f11350b64753a36f09000a720154de6716f7d"
+  },
+  {
+    "carpeta": "odd-obs",
+    "nombre": "odd-obs",
+    "licencia": "UNLICENSED",
+    "bytes": 2579,
+    "evals": true,
+    "sha256": "d09ea7764ffb7cbe416db54a49252e116b1308ff695ccda84ebdf1995d6824a4"
+  },
+  {
+    "carpeta": "operaciones",
+    "nombre": "operaciones",
+    "licencia": "UNLICENSED",
+    "bytes": 2442,
+    "evals": true,
+    "sha256": "6870c74c8afb3bbac44f198de43d3a9a1c5c679b48953a8aca1e5eb98294e100"
+  },
+  {
+    "carpeta": "pdd",
+    "nombre": "pdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2444,
+    "evals": true,
+    "sha256": "3bae562eaee736bff98c0051071bac3f3d64bb7c3a3fdf0e13b7519d87195903"
+  },
+  {
+    "carpeta": "pipeline",
+    "nombre": "pipeline",
+    "licencia": "UNLICENSED",
+    "bytes": 2554,
+    "evals": true,
+    "sha256": "b77219683daafc7164c378c32679b30694204c5f9872838ba18c7aa5b135e517"
+  },
+  {
+    "carpeta": "privacydd",
+    "nombre": "privacydd",
+    "licencia": "UNLICENSED",
+    "bytes": 2511,
+    "evals": true,
+    "sha256": "e9e494043efe76f1badde4cb5a8a1a3ae291ae328057958324f81d8f73ffb548"
+  },
+  {
+    "carpeta": "rdd",
+    "nombre": "rdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2452,
+    "evals": true,
+    "sha256": "bb36a8d4300de53e555caca1c76ddc863d3a5464b268457f16e30ffda345adfc"
+  },
+  {
+    "carpeta": "readme",
+    "nombre": "readme",
+    "licencia": "UNLICENSED",
+    "bytes": 2628,
+    "evals": true,
+    "sha256": "9b00cd2590201726ca8b078f77213d57c968b46d13a57a8ed8e9c65230d0b91d"
+  },
+  {
+    "carpeta": "reqdd",
+    "nombre": "reqdd",
+    "licencia": "UNLICENSED",
+    "bytes": 3053,
+    "evals": true,
+    "sha256": "a7e49e054fcc93c4213dced07012fd09a70dc54a3c085cfa0366d851e0ed7164"
+  },
+  {
+    "carpeta": "respuestas-compactas",
+    "nombre": "respuestas-compactas",
+    "licencia": "UNLICENSED",
+    "bytes": 2560,
+    "evals": true,
+    "sha256": "a8d5d347a0c8887bf2c309ed8361a212eaba1d02ff3c7ed690e05a335c07ffdc"
+  },
+  {
+    "carpeta": "revisar-secretos",
+    "nombre": "revisar-secretos",
+    "licencia": "UNLICENSED",
+    "bytes": 2561,
+    "evals": true,
+    "sha256": "69eccf130f0735f01c41ea8781f8f8682039d40ae3ae0319c2d23115f9ad2eb7"
+  },
+  {
+    "carpeta": "sdd",
+    "nombre": "sdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2921,
+    "evals": true,
+    "sha256": "216a1c722397dfe204c8c442ba80be85a14e28298df753b87852bdc3ea7edd11"
+  },
+  {
+    "carpeta": "secdd",
+    "nombre": "secdd",
+    "licencia": "UNLICENSED",
+    "bytes": 3247,
+    "evals": true,
+    "sha256": "d04f5a3e2e619da12f6ce33a3951cf2409fe10828b193d14f8a813f65877563d"
+  },
+  {
+    "carpeta": "seguridad",
+    "nombre": "seguridad",
+    "licencia": "UNLICENSED",
+    "bytes": 3108,
+    "evals": true,
+    "sha256": "9e4dcfd33013b0cbd5cf17395b51ac5638d07e66f3a24e7ef9a4cdd81ee9942e"
+  },
+  {
+    "carpeta": "seo-tecnico",
+    "nombre": "seo-tecnico",
+    "licencia": "UNLICENSED",
+    "bytes": 2728,
+    "evals": true,
+    "sha256": "07d32a583a35924f1f6d8ab0148c12a9fba6d594e3b325f1f8e5af98bf355422"
+  },
+  {
+    "carpeta": "sin-sobreingenieria",
+    "nombre": "sin-sobreingenieria",
+    "licencia": "UNLICENSED",
+    "bytes": 2791,
+    "evals": true,
+    "sha256": "f543ed31cffe5afd48789ec27f62f3efb6ad77bfa437692cae54f31de8a17cfc"
+  },
+  {
+    "carpeta": "slo",
+    "nombre": "slo",
+    "licencia": "UNLICENSED",
+    "bytes": 2505,
+    "evals": true,
+    "sha256": "f97fbd97de54b0fd8575739382076382a0e23afebc3b0e48461ddb2d167aec35"
+  },
+  {
+    "carpeta": "sprintdd",
+    "nombre": "sprintdd",
+    "licencia": "UNLICENSED",
+    "bytes": 3265,
+    "evals": true,
+    "sha256": "d95efca28b21e3873c3e0b5582bfa8cbbac0c6f5384d184cdfa8265e8a911dba"
+  },
+  {
+    "carpeta": "stdd",
+    "nombre": "stdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2952,
+    "evals": true,
+    "sha256": "d3381e9ccce49af86750908f1a267263756dc13b1631d888af80cc07d2acd586"
+  },
+  {
+    "carpeta": "tdd",
+    "nombre": "tdd",
+    "licencia": "UNLICENSED",
+    "bytes": 2632,
+    "evals": true,
+    "sha256": "b1d3e9a64fe025144996676dc1e2a249cf2db2ccffaf34bccb1b3e98f854e233"
+  },
+  {
+    "carpeta": "threat",
+    "nombre": "threat",
+    "licencia": "UNLICENSED",
+    "bytes": 2847,
+    "evals": true,
+    "sha256": "685690f9bf9d97b519c23f7fd0dfa28a1cd7fc0d709ba765935f12db4d5470ce"
+  },
+  {
+    "carpeta": "udd",
+    "nombre": "udd",
+    "licencia": "UNLICENSED",
+    "bytes": 2492,
+    "evals": true,
+    "sha256": "a633b6002e0c4f70a5ccefc7511d8b46491dfe7877eb731bcb0021918aca0360"
+  },
+  {
+    "carpeta": "uxdd",
+    "nombre": "uxdd",
+    "licencia": "UNLICENSED",
+    "bytes": 3137,
+    "evals": true,
+    "sha256": "674f97a8f70cad3d08b05ad1f59f026154165f9a2e944c706f02ccb0edd381e3"
+  },
+  {
+    "carpeta": "verificador",
+    "nombre": "verificador",
+    "licencia": "UNLICENSED",
+    "bytes": 2935,
+    "evals": true,
+    "sha256": "4733c6171b2193511def2f07455ba72cacaca7a6fff38e9650f9bbcc709a6119"
+  },
+  {
+    "carpeta": "verificar-afirmaciones",
+    "nombre": "verificar-afirmaciones",
+    "licencia": "UNLICENSED",
+    "bytes": 2922,
+    "evals": true,
+    "sha256": "9735e141b8b565679c96e82006bedd6662b2f55ee6f664f1c0692877e742bfd0"
+  }
+]

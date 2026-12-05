@@ -1,0 +1,588 @@
+{
+  "src": [
+    {
+      "ruta": "src/agents/adapters.ts",
+      "lineas": 423
+    },
+    {
+      "ruta": "src/agents/backup.ts",
+      "lineas": 140
+    },
+    {
+      "ruta": "src/agents/convivencia.ts",
+      "lineas": 145
+    },
+    {
+      "ruta": "src/agents/files.ts",
+      "lineas": 494
+    },
+    {
+      "ruta": "src/agents/orchestrator.ts",
+      "lineas": 32
+    },
+    {
+      "ruta": "src/agents/roles.ts",
+      "lineas": 41
+    },
+    {
+      "ruta": "src/cli.ts",
+      "lineas": 253
+    },
+    {
+      "ruta": "src/codeintel/gitnexus.ts",
+      "lineas": 105
+    },
+    {
+      "ruta": "src/codeintel/index.ts",
+      "lineas": 12
+    },
+    {
+      "ruta": "src/codeintel/native/changes.ts",
+      "lineas": 35
+    },
+    {
+      "ruta": "src/codeintel/native/indexer.ts",
+      "lineas": 442
+    },
+    {
+      "ruta": "src/codeintel/native/provider.ts",
+      "lineas": 86
+    },
+    {
+      "ruta": "src/codeintel/native/store.ts",
+      "lineas": 298
+    },
+    {
+      "ruta": "src/codeintel/provider.ts",
+      "lineas": 79
+    },
+    {
+      "ruta": "src/commands/agents.ts",
+      "lineas": 116
+    },
+    {
+      "ruta": "src/commands/analysis.ts",
+      "lineas": 51
+    },
+    {
+      "ruta": "src/commands/approve.ts",
+      "lineas": 51
+    },
+    {
+      "ruta": "src/commands/checkpoint.ts",
+      "lineas": 60
+    },
+    {
+      "ruta": "src/commands/ciclo.ts",
+      "lineas": 64
+    },
+    {
+      "ruta": "src/commands/codeintel.ts",
+      "lineas": 85
+    },
+    {
+      "ruta": "src/commands/diagrams.ts",
+      "lineas": 76
+    },
+    {
+      "ruta": "src/commands/disciplines.ts",
+      "lineas": 156
+    },
+    {
+      "ruta": "src/commands/docs.ts",
+      "lineas": 65
+    },
+    {
+      "ruta": "src/commands/doctor.ts",
+      "lineas": 359
+    },
+    {
+      "ruta": "src/commands/handoff.ts",
+      "lineas": 11
+    },
+    {
+      "ruta": "src/commands/hook.ts",
+      "lineas": 74
+    },
+    {
+      "ruta": "src/commands/init.ts",
+      "lineas": 262
+    },
+    {
+      "ruta": "src/commands/interrogate.ts",
+      "lineas": 26
+    },
+    {
+      "ruta": "src/commands/knowledge.ts",
+      "lineas": 451
+    },
+    {
+      "ruta": "src/commands/lessons.ts",
+      "lineas": 66
+    },
+    {
+      "ruta": "src/commands/mcp.ts",
+      "lineas": 340
+    },
+    {
+      "ruta": "src/commands/mejora.ts",
+      "lineas": 64
+    },
+    {
+      "ruta": "src/commands/memory.ts",
+      "lineas": 84
+    },
+    {
+      "ruta": "src/commands/new.ts",
+      "lineas": 127
+    },
+    {
+      "ruta": "src/commands/next.ts",
+      "lineas": 20
+    },
+    {
+      "ruta": "src/commands/prerequisites.ts",
+      "lineas": 32
+    },
+    {
+      "ruta": "src/commands/release.ts",
+      "lineas": 43
+    },
+    {
+      "ruta": "src/commands/report.ts",
+      "lineas": 41
+    },
+    {
+      "ruta": "src/commands/security.ts",
+      "lineas": 110
+    },
+    {
+      "ruta": "src/commands/setup.ts",
+      "lineas": 123
+    },
+    {
+      "ruta": "src/commands/shared.ts",
+      "lineas": 21
+    },
+    {
+      "ruta": "src/commands/skills.ts",
+      "lineas": 515
+    },
+    {
+      "ruta": "src/commands/sprint.ts",
+      "lineas": 61
+    },
+    {
+      "ruta": "src/commands/status.ts",
+      "lineas": 25
+    },
+    {
+      "ruta": "src/commands/tty.ts",
+      "lineas": 72
+    },
+    {
+      "ruta": "src/commands/update.ts",
+      "lineas": 127
+    },
+    {
+      "ruta": "src/commands/verify.ts",
+      "lineas": 26
+    },
+    {
+      "ruta": "src/commands/version.ts",
+      "lineas": 31
+    },
+    {
+      "ruta": "src/core/adopt.ts",
+      "lineas": 101
+    },
+    {
+      "ruta": "src/core/checkpoint.ts",
+      "lineas": 220
+    },
+    {
+      "ruta": "src/core/config.ts",
+      "lineas": 139
+    },
+    {
+      "ruta": "src/core/coverage.ts",
+      "lineas": 227
+    },
+    {
+      "ruta": "src/core/disciplines-change.ts",
+      "lineas": 152
+    },
+    {
+      "ruta": "src/core/disciplines.ts",
+      "lineas": 228
+    },
+    {
+      "ruta": "src/core/errors.ts",
+      "lineas": 17
+    },
+    {
+      "ruta": "src/core/export.ts",
+      "lineas": 133
+    },
+    {
+      "ruta": "src/core/gate.ts",
+      "lineas": 249
+    },
+    {
+      "ruta": "src/core/hash.ts",
+      "lineas": 11
+    },
+    {
+      "ruta": "src/core/interrogation.ts",
+      "lineas": 117
+    },
+    {
+      "ruta": "src/core/journal.ts",
+      "lineas": 27
+    },
+    {
+      "ruta": "src/core/lessons.ts",
+      "lineas": 94
+    },
+    {
+      "ruta": "src/core/orchestration.ts",
+      "lineas": 238
+    },
+    {
+      "ruta": "src/core/paths.ts",
+      "lineas": 53
+    },
+    {
+      "ruta": "src/core/phases.ts",
+      "lineas": 15
+    },
+    {
+      "ruta": "src/core/pipeline.ts",
+      "lineas": 294
+    },
+    {
+      "ruta": "src/core/profiles.ts",
+      "lineas": 72
+    },
+    {
+      "ruta": "src/core/risk.ts",
+      "lineas": 76
+    },
+    {
+      "ruta": "src/core/roles.ts",
+      "lineas": 38
+    },
+    {
+      "ruta": "src/core/stacks.ts",
+      "lineas": 53
+    },
+    {
+      "ruta": "src/core/state.ts",
+      "lineas": 82
+    },
+    {
+      "ruta": "src/core/status.ts",
+      "lineas": 147
+    },
+    {
+      "ruta": "src/core/suggest.ts",
+      "lineas": 106
+    },
+    {
+      "ruta": "src/core/verify.ts",
+      "lineas": 259
+    },
+    {
+      "ruta": "src/diagrams/behavior.ts",
+      "lineas": 1064
+    },
+    {
+      "ruta": "src/diagrams/data.ts",
+      "lineas": 82
+    },
+    {
+      "ruta": "src/diagrams/draw.ts",
+      "lineas": 208
+    },
+    {
+      "ruta": "src/diagrams/index.ts",
+      "lineas": 65
+    },
+    {
+      "ruta": "src/diagrams/layout.ts",
+      "lineas": 197
+    },
+    {
+      "ruta": "src/diagrams/model.ts",
+      "lineas": 111
+    },
+    {
+      "ruta": "src/diagrams/raster.ts",
+      "lineas": 38
+    },
+    {
+      "ruta": "src/diagrams/structural.ts",
+      "lineas": 799
+    },
+    {
+      "ruta": "src/diagrams/svg.ts",
+      "lineas": 277
+    },
+    {
+      "ruta": "src/docs/check.ts",
+      "lineas": 65
+    },
+    {
+      "ruta": "src/docs/evidencia.ts",
+      "lineas": 174
+    },
+    {
+      "ruta": "src/docs/granular.ts",
+      "lineas": 114
+    },
+    {
+      "ruta": "src/docs/hallazgo.ts",
+      "lineas": 7
+    },
+    {
+      "ruta": "src/docs/lectura.ts",
+      "lineas": 204
+    },
+    {
+      "ruta": "src/docs/markdown.ts",
+      "lineas": 213
+    },
+    {
+      "ruta": "src/docs/requisitos.ts",
+      "lineas": 103
+    },
+    {
+      "ruta": "src/docs/sprints.ts",
+      "lineas": 170
+    },
+    {
+      "ruta": "src/improve/inbox.ts",
+      "lineas": 94
+    },
+    {
+      "ruta": "src/knowledge/capture.ts",
+      "lineas": 132
+    },
+    {
+      "ruta": "src/knowledge/docbook.ts",
+      "lineas": 393
+    },
+    {
+      "ruta": "src/knowledge/engine.ts",
+      "lineas": 221
+    },
+    {
+      "ruta": "src/knowledge/gate.ts",
+      "lineas": 138
+    },
+    {
+      "ruta": "src/knowledge/model.ts",
+      "lineas": 52
+    },
+    {
+      "ruta": "src/knowledge/search.ts",
+      "lineas": 141
+    },
+    {
+      "ruta": "src/knowledge/status.ts",
+      "lineas": 84
+    },
+    {
+      "ruta": "src/knowledge/store.ts",
+      "lineas": 48
+    },
+    {
+      "ruta": "src/mcp.ts",
+      "lineas": 75
+    },
+    {
+      "ruta": "src/memory/events.ts",
+      "lineas": 84
+    },
+    {
+      "ruta": "src/memory/mempalace.ts",
+      "lineas": 126
+    },
+    {
+      "ruta": "src/release/integrity.ts",
+      "lineas": 118
+    },
+    {
+      "ruta": "src/release/notice.ts",
+      "lineas": 164
+    },
+    {
+      "ruta": "src/release/release.ts",
+      "lineas": 290
+    },
+    {
+      "ruta": "src/release/update.ts",
+      "lineas": 446
+    },
+    {
+      "ruta": "src/release/version.ts",
+      "lineas": 117
+    },
+    {
+      "ruta": "src/report/build.ts",
+      "lineas": 484
+    },
+    {
+      "ruta": "src/report/docx.ts",
+      "lineas": 297
+    },
+    {
+      "ruta": "src/report/index.ts",
+      "lineas": 131
+    },
+    {
+      "ruta": "src/report/markdown.ts",
+      "lineas": 66
+    },
+    {
+      "ruta": "src/report/model.ts",
+      "lineas": 49
+    },
+    {
+      "ruta": "src/security/ignore.ts",
+      "lineas": 106
+    },
+    {
+      "ruta": "src/security/model.ts",
+      "lineas": 62
+    },
+    {
+      "ruta": "src/security/runners-active.ts",
+      "lineas": 331
+    },
+    {
+      "ruta": "src/security/runners-infra.ts",
+      "lineas": 366
+    },
+    {
+      "ruta": "src/security/runners.ts",
+      "lineas": 568
+    },
+    {
+      "ruta": "src/security/scan.ts",
+      "lineas": 222
+    },
+    {
+      "ruta": "src/security/tools.ts",
+      "lineas": 169
+    },
+    {
+      "ruta": "src/setup/catalog.ts",
+      "lineas": 141
+    },
+    {
+      "ruta": "src/setup/signing.ts",
+      "lineas": 99
+    },
+    {
+      "ruta": "src/setup/steps.ts",
+      "lineas": 190
+    },
+    {
+      "ruta": "src/skills/analyze.ts",
+      "lineas": 779
+    },
+    {
+      "ruta": "src/skills/approve.ts",
+      "lineas": 177
+    },
+    {
+      "ruta": "src/skills/archive.ts",
+      "lineas": 77
+    },
+    {
+      "ruta": "src/skills/audit.ts",
+      "lineas": 337
+    },
+    {
+      "ruta": "src/skills/auditor/config.ts",
+      "lineas": 127
+    },
+    {
+      "ruta": "src/skills/auditor/isolation.ts",
+      "lineas": 69
+    },
+    {
+      "ruta": "src/skills/auditor/pass2.ts",
+      "lineas": 105
+    },
+    {
+      "ruta": "src/skills/auditor/prompt.ts",
+      "lineas": 76
+    },
+    {
+      "ruta": "src/skills/auditor/read.ts",
+      "lineas": 198
+    },
+    {
+      "ruta": "src/skills/auditor/runner.ts",
+      "lineas": 173
+    },
+    {
+      "ruta": "src/skills/auditor/selftest.ts",
+      "lineas": 91
+    },
+    {
+      "ruta": "src/skills/auditor/trust.ts",
+      "lineas": 51
+    },
+    {
+      "ruta": "src/skills/check.ts",
+      "lineas": 211
+    },
+    {
+      "ruta": "src/skills/install.ts",
+      "lineas": 260
+    },
+    {
+      "ruta": "src/skills/inventory.ts",
+      "lineas": 216
+    },
+    {
+      "ruta": "src/skills/library.ts",
+      "lineas": 58
+    },
+    {
+      "ruta": "src/skills/manifest.ts",
+      "lineas": 123
+    },
+    {
+      "ruta": "src/skills/optional-tools.ts",
+      "lineas": 101
+    },
+    {
+      "ruta": "src/skills/remote.ts",
+      "lineas": 88
+    },
+    {
+      "ruta": "src/skills/report.ts",
+      "lineas": 79
+    },
+    {
+      "ruta": "src/skills/skill.ts",
+      "lineas": 145
+    },
+    {
+      "ruta": "src/skills/snapshot.ts",
+      "lineas": 41
+    },
+    {
+      "ruta": "src/skills/tools.ts",
+      "lineas": 447
+    },
+    {
+      "ruta": "src/skills/zip.ts",
+      "lineas": 179
+    }
+  ]
+}

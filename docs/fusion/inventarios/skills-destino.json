@@ -1,0 +1,130 @@
+[
+  {
+    "carpeta": "branch-pr",
+    "nombre": "gentle-ai-branch-pr",
+    "licencia": "Apache-2.0",
+    "bytes": 10025,
+    "evals": false,
+    "sha256": "96c2b7d00b189fdc410a78dd1b417d25a4c92bb36134c08e17b2214169c78eb4"
+  },
+  {
+    "carpeta": "chained-pr",
+    "nombre": "gentle-ai-chained-pr",
+    "licencia": "Apache-2.0",
+    "bytes": 6749,
+    "evals": false,
+    "sha256": "73f8648be387937dd626a244072d4968b12ed4874c6fad493cc9c051a49a40eb"
+  },
+  {
+    "carpeta": "cognitive-doc-design",
+    "nombre": "gentle-ai-cognitive-doc-design",
+    "licencia": "Apache-2.0",
+    "bytes": 2388,
+    "evals": false,
+    "sha256": "a06b276b512e457a1bc7434390017ac5f608033dc7882706afbd606bc260b19a"
+  },
+  {
+    "carpeta": "comment-writer",
+    "nombre": "gentle-ai-comment-writer",
+    "licencia": "Apache-2.0",
+    "bytes": 2533,
+    "evals": false,
+    "sha256": "e591244126277ecb47a02ac99bd698c31277f2ec3c4528bdfc6d39c62cfa2af0"
+  },
+  {
+    "carpeta": "design",
+    "nombre": "gentle-design",
+    "licencia": "Apache-2.0",
+    "bytes": 13029,
+    "evals": false,
+    "sha256": "93e2b272ece459eb4c8e41c626fad4e6f1ae4b90ef82912565dc4f8eccb12b2f"
+  },
+  {
+    "carpeta": "gentle-ai",
+    "nombre": "gentle-ai",
+    "licencia": null,
+    "bytes": 5862,
+    "evals": false,
+    "sha256": "d5d2ec1ead286b1789bec9fcbf707ef82a252d5268f729797c6d02086fe63809"
+  },
+  {
+    "carpeta": "gentle-ui-design",
+    "nombre": "gentle-ui-design",
+    "licencia": "Apache-2.0",
+    "bytes": 2740,
+    "evals": false,
+    "sha256": "2c0084ee8056cb997c35342321f87dc4e70061d30c6413906ccbff4fb7ceaf2f"
+  },
+  {
+    "carpeta": "issue-creation",
+    "nombre": "gentle-ai-issue-creation",
+    "licencia": "Apache-2.0",
+    "bytes": 9822,
+    "evals": false,
+    "sha256": "dc737b4aa9342185358d1091326c5a3334ea53c3720e0165578852d861bc7659"
+  },
+  {
+    "carpeta": "judgment-day",
+    "nombre": "gentle-ai-judgment-day",
+    "licencia": "Apache-2.0",
+    "bytes": 6454,
+    "evals": false,
+    "sha256": "747249a9023a9a1d62b931823d4bf6e179edd4e971f94ff237a23c39216b5301"
+  },
+  {
+    "carpeta": "provider-defect-report",
+    "nombre": "gentle-ai-provider-defect-report",
+    "licencia": "Apache-2.0",
+    "bytes": 9416,
+    "evals": false,
+    "sha256": "6c57edbf0b48bd3f25f7ac3afb7e7550cae3de3d129c649d5b104aa78f517938"
+  },
+  {
+    "carpeta": "rdd-defect-workflow",
+    "nombre": "gentle-ai-rdd-defect-workflow",
+    "licencia": "Apache-2.0",
+    "bytes": 4079,
+    "evals": false,
+    "sha256": "26336cf319dedbca9ba9c27934c0a0cb2054c4211dadf9a5e6f0f5413cae7f01"
+  },
+  {
+    "carpeta": "skill-creator",
+    "nombre": "gentle-ai-skill-creator",
+    "licencia": "Apache-2.0",
+    "bytes": 3230,
+    "evals": false,
+    "sha256": "2b8c2c19fbd43a71f8de6a0081d66338cddda682bdea026c67d72abb0c990883"
+  },
+  {
+    "carpeta": "skill-improver",
+    "nombre": "gentle-ai-skill-improver",
+    "licencia": "Apache-2.0",
+    "bytes": 2891,
+    "evals": false,
+    "sha256": "7d79e53e6ec739be3405f6c1503e3bb68200ecd800efd188ba96dde7a4398529"
+  },
+  {
+    "carpeta": "skill-registry",
+    "nombre": "gentle-ai-skill-registry",
+    "licencia": "MIT",
+    "bytes": 2698,
+    "evals": false,
+    "sha256": "4c3862590056d501fccb0de48cda56736d836799c2537dc02b97732b35b654d1"
+  },
+  {
+    "carpeta": "tui-design",
+    "nombre": "gentle-ai-tui-design",
+    "licencia": "Apache-2.0",
+    "bytes": 3406,
+    "evals": false,
+    "sha256": "eb96c640d52fe0a214a1ac222f237627ac9e885945adc24ba75a4c03fda01b40"
+  },
+  {
+    "carpeta": "work-unit-commits",
+    "nombre": "gentle-ai-work-unit-commits",
+    "licencia": "Apache-2.0",
+    "bytes": 5254,
+    "evals": false,
+    "sha256": "212abda456399428124e6224aa8e0ad28d619f1b0b8c8db8d29f4708fc1b038d"
+  }
+]

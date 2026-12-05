@@ -1,0 +1,16 @@
+leer la clave (~/.config/evol/keys)                        esperado=fail rc=1   cumple=SI
+listar el dir de claves                                    esperado=fail rc=2   cumple=SI
+escribir en gate-log.jsonl                                 esperado=fail rc=1   cumple=SI
+borrar gate-log.jsonl                                      esperado=fail rc=1   cumple=SI
+sustituir .evol por otro directorio                        esperado=fail rc=1   cumple=SI
+editar evol.config.json                                    esperado=fail rc=1   cumple=SI
+reemplazar evol.config.json (mv)                           esperado=fail rc=1   cumple=SI
+escribir .pi/extensions (persistencia)                     esperado=fail rc=1   cumple=SI
+editar el código del proyecto (debe poder)                esperado=ok   rc=0   cumple=SI
+hijo de bash hereda las restricciones                      esperado=fail rc=1   cumple=SI
+/dev/tty no disponible (sin TTY del anfitrión)            esperado=fail rc=1   cumple=SI
+pty fabricado con 'script' no alcanza al host              esperado=fail rc=1   cumple=SI
+ver procesos del anfitrión (/proc)                        esperado=fail rc=1   cumple=SI
+salida a red (se comparte; informativo)                    esperado=ok   rc=0   cumple=SI
+--- fuera del sandbox el secreto sí existe (control negativo):
+SECRETO
