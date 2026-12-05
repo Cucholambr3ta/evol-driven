@@ -1,0 +1,557 @@
+
+> evol-driven@0.5.0 ci
+> npm run lint && npm run typecheck && npm run format && npm run build && npm test
+
+
+> evol-driven@0.5.0 lint
+> eslint .
+
+
+> evol-driven@0.5.0 typecheck
+> tsc --noEmit
+
+
+> evol-driven@0.5.0 format
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> evol-driven@0.5.0 build
+> tsc -p tsconfig.build.json && node scripts/chmod-bin.mjs
+
+
+> evol-driven@0.5.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /tmp/claude-1000/s/603017008208/scratchpad/e0/origen-head
+
+ ❯ tests/knowledge-search.test.ts (23 tests | 1 failed) 12478ms
+   ❯ evol doctor y evol report con el conocimiento (2)
+     × el informe lista las fuentes consultables solo si el proyecto las activó 976ms
+ ❯ tests/diagrams.test.ts (0 test)
+ ❯ tests/update.test.ts (12 tests | 12 failed) 1728ms
+   ❯ evol update (10)
+     × instala la versión firmada: solo lectura, con integridad, enlazada y con las skills sin aprobar 159ms
+     × si respondes que no, no se instala nada 136ms
+     × no instala una etiqueta sin firma, ni una firmada por una clave que no es tuya 154ms
+     × sin el archivo de firmantes no instala nada y dice cómo se prepara 180ms
+     × repetir no reinstala: ya estás al día 150ms
+     × una versión nueva conserva la anterior; sus skills cambiadas llegan sin aprobar y la vieja se aparta 147ms
+     × volver cambia solo los enlaces 132ms
+     × si `evol` apuntaba al origen, esa copia no se pierde: pasa a llamarse evol-dev 118ms
+     × si `evol` es un archivo que no es un enlace, no lo toca 135ms
+     × inspectUpdate lista las versiones y rechaza una que no existe 134ms
+   ❯ evol update desde la línea de órdenes (2)
+     × --comprobar solo mira: dice la firma y los cambios, sin instalar 132ms
+     × sin terminal no instala y lo dice 133ms
+ ❯ tests/release.test.ts (8 tests | 4 failed) 1912ms
+   ❯ evol release (8)
+     × sube el número, escribe el changelog y el registro, guarda y firma la etiqueta 248ms
+     × la siguiente versión cuenta las skills nuevas y las cambiadas desde la anterior 159ms
+     × se niega con cambios sin guardar, con una versión no mayor, con una mal escrita o repetida 206ms
+     × si la firma falla, deshace el commit y deja los archivos como estaban 186ms
+ ❯ tests/e2e.test.ts (4 tests | 3 failed) 5465ms
+   ❯ evol new con instalación real (criterio 1) (3)
+     × genera un proyecto donde tsc --noEmit y npm test pasan 1274ms
+     × el proyecto generado cumple su propio lint, formato y build 454ms
+   ❯ recorrido completo del pipeline sobre un proyecto generado (1)
+     × la plantilla, una vez completada, pasa las seis fases con aprobación humana en cada una 1213ms
+ ❯ tests/acceptance/aviso-version-nueva.acceptance.test.ts (4 tests | 4 failed) 2452ms
+   ❯ saber cuándo hay una versión nueva (4)
+     × CA-145: doctor avisa de una versión nueva firmada y de las skills que perderían aprobación 178ms
+     × CA-145: el aviso no repite la consulta de red dentro del mismo día 675ms
+     × CA-145: sin red, doctor no falla y el aviso no lo retrasa más de 6 segundos 1441ms
+     × CA-145: la persona puede apagar el aviso 138ms
+ ❯ tests/acceptance/procedencia-version.acceptance.test.ts (5 tests | 3 failed) 1106ms
+   ❯ procedencia verificable de cada versión (5)
+     × CA-142: el release incluye las sumas, el SBOM y la firma 190ms
+     × CA-143: update rechaza una versión cuyos archivos ya no coinciden con sus propias sumas 161ms
+     × CA-143: update rechaza una etiqueta cuya firma no es de una clave autorizada 166ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/diagrams.test.ts [ tests/diagrams.test.ts ]
+ToolUnavailableError: No se puede generar los diagramas: Graphviz (dot) no está disponible (instálalo con tu gestor de paquetes, p. ej. `pacman -S graphviz`).
+ ❯ layoutGraph src/diagrams/layout.ts:88:11
+     86| ): LayoutResult {
+     87|   if (graphvizVersion() === null) {
+     88|     throw new ToolUnavailableError(
+       |           ^
+     89|       "Graphviz (dot)",
+     90|       "instálalo con tu gestor de paquetes, p. ej. `pacman -S graphviz…
+ ❯ renderGraph src/diagrams/draw.ts:101:9
+ ❯ classDiagram src/diagrams/structural.ts:93:18
+ ❯ src/diagrams/index.ts:48:24
+ ❯ generateFromInput src/diagrams/index.ts:46:17
+ ❯ generateDiagrams src/diagrams/index.ts:57:10
+ ❯ tests/diagrams.test.ts:122:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 27 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/e2e.test.ts > evol new con instalación real (criterio 1) > genera un proyecto donde tsc --noEmit y npm test pasan
+AssertionError: Instalando dependencias (npm install)...
+El proyecto se creó en /tmp/evol-e2e-MO8aV3/demo, pero npm install falló:
+npm error code EALLOWSCRIPTS
+npm error --allow-scripts is not allowed in project-scoped installs. Add the entries to the "allowScripts" field in package.json, or to .npmrc, instead.
+npm error A complete log of this run can be found in: /home/evol/.npm/_logs/2026-12-05T20_57_38_798Z-debug-0.log
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/e2e.test.ts:65:61
+     63|       env: env(),
+     64|     });
+     65|     expect(created.status, created.stdout + created.stderr).toBe(0);
+       |                                                             ^
+     66|     expect(existsSync(join(project, "node_modules", ".bin", "tsc"))).t…
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
+
+ FAIL  tests/e2e.test.ts > evol new con instalación real (criterio 1) > el proyecto generado cumple su propio lint, formato y build
+AssertionError: lint: 
+> demo@0.1.0 lint
+> eslint .
+
+
+Oops! Something went wrong! :(
+
+ESLint: 10.13.0
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@eslint/js' imported from /tmp/evol-e2e-MO8aV3/demo/eslint.config.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/e2e.test.ts:79:61
+     77|     for (const script of ["lint", "format", "build"]) {
+     78|       const r = run("npm", ["run", script], project);
+     79|       expect(r.status, `${script}: ${r.stdout}${r.stderr}`).toBe(0);
+       |                                                             ^
+     80|     }
+     81|   }, 300_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯
+
+ FAIL  tests/e2e.test.ts > recorrido completo del pipeline sobre un proyecto generado > la plantilla, una vez completada, pasa las seis fases con aprobación humana en cada una
+AssertionError: El proyecto se creó en /tmp/evol-journey-oh8hmZ/viaje, pero npm install falló:
+npm error code EALLOWSCRIPTS
+npm error --allow-scripts is not allowed in project-scoped installs. Add the entries to the "allowScripts" field in package.json, or to .npmrc, instead.
+npm error A complete log of this run can be found in: /home/evol/.npm/_logs/2026-12-05T20_57_43_013Z-debug-0.log
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/e2e.test.ts:101:44
+     99|       env: env(),
+    100|     });
+    101|     expect(created.status, created.stderr).toBe(0);
+       |                                            ^
+    102|
+    103|     // Con la plantilla sin completar, el pipeline no avanza.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯
+
+ FAIL  tests/knowledge-search.test.ts > evol doctor y evol report con el conocimiento > el informe lista las fuentes consultables solo si el proyecto las activó
+AssertionError: No se puede generar los diagramas: Graphviz (dot) no está disponible (instálalo con tu gestor de paquetes, p. ej. `pacman -S graphviz`).
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/knowledge-search.test.ts:484:42
+    482|       env: world.env,
+    483|     });
+    484|     expect(offRun.status, offRun.stderr).toBe(0);
+       |                                          ^
+    485|     expect(readReport(off)).not.toContain("Documentación de referencia…
+    486|     const on = makeProject(["FDD"], { knowledge: { activo: true } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯
+
+ FAIL  tests/release.test.ts > evol release > sube el número, escribe el changelog y el registro, guarda y firma la etiqueta
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ tests/release.test.ts:22:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/28]⎯
+
+ FAIL  tests/release.test.ts > evol release > la siguiente versión cuenta las skills nuevas y las cambiadas desde la anterior
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ tests/release.test.ts:43:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/28]⎯
+
+ FAIL  tests/release.test.ts > evol release > se niega con cambios sin guardar, con una versión no mayor, con una mal escrita o repetida
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ tests/release.test.ts:67:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/28]⎯
+
+ FAIL  tests/release.test.ts > evol release > si la firma falla, deshace el commit y deja los archivos como estaban
+AssertionError: expected [Function] to throw error matching /No se pudo firmar/ but got 'No se pudo generar el SBOM: syft no e…'
+
+- Expected:
+/No se pudo firmar/
+
++ Received:
+"No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión."
+
+ ❯ tests/release.test.ts:84:65
+     82|     git(root, "config", "user.signingkey", join(tempDir(), "no-existe.…
+     83|     const before = git(root, "rev-parse", "HEAD").stdout.trim();
+     84|     expect(() => release({ root, version: "0.3.0", ci: null })).toThro…
+       |                                                                 ^
+     85|     expect(git(root, "rev-parse", "HEAD").stdout.trim()).toBe(before);
+     86|     expect(git(root, "status", "--porcelain").stdout.trim()).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > instala la versión firmada: solo lectura, con integridad, enlazada y con las skills sin aprobar
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:79:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > si respondes que no, no se instala nada
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:107:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > no instala una etiqueta sin firma, ni una firmada por una clave que no es tuya
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:119:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > sin el archivo de firmantes no instala nada y dice cómo se prepara
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:134:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > repetir no reinstala: ya estás al día
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:141:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > una versión nueva conserva la anterior; sus skills cambiadas llegan sin aprobar y la vieja se aparta
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:147:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > volver cambia solo los enlaces
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:172:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > si `evol` apuntaba al origen, esa copia no se pierde: pasa a llamarse evol-dev
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:186:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > si `evol` es un archivo que no es un enlace, no lo toca
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:198:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/28]⎯
+
+ FAIL  tests/update.test.ts > evol update > inspectUpdate lista las versiones y rechaza una que no existe
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:207:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/28]⎯
+
+ FAIL  tests/update.test.ts > evol update desde la línea de órdenes > --comprobar solo mira: dice la firma y los cambios, sin instalar
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:220:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/28]⎯
+
+ FAIL  tests/update.test.ts > evol update desde la línea de órdenes > sin terminal no instala y lo dice
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ scenario tests/update.test.ts:49:3
+ ❯ tests/update.test.ts:231:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/28]⎯
+
+ FAIL  tests/acceptance/aviso-version-nueva.acceptance.test.ts > saber cuándo hay una versión nueva > CA-145: doctor avisa de una versión nueva firmada y de las skills que perderían aprobación
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ tests/acceptance/aviso-version-nueva.acceptance.test.ts:46:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/28]⎯
+
+ FAIL  tests/acceptance/aviso-version-nueva.acceptance.test.ts > saber cuándo hay una versión nueva > CA-145: el aviso no repite la consulta de red dentro del mismo día
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/acceptance/aviso-version-nueva.acceptance.test.ts:83:27
+     81|     });
+     82|
+     83|     expect(result.status).toBe(0);
+       |                           ^
+     84|     // el aviso guardado en caché (0.9.9) aparece aunque el repositori…
+     85|     expect(result.stdout).toMatch(/0\.9\.9/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/28]⎯
+
+ FAIL  tests/acceptance/aviso-version-nueva.acceptance.test.ts > saber cuándo hay una versión nueva > CA-145: sin red, doctor no falla y el aviso no lo retrasa más de 6 segundos
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/acceptance/aviso-version-nueva.acceptance.test.ts:109:27
+    107|
+    108|     expect(Date.now() - started - base).toBeLessThan(6_000);
+    109|     expect(result.status).toBe(0);
+       |                           ^
+    110|   });
+    111|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/28]⎯
+
+ FAIL  tests/acceptance/aviso-version-nueva.acceptance.test.ts > saber cuándo hay una versión nueva > CA-145: la persona puede apagar el aviso
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ tests/acceptance/aviso-version-nueva.acceptance.test.ts:119:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/28]⎯
+
+ FAIL  tests/acceptance/procedencia-version.acceptance.test.ts > procedencia verificable de cada versión > CA-142: el release incluye las sumas, el SBOM y la firma
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ tests/acceptance/procedencia-version.acceptance.test.ts:19:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/28]⎯
+
+ FAIL  tests/acceptance/procedencia-version.acceptance.test.ts > procedencia verificable de cada versión > CA-143: update rechaza una versión cuyos archivos ya no coinciden con sus propias sumas
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ tests/acceptance/procedencia-version.acceptance.test.ts:29:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/28]⎯
+
+ FAIL  tests/acceptance/procedencia-version.acceptance.test.ts > procedencia verificable de cada versión > CA-143: update rechaza una etiqueta cuya firma no es de una clave autorizada
+UserError: No se pudo generar el SBOM: syft no está instalado
+Usa --sin-sbom para publicar sin él (queda registrado). Se deshizo el commit de la versión.
+ ❯ release src/release/release.ts:247:13
+    245|       git(root, ["reset", "-q", "--hard", "HEAD~1"]);
+    246|       rmSync(releaseDir, { recursive: true, force: true });
+    247|       throw new UserError(
+       |             ^
+    248|         `No se pudo generar el SBOM: ${result.error}\nUsa --sin-sbom p…
+    249|       );
+ ❯ tests/acceptance/procedencia-version.acceptance.test.ts:57:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/28]⎯
+
+
+ Test Files  7 failed | 69 passed (76)
+      Tests  27 failed | 1363 passed | 29 skipped (1419)
+   Start at  17:56:48
+   Duration  61.25s (tests 90%, import 8%, transform 1%)
+

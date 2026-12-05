@@ -1,0 +1,438 @@
+[
+  {
+    "ruta": "extensions/child-context.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "extensions/gentle-agents.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "extensions/gentle-ai.ts",
+    "coincidencias": 106
+  },
+  {
+    "ruta": "extensions/gentle-desktop-rpc.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "extensions/gentle-shell.ts",
+    "coincidencias": 7
+  },
+  {
+    "ruta": "extensions/gentle-star-prompt.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "extensions/gentle-tower.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "extensions/quiet-tools.ts",
+    "coincidencias": 17
+  },
+  {
+    "ruta": "extensions/skill-registry.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/agent-assets.ts",
+    "coincidencias": 15
+  },
+  {
+    "ruta": "lib/agent-profile-pin.ts",
+    "coincidencias": 7
+  },
+  {
+    "ruta": "lib/agent-tool-overlay.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/agents-config.ts",
+    "coincidencias": 3
+  },
+  {
+    "ruta": "lib/agents-runner.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/agents-widget.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/auto-permission-runtime.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/background-subagents-policy.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/bounded-writer-admission.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/child-context-files.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/desktop-background-subagents-service.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/desktop-command-rpc.ts",
+    "coincidencias": 10
+  },
+  {
+    "ruta": "lib/desktop-feed-actions.ts",
+    "coincidencias": 3
+  },
+  {
+    "ruta": "lib/desktop-review-service.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/desktop-rpc-background-subagents.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/desktop-rpc-config-watch.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/desktop-rpc-profiles.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/desktop-rpc-review.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/desktop-rpc-status.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/desktop-rpc-telemetry.ts",
+    "coincidencias": 11
+  },
+  {
+    "ruta": "lib/desktop-rpc-updates.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/desktop-status-service.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/desktop-telemetry-service.ts",
+    "coincidencias": 7
+  },
+  {
+    "ruta": "lib/desktop-telemetry-watcher.ts",
+    "coincidencias": 16
+  },
+  {
+    "ruta": "lib/double-esc-cancel-policy.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/execution-surface-guard.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/gentle-ai-binary.ts",
+    "coincidencias": 71
+  },
+  {
+    "ruta": "lib/gentle-ai-elapsed-store.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/gentle-ai-renderer.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/gentle-shell-bundled.ts",
+    "coincidencias": 11
+  },
+  {
+    "ruta": "lib/gentle-shell-launcher.ts",
+    "coincidencias": 42
+  },
+  {
+    "ruta": "lib/gentle-shell-uninstall.ts",
+    "coincidencias": 20
+  },
+  {
+    "ruta": "lib/inprocess-reviewer.ts",
+    "coincidencias": 3
+  },
+  {
+    "ruta": "lib/jobs-sidebar-state.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/model-routing-authority.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/native-review-cli.ts",
+    "coincidencias": 81
+  },
+  {
+    "ruta": "lib/odd-phase-inference.ts",
+    "coincidencias": 3
+  },
+  {
+    "ruta": "lib/persona-config.ts",
+    "coincidencias": 3
+  },
+  {
+    "ruta": "lib/provider-contract-bundle.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/review-candidate-view-owner.ts",
+    "coincidencias": 7
+  },
+  {
+    "ruta": "lib/review-candidate-view.ts",
+    "coincidencias": 8
+  },
+  {
+    "ruta": "lib/review-canonical.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/review-consent-latch.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/review-consent-ui.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/review-coordinator.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/review-graph-schema.ts",
+    "coincidencias": 3
+  },
+  {
+    "ruta": "lib/review-host-relay.ts",
+    "coincidencias": 21
+  },
+  {
+    "ruta": "lib/review-integration-v2.ts",
+    "coincidencias": 145
+  },
+  {
+    "ruta": "lib/review-object-store.ts",
+    "coincidencias": 9
+  },
+  {
+    "ruta": "lib/review-relay-contract.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/review-repository.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/review-risk-assessment.ts",
+    "coincidencias": 8
+  },
+  {
+    "ruta": "lib/review-sidebar-state.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/review-snapshot.ts",
+    "coincidencias": 7
+  },
+  {
+    "ruta": "lib/review-transaction.ts",
+    "coincidencias": 14
+  },
+  {
+    "ruta": "lib/runtime-metrics-children.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/runtime-metrics-native.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/runtime-metrics-policy.ts",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "lib/runtime-metrics.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/sensitive-paths.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/star-prompt.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/telemetry-trigger.ts",
+    "coincidencias": 6
+  },
+  {
+    "ruta": "lib/tower-snapshot.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/update-status.ts",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "lib/verifier-admission.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "lib/verifier-settle-reminder.ts",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "runtime/gentle-ai-binary.mjs",
+    "coincidencias": 67
+  },
+  {
+    "ruta": "runtime/gentle-shell-bundled.mjs",
+    "coincidencias": 11
+  },
+  {
+    "ruta": "runtime/gentle-shell-launcher.mjs",
+    "coincidencias": 41
+  },
+  {
+    "ruta": "runtime/gentle-shell-uninstall.mjs",
+    "coincidencias": 20
+  },
+  {
+    "ruta": "runtime/native-review-cli.mjs",
+    "coincidencias": 77
+  },
+  {
+    "ruta": "runtime/review-integration-v2.mjs",
+    "coincidencias": 128
+  },
+  {
+    "ruta": "runtime/review-relay-contract.mjs",
+    "coincidencias": 4
+  },
+  {
+    "ruta": "runtime/review-risk-assessment.mjs",
+    "coincidencias": 8
+  },
+  {
+    "ruta": "runtime/sensitive-paths.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "runtime/telemetry-trigger.mjs",
+    "coincidencias": 6
+  },
+  {
+    "ruta": "runtime/tower-snapshot.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "scripts/build-runtime-modules.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "scripts/bundled-install.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "scripts/check-provider-contract.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "scripts/download-progress.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "scripts/gentle-ai-installer.mjs",
+    "coincidencias": 86
+  },
+  {
+    "ruta": "scripts/gentle-ai-proxy.mjs",
+    "coincidencias": 3
+  },
+  {
+    "ruta": "scripts/install-gentle-ai.mjs",
+    "coincidencias": 3
+  },
+  {
+    "ruta": "scripts/install-tui-mode-setting.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "scripts/install-wizard-preview.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "scripts/installer-downloads.mjs",
+    "coincidencias": 2
+  },
+  {
+    "ruta": "scripts/installer-preflight.mjs",
+    "coincidencias": 5
+  },
+  {
+    "ruta": "scripts/installer-probes.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "scripts/installer-runner.mjs",
+    "coincidencias": 12
+  },
+  {
+    "ruta": "scripts/installer-server.mjs",
+    "coincidencias": 9
+  },
+  {
+    "ruta": "scripts/main-channel.mjs",
+    "coincidencias": 23
+  },
+  {
+    "ruta": "scripts/maintainer/provider-relay-matrix.mjs",
+    "coincidencias": 30
+  },
+  {
+    "ruta": "scripts/mirror-provider-contract.mjs",
+    "coincidencias": 3
+  },
+  {
+    "ruta": "scripts/pi-update.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "scripts/test-packed-runner.mjs",
+    "coincidencias": 24
+  },
+  {
+    "ruta": "scripts/verify-package-files.mjs",
+    "coincidencias": 24
+  },
+  {
+    "ruta": "bin/gentle-shell-install.mjs",
+    "coincidencias": 1
+  },
+  {
+    "ruta": "bin/gentle-shell.mjs",
+    "coincidencias": 85
+  },
+  {
+    "ruta": ".github/workflows/ci.yml",
+    "coincidencias": 2
+  }
+]
