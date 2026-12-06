@@ -28,3 +28,15 @@ test("evol-driven doctor reports whether protected mode is available, from the p
 	const result = spawnSync(process.execPath, [bin, "doctor"], { env: { PATH: process.env.PATH, HOME: tmpdir(), LANG: "en_US.UTF-8" }, encoding: "utf8", timeout: 30000 });
 	assert.match(result.stdout, /Protected mode (available|unavailable)/);
 });
+
+test("evol-driven memoria reads the local mirror from the real executable, without opening the agent or touching Engram", () => {
+	const dir = mkdtempSync(join(tmpdir(), "evol-memoria-"));
+	try {
+		writeFileSync(join(dir, "evol.config.json"), "{}");
+		const result = spawnSync(process.execPath, [bin, "memoria"], { cwd: dir, env: { PATH: process.env.PATH, HOME: dir, LANG: "en_US.UTF-8", ENGRAM_STARTUP_POLICY: "deny" }, encoding: "utf8", timeout: 30000 });
+		assert.match(`${result.stdout}${result.stderr}`, /evol memory: 0 events/);
+		assert.equal(result.status, 0);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});

@@ -163,5 +163,12 @@
 	"protected.reason.platform": "el modo protegido solo existe en Linux (esta plataforma: {platform}); lo no agéntico sigue funcionando.",
 	"protected.reason.no_bwrap": "falta bubblewrap (`bwrap`) en el PATH; instálalo con el gestor de paquetes de tu distribución.",
 	"protected.reason.no_userns": "los espacios de nombres de usuario sin privilegios están desactivados; habilita `kernel.unprivileged_userns_clone=1` y `user.max_user_namespaces` mayor que 0.",
-	"protected.refused": "Este ciclo agéntico se niega: no se puede protegerlo aquí. {reason}"
+	"protected.refused": "Este ciclo agéntico se niega: no se puede protegerlo aquí. {reason}",
+	"doctor.memory_project_ok": "Memoria: proyecto de Engram {project}.",
+	"doctor.memory_project_problem": "Memoria: {problem}",
+	"memory.project.missing": "falta .engram/config.json; debe nombrar el proyecto {expected}.",
+	"memory.project.mismatch": "el proyecto de Engram es {actual} y debería ser {expected}.",
+	"memory.status": "Memoria de evol: {total} eventos; {pending} pendientes, {unverified} sin verificar, {confirmed} confirmados, {failed} con error.",
+	"memory.unreadable": "{count} líneas de la cola de memoria no se pudieron leer y se ignoraron.",
+	"memory.search_in_session": "La búsqueda en la memoria se hace dentro de la sesión del agente, no desde este comando."
 }

@@ -163,5 +163,12 @@
 	"protected.reason.platform": "protected mode exists only on Linux (this platform: {platform}); non-agentic commands keep working.",
 	"protected.reason.no_bwrap": "bubblewrap (`bwrap`) is missing from PATH; install it with your distribution's package manager.",
 	"protected.reason.no_userns": "unprivileged user namespaces are disabled; enable `kernel.unprivileged_userns_clone=1` and set `user.max_user_namespaces` above 0.",
-	"protected.refused": "This agentic cycle is refused: it cannot be protected here. {reason}"
+	"protected.refused": "This agentic cycle is refused: it cannot be protected here. {reason}",
+	"doctor.memory_project_ok": "Memory: Engram project {project}.",
+	"doctor.memory_project_problem": "Memory: {problem}",
+	"memory.project.missing": ".engram/config.json is missing; it must name the project {expected}.",
+	"memory.project.mismatch": "the Engram project is {actual} and should be {expected}.",
+	"memory.status": "evol memory: {total} events; {pending} pending, {unverified} unverified, {confirmed} confirmed, {failed} failed.",
+	"memory.unreadable": "{count} memory queue lines could not be read and were ignored.",
+	"memory.search_in_session": "Searching memory happens inside the agent session, not from this command."
 }
