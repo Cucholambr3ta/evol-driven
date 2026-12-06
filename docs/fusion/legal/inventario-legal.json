@@ -19,6 +19,11 @@
       "repository": "git+https://github.com/heyhuynhgiabuu/pi-pretty.git"
     },
     {
+      "name": "@isaacs/nonrecursive-glob-match",
+      "version": "1.1.0",
+      "license": "BlueOak-1.0.0"
+    },
+    {
       "name": "@shikijs/cli",
       "version": "4.2.0",
       "license": "MIT",
@@ -73,6 +78,12 @@
       "repository": "https://github.com/shikijs/vscode-textmate"
     },
     {
+      "name": "@ts-morph/common",
+      "version": "0.29.1",
+      "license": "MIT",
+      "repository": "git+https://github.com/dsherret/ts-morph.git"
+    },
+    {
       "name": "@types/hast",
       "version": "3.0.4",
       "license": "MIT",
@@ -103,6 +114,18 @@
       "repository": "webdiscus/ansis"
     },
     {
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "license": "MIT",
+      "repository": "git://github.com/juliangruber/balanced-match.git"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.0.12",
+      "license": "MIT",
+      "repository": "git+https://github.com/juliangruber/brace-expansion.git"
+    },
+    {
       "name": "cac",
       "version": "7.0.0",
       "license": "MIT",
@@ -127,6 +150,12 @@
       "repository": "wooorm/character-entities-legacy"
     },
     {
+      "name": "code-block-writer",
+      "version": "13.0.3",
+      "license": "MIT",
+      "repository": "git+https://github.com/dsherret/code-block-writer.git"
+    },
+    {
       "name": "comma-separated-tokens",
       "version": "2.0.3",
       "license": "MIT",
@@ -143,6 +172,12 @@
       "version": "1.1.0",
       "license": "MIT",
       "repository": "wooorm/devlop"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "license": "MIT",
+      "repository": "git+https://github.com/thecodrr/fdir.git"
     },
     {
       "name": "ffi-rs",
@@ -205,6 +240,12 @@
       "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-types"
     },
     {
+      "name": "minimatch",
+      "version": "11.0.9",
+      "license": "BlueOak-1.0.0",
+      "repository": "git+ssh://git@github.com/isaacs/minimatch.git"
+    },
+    {
       "name": "oniguruma-parser",
       "version": "0.12.2",
       "license": "MIT",
@@ -215,6 +256,18 @@
       "version": "4.3.6",
       "license": "MIT",
       "repository": "git+https://github.com/slevithan/oniguruma-to-es.git"
+    },
+    {
+      "name": "path-browserify",
+      "version": "1.0.1",
+      "license": "MIT",
+      "repository": "git://github.com/browserify/path-browserify.git"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "license": "MIT",
+      "repository": "micromatch/picomatch"
     },
     {
       "name": "property-information",
@@ -259,10 +312,22 @@
       "repository": "wooorm/stringify-entities"
     },
     {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "license": "MIT",
+      "repository": "git+https://github.com/SuperchupuDev/tinyglobby.git"
+    },
+    {
       "name": "trim-lines",
       "version": "3.0.1",
       "license": "MIT",
       "repository": "wooorm/trim-lines"
+    },
+    {
+      "name": "ts-morph",
+      "version": "28.0.0",
+      "license": "MIT",
+      "repository": "git+https://github.com/dsherret/ts-morph.git"
     },
     {
       "name": "unist-util-is",

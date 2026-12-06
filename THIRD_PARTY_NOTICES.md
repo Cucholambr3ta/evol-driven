@@ -17,6 +17,7 @@ Generado a partir de `docs/fusion/legal/inventario-legal.json` (script `docs/fus
 | yaml | 2.9.0 | ISC |
 | @ff-labs/fff-node | 0.10.6 | MIT |
 | @heyhuynhgiabuu/pi-pretty | 0.6.27 | MIT |
+| @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 |
 | @shikijs/cli | 4.2.0 | MIT |
 | @shikijs/core | 4.2.0 | MIT |
 | @shikijs/engine-javascript | 4.2.0 | MIT |
@@ -26,18 +27,23 @@ Generado a partir de `docs/fusion/legal/inventario-legal.json` (script `docs/fus
 | @shikijs/themes | 4.2.0 | MIT |
 | @shikijs/types | 4.2.0 | MIT |
 | @shikijs/vscode-textmate | 10.0.2 | MIT |
+| @ts-morph/common | 0.29.1 | MIT |
 | @types/hast | 3.0.4 | MIT |
 | @types/mdast | 4.0.4 | MIT |
 | @types/unist | 3.0.3 | MIT |
 | @ungap/structured-clone | 1.3.2 | ISC |
 | ansis | 4.3.1 | ISC |
+| balanced-match | 4.0.4 | MIT |
+| brace-expansion | 5.0.12 | MIT |
 | cac | 7.0.0 | MIT |
 | ccount | 2.0.1 | MIT |
 | character-entities-html4 | 2.1.0 | MIT |
 | character-entities-legacy | 3.0.0 | MIT |
+| code-block-writer | 13.0.3 | MIT |
 | comma-separated-tokens | 2.0.3 | MIT |
 | dequal | 2.0.3 | MIT |
 | devlop | 1.1.0 | MIT |
+| fdir | 6.5.0 | MIT |
 | ffi-rs | 1.3.2 | MIT |
 | hast-util-to-html | 9.0.5 | MIT |
 | hast-util-whitespace | 3.0.0 | MIT |
@@ -48,8 +54,11 @@ Generado a partir de `docs/fusion/legal/inventario-legal.json` (script `docs/fus
 | micromark-util-sanitize-uri | 2.0.1 | MIT |
 | micromark-util-symbol | 2.0.1 | MIT |
 | micromark-util-types | 2.0.2 | MIT |
+| minimatch | 11.0.9 | BlueOak-1.0.0 |
 | oniguruma-parser | 0.12.2 | MIT |
 | oniguruma-to-es | 4.3.6 | MIT |
+| path-browserify | 1.0.1 | MIT |
+| picomatch | 4.0.7 | MIT |
 | property-information | 7.2.0 | MIT |
 | regex | 6.1.0 | MIT |
 | regex-recursion | 6.0.2 | MIT |
@@ -57,7 +66,9 @@ Generado a partir de `docs/fusion/legal/inventario-legal.json` (script `docs/fus
 | shiki | 4.2.0 | MIT |
 | space-separated-tokens | 2.0.2 | MIT |
 | stringify-entities | 4.0.4 | MIT |
+| tinyglobby | 0.2.17 | MIT |
 | trim-lines | 3.0.1 | MIT |
+| ts-morph | 28.0.0 | MIT |
 | unist-util-is | 6.0.1 | MIT |
 | unist-util-position | 5.0.0 | MIT |
 | unist-util-stringify-position | 4.0.0 | MIT |
@@ -66,6 +77,8 @@ Generado a partir de `docs/fusion/legal/inventario-legal.json` (script `docs/fus
 | vfile | 6.0.3 | MIT |
 | vfile-message | 4.0.3 | MIT |
 | zwitch | 2.0.4 | MIT |
+
+**ts-morph 28.0.0 (E4b, D7).** Dependencia directa, versión exacta, sin scripts de instalación. La usa el indexador de código nativo (`lib/evol/codeintel/`) para resolver llamadas, herencia e importaciones de TypeScript/JavaScript; no hay alternativa en la biblioteca estándar. Trae `@ts-morph/common`, `code-block-writer`, `path-browserify`, `tinyglobby` (con `fdir` y `picomatch`) y `minimatch` (con `brace-expansion` y `balanced-match`, `@isaacs/nonrecursive-glob-match`); todas MIT salvo `minimatch` y `@isaacs/nonrecursive-glob-match`, que declaran **BlueOak-1.0.0** (licencia permisiva; el texto va con cada paquete). Se instaló respetando `minimumReleaseAge` (4320 min) y `trustPolicy: no-downgrade`; ts-morph 28.0.0 se publicó el 2026-04-12.
 
 ## Skills incluidas (heredadas del proyecto base)
 
