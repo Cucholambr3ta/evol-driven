@@ -12,6 +12,7 @@ import { t } from "./i18n.ts";
 import { recordInterrogation } from "./interrogation.ts";
 import { findProjectRoot } from "./paths.ts";
 import { isPhase } from "./phases.ts";
+import { LIBRARY_COMMANDS, runLibraryCommand } from "./cli-library.ts";
 import { advance, approvePhase, controllerOf, loadContext } from "./pipeline.ts";
 import { protectedModeSupport } from "./protected.ts";
 import { renderStatus, statusReport } from "./status.ts";
@@ -28,7 +29,7 @@ export interface CliIo {
 }
 
 export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key"] as const;
-export const READ_COMMANDS = ["status", "doctor"] as const;
+export const READ_COMMANDS = ["status", "doctor", ...LIBRARY_COMMANDS] as const;
 export const isEvolCommand = (name: string | undefined): boolean => name !== undefined && ([...HUMAN_COMMANDS, ...READ_COMMANDS] as string[]).includes(name);
 
 function askHidden(prompt: string): Promise<string> {
@@ -191,7 +192,8 @@ function doctor(io: CliIo): number {
 
 /** Runs one subcommand and returns the exit code. Errors meant for people are printed translated; others propagate. */
 export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): Promise<number> {
-	const [command, ...args] = argv;
+	// D12: everything but approve/next may also be written under `evol` (`evol-driven evol skills list`).
+	const [command, ...args] = argv[0] === "evol" ? argv.slice(1) : argv;
 	try {
 		switch (command) {
 			case "approve": return await approve(args, io);
@@ -204,9 +206,12 @@ export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): 
 				return 0;
 			}
 			case "doctor": return doctor(io);
-			default:
+			default: {
+				const handled = await runLibraryCommand(command, args, io);
+				if (handled !== undefined) return handled;
 				io.err(t("cli.unknown_command", { command: command ?? "" }));
 				return 2;
+			}
 		}
 	} catch (error) {
 		if (error instanceof UserError) {

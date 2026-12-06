@@ -937,7 +937,7 @@ function formatTimeoutCeiling(ms) {
 // what, from where and under which license; a non-interactive run needs
 // EVOL_DRIVEN_ACCEPT_DOWNLOADS=1. The archive and the binary are then checked
 // against pinned sha256 values by scripts/gentle-ai-installer.mjs.
-const EVOL_SUBCOMMANDS = new Set(["approve", "next", "interrogate", "disciplines", "backup-key", "status", "doctor"]);
+const EVOL_SUBCOMMANDS = new Set(["approve", "next", "interrogate", "disciplines", "backup-key", "status", "doctor", "evol", "skills", "mejora", "sprint"]);
 const ACCEPT_DOWNLOADS_ENV = "EVOL_DRIVEN_ACCEPT_DOWNLOADS";
 
 function confirmGentleAiDownload(binaryPath, pinnedVersion) {

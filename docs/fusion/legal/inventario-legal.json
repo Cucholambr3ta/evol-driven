@@ -423,6 +423,12 @@
     {
       "ruta": "assets/sounds/success.wav",
       "bytes": 13272
+    },
+    {
+      "ruta": "rules/semgrep/*",
+      "licencia": "MIT",
+      "procedencia": "evol-driven-system (mismo titular)",
+      "etapa": "E4d"
     }
   ],
   "binariosExternos": []
