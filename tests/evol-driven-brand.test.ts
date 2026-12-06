@@ -25,7 +25,7 @@ test("E1: the launcher help presents the product as evol-driven, never as gentle
 });
 
 test("E1: bilingual README, own trademark notice and third-party notices ship with the package", () => {
-	for (const file of ["README.md", "README.en.md", "TRADEMARKS.md", "THIRD_PARTY_NOTICES.md", "LICENSE", "LICENSES/Apache-2.0.txt", "assets/evol-driven-logo.svg"]) {
+	for (const file of ["README.md", "README.en.md", "TRADEMARKS.md", "THIRD_PARTY_NOTICES.md", "LICENSE", "LICENSES/Apache-2.0.txt", "assets/brand/EVOL_LOGOTIPO_MASTER.svg"]) {
 		assert.ok(existsSync(join(root, file)), `${file} exists`);
 	}
 	const files: string[] = JSON.parse(read("package.json")).files;

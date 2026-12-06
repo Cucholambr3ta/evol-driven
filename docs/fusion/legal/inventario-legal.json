@@ -409,10 +409,6 @@
   ],
   "activos": [
     {
-      "ruta": "assets/evol-driven-logo.svg",
-      "bytes": 308
-    },
-    {
       "ruta": "assets/sounds/attention.wav",
       "bytes": 19886
     },
@@ -423,6 +419,14 @@
     {
       "ruta": "assets/sounds/success.wav",
       "bytes": 13272
+    },
+    {
+      "ruta": "assets/brand/EVOL_LOGOTIPO_MASTER.svg",
+      "bytes": 7468
+    },
+    {
+      "ruta": "assets/brand/EVOL-O.svg",
+      "bytes": 2724
     }
   ],
   "binariosExternos": []

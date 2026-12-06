@@ -314,7 +314,7 @@ test("wizard.js and wizard.css use no HTML injection, dynamic code, inline style
 test("the reference hero glow sits behind the panel as a decorative, static pseudo-element", () => {
 	const css = read("wizard.css").replace(/\s+/g, " ").replace(/\s*,\s*/g, ",");
 	const rule = css.match(/\.view::before \{([^}]*)\}/)?.[1] ?? "";
-	assert.ok(rule.includes("radial-gradient(38% 50% at 30% 30%,#f095c838,#0000 70%),radial-gradient(30% 40% at 75% 40%,#b4e7c71f,#0000 70%)"),
+	assert.ok(rule.includes("radial-gradient(38% 50% at 30% 30%,#f6f3ed38,#0000 70%),radial-gradient(30% 40% at 75% 40%,#4d90631f,#0000 70%)"),
 		"reference gradients");
 	assert.match(rule, /pointer-events: none/);
 	assert.match(rule, /filter: blur\(/);

@@ -55,7 +55,7 @@ function click(h: ReturnType<typeof harness>, frame: string[], text: string): vo
 	h.interaction.handleMouse(mouse(frame, text));
 }
 
-const gentleTheme = loadThemeFromPath("themes/Gentle.json", "truecolor");
+const gentleTheme = loadThemeFromPath("themes/Evol.json", "truecolor");
 
 test("the split view lists this session's jobs beside the selected job's details and output tail", () => {
 	const h = harness([

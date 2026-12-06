@@ -1,36 +1,36 @@
-/* Gentle Shell installation wizard.
+/* evol-driven installation wizard.
    Dark only, local font stacks only (no web fonts, no external resources):
    the host serves this file under `default-src 'self'`. Colors follow the
-   gentlemanprogramming.com tokens; every state also has a text label. */
+   the approved Evol brand tokens (tema 14-minimal-line-art, dark); every state also has a text label. */
 
 :root {
 	color-scheme: dark;
-	--bg: #1a1218;
-	--bg-deep: #000000;
-	--surface: #20161e;
-	--surface-1: #241822;
-	--surface-2: #342230;
-	--border: #342230;
+	--bg: #191b1e;
+	--bg-deep: #101214;
+	--surface: #27292d;
+	--surface-1: #2d3034;
+	--surface-2: #50454f;
+	--border: #50454f;
 	--border-soft: #ffffff17;
-	--text: #f6eff3;
-	--text-muted: #a78e9b;
-	--text-faint: #76616b;
-	--accent: #f095c8;
-	--accent-strong: #ff76c3;
-	--accent-soft: #ffb1dd;
-	--success: #b4e7c7;
-	--warning: #e0c27a;
-	--error: #ff718f;
-	--info: #a9c7ee;
+	--text: #faf8f0;
+	--text-muted: #ccc9c1;
+	--text-faint: #848380;
+	--accent: #f6f3ed;
+	--accent-strong: #ffffff;
+	--accent-soft: #ccc9c1;
+	--success: #4d9063;
+	--warning: #ffb300;
+	--error: #ca6460;
+	--info: #4a88b5;
 	--radius-sm: 8px;
 	--radius-md: 12px;
 	--radius-lg: 16px;
 	--radius-pill: 999px;
 	--ease: cubic-bezier(.4, 0, .2, 1);
-	--glow: 0 10px 30px #f095c84d;
-	--glow-hover: 0 14px 36px #f095c86b;
-	--shadow-panel: 0 24px 60px #00000073, 0 0 40px #f095c81a;
-	--font-sans: Inter, "SF Pro Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--glow: 0 10px 30px #f6f3ed4d;
+	--glow-hover: 0 14px 36px #f6f3ed6b;
+	--shadow-panel: 0 24px 60px #10121473, 0 0 40px #f6f3ed1a;
+	--font-sans: Manrope, "Atkinson Hyperlegible", Inter, "SF Pro Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	--font-mono: "IosevkaTerm NF", "Iosevka Term", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 }
 
@@ -60,7 +60,7 @@ body {
 }
 
 ::selection {
-	background: #f095c84d;
+	background: #f6f3ed4d;
 	color: var(--text);
 }
 
@@ -172,12 +172,12 @@ main,
 	place-items: center;
 	width: 34px;
 	height: 34px;
-	border: 1px solid #f095c866;
-	border-radius: var(--radius-sm);
-	background: linear-gradient(140deg, #f095c829, #f095c80a);
 	color: var(--accent);
-	font: 700 14px/1 var(--font-mono);
-	box-shadow: 0 6px 18px #f095c826;
+}
+
+.wordmark-glyph {
+	width: 100%;
+	height: auto;
 }
 
 .wordmark-accent {
@@ -204,7 +204,7 @@ main,
 	height: 8px;
 	border-radius: 50%;
 	background: var(--success);
-	box-shadow: 0 0 0 3px #b4e7c726;
+	box-shadow: 0 0 0 3px #4d906326;
 }
 
 main {
@@ -248,7 +248,7 @@ main {
 }
 
 .stage-done:not(:last-child)::after {
-	background: linear-gradient(90deg, #b4e7c799, #f095c866);
+	background: linear-gradient(90deg, #4d906399, #f6f3ed66);
 }
 
 .stage-dot {
@@ -272,7 +272,7 @@ main {
 	border-color: var(--accent);
 	background: var(--accent);
 	color: var(--bg);
-	box-shadow: 0 0 0 4px #f095c826, var(--glow);
+	box-shadow: 0 0 0 4px #f6f3ed26, var(--glow);
 }
 
 .stage-done {
@@ -280,8 +280,8 @@ main {
 }
 
 .stage-done .stage-dot {
-	border-color: #b4e7c799;
-	background: #b4e7c726;
+	border-color: #4d906399;
+	background: #4d906326;
 	color: var(--success);
 }
 
@@ -290,8 +290,8 @@ main {
 }
 
 .stage-issue .stage-dot {
-	border-color: #e0c27a99;
-	background: #e0c27a26;
+	border-color: #ffb30099;
+	background: #ffb30026;
 	color: var(--warning);
 }
 
@@ -313,8 +313,8 @@ main {
 	z-index: -1;
 	pointer-events: none;
 	background:
-		radial-gradient(38% 50% at 30% 30%, #f095c838, #0000 70%),
-		radial-gradient(30% 40% at 75% 40%, #b4e7c71f, #0000 70%);
+		radial-gradient(38% 50% at 30% 30%, #f6f3ed38, #0000 70%),
+		radial-gradient(30% 40% at 75% 40%, #4d90631f, #0000 70%);
 	filter: blur(32px);
 }
 
@@ -324,7 +324,7 @@ main {
 	padding: clamp(24px, 4.2vw, 52px);
 	border: 1px solid var(--border);
 	border-radius: var(--radius-lg);
-	background: linear-gradient(180deg, #241822f2, #20161ef2);
+	background: linear-gradient(180deg, #2d3034f2, #27292df2);
 	box-shadow: var(--shadow-panel);
 	animation: rise .35s var(--ease) both;
 }
@@ -423,9 +423,9 @@ h2 {
 }
 
 .disclosure-changes {
-	border-color: #f095c859;
-	background: linear-gradient(180deg, #f095c80d, #0000 60%), var(--surface);
-	box-shadow: inset 0 1px 0 #f095c81f;
+	border-color: #f6f3ed59;
+	background: linear-gradient(180deg, #f6f3ed0d, #0000 60%), var(--surface);
+	box-shadow: inset 0 1px 0 #f6f3ed1f;
 }
 
 .card-head {
@@ -471,8 +471,8 @@ h2 {
 }
 
 .pill-accent {
-	border-color: #f095c84d;
-	background: #f095c81f;
+	border-color: #f6f3ed4d;
+	background: #f6f3ed1f;
 	color: var(--accent-soft);
 }
 
@@ -514,9 +514,9 @@ h2 {
 	place-items: center;
 	width: 32px;
 	height: 26px;
-	border: 1px solid #f095c84d;
+	border: 1px solid #f6f3ed4d;
 	border-radius: 6px;
-	background: #f095c812;
+	background: #f6f3ed12;
 	color: var(--accent);
 	font: 600 12px/1 var(--font-mono);
 }
@@ -553,8 +553,8 @@ h2 {
 }
 
 .channel-option:has(.channel-input:checked) {
-	border-color: #f095c88c;
-	box-shadow: 0 0 0 3px #f095c81a;
+	border-color: #f6f3ed8c;
+	box-shadow: 0 0 0 3px #f6f3ed1a;
 }
 
 .channel-option .hint {
@@ -587,13 +587,13 @@ h2 {
 }
 
 .consent:has(.consent-input:checked) {
-	border-color: #f095c88c;
-	box-shadow: 0 0 0 3px #f095c81a;
+	border-color: #f6f3ed8c;
+	box-shadow: 0 0 0 3px #f6f3ed1a;
 }
 
 .consent:has(.consent-input[aria-invalid="true"]) {
 	border-color: var(--error);
-	box-shadow: 0 0 0 3px #ff718f1f;
+	box-shadow: 0 0 0 3px #ca64601f;
 }
 
 .consent-input {
@@ -723,7 +723,7 @@ h2 {
 
 .alert-error {
 	border-left-color: var(--error);
-	box-shadow: 0 10px 30px #ff718f14;
+	box-shadow: 0 10px 30px #ca646014;
 }
 
 .alert-error .alert-title {
@@ -800,7 +800,7 @@ progress::-webkit-progress-bar {
 progress::-webkit-progress-value {
 	border-radius: var(--radius-pill);
 	background: linear-gradient(90deg, var(--info), var(--accent-soft));
-	box-shadow: 0 0 16px #ffb1dd66;
+	box-shadow: 0 0 16px #ccc9c166;
 	transition: inline-size .4s var(--ease);
 }
 
@@ -863,8 +863,8 @@ progress::-moz-progress-bar {
 }
 
 .step-done .step-icon {
-	border-color: #b4e7c799;
-	background: #b4e7c733;
+	border-color: #4d906399;
+	background: #4d906333;
 	color: var(--success);
 }
 
@@ -873,8 +873,8 @@ progress::-moz-progress-bar {
 }
 
 .step-running {
-	border-color: #f095c833;
-	background: #f095c80f;
+	border-color: #f6f3ed33;
+	background: #f6f3ed0f;
 }
 
 .step-running .step-icon {
@@ -888,13 +888,13 @@ progress::-moz-progress-bar {
 }
 
 .step-failed {
-	border-color: #ff718f40;
-	background: #ff718f0f;
+	border-color: #ca646040;
+	background: #ca64600f;
 }
 
 .step-failed .step-icon {
-	border-color: #ff718f80;
-	background: #ff718f1f;
+	border-color: #ca646080;
+	background: #ca64601f;
 	color: var(--error);
 }
 
@@ -903,8 +903,8 @@ progress::-moz-progress-bar {
 }
 
 .step-blocked .step-icon {
-	border-color: #e0c27a80;
-	background: #e0c27a1f;
+	border-color: #ffb30080;
+	background: #ffb3001f;
 	color: var(--warning);
 }
 
@@ -958,15 +958,15 @@ progress::-moz-progress-bar {
 	width: 10px;
 	height: 10px;
 	border-radius: 50%;
-	background: #ff718f8c;
+	background: #ca64608c;
 }
 
 .log-dots span:nth-child(2) {
-	background: #e0c27a8c;
+	background: #ffb3008c;
 }
 
 .log-dots span:nth-child(3) {
-	background: #b4e7c78c;
+	background: #4d90638c;
 }
 
 .log-title {

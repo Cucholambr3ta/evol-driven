@@ -1,0 +1,189 @@
+{
+  "$description": "IN_REVIEW · Valores del prototipo, sRGB.",
+  "light": {
+    "canvas": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9647058823529412,
+          0.9529411764705882,
+          0.9294117647058824
+        ],
+        "alpha": 1,
+        "hex": "#f6f3ed"
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.9921568627450981,
+          0.9686274509803922
+        ],
+        "alpha": 1,
+        "hex": "#fffdf7"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.18823529411764706,
+          0.2196078431372549,
+          0.23529411764705882
+        ],
+        "alpha": 1,
+        "hex": "#30383c"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.30196078431372547,
+          0.29411764705882354,
+          0.2823529411764706
+        ],
+        "alpha": 1,
+        "hex": "#4d4b48"
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.21176470588235294,
+          0.3333333333333333,
+          0.40784313725490196
+        ],
+        "alpha": 1,
+        "hex": "#365568"
+      }
+    },
+    "onAccent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6078431372549019,
+          0.5294117647058824,
+          0.5764705882352941
+        ],
+        "alpha": 1,
+        "hex": "#9b8793"
+      }
+    }
+  },
+  "dark": {
+    "canvas": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.09803921568627451,
+          0.10588235294117647,
+          0.11764705882352941
+        ],
+        "alpha": 1,
+        "hex": "#191b1e"
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.15294117647058825,
+          0.1607843137254902,
+          0.17647058823529413
+        ],
+        "alpha": 1,
+        "hex": "#27292d"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9803921568627451,
+          0.9725490196078431,
+          0.9411764705882353
+        ],
+        "alpha": 1,
+        "hex": "#faf8f0"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8,
+          0.788235294117647,
+          0.7568627450980392
+        ],
+        "alpha": 1,
+        "hex": "#ccc9c1"
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9647058823529412,
+          0.9529411764705882,
+          0.9294117647058824
+        ],
+        "alpha": 1,
+        "hex": "#f6f3ed"
+      }
+    },
+    "onAccent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.18823529411764706,
+          0.2196078431372549,
+          0.23529411764705882
+        ],
+        "alpha": 1,
+        "hex": "#30383c"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6627450980392157,
+          0.5411764705882353,
+          0.6235294117647059
+        ],
+        "alpha": 1,
+        "hex": "#a98a9f"
+      }
+    }
+  }
+}

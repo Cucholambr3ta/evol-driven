@@ -22,19 +22,19 @@ const byName = (text: string) => new Map(parseSystemTokens(text).map((token) => 
 
 test("S1: the real design/system.md yields the wizard's colors, fonts, radius, shadows and motion tokens, grouped by section", () => {
 	const tokens = byName(REAL);
-	assert.deepEqual(tokens.get("--bg"), { name: "--bg", value: "#1a1218", section: "Colors", group: "color" });
-	assert.equal(tokens.get("--accent")?.value, "#f095c8");
+	assert.deepEqual(tokens.get("--bg"), { name: "--bg", value: "#191b1e", section: "Colors", group: "color" });
+	assert.equal(tokens.get("--accent")?.value, "#f6f3ed");
 	assert.equal(tokens.get("--text-muted")?.group, "color");
 	assert.equal(tokens.get("--border-soft")?.value, "#ffffff17");
-	assert.equal(tokens.get("--info")?.value, "#a9c7ee");
-	assert.match(tokens.get("--font-sans")!.value, /^Inter, "SF Pro Text"/);
+	assert.equal(tokens.get("--info")?.value, "#4a88b5");
+	assert.match(tokens.get("--font-sans")!.value, /^Manrope, "Atkinson Hyperlegible", Inter, "SF Pro Text"/);
 	assert.equal(tokens.get("--font-sans")?.group, "font");
 	assert.match(tokens.get("--font-mono")!.value, /^"IosevkaTerm NF"/);
 	assert.equal(tokens.get("--radius-sm")?.value, "8px");
 	assert.equal(tokens.get("--radius-pill")?.value, "999px");
 	assert.equal(tokens.get("--radius-sm")?.group, "radius");
-	assert.equal(tokens.get("--glow")?.value, "0 10px 30px #f095c84d");
-	assert.equal(tokens.get("--glow-hover")?.value, "0 14px 36px #f095c86b");
+	assert.equal(tokens.get("--glow")?.value, "0 10px 30px #f6f3ed4d");
+	assert.equal(tokens.get("--glow-hover")?.value, "0 14px 36px #f6f3ed6b");
 	assert.equal(tokens.get("--shadow-panel")?.group, "shadow");
 	assert.equal(tokens.get("--ease")?.value, "cubic-bezier(.4, 0, .2, 1)");
 	assert.equal(tokens.get("--ease")?.group, "motion");
@@ -56,7 +56,7 @@ test("motion tokens get their own group: motion sections yield motion, shadow se
 		"## Elevation",
 		"| `--elevation-2` | `0 4px 8px #0004` | Menus |",
 		"## Shadows and motion",
-		"| `--shadow-lg` | `0 24px 60px #00000073` | Panel |",
+		"| `--shadow-lg` | `0 24px 60px #10121473` | Panel |",
 		"| `--ease` | `ease-in-out` | Transitions |",
 		"| `--rise` | `.3s` | Panel rise |",
 		"| `--steps` | `steps(4, end)` | Loader |",
@@ -94,7 +94,7 @@ test("a mixed section reads the token name as well as its value, without widenin
 		row("--ease-spring", "1.56 1 0.6 1"),
 		row("--motion-distance", "24px"),
 		row("--release-note", "0 1px 2px #0003"),
-		row("--shadow-lg", "0 24px 60px #00000073"),
+		row("--shadow-lg", "0 24px 60px #10121473"),
 		"## Shadows",
 		row("--ease", "120ms"),
 		row("--duration-slow", "400ms"),
@@ -193,7 +193,7 @@ test("S1: only table rows whose cells carry backticked names are tokens; headers
 		"",
 		"| Token | Value | Usage |",
 		"| --- | --- | --- |",
-		"| `--bg` | `#1a1218` | Page |",
+		"| `--bg` | `#191b1e` | Page |",
 		"| --plain | `#fff` | no backticks on the name |",
 		"| `--novalue` | #fff | no backticks on the value |",
 		"| `not-a-property` | `#000` | not a custom property |",
@@ -228,7 +228,7 @@ test("S1: rows before any heading have an empty section, and prose or an empty f
 });
 
 test("S1: tokens, names, values and sections are bounded", () => {
-	const rows = Array.from({ length: MAX_SYSTEM_TOKENS + 50 }, (_, index) => `| \`--t${index}\` | \`#000000\` |`).join("\n");
+	const rows = Array.from({ length: MAX_SYSTEM_TOKENS + 50 }, (_, index) => `| \`--t${index}\` | \`#101214\` |`).join("\n");
 	assert.equal(parseSystemTokens(`## Many\n${rows}`).length, MAX_SYSTEM_TOKENS);
 	assert.deepEqual(parseSystemTokens(`| \`--${"n".repeat(80)}\` | \`#000\` |`), [], "a name over 64 characters");
 	assert.deepEqual(parseSystemTokens(`| \`--v\` | \`${"x".repeat(401)}\` |`), [], "a value over 400 characters");

@@ -1,0 +1,42 @@
+{
+  "descripcion": "Activos oficiales de la marca Evol copiados sin modificar desde el repositorio de branding (BRAND_MANIFEST.md). Un cambio de hash exige autorización del propietario de la marca; no se redibuja ni se altera el logotipo ni la O de Buddy.",
+  "origen": "evol-branding",
+  "activos": [
+    {
+      "archivo": "EVOL_LOGOTIPO_MASTER.svg",
+      "sha256": "327c8bcebe48ba4719af75acafef2ab3ce799877778720a2e654a35f2fff4cd6",
+      "origen": "00_SOURCE_ASSETS/logo/derivatives/EVOL_LOGOTIPO_MASTER.svg",
+      "aprobadoEnManifiesto": true
+    },
+    {
+      "archivo": "EVOL-O.svg",
+      "sha256": "f28c35d3f4019d22d67c685a1f079534e3577f6d7aacea911e47e9b8cbecd4f8",
+      "origen": "00_SOURCE_ASSETS/logo/derivatives/EVOL-O.svg",
+      "aprobadoEnManifiesto": true
+    },
+    {
+      "archivo": "EVOL_LOGOTIPO_BLANCO.png",
+      "sha256": "36e6cbd811ed24ec0c52beca72e517a9bc4d9784945c367bbacb9e402ce21db6",
+      "origen": "00_SOURCE_ASSETS/logo/derivatives/EVOL_LOGOTIPO_BLANCO.png",
+      "aprobadoEnManifiesto": true
+    },
+    {
+      "archivo": "EVOL_LOGOTIPO_NEGRO.png",
+      "sha256": "397a79a5894f37271e0f775b39c2655eeb3836ededc4369a97349cbac4d38360",
+      "origen": "00_SOURCE_ASSETS/logo/derivatives/EVOL_LOGOTIPO_NEGRO.png",
+      "aprobadoEnManifiesto": true
+    },
+    {
+      "archivo": "EVOL-O.png",
+      "sha256": "dc1161191ca2695e6ff5bc2e307c27e696a52ed7a00d6722f21c54534f4099e3",
+      "origen": "00_SOURCE_ASSETS/logo/derivatives/EVOL-O.png",
+      "aprobadoEnManifiesto": true
+    },
+    {
+      "archivo": "EVOL_O_BLANCO.svg",
+      "sha256": "5fbffb337fb154be99d2592c94431947c4ba96fba6143e9c186465c415ba5438",
+      "origen": "00_SOURCE_ASSETS/logo/EVOL_O_BLANCO.svg",
+      "aprobadoEnManifiesto": false
+    }
+  ]
+}

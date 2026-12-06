@@ -1,5 +1,8 @@
 <div align="center">
-  <img src="assets/evol-driven-logo.svg" width="480" alt="evol-driven">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/EVOL_LOGOTIPO_BLANCO.png">
+    <img src="assets/brand/EVOL_LOGOTIPO_NEGRO.png" width="360" alt="Evol">
+  </picture>
 </div>
 
 # evol-driven

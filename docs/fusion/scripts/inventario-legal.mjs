@@ -34,7 +34,7 @@ for (const d of readdirSync(join(root, "skills"))) {
 	const m = readFileSync(f, "utf8").match(/^license:\s*(.+)$/m);
 	out.skills.push({ skill: d, license: m ? m[1].trim() : "NO DECLARADA" });
 }
-for (const f of ["assets/evol-driven-logo.svg", "assets/sounds/attention.wav", "assets/sounds/error.wav", "assets/sounds/success.wav"]) {
+for (const f of ["assets/brand/EVOL_LOGOTIPO_MASTER.svg", "assets/brand/EVOL-O.svg", "assets/sounds/attention.wav", "assets/sounds/error.wav", "assets/sounds/success.wav"]) {
 	if (existsSync(join(root, f))) out.activos.push({ ruta: f, bytes: statSync(join(root, f)).size });
 }
 out.dependencias.sort((a, b) => a.name.localeCompare(b.name));

@@ -21,3 +21,19 @@ Fecha: 2026-12-05 · Rama: `fusion/e1-rebrand`
 - **Skills del origen** (64, `UNLICENSED`): la persona declaró el 2026-12-05 que fueron creadas y adaptadas desde terceros para Evol. Declaración registrada; en E9 cada skill debe llevar su procedencia/atribución de origen y licencia compatible (no verificado aquí).
 - Texto de Apache-2.0: descargado y copiado en `LICENSES/Apache-2.0.txt` (autorizado el 2026-12-05).
 - Licencia del binario `gentle-ai` (NO VERIFICADA) y de las imágenes heredadas.
+
+## Marca visual (2026-12-06, rama `fusion/e1b-marca-visual`)
+Fuente: repositorio de branding de la persona (`/mnt/evol-dev/workspaces/evol-branding`, `BRAND_MANIFEST.md`). El
+logotipo y la O de Buddy están protegidos: no se redibujan ni se proponen alternativas.
+
+| Punto | Estado |
+|---|---|
+| Logotipo e isotipo oficiales en `assets/brand/` (copiados sin cambios, hashes en `BRAND_ASSETS.json`, comprobados contra los hashes del manifiesto) | Hecho. Sustituye el wordmark provisional de E1, que contradecía el manifiesto |
+| README es/en, `package.json`, TRADEMARKS y avisos apuntan al logotipo oficial | Hecho |
+| Temas de terminal `Evol` (oscuro, por defecto) y `Evol Light`, derivados de los tokens del tema `14-minimal-line-art` con `docs/fusion/scripts/derivar-tema.mjs`; contraste WCAG verificado en pruebas | Hecho. Los 7 roles de marca se usan tal cual; **los demás roles (éxito, error, sintaxis, fondos de herramienta) son derivados y esperan aprobación del propietario**. Único color extra de marca: ámbar de Buddy `#FFB300` |
+| Temas de Gentle (`Gentle`, `Gentleman-Cute`, `Gentleman-Sexy`) | Retirados |
+| Asistente de instalación (`assets/install-wizard`): paleta Evol, isotipo oficial, título | Hecho (solo capa visual). Sus textos «Gentle Shell» y comandos se rehacen con el setup unificado (E10) |
+| Tower (`web/tower`): título y logotipo del encabezado | Parcial. La **escena pintada** (`art.ts`, `scene.ts`: torre en píxeles, personajes con bigote, «THE GENTLEMAN CLUB», paleta morado/rosa) necesita un rediseño con Buddy: decisión de marca pendiente. Hasta entonces el resto del CSS conserva su paleta |
+| Herdr (`herdr/mods`, `herdr/themes`, `herdr/layouts`) y `design/` | Pendiente: pantallas y tokens basados en Gentleman-Cute; rediseño con el sistema de la marca |
+| Iconos Fine Line del pack de la marca | No incluidos: su índice de licencias no concede distribución a terceros |
+| Tipografías Manrope y Atkinson Hyperlegible | Solo en superficies web (primera en la pila del asistente); no se empaquetan fuentes. Verificar licencia (OFL) antes de empaquetarlas |
