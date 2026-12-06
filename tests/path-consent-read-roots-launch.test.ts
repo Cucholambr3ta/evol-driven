@@ -51,8 +51,7 @@ async function launch(sessionId: string, parentEnv: NodeJS.ProcessEnv, grant: (m
 		resolveWorktree: (path, base) => ({ root: resolve(base, path), commonDir: "/fixture/common" }),
 		sessionTransport: inertSessionTransport,
 		childExtensionPaths: [],
-		runtimeMetricsPolicy: { resolve: () => { throw new Error("no metrics policy in fixture"); } },
-	});
+			});
 	const sessionManager = { getSessionId: () => sessionId, getCwd: () => cwd, getEntries: () => [], getBranch: () => [], getSessionFile: () => undefined };
 	const ctx = {
 		cwd, hasUI: false, mode: "tui", model: { provider: "openai", id: "gpt-4o" }, isIdle: () => true,

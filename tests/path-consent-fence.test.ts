@@ -65,7 +65,6 @@ function fixture(t: test.TestContext, options: { mode?: PermissionMode; hasUI?: 
 	createGentleAiExtension({
 		processEnv: env,
 		nativeReviewCli: null,
-		resolveTelemetryTriggerBinary: () => { throw new Error("No native telemetry in fixture"); },
 		autoPermissionClassifier: { run: async () => { classifications++; return { status: "available", decision: options.classify?.() ?? "deny", reason: "Fixture restriction" }; }, cancel() {} },
 	})(pi as unknown as ExtensionAPI);
 	if (options.skills || options.childCatalogHidden !== undefined) skillRegistry(pi as unknown as ExtensionAPI);
@@ -482,7 +481,6 @@ test("a child-process agent_end never decrements the parent's subagent depth", a
 	createGentleAiExtension({
 		processEnv: { GENTLE_PI_AGENTS_CHILD: "1", GENTLE_PI_CONFIG_HOME: f.config, TMPDIR: f.temp },
 		nativeReviewCli: null,
-		resolveTelemetryTriggerBinary: () => { throw new Error("No native telemetry in fixture"); },
 	})({
 		on(name: string, handler: (event: any, ctx: ExtensionContext) => unknown) { if (name === "agent_end") childHandlers.push(handler); },
 		events: { on() {}, emit() {} },

@@ -78,8 +78,6 @@ function start(cli: NativeReviewCli, cwd: string, environment: NodeJS.ProcessEnv
 	createGentleAiExtension({
 		nativeReviewCli: cli,
 		processEnv: { ...environment, GENTLE_PI_AGENTS_CHILD: "0", GENTLE_AI_TELEMETRY: "0" },
-		resolveTelemetryTriggerBinary: () => join(cwd, "never-executed"),
-		telemetryTriggerSpawn: () => assert.fail("Startup fixtures must not spawn telemetry"),
 	})(pi);
 	const ctx = {
 		cwd,

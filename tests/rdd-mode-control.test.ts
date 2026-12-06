@@ -106,7 +106,7 @@ function fixture(t: TestContext, initial: Mode = "on") {
 			registerTool(tool: { name: string; execute: (...args: any[]) => Promise<any> }) { tools.set(tool.name, tool); },
 			registerMessageRenderer() {}, appendEntry() {}, getActiveTools: () => [], getThinkingLevel: () => "off",
 		} as unknown as ExtensionAPI;
-		createGentleAiExtension({ nativeReviewCli: options.unavailable ? null : native, candidateViews: null, processEnv: { ...env, GENTLE_PI_AGENTS_CHILD: options.child ? "1" : "0" }, resolveTelemetryTriggerBinary: () => { throw new Error("disabled"); } })(pi);
+		createGentleAiExtension({ nativeReviewCli: options.unavailable ? null : native, candidateViews: null, processEnv: { ...env, GENTLE_PI_AGENTS_CHILD: options.child ? "1" : "0" }, })(pi);
 		const emit = async (name: string, event: unknown = {}) => { for (const handler of handlers.get(name) ?? []) await handler(event, ctx); };
 		return {
 			cwd, ctx, manager, ui, notices, prompts, commands, tools, pi, emit,
@@ -355,7 +355,7 @@ test("SDK sessions refresh pinned prompt state across cwd after an explicit glob
 		const model = { id: "driver", name: "Fixture driver", provider, api: provider, baseUrl: "http://invalid.local", reasoning: false, input: ["text"], contextWindow: 1_000_000, maxTokens: 1024, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } } as const;
 		const loader = new sdk.DefaultResourceLoader({ cwd, agentDir: join(cwd, "agent"), settingsManager: settings, noExtensions: true, noSkills: true, noPromptTemplates: true, noThemes: true, noContextFiles: true,
 			extensionFactories: [(pi) => {
-				createGentleAiExtension({ nativeReviewCli: f.native, candidateViews: null, processEnv: { ...process.env, GENTLE_PI_AGENTS_CHILD: "0", GENTLE_AI_TELEMETRY: "0" }, resolveTelemetryTriggerBinary: () => { throw new Error("disabled"); } })(pi);
+				createGentleAiExtension({ nativeReviewCli: f.native, candidateViews: null, processEnv: { ...process.env, GENTLE_PI_AGENTS_CHILD: "0", GENTLE_AI_TELEMETRY: "0" }, })(pi);
 				pi.registerProvider(provider, { api: provider, apiKey: "fixture-only", baseUrl: "http://invalid.local", models: [{ id: model.id, name: model.name, reasoning: false, input: ["text"], cost: model.cost, contextWindow: model.contextWindow, maxTokens: model.maxTokens }],
 					streamSimple(_model, context) {
 						requests.push(ai.getCurrentSystemPrompt(context.messages));

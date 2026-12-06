@@ -42,7 +42,6 @@ function fixture(t: TestContext) {
 	createGentleAiExtension({
 		nativeReviewCli: null,
 		processEnv: { GENTLE_PI_CONFIG_HOME: join(cwd, "config"), GENTLE_PI_AGENTS_CHILD: "0" },
-		resolveTelemetryTriggerBinary: () => "/usr/bin/true", telemetryTriggerSpawn: (() => undefined) as never,
 	})(api);
 	const ctx = {
 		cwd, hasUI: false, mode: "interactive", ui: { notify() {}, setWidget() {}, setStatus() {} },

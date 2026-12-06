@@ -86,6 +86,9 @@ interface PackageJsonPeerMetadata {
 }
 
 interface PackageJson {
+	name?: string;
+	bin?: Record<string, string>;
+	private?: boolean;
 	description?: string;
 	keywords?: string[];
 	version?: string;
@@ -311,14 +314,16 @@ test("npm publication is bound to the exact package tag and triggering commit", 
 	assert.match(workflow, /const minimum = \[11, 5, 1\]/, "trusted publishing must reject npm versions below 11.5.1");
 	assert.match(workflow, /packageJson\.repository\?\.type !== expectedRepository\.type/);
 	assert.match(workflow, /packageJson\.repository\?\.url !== expectedRepository\.url/);
+	// E1 (T28/RN8): the fork's repository identity differs from the one publish.yml is bound to, and every
+	// publish job is guarded by the upstream repository name, so the workflow is inert here; `private: true`
+	// is a second block. Publication stays blocked until it is explicitly authorized (D21).
 	assert.deepEqual(
 		packageJson.repository,
-		{
-			type: "git",
-			url: "git+https://github.com/Gentleman-Programming/gentle-shell.git",
-		},
-		"trusted publishing requires the exact case-sensitive npm repository identity",
+		{ type: "git", url: "git+https://github.com/Cucholambr3ta/evol-driven.git" },
+		"the manifest declares the evol-driven repository",
 	);
+	assert.match(workflow, /url: "git\+https:\/\/github\.com\/Gentleman-Programming\/gentle-shell\.git"/);
+	assert.equal(packageJson.private, true, "publication is blocked while private is true");
 	assert.match(workflow, /npm publish --provenance --access public/);
 	assert.doesNotMatch(workflow, /pnpm publish|--no-git-checks|NODE_AUTH_TOKEN/);
 });
@@ -368,13 +373,13 @@ test("generated runtime modules and packed-package checks are deterministic", ()
 	assert.doesNotMatch(packedRunner, /git-commit-transaction|transaction runner/i);
 });
 
-test("package manifest ships and runs the checked-in package-local Gentle AI installer", () => {
+test("package manifest ships the package-local Gentle AI installer but runs no lifecycle download (E2, R3/R21)", () => {
 	const packageJson = readPackageJson();
 	const verifier = readFileSync(join(PACKAGE_ROOT, "scripts", "verify-package-files.mjs"), "utf8");
 	const reference = readFileSync(join(PACKAGE_ROOT, "docs", "readme-reference.md"), "utf8");
 
-	assert.equal(packageJson.scripts?.postinstall, "node scripts/install-gentle-ai.mjs");
-	assert.match(reference, /run `node scripts\/install-gentle-ai\.mjs`/, "missing-binary recovery documentation must use the package postinstall entrypoint");
+	for (const hook of ["preinstall", "install", "postinstall", "prepare"]) assert.equal(packageJson.scripts?.[hook], undefined, `${hook} must not run on install`);
+	assert.match(reference, /run `node scripts\/install-gentle-ai\.mjs`/, "missing-binary recovery documentation must name the installer entrypoint");
 	assert.match(reference, /installed `gentle-pi` package directory/, "recovery documentation must name the package working directory");
 	assert.match(reference, /if `GENTLE_PI_SKIP_GENTLE_AI_INSTALL` is set, remove or unset it before/i, "recovery documentation must prevent the installer skip from repeating");
 	assert.ok(packageJson.files?.includes("scripts/"));
@@ -1082,7 +1087,9 @@ test("packed tarball excludes retired workflow paths while source retains legacy
 		]) {
 			assert.ok(packed.files.some(file => file.path === path), `${path} must be packed`);
 		}
-		assert.deepEqual(packed.files.filter(file => /sdd|openspec/i.test(file.path)).map(file => file.path), []);
+		// The evol disciplines (disciplines/SDD.json, ESDD, OBSDD...) are product data, not the retired workflow.
+		assert.deepEqual(packed.files.filter(file => !file.path.startsWith("disciplines/") && /sdd|openspec/i.test(file.path)).map(file => file.path), []);
+		assert.ok(packed.files.some(file => file.path === "disciplines/BDD.json") && packed.files.some(file => file.path === "runtime/evol/cli.mjs") && packed.files.some(file => file.path === "runtime/i18n/catalogs/es.json"), "the evol core ships");
 	} finally {
 		rmSync(destination, { recursive: true, force: true });
 	}
@@ -1944,9 +1951,11 @@ test("pi-pretty wrapper uses cached ESM loading for compiled and pnpm symlink in
 	assert.match(wrapper, /quietToolsEnabled/);
 });
 
-test("Gentle Shell v5.1.0 package manifest declares the release version", () => {
+test("evol-driven 0.1.0 package manifest declares the product identity", () => {
 	const packageJson = readPackageJson();
-	assert.equal(packageJson.version, "5.1.0", "the release manifest must be explicitly pinned to v5.1.0");
+	assert.equal(packageJson.name, "evol-driven");
+	assert.deepEqual(packageJson.bin, { "evol-driven": "bin/gentle-shell.mjs" });
+	assert.equal(packageJson.version, "0.1.0", "the manifest is pinned to 0.1.0 (D21)");
 	assert.equal(packageJson.scripts?.test, "node scripts/run-test-suite.mjs");
 	assert.ok(packageJson.files?.includes("assets/"));
 	assert.ok(packageJson.files?.includes("contracts/"));

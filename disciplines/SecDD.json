@@ -1,0 +1,26 @@
+{
+  "id": "SecDD",
+  "nombre": "Security-Driven Development",
+  "tipo": "base",
+  "rol": "seguridad",
+  "skill": "secdd",
+  "fases": [
+    "qa"
+  ],
+  "artefactos": [
+    {
+      "patron": ".evol/qa/QA_REPORT.md",
+      "formato": "md",
+      "min": 1
+    }
+  ],
+  "verificaciones": [
+    {
+      "tipo": "escaneoSeguridad"
+    },
+    {
+      "tipo": "sinCriticos",
+      "archivo": ".evol/qa/QA_REPORT.md"
+    }
+  ]
+}

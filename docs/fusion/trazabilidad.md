@@ -58,6 +58,8 @@ La evidencia de ejecución (resultado de las pruebas) **no existe todavía**: se
 | T18 | R20 | E5,E10 | — |
 | T19 | R21 | E2,E11 | S10 |
 | T20 | R4 | E2 | — |
+| T20b | R4 | E10 | — (setup sin el binario `gentle-ai`; criterio traspasado desde E2) |
+| T31 | R4, R17 | E4a | — (el binario de revisión nativa solo corre dentro del sandbox del controlador; sin sandbox, la revisión nativa queda desactivada; criterio traspasado desde E2) |
 | T21 | R12 | E10 | — |
 | T22 | R12 | E10 | — |
 | T23 | R22 | E10 | — |
@@ -73,3 +75,10 @@ La evidencia de ejecución (resultado de las pruebas) **no existe todavía**: se
 - Decisiones con requisito inexistente: ninguna
 - Requisitos sin decisión asociada: R25
 - Requisitos sin caso crítico: R1, R2, R3, R5, R7, R14, R15, R16, R24, R27 (esos requisitos se cubren con pruebas de etapa, no con casos críticos T01–T30; hay que definirlas en cada etapa)
+
+## Ajustes de alcance de E4a (2026-12-06)
+- `risk.ts` y `coverage.ts` pasan a **E4b**: necesitan el indexador de código (proveedores `changedSymbolsWithoutTests`, `criteriaCoverage`, `risk`, `coverage`).
+- `checkpoint.ts` no se porta: el documento de trabajo único con Log y `activo.json` (D10) lo sustituye en la etapa del flujo fusionado.
+- Los proveedores `documents`, `sections` y `securityScan` llegan en **E4c**; hasta entonces su ausencia es un hallazgo bloqueante, nunca un pase.
+- Id `RDD` de disciplina (evol) y RDD como nombre interno del motor de revisión nativa (D37) conviven: son espacios distintos (disciplinas vs. motor); se desambigua en la etapa de flujo (D15).
+- T31 (revisión solo dentro del sandbox) y T30 (fallo cerrado fuera de Linux) quedan cubiertas en E4a por `tests/evol-cli.test.ts`; la integración del binario de revisión con el sandbox del controlador se cablea en E7.

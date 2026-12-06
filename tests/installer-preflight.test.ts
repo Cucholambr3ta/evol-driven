@@ -190,7 +190,7 @@ test("Windows acquires the pinned Go for a Shell install even when Gentle AI is 
 	assert.equal(planPreflight({ ...installed("win32"), go: absent }).tools.go.status, "not-required");
 });
 
-for (const [name, version] of [["node", "22.18.0"], ["shell", "3.9.0"], ["node", "banana"], ["pi", "1.0.0-rc.1"]]) {
+for (const [name, version] of [["node", "22.18.0"], ["shell", "0.0.9"], ["node", "banana"], ["pi", "1.0.0-rc.1"]]) {
 	test(`${name} ${version} blocks rather than replacing an existing tool`, () => {
 		const inventory = { ...installed(), [name]: tool(version) };
 		const plan = planPreflight(inventory);
@@ -202,7 +202,7 @@ for (const [name, version] of [["node", "22.18.0"], ["shell", "3.9.0"], ["node",
 
 test("an older Shell without its global command is reported as incompatible, not unknown", () => {
 	const unchecked = { available: null };
-	const inventory = { ...installed(), shell: { available: true, version: "3.4.0", usable: false, global: true },
+	const inventory = { ...installed(), shell: { available: true, version: "0.0.4", usable: false, global: true },
 		gentleAi: unchecked, setup: unchecked };
 	const plan = planPreflight(inventory);
 	assert.deepEqual(plan.blockers, [{ code: "incompatible-tool", tool: "shell" }]);
@@ -224,7 +224,7 @@ const owned = (version: string, owner = "pnpm", usable = true) => ({ available: 
 const updateIds = (plan: { actions: Array<{ id: string }> }) => plan.actions.map((action) => action.id);
 
 test("an older Gentle Shell that pnpm or npm owns is updated to the latest release, then set up", () => {
-	for (const shell of [owned("3.9.0"), owned("3.9.0", "npm"), owned("3.4.0", "pnpm", false), owned(`${requirements.shell}-main.6e7e3a18f794`, "npm")]) {
+	for (const shell of [owned("0.0.9"), owned("0.0.9", "npm"), owned("0.0.4", "pnpm", false), owned(`${requirements.shell}-main.6e7e3a18f794`, "npm")]) {
 		const plan = planPreflight({ ...installed(), shell, gentleAi: unchecked, setup: unchecked });
 		assert.deepEqual(plan.blockers, [], JSON.stringify(shell));
 		assert.equal(plan.tools.shell.status, "needs-update");
@@ -247,26 +247,26 @@ test("a current pnpm-owned Gentle Shell plans exactly as before", () => {
 });
 
 test("on the main channel an owned Gentle Shell is updated to the latest main, which needs Go", () => {
-	for (const shell of [owned(requirements.shell), owned("3.9.0", "npm"), owned(`${requirements.shell}-main.6e7e3a18f794`)]) {
+	for (const shell of [owned(requirements.shell), owned("0.0.9", "npm"), owned(`${requirements.shell}-main.6e7e3a18f794`)]) {
 		const plan = planPreflight({ ...installed(), shell, go: tool("1.26.0"), gentleAi: unchecked, setup: unchecked }, { channel: "main" });
 		assert.deepEqual(plan.blockers, []);
 		assert.deepEqual(updateIds(plan), ["update-shell-main", "setup-shell", "verify-readiness"]);
 		assert.deepEqual(plan.actions[0], { id: "update-shell-main", kind: "upgrade", target: "shell" });
 	}
 	for (const go of [absent, tool("1.24.0")]) {
-		const noGo = planPreflight({ ...installed(), shell: owned("3.9.0"), go, gentleAi: unchecked, setup: unchecked }, { channel: "main" });
+		const noGo = planPreflight({ ...installed(), shell: owned("0.0.9"), go, gentleAi: unchecked, setup: unchecked }, { channel: "main" });
 		assert.deepEqual(noGo.blockers, []);
 		assert.deepEqual(updateIds(noGo), ["acquire-go", "verify-go", "update-shell-main", "setup-shell", "verify-readiness"]);
 	}
 	// A Windows release update runs gentle-pi's postinstall, which may build Gentle AI.
-	const windows = planPreflight({ ...installed("win32"), shell: owned("3.9.0"), go: tool("1.24.0"), gentleAi: unchecked, setup: unchecked });
+	const windows = planPreflight({ ...installed("win32"), shell: owned("0.0.9"), go: tool("1.24.0"), gentleAi: unchecked, setup: unchecked });
 	assert.deepEqual(updateIds(windows), ["acquire-go", "verify-go", "update-shell-release", "setup-shell", "verify-readiness"]);
-	assert.deepEqual(updateIds(planPreflight({ ...installed("darwin"), shell: owned("3.9.0"), go: absent, gentleAi: unchecked, setup: unchecked })),
+	assert.deepEqual(updateIds(planPreflight({ ...installed("darwin"), shell: owned("0.0.9"), go: absent, gentleAi: unchecked, setup: unchecked })),
 		["update-shell-release", "setup-shell", "verify-readiness"]);
 });
 
 test("a missing Pi is installed before an existing Gentle Shell is updated", () => {
-	const plan = planPreflight({ ...installed(), pi: absent, shell: owned("3.9.0", "npm"), gentleAi: unchecked, setup: unchecked });
+	const plan = planPreflight({ ...installed(), pi: absent, shell: owned("0.0.9", "npm"), gentleAi: unchecked, setup: unchecked });
 	assert.deepEqual(updateIds(plan), ["install-pi", "update-shell-release", "setup-shell", "verify-readiness"]);
 });
 
@@ -282,7 +282,7 @@ test("a pnpm Pi newer than the installer's pin never blocks: Gentle Shell is add
 	const newer = { ...tool("1.2.1") };
 	const install = planPreflight({ ...installed(), pi: newer, shell: absent, gentleAi: absent, setup: false });
 	assert.deepEqual([install.blockers, updateIds(install)], [[], ["install-shell", "setup-shell", "verify-readiness"]]);
-	const update = planPreflight({ ...installed(), pi: newer, shell: owned("3.9.0"), gentleAi: unchecked, setup: unchecked });
+	const update = planPreflight({ ...installed(), pi: newer, shell: owned("0.0.9"), gentleAi: unchecked, setup: unchecked });
 	assert.deepEqual([update.blockers, updateIds(update)], [[], ["update-shell-release", "setup-shell", "verify-readiness"]]);
 	// Even a probe that reported an owner is not a blocker: only an older owned Pi is updated.
 	assert.deepEqual(planPreflight({ ...installed(), pi: { ...newer, owner: "pnpm" }, shell: absent, gentleAi: absent, setup: false }).blockers, []);
@@ -303,7 +303,7 @@ test("an older Pi that pnpm or npm owns is updated before Gentle Shell is instal
 });
 
 test("an older owned Pi is updated before an existing Gentle Shell is updated", () => {
-	const plan = planPreflight({ ...installed(), pi: olderPi("pnpm"), shell: owned("3.9.0", "npm"), gentleAi: unchecked, setup: unchecked });
+	const plan = planPreflight({ ...installed(), pi: olderPi("pnpm"), shell: owned("0.0.9", "npm"), gentleAi: unchecked, setup: unchecked });
 	assert.deepEqual(plan.blockers, []);
 	assert.deepEqual(updateIds(plan), ["update-pi", "update-shell-release", "setup-shell", "verify-readiness"]);
 });
@@ -333,7 +333,7 @@ test("an older Pi that neither pnpm nor npm owns is left as it is, and the insta
 		assert.deepEqual(updateIds(plan), ["install-pi", "install-shell", "setup-shell", "verify-readiness"]);
 		assert.deepEqual(updateIds(plan), updateIds(planPreflight({ ...installed(), pi: absent, shell: absent, gentleAi: absent, setup: false })));
 	}
-	const update = planPreflight({ ...installed(), pi: olderPi(), shell: owned("3.9.0", "npm"), gentleAi: unchecked, setup: unchecked });
+	const update = planPreflight({ ...installed(), pi: olderPi(), shell: owned("0.0.9", "npm"), gentleAi: unchecked, setup: unchecked });
 	assert.deepEqual(updateIds(update), ["install-pi", "update-shell-release", "setup-shell", "verify-readiness"]);
 	// A current Gentle Shell: only the installer's Pi is added.
 	for (const shell of [owned(requirements.shell, "npm"), { ...tool(requirements.shell), global: true }]) {
@@ -571,8 +571,8 @@ test("preflight carries a different global-bin Node only when it persists Node",
 	assert.deepEqual(planPreflight(runtimeStack(supported, pnpm)).tools.node, { status: "reusable", required: requirements.node });
 	// Recovery, updates and blockers do not persist Node and must not change their plans.
 	for (const inventory of [partial({ node: pinnedNode("23.5.9") }),
-		{ ...installed(), node: pinnedNode(), shell: owned("3.9.0"), gentleAi: unchecked, setup: unchecked },
-		{ ...installed(), node: pinnedNode("23.5.9"), shell: owned("3.9.0"), gentleAi: unchecked, setup: unchecked }]) {
+		{ ...installed(), node: pinnedNode(), shell: owned("0.0.9"), gentleAi: unchecked, setup: unchecked },
+		{ ...installed(), node: pinnedNode("23.5.9"), shell: owned("0.0.9"), gentleAi: unchecked, setup: unchecked }]) {
 		const original = planPreflight(inventory);
 		assert.equal(original.actions.some((action: { id: string }) => action.id === "persist-node"), false);
 		assert.deepEqual(planPreflight({ ...inventory, node: { ...inventory.node, globalBinNode: true } }), original);
@@ -615,7 +615,7 @@ test("a found version is recorded only for a bootstrap copy replacing a stable o
 
 test("an update of an existing installation persists nothing, so an older Node or incompatible pnpm still blocks it", () => {
 	for (const [name, change] of [["node", { node: pinnedNode("22.18.0") }], ["pnpm", { pnpm: pinnedPnpm("10.27.0") }]] as const) {
-		const plan = planPreflight({ ...installed(), shell: owned("3.9.0"), gentleAi: unchecked, setup: unchecked, ...change });
+		const plan = planPreflight({ ...installed(), shell: owned("0.0.9"), gentleAi: unchecked, setup: unchecked, ...change });
 		assert.deepEqual(plan.blockers, [{ code: "incompatible-tool", tool: name }]);
 		assert.deepEqual(plan.actions, []);
 	}

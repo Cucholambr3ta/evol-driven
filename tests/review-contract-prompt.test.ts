@@ -74,8 +74,6 @@ function harness(nativeReviewCli: NativeReviewCli | null, processEnv?: NodeJS.Pr
 	createGentleAiExtension({
 		nativeReviewCli,
 		processEnv: { ...fixtureEnvironment, GENTLE_PI_AGENTS_CHILD: "0", ...processEnv, GENTLE_AI_TELEMETRY: "0" },
-		resolveTelemetryTriggerBinary: () => join(fixtureCwd, "never-executed"),
-		telemetryTriggerSpawn: () => assert.fail("Review prompt fixtures must not spawn telemetry"),
 	})(pi);
 	const beforeAgentStart = handlers.get("before_agent_start");
 	assert.equal(typeof beforeAgentStart, "function");

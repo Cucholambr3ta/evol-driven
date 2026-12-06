@@ -4,6 +4,7 @@
 // resolution, pi resolution order, the version gate, and the pi invocation —
 // lives in that pure, unit-tested module; this file only wires it to the real
 // process, filesystem, and child process.
+import { UPDATES_DISABLED_MESSAGE, updatesAllowed } from "../runtime/update-policy.mjs";
 import {
 	accessSync,
 	chmodSync,
@@ -372,7 +373,7 @@ async function migrateManagedEngramCompanion(home, homeHadContentBeforeBootstrap
 		if (!Array.isArray(persisted) || !persisted.some((entry) => companionSource(entry) === ENGRAM_COMPANION_SOURCE)) throw new Error("companion selection was not saved");
 		return { ok: true };
 	} catch (error) {
-		return { ok: false, exitCode: 1, message: `gentle-shell: could not prepare the managed gentle-engram package for updates (${error.message}); review its selection before retrying` };
+		return { ok: false, exitCode: 1, message: `evol-driven: could not prepare the managed gentle-engram package for updates (${error.message}); review its selection before retrying` };
 	}
 }
 
@@ -393,7 +394,7 @@ function warnEngramContractMismatch(home) {
 	try {
 		const contract = parseEngramRuntimeContract(JSON.parse(readJsonIfExists(join(home.dir, "npm", "node_modules", "gentle-engram", "runtime-contract.json")) ?? "null"));
 		const notice = engramContractMismatchNotice(contract?.digest, engramPinVersion);
-		if (notice) process.stderr.write(`gentle-shell: ${notice}\n`);
+		if (notice) process.stderr.write(`evol-driven: ${notice}\n`);
 	} catch {
 		// Warn only: an unreadable contract file never blocks anything.
 	}
@@ -413,7 +414,7 @@ async function warnLiveEngramContractMismatch(home) {
 		// silent here, and the companion-vs-pinned check already warned above.
 		if (live === undefined) return;
 		const notice = engramContractMismatchNotice(companion.digest, engramPinVersion, live, "the running Engram server");
-		if (notice) process.stderr.write(`gentle-shell: ${notice}\n`);
+		if (notice) process.stderr.write(`evol-driven: ${notice}\n`);
 	} catch {
 		// Warn only: an unreadable contract file never blocks anything.
 	}
@@ -431,9 +432,9 @@ async function ensureEngramCompanion(home, runtime, stdio, timeoutMs, homeHadCon
 	try {
 		packages = JSON.parse(readJsonIfExists(join(home.dir, "settings.json")) ?? "{}").packages ?? [];
 	} catch {
-		return { ok: false, exitCode: 1, message: "gentle-shell: cannot verify Engram startupPolicy from malformed settings; repair settings and recheck" };
+		return { ok: false, exitCode: 1, message: "evol-driven: cannot verify Engram startupPolicy from malformed settings; repair settings and recheck" };
 	}
-	if (!Array.isArray(packages)) return { ok: false, exitCode: 1, message: "gentle-shell: cannot verify Engram startupPolicy from non-array packages" };
+	if (!Array.isArray(packages)) return { ok: false, exitCode: 1, message: "evol-driven: cannot verify Engram startupPolicy from non-array packages" };
 	let local = false;
 	const npmSelections = [];
 	for (const entry of packages) {
@@ -443,7 +444,7 @@ async function ensureEngramCompanion(home, runtime, stdio, timeoutMs, homeHadCon
 		const selected = resolvePath(home.dir, source);
 		if (readPackageName(selected) !== "gentle-engram") continue;
 		if (!supportsEngramStartupPolicy(readJsonIfExists(join(selected, "package.json")))) {
-			return { ok: false, exitCode: 1, message: `gentle-shell: selected companion ${source} lacks engram.startupPolicy=1; update it and recheck (selection preserved)` };
+			return { ok: false, exitCode: 1, message: `evol-driven: selected companion ${source} lacks engram.startupPolicy=1; update it and recheck (selection preserved)` };
 		}
 		local = true;
 	}
@@ -456,19 +457,19 @@ async function ensureEngramCompanion(home, runtime, stdio, timeoutMs, homeHadCon
 				return exact && exact[1] !== installedVersion;
 			});
 			if (!mismatch) return { ok: true };
-			return { ok: false, exitCode: 1, message: "gentle-shell: selected gentle-engram does not match its installed version; recheck its startupPolicy (selection preserved)" };
+			return { ok: false, exitCode: 1, message: "evol-driven: selected gentle-engram does not match its installed version; recheck its startupPolicy (selection preserved)" };
 		}
-		return { ok: false, exitCode: 1, message: "gentle-shell: selected gentle-engram lacks engram.startupPolicy=1; update it and recheck (selection preserved)" };
+		return { ok: false, exitCode: 1, message: "evol-driven: selected gentle-engram lacks engram.startupPolicy=1; update it and recheck (selection preserved)" };
 	}
 	if (local || !ownsCompanionHome(home, homeHadContentBeforeBootstrap)) return { ok: true };
-	process.stderr.write(`gentle-shell: installing policy-capable companion ${ENGRAM_COMPANION_SOURCE} through Pi\n`);
+	process.stderr.write(`evol-driven: installing policy-capable companion ${ENGRAM_COMPANION_SOURCE} through Pi\n`);
 	const result = await spawnAndWait(runtime.command, [...runtime.args, "install", ENGRAM_COMPANION_SOURCE], buildSetupEnv(home, runtime), stdio, timeoutMs);
 	let declared = false;
 	try {
 		declared = JSON.parse(readJsonIfExists(join(home.dir, "settings.json")) ?? "{}").packages?.some((entry) => companionSource(entry) === ENGRAM_COMPANION_SOURCE) === true;
 	} catch { /* Missing or malformed readback cannot establish enforcement. */ }
 	if (!result.ok || result.timedOut || !declared || !supportsEngramStartupPolicy(readJsonIfExists(metadata))) {
-		return { ok: false, exitCode: 1, message: "gentle-shell: companion installation did not establish engram.startupPolicy=1; the Engram guard still keeps unverified stores closed. Repair gentle-engram, then restart Shell." };
+		return { ok: false, exitCode: 1, message: "evol-driven: companion installation did not establish engram.startupPolicy=1; the Engram guard still keeps unverified stores closed. Repair gentle-engram, then restart Shell." };
 	}
 	return { ok: true };
 }
@@ -634,7 +635,7 @@ const looseExtensionFs = {
 			// example EACCES) is a real read failure, not a missing directory.
 			// Warn instead of silently dropping every loose extension it would
 			// have contributed (R4-loose-extension-enumeration-fails-silently).
-			process.stderr.write(`gentle-shell: could not read loose extension directory ${dir}: ${error.message} (skipping)\n`);
+			process.stderr.write(`evol-driven: could not read loose extension directory ${dir}: ${error.message} (skipping)\n`);
 			return [];
 		}
 		return names.map((name) => {
@@ -763,9 +764,9 @@ function handleHomeCommand(commandArgs) {
 		process.stdout.write(`${resolved.mode} ${resolved.dir}\n`);
 		process.exit(0);
 	}
-	if (commandArgs.length > 1) fail("gentle-shell home accepts at most one argument. Run 'gentle-shell --help'.", 2);
+	if (commandArgs.length > 1) fail("evol-driven home accepts at most one argument. Run 'evol-driven --help'.", 2);
 	const [value] = commandArgs;
-	if (value.length === 0) fail("gentle-shell home requires a non-empty argument. Run 'gentle-shell --help'.", 2);
+	if (value.length === 0) fail("evol-driven home requires a non-empty argument. Run 'evol-driven --help'.", 2);
 
 	const configPath = resolveConfigPath();
 	const existing = readRawConfig(configPath);
@@ -788,17 +789,17 @@ function handleHomeCommand(commandArgs) {
 // adds never make it look foreign to auto-provisioning (homeIsForeign).
 async function handleImportPiCommand(args) {
 	const options = args.commandArgs.slice(1);
-	if (options.some((option) => option !== "--dry-run")) fail("gentle-shell home import-pi accepts only --dry-run. Run 'gentle-shell --help'.", 2);
+	if (options.some((option) => option !== "--dry-run")) fail("evol-driven home import-pi accepts only --dry-run. Run 'evol-driven --help'.", 2);
 	const dryRun = options.includes("--dry-run");
 	let home = resolveHome({ args, env: process.env, homedir: homedir(), config: loadConfig() });
 	if (home.mode === "path") home = { ...home, dir: resolvePath(home.dir) };
 	const source = resolvePath(userPiHome(process.env, homedir()));
 	const refusal = "Choose a separate home with --isolated or --home <path>.";
 	if (home.mode === "link") {
-		fail(`gentle-shell home import-pi: the selected home is your pi home itself (--link), so there is nothing to import. ${refusal}`, 1);
+		fail(`evol-driven home import-pi: the selected home is your pi home itself (--link), so there is nothing to import. ${refusal}`, 1);
 	}
 	if ([source, join(homedir(), ".pi", "agent")].some((piHome) => safeRealpath(piHome) === safeRealpath(home.dir))) {
-		fail(`gentle-shell home import-pi: ${home.dir} is your pi home itself, so there is nothing to import. ${refusal}`, 1);
+		fail(`evol-driven home import-pi: ${home.dir} is your pi home itself, so there is nothing to import. ${refusal}`, 1);
 	}
 	if (homeNeedsBootstrap(home.dir)) {
 		if (dryRun) {
@@ -807,7 +808,7 @@ async function handleImportPiCommand(args) {
 			try {
 				await bootstrapOwnedHome(home);
 			} catch (error) {
-				fail(`gentle-shell home import-pi: could not prepare ${home.dir} (${error.message}); nothing was imported`, 1);
+				fail(`evol-driven home import-pi: could not prepare ${home.dir} (${error.message}); nothing was imported`, 1);
 			}
 			process.stdout.write(`Prepared ${home.dir} as a new Gentle Shell home\n`);
 		}
@@ -930,6 +931,39 @@ function formatTimeoutCeiling(ms) {
 	return `${seconds} second${seconds === 1 ? "" : "s"}`;
 }
 
+// The gentle-ai binary is an optional component, used only by native review
+// and by the setup provisioning that still depends on it. Nothing downloads it
+// without an explicit yes: a person at a terminal answers a prompt that names
+// what, from where and under which license; a non-interactive run needs
+// EVOL_DRIVEN_ACCEPT_DOWNLOADS=1. The archive and the binary are then checked
+// against pinned sha256 values by scripts/gentle-ai-installer.mjs.
+const EVOL_SUBCOMMANDS = new Set(["approve", "next", "interrogate", "disciplines", "backup-key", "status", "doctor"]);
+const ACCEPT_DOWNLOADS_ENV = "EVOL_DRIVEN_ACCEPT_DOWNLOADS";
+
+function confirmGentleAiDownload(binaryPath, pinnedVersion) {
+	if (process.env[ACCEPT_DOWNLOADS_ENV] === "1") return { ok: true };
+	const description = [
+		`evol-driven: the optional gentle-ai v${pinnedVersion} binary (native review; MIT license) is not installed at ${binaryPath}.`,
+		"It would be downloaded from github.com/Gentleman-Programming/gentle-ai and verified against pinned sha256 values before use.",
+	].join("\n");
+	if (!process.stdin.isTTY || !process.stderr.isTTY) {
+		return {
+			ok: false,
+			message: `${description}\nNothing was downloaded. Set ${ACCEPT_DOWNLOADS_ENV}=1 to allow it in a non-interactive run.`,
+		};
+	}
+	process.stderr.write(`${description}\nDownload it now? [y/N] `);
+	const buffer = Buffer.alloc(64);
+	let answer = "";
+	try {
+		answer = buffer.toString("utf8", 0, readSync(0, buffer, 0, buffer.length, null)).trim().toLowerCase();
+	} catch {
+		answer = "";
+	}
+	if (answer === "y" || answer === "yes" || answer === "s" || answer === "si" || answer === "sí") return { ok: true };
+	return { ok: false, message: "evol-driven: nothing was downloaded; the gentle-ai binary stays uninstalled and native review stays unavailable." };
+}
+
 // Self-heals a missing package-local gentle-ai binary before the setup flow
 // gives up on it. `npm install -g <tarball>` on a machine whose npm config
 // disables lifecycle scripts (`ignore-scripts=true`, this maintainer's own
@@ -965,9 +999,9 @@ function ensurePackageLocalGentleAi(binaryPath, pinnedVersion, stdio) {
 			message: `${new PackageLocalGentleAiBinaryMissingError(binaryPath).message} (${SKIP_GENTLE_AI_INSTALL_ENV} is set; not installing it automatically)`,
 		};
 	}
-	process.stderr.write(
-		`gentle-shell: the package-local gentle-ai v${pinnedVersion} is missing (npm lifecycle scripts may be disabled); installing it now\n`,
-	);
+	const consent = confirmGentleAiDownload(binaryPath, pinnedVersion);
+	if (!consent.ok) return { ok: false, exitCode: 1, message: consent.message };
+	process.stderr.write(`evol-driven: installing the package-local gentle-ai v${pinnedVersion}\n`);
 	const installerPath = resolveSetupGentleAiInstaller();
 	const result = spawnSync(process.execPath, [installerPath], { stdio });
 	if (result.error) {
@@ -1081,7 +1115,7 @@ async function ensureBundledEngram() {
 		await ensureEngram({ layout, platform: process.platform, arch: process.arch, env: process.env });
 		return { ok: true };
 	} catch (error) {
-		return { ok: false, exitCode: 1, message: `gentle-shell: could not install the pinned Engram in ${layout.engramDir} (${error.message})` };
+		return { ok: false, exitCode: 1, message: `evol-driven: could not install the pinned Engram in ${layout.engramDir} (${error.message})` };
 	}
 }
 
@@ -1240,7 +1274,7 @@ function safely(label, path, fallback, fn) {
 	try {
 		return fn();
 	} catch (error) {
-		process.stderr.write(`gentle-shell: could not ${label} at ${path} (${error.message}); continuing\n`);
+		process.stderr.write(`evol-driven: could not ${label} at ${path} (${error.message}); continuing\n`);
 		return fallback;
 	}
 }
@@ -1323,7 +1357,7 @@ async function runSetupFlow(home, runtime, { dryRun, stdio, timeoutMs, homeHadCo
 		return {
 			ok: false,
 			exitCode: 1,
-			message: `gentle-shell: setup needs the package-local gentle-ai v${MIN_SETUP_GENTLE_AI_VERSION} or newer (pinned: ${pinnedVersion}); this build cannot provision a home without touching ~/.pi/agent`,
+			message: `evol-driven: setup needs the package-local gentle-ai v${MIN_SETUP_GENTLE_AI_VERSION} or newer (pinned: ${pinnedVersion}); this build cannot provision a home without touching ~/.pi/agent`,
 		};
 	}
 
@@ -1331,7 +1365,7 @@ async function runSetupFlow(home, runtime, { dryRun, stdio, timeoutMs, homeHadCo
 	const ensured = ensurePackageLocalGentleAi(binaryPath, pinnedVersion, stdio);
 	if (!ensured.ok) return ensured;
 
-	process.stderr.write(`gentle-shell: provisioning ${home.dir} with the gentle-ai companion packages\n`);
+	process.stderr.write(`evol-driven: provisioning ${home.dir} with the gentle-ai companion packages\n`);
 
 	if (bundledInstall && !dryRun) {
 		const engram = await ensureBundledEngram();
@@ -1344,7 +1378,7 @@ async function runSetupFlow(home, runtime, { dryRun, stdio, timeoutMs, homeHadCo
 	if (bundledInstall) {
 		bundledMemory = await classifyBundledMemory();
 		bundledEnv = bundledProcessEnv();
-		if (bundledMemory.notice) process.stderr.write(`gentle-shell: ${bundledMemory.notice}\n`);
+		if (bundledMemory.notice) process.stderr.write(`evol-driven: ${bundledMemory.notice}\n`);
 	}
 
 	const setupArgs = ["install", "--agent", "pi", "--scope", "global", ...(dryRun ? ["--dry-run"] : [])];
@@ -1372,19 +1406,19 @@ async function runSetupFlow(home, runtime, { dryRun, stdio, timeoutMs, homeHadCo
 		if (piLauncherDir) rmSync(piLauncherDir, { recursive: true, force: true });
 		for (const [personaPath, personaSnapshot] of personaSnapshots) {
 			if (personaSnapshot !== undefined && safely("restore your Pi persona file", personaPath, false, () => restoreFile(personaSnapshot))) {
-				process.stderr.write(`gentle-shell: kept your Pi persona unchanged (gentle-ai rewrote ${personaPath}; tracked upstream)\n`);
+				process.stderr.write(`evol-driven: kept your Pi persona unchanged (gentle-ai rewrote ${personaPath}; tracked upstream)\n`);
 			}
 		}
 		if (safely("restore your Gentle AI managed-asset record", statePath, false, () => restoreManagedAssetDigestField(statePath, originalStateText))) {
 			process.stderr.write(
-				`gentle-shell: kept your Gentle AI managed-asset record unchanged (the pinned gentle-ai rewrote ${statePath}; tracked upstream)\n`,
+				`evol-driven: kept your Gentle AI managed-asset record unchanged (the pinned gentle-ai rewrote ${statePath}; tracked upstream)\n`,
 			);
 		}
 		const themeOutcome = trackTheme ? safely("apply the default Gentle Shell theme", settingsPath, false, () => enforceDefaultThemeField(settingsPath, originalSettingsText)) : false;
 		if (themeOutcome === "forced") {
-			process.stderr.write(`gentle-shell: set the default ${DEFAULT_THEME_NAME} theme for ${home.dir} (no theme was set before this run)\n`);
+			process.stderr.write(`evol-driven: set the default ${DEFAULT_THEME_NAME} theme for ${home.dir} (no theme was set before this run)\n`);
 		} else if (themeOutcome === "restored") {
-			process.stderr.write(`gentle-shell: kept your Pi theme unchanged (gentle-ai rewrote ${settingsPath}; tracked upstream)\n`);
+			process.stderr.write(`evol-driven: kept your Pi theme unchanged (gentle-ai rewrote ${settingsPath}; tracked upstream)\n`);
 		}
 	}
 	if (installResult.error) {
@@ -1402,19 +1436,19 @@ async function runSetupFlow(home, runtime, { dryRun, stdio, timeoutMs, homeHadCo
 			try {
 				cleanupResult = await runPostInstallCleanup(home, runtime, false, stdio, timeoutMs);
 			} catch (error) {
-				cleanupResult = { ok: false, exitCode: 1, message: `gentle-shell: post-install cleanup failed: ${error.message}` };
+				cleanupResult = { ok: false, exitCode: 1, message: `evol-driven: post-install cleanup failed: ${error.message}` };
 			}
 			if (cleanupResult.interrupted) return cleanupResult;
 			if (!cleanupResult.ok && cleanupResult.message !== undefined) {
 				const baseMessage = installResult.timedOut
-					? `gentle-shell: gentle-ai install timed out after ${formatTimeoutCeiling(timeoutMs)}`
+					? `evol-driven: gentle-ai install timed out after ${formatTimeoutCeiling(timeoutMs)}`
 					: installResult.message;
 				const message = baseMessage ? `${baseMessage}\n${cleanupResult.message}` : cleanupResult.message;
 				return { ok: false, exitCode: installResult.exitCode, message };
 			}
 		}
 		if (installResult.timedOut) {
-			return { ok: false, exitCode: 1, message: `gentle-shell: gentle-ai install timed out after ${formatTimeoutCeiling(timeoutMs)}` };
+			return { ok: false, exitCode: 1, message: `evol-driven: gentle-ai install timed out after ${formatTimeoutCeiling(timeoutMs)}` };
 		}
 		return installResult;
 	}
@@ -1472,9 +1506,9 @@ function warnDisabledMCP(home) {
 		const diagnosis = activity === "unknown"
 			? `pi-mcp-adapter activity cannot be confirmed from its extension filters, so servers in ${mcpPath} may not load`
 			: `pi-mcp-adapter is absent or inactive, so servers in ${mcpPath} will not load`;
-		process.stderr.write(`gentle-shell: WARNING: Pi built-in MCP is disabled in ${settingsPath}; ${diagnosis}. If you want these servers enabled, remove -builtin:mcp from extensions in ${settingsPath}, then restart Pi. If MCP is intentionally disabled, keep the setting.\n`);
+		process.stderr.write(`evol-driven: WARNING: Pi built-in MCP is disabled in ${settingsPath}; ${diagnosis}. If you want these servers enabled, remove -builtin:mcp from extensions in ${settingsPath}, then restart Pi. If MCP is intentionally disabled, keep the setting.\n`);
 	} catch (error) {
-		process.stderr.write(`gentle-shell: WARNING: Pi MCP configuration could not be inspected in ${inspecting}: ${error.message}; inspect or repair it manually.\n`);
+		process.stderr.write(`evol-driven: WARNING: Pi MCP configuration could not be inspected in ${inspecting}: ${error.message}; inspect or repair it manually.\n`);
 	}
 }
 
@@ -1484,9 +1518,9 @@ function warnDisabledMCP(home) {
 // original gentle-ai #4820 wording unchanged.
 function postInstallRemovingMessage(source, home) {
 	if (source === "npm:gentle-pi") {
-		return `gentle-shell: removing ${source} from ${home.dir}: this launcher loads its own gentle-pi ${ownPackageVersion()}, so the home always matches it`;
+		return `evol-driven: removing ${source} from ${home.dir}: this launcher loads its own gentle-pi ${ownPackageVersion()}, so the home always matches it`;
 	}
-	return `gentle-shell: removing ${source} from ${home.dir}: gentle-pi ships ask_user_question and Pi refuses two providers (gentle-ai #4820)`;
+	return `evol-driven: removing ${source} from ${home.dir}: gentle-pi ships ask_user_question and Pi refuses two providers (gentle-ai #4820)`;
 }
 
 // The --dry-run stderr line for `source`, printed unconditionally (see
@@ -1494,9 +1528,9 @@ function postInstallRemovingMessage(source, home) {
 // rpiv wording; npm:gentle-pi gets its own analogous "would remove" line.
 function postInstallWouldRemoveMessage(source) {
 	if (source === "npm:gentle-pi") {
-		return `gentle-shell: setup would then remove ${source} if the install declares it: this launcher loads its own gentle-pi ${ownPackageVersion()}, so the home always matches it`;
+		return `evol-driven: setup would then remove ${source} if the install declares it: this launcher loads its own gentle-pi ${ownPackageVersion()}, so the home always matches it`;
 	}
-	return `gentle-shell: setup would then remove ${source} if the install declares it (gentle-ai #4820)`;
+	return `evol-driven: setup would then remove ${source} if the install declares it (gentle-ai #4820)`;
 }
 
 // Runs once the gentle-ai install spawned by runSetupFlow above has exited
@@ -1535,7 +1569,7 @@ async function removePostInstallSources(sources, index, home, runtime, stdio, ti
 	const env = buildSetupEnv(home, runtime);
 	const result = await spawnAndWait(runtime.command, [...runtime.args, "remove", source], env, stdio, timeoutMs);
 	if (result.timedOut) {
-		return { ok: false, exitCode: 1, message: `gentle-shell: pi remove ${source} timed out after ${formatTimeoutCeiling(timeoutMs)}` };
+		return { ok: false, exitCode: 1, message: `evol-driven: pi remove ${source} timed out after ${formatTimeoutCeiling(timeoutMs)}` };
 	}
 	if (result.error) {
 		return { ok: false, exitCode: 1, message: `Could not run the pi runtime to remove ${source}: ${result.error.message}` };
@@ -1546,7 +1580,7 @@ async function removePostInstallSources(sources, index, home, runtime, stdio, ti
 		// ordinary failure and gets the same remediation message as any other.
 		if (result.interrupted) return result;
 		const remediation = [...homeSelectorFlags(home).map(shellQuote), "remove", source].join(" ");
-		return { ok: false, exitCode: result.exitCode, message: `gentle-shell: could not remove ${source}; run \`gentle-shell ${remediation}\` before starting` };
+		return { ok: false, exitCode: result.exitCode, message: `evol-driven: could not remove ${source}; run \`evol-driven ${remediation}\` before starting` };
 	}
 	return removePostInstallSources(sources, index + 1, home, runtime, stdio, timeoutMs);
 }
@@ -1594,7 +1628,7 @@ async function handleSetupCommand(commandArgs, home, runtime, { homeHadContentBe
 			dryRun = true;
 			continue;
 		}
-		fail(`Unrecognized argument for 'gentle-shell setup': ${arg}\nRun 'gentle-shell --help' for usage.`, 2);
+		fail(`Unrecognized argument for 'evol-driven setup': ${arg}\nRun 'evol-driven --help' for usage.`, 2);
 	}
 
 	const result = await runSetupFlow(home, runtime, { dryRun, stdio: "inherit", homeHadContentBeforeBootstrap });
@@ -1608,7 +1642,7 @@ async function handleSetupCommand(commandArgs, home, runtime, { homeHadContentBe
 				writeRawConfig(configPath, recordProvisioned(config, homeKey, resolveSetupGentleAiPin(), ownPackageVersion(), new Date().toISOString()));
 			} catch (error) {
 				// Setup itself succeeded; the next launch only sets the home up again.
-				process.stderr.write(`gentle-shell: could not record the setup in ${configPath} (${error.message})\n`);
+				process.stderr.write(`evol-driven: could not record the setup in ${configPath} (${error.message})\n`);
 			}
 		}
 	}
@@ -1616,6 +1650,9 @@ async function handleSetupCommand(commandArgs, home, runtime, { homeHadContentBe
 }
 
 const AUTO_SETUP_OPT_OUT_ENV = "GENTLE_SHELL_NO_AUTO_SETUP";
+// E2 (R3/R21): provisioning downloads and installs components, so it is explicit. A plain launch only
+// installs automatically when the person opts in with this variable; otherwise it prints a hint.
+const AUTO_SETUP_OPT_IN_ENV = "EVOL_DRIVEN_AUTO_SETUP";
 const SETUP_LOCK_STALE_MS = 15 * 60 * 1000;
 
 // gentle-shell never auto-provisions a home it does not itself own: the
@@ -1631,7 +1668,7 @@ function defaultPiAgentDir() {
 
 function printForeignHomeHint(home, reason) {
 	const remediation = [...homeSelectorFlags(home).map(shellQuote), "setup"].join(" ");
-	process.stderr.write(`gentle-shell: ${home.dir} ${reason}; run \`gentle-shell ${remediation}\` to provision it\n`);
+	process.stderr.write(`evol-driven: ${home.dir} ${reason}; run \`evol-driven ${remediation}\` to provision it\n`);
 }
 
 // Ownership marker (R3-001): written into a home's own directory by the
@@ -1652,7 +1689,7 @@ function homeOwnershipMarkerPath(home) {
 }
 
 function writeHomeOwnershipMarker(home) {
-	const content = JSON.stringify({ createdBy: "gentle-shell", version: ownPackageVersion() });
+	const content = JSON.stringify({ createdBy: "evol-driven", version: ownPackageVersion() });
 	writeFileSync(homeOwnershipMarkerPath(home), `${content}\n`, "utf8");
 }
 
@@ -1694,9 +1731,9 @@ function homeNeedsBootstrap(dir) {
 // fresh home "foreign".
 function homeIsForeign(home, previousEntry, homeHadContentBeforeBootstrap) {
 	if (home.mode !== "path") return false; // the isolated home is always owned
-	if (previousEntry !== undefined) return false; // already provisioned by gentle-shell before; trust the marker
+	if (previousEntry !== undefined) return false; // already provisioned by evol-driven before; trust the marker
 	if (safeRealpath(home.dir) === safeRealpath(defaultPiAgentDir())) return true; // never touch pi's own default home, even if empty
-	if (existsSync(homeOwnershipMarkerPath(home))) return false; // gentle-shell's own bootstrap created this home (R3-001); retry it even after a failed first attempt
+	if (existsSync(homeOwnershipMarkerPath(home))) return false; // evol-driven's own bootstrap created this home (R3-001); retry it even after a failed first attempt
 	return homeHadContentBeforeBootstrap;
 }
 
@@ -1735,7 +1772,7 @@ function acquireSetupLock(lockPath) {
 		}
 		if (age < SETUP_LOCK_STALE_MS) {
 			process.stderr.write(
-				`gentle-shell: another gentle-shell process is already provisioning ${dirname(lockPath)}; skipping automatic setup for this run\n`,
+				`evol-driven: another evol-driven process is already provisioning ${dirname(lockPath)}; skipping automatic setup for this run\n`,
 			);
 			return false;
 		}
@@ -1813,11 +1850,17 @@ async function maybeAutoProvisionHome(home, runtime, { homeHadContentBeforeBoots
 	if (!check.needsSetup) return undefined;
 
 	const previous = check.previous;
+	if (process.env[AUTO_SETUP_OPT_IN_ENV] !== "1" && !homeIsForeign(home, previous, homeHadContentBeforeBootstrap)) {
+		process.stderr.write(
+			`evol-driven: ${home.dir} is not set up (${check.reasons.join(", ")}); nothing is installed automatically. Run \`evol-driven setup\` to download and install the components (or set ${AUTO_SETUP_OPT_IN_ENV}=1 to allow it on launch)\n`,
+		);
+		return undefined;
+	}
 	if (homeIsForeign(home, previous, homeHadContentBeforeBootstrap)) {
 		const reason =
 			safeRealpath(home.dir) === safeRealpath(defaultPiAgentDir())
-				? "is pi's own default agent home; gentle-shell never auto-provisions it"
-				: "already has content and was not set up by gentle-shell";
+				? "is pi's own default agent home; evol-driven never auto-provisions it"
+				: "already has content and was not set up by evol-driven";
 		printForeignHomeHint(home, reason);
 		return undefined;
 	}
@@ -1828,7 +1871,7 @@ async function maybeAutoProvisionHome(home, runtime, { homeHadContentBeforeBoots
 	try {
 		if (previous === undefined) {
 			process.stderr.write(
-				`gentle-shell: first run in ${home.dir}: installing the Gentle AI companion packages (one time; set ${AUTO_SETUP_OPT_OUT_ENV}=1 to skip)\n`,
+				`evol-driven: first run in ${home.dir}: installing the Gentle AI companion packages (one time; set ${AUTO_SETUP_OPT_OUT_ENV}=1 to skip)\n`,
 			);
 		} else {
 			// A marker written before gentle-pi version tracking existed (S8)
@@ -1839,12 +1882,12 @@ async function maybeAutoProvisionHome(home, runtime, { homeHadContentBeforeBoots
 			const gentlePiChanged = check.reasons.includes("gentle-pi-changed");
 			if (gentleAiChanged && gentlePiChanged) {
 				process.stderr.write(
-					`gentle-shell: gentle-ai pin changed (${previous.gentleAi} -> ${pin}) and gentle-pi changed (${previous.gentlePi ?? "unknown"} -> ${gentlePiVersion}): updating ${home.dir}\n`,
+					`evol-driven: gentle-ai pin changed (${previous.gentleAi} -> ${pin}) and gentle-pi changed (${previous.gentlePi ?? "unknown"} -> ${gentlePiVersion}): updating ${home.dir}\n`,
 				);
 			} else if (gentlePiChanged) {
-				process.stderr.write(`gentle-shell: gentle-pi changed (${previous.gentlePi ?? "unknown"} -> ${gentlePiVersion}): updating ${home.dir}\n`);
+				process.stderr.write(`evol-driven: gentle-pi changed (${previous.gentlePi ?? "unknown"} -> ${gentlePiVersion}): updating ${home.dir}\n`);
 			} else {
-				process.stderr.write(`gentle-shell: gentle-ai pin changed (${previous.gentleAi} -> ${pin}): updating ${home.dir}\n`);
+				process.stderr.write(`evol-driven: gentle-ai pin changed (${previous.gentleAi} -> ${pin}): updating ${home.dir}\n`);
 			}
 		}
 
@@ -1857,7 +1900,7 @@ async function maybeAutoProvisionHome(home, runtime, { homeHadContentBeforeBoots
 		if (!result.ok) {
 			const remediation = [...homeSelectorFlags(home).map(shellQuote), "setup"].join(" ");
 			process.stderr.write(
-				`gentle-shell: automatic setup failed (exit ${result.exitCode}); starting anyway and retrying next run. Run \`gentle-shell ${remediation}\` to see the full output.\n`,
+				`evol-driven: automatic setup failed (exit ${result.exitCode}); starting anyway and retrying next run. Run \`evol-driven ${remediation}\` to see the full output.\n`,
 			);
 			if (result.message !== undefined) process.stderr.write(`${result.message}\n`);
 			return undefined;
@@ -1922,7 +1965,7 @@ async function handleUpgradeCommand(commandArgs) {
 			out,
 		});
 	} catch (error) {
-		if (error instanceof MainChannelError) fail(`gentle-shell upgrade: ${error.message}`, error.code === "upgrade-usage" ? 2 : 1);
+		if (error instanceof MainChannelError) fail(`evol-driven upgrade: ${error.message}`, error.code === "upgrade-usage" ? 2 : 1);
 		throw error;
 	}
 	if (process.exitCode === 0) await refreshDesktopAfterUpgrade(undefined);
@@ -1947,7 +1990,7 @@ async function refreshDesktopAfterUpgrade(bundled) {
 		return;
 	}
 	if (!existsSync(stateFile)) return;
-	const warn = (reason) => process.stderr.write(`gentle-shell upgrade: could not refresh Gentle Shell Desktop's mods (${reason}); run 'gentle-shell desktop'.\n`);
+	const warn = (reason) => process.stderr.write(`evol-driven upgrade: could not refresh Gentle Shell Desktop's mods (${reason}); run 'evol-driven desktop'.\n`);
 	try {
 		const next = bundled
 			? await resolveStartupRelaunch({ root: bundled.root, home: homedir(), platform: process.platform, env: process.env, argv: ["desktop", "--refresh"] })
@@ -1994,7 +2037,7 @@ async function handleDesktopCommand(commandArgs) {
 // as it was.
 async function handleBundledUpgrade(bundled, commandArgs) {
 	const parsed = parseBundledUpgradeArgs(commandArgs);
-	if ("error" in parsed) fail(`gentle-shell upgrade: ${parsed.error}`, parsed.usage ? 2 : 1);
+	if ("error" in parsed) fail(`evol-driven upgrade: ${parsed.error}`, parsed.usage ? 2 : 1);
 	const { prefixLayout, rollbackBundled, upgradeBundled } = await import("../scripts/bundled-install.mjs");
 	const layout = prefixLayout({ platform: process.platform, env: process.env, home: homedir(), root: bundled.root });
 	const out = (line) => process.stdout.write(`${line}\n`);
@@ -2016,7 +2059,7 @@ async function handleBundledUpgrade(bundled, commandArgs) {
 			out,
 		});
 	} catch (error) {
-		process.stderr.write(`gentle-shell upgrade: ${error.message}${error.stderr ? `\n${error.stderr}` : ""}\n`);
+		process.stderr.write(`evol-driven upgrade: ${error.message}${error.stderr ? `\n${error.stderr}` : ""}\n`);
 		return 1;
 	}
 	await refreshDesktopAfterUpgrade(bundled);
@@ -2044,7 +2087,7 @@ async function handleBundledPiLatest(bundled) {
 		});
 		return 0;
 	} catch (error) {
-		process.stderr.write(`gentle-shell update: ${error.message}${error.stderr ? `\n${error.stderr}` : ""}\n`);
+		process.stderr.write(`evol-driven update: ${error.message}${error.stderr ? `\n${error.stderr}` : ""}\n`);
 		return 1;
 	}
 }
@@ -2064,7 +2107,7 @@ async function ensureBundledNpmCommand(bundled, home, homeHadContentBeforeBootst
 	const settingsPath = join(home.dir, "settings.json");
 	const edit = withBundledNpmCommand(readJsonIfExists(settingsPath), bundledNpmCommand(layout));
 	if (edit.status === "malformed") {
-		process.stderr.write(`gentle-shell: ${settingsPath} is not a JSON object, so Pi's package installs use the npm on your PATH\n`);
+		process.stderr.write(`evol-driven: ${settingsPath} is not a JSON object, so Pi's package installs use the npm on your PATH\n`);
 	} else if (edit.status === "write") {
 		writeFileAtomically(settingsPath, edit.text);
 	}
@@ -2083,10 +2126,10 @@ async function removeMissingNpmCommand(home, homeHadContentBeforeBootstrap) {
 	const settingsPath = join(home.dir, "settings.json");
 	const edit = withoutMissingBundledNpmCommand(readJsonIfExists(settingsPath), (path) => existsSync(path));
 	if (edit.status === "malformed") {
-		process.stderr.write(`gentle-shell: ${settingsPath} is not a JSON object, so a stale npmCommand in it is not repaired\n`);
+		process.stderr.write(`evol-driven: ${settingsPath} is not a JSON object, so a stale npmCommand in it is not repaired\n`);
 	} else if (edit.status === "removed") {
 		writeFileAtomically(settingsPath, edit.text);
-		process.stderr.write(`gentle-shell: removed the bundled npmCommand naming a missing executable from ${settingsPath}; Pi installs packages with the npm on your PATH\n`);
+		process.stderr.write(`evol-driven: removed the bundled npmCommand naming a missing executable from ${settingsPath}; Pi installs packages with the npm on your PATH\n`);
 	}
 }
 
@@ -2144,6 +2187,7 @@ async function handleSelfUninstallCommand(commandArgs) {
 
 // Before Pi exists: only the bundled interactive opening may offer an update.
 async function startupUpdate(bundled, args, startupEnv) {
+	if (!updatesAllowed(process.env)) return undefined;
 	if (!shouldCheckStartupUpdate({ args, env: startupEnv, bundled: Boolean(bundled),
 		inputTTY: process.stdin.isTTY === true, outputTTY: process.stdout.isTTY === true })) return undefined;
 	const configPath = resolveConfigPath();
@@ -2177,7 +2221,7 @@ async function startupUpdate(bundled, args, startupEnv) {
 			mkdirSync(dirname(configPath), { recursive: true, mode: 0o700 });
 			writeFileAtomically(configPath, text, { mode: 0o600 });
 		}, offer.latest),
-		warn: (message) => process.stderr.write(`gentle-shell: ${message}\n`),
+		warn: (message) => process.stderr.write(`evol-driven: ${message}\n`),
 		upgrade: () => handleBundledUpgrade(bundled, []),
 		relaunch: async () => {
 			const next = await resolveStartupRelaunch({ root: bundled.root, home: homedir(), platform: process.platform,
@@ -2212,8 +2256,14 @@ async function main() {
 	// One launch only: never leak the update handoff opt-out into Pi or its tools.
 	const startupEnv = { ...process.env };
 	delete process.env.GENTLE_SHELL_SKIP_STARTUP_UPDATE;
+	// Human acts of the evol pipeline (approve, next, ...) need a real terminal and never open the agent (D12, D22).
+	if (EVOL_SUBCOMMANDS.has(process.argv[2])) {
+		const { runEvolCommand } = await import("../runtime/evol/cli.mjs");
+		process.exitCode = await runEvolCommand(process.argv.slice(2));
+		return;
+	}
 	const args = parseLauncherArgs(process.argv.slice(2));
-	if (args.error !== undefined) fail(`${args.error}\nRun 'gentle-shell --help' for usage.`, 2);
+	if (args.error !== undefined) fail(`${args.error}\nRun 'evol-driven --help' for usage.`, 2);
 	if (args.help) {
 		process.stdout.write("Pi updates: update resolves the newest published stable Pi and updates its verified supplier\n(a global Pi, or its Shell package at the same Shell version), then reads the Pi version back.\npnpm temporarily exempts only Pi and the @earendil-works packages it pins exactly (transitively) from\nminimumReleaseAge, merged into their existing exclusions; other exclusions and policy stay in force.\nA linked source Shell updates local Pi, and the directly declared @earendil-works packages (pi-ai, pi-tui)\nto the exact versions that Pi pins, with its project manager and one matching lockfile;\npnpm may be newer than the declared minimum; npm must match its pin. No manager is downloaded;\nGit roots only, no lifecycle scripts or manifest range changes. Root-only pnpm configuration is preserved;\nmulti-project/ancestor workspaces and conflicting lockfiles refuse before installation. Unknown ownership refuses; update --extensions-only stays Pi-only.\nPrefix-bundled update also selects the latest stable Pi; upgrade updates Shell.\n");
 		process.stdout.write(`${helpText()}\nBundled Engram memory: Shell shares the global Engram server on 127.0.0.1:7437, like other agents' hooks.\nA running server is reused only with verified /compatibility evidence; when nothing listens, Shell starts the\nbundled core's engram serve (default ~/.engram) and waits for that evidence. Otherwise ENGRAM_BIN is Shell's\nguard and memory stays off for that launch. Matching versions or updating alone do not prove compatibility.\nBack up existing data before manual changes; do not delete it or bypass the safety check.\nShell rechecks on every launch and remains usable without memory.\nAn explicit ENGRAM_BIN or ENGRAM_URL is kept and bypasses the guard.\n`);
@@ -2232,7 +2282,7 @@ async function main() {
 	// session or a Pi runtime; serves until SIGINT/SIGTERM.
 	if (args.command === "tower") {
 		const tower = parseTowerArgs(args.commandArgs);
-		if (tower.error !== undefined) fail(`gentle-shell tower: ${tower.error}\nRun 'gentle-shell --help' for usage.`, 2);
+		if (tower.error !== undefined) fail(`evol-driven tower: ${tower.error}\nRun 'evol-driven --help' for usage.`, 2);
 		// The tower server is long-lived: keep its version folder from being pruned.
 		await holdBundledVersion(resolveBundledInstall({ packageRoot, platform: process.platform, fs: bundledFs }));
 		const { runTower } = await import("../runtime/tower-open.mjs");
@@ -2245,7 +2295,7 @@ async function main() {
 	if (args.command === "setup") {
 		const setupArgs = parseSetupCheckArgs(args.commandArgs);
 		if (setupArgs.check) {
-			if (setupArgs.unrecognized !== undefined) fail(`Unrecognized argument for 'gentle-shell setup': ${setupArgs.unrecognized}\nRun 'gentle-shell --help' for usage.`, 2);
+			if (setupArgs.unrecognized !== undefined) fail(`Unrecognized argument for 'evol-driven setup': ${setupArgs.unrecognized}\nRun 'evol-driven --help' for usage.`, 2);
 			process.exitCode = handleSetupCheck(args, setupArgs.json);
 			return;
 		}
@@ -2260,13 +2310,16 @@ async function main() {
 			process.exitCode = 2;
 			return;
 		}
-		if (!bundled) fail("gentle-shell: memory migrate requires a prefix-bundled installation", 1);
+		if (!bundled) fail("evol-driven: memory migrate requires a prefix-bundled installation", 1);
 		bundledInstall = bundled;
 		const result = migrateBundledEngram({ prefix: bundled.root, core: verifiedBundledCore(), home: homedir(), env: process.env });
 		process.stdout.write(result.stdout);
 		process.stderr.write(result.stderr);
 		process.exitCode = result.code;
 		return;
+	}
+	if ((args.command === "upgrade" || args.piSubcommand === "update") && !updatesAllowed(process.env)) {
+		fail(UPDATES_DISABLED_MESSAGE, 1);
 	}
 	if (args.command === "upgrade") {
 		if (bundled) process.exitCode = await handleBundledUpgrade(bundled, args.commandArgs);
@@ -2337,7 +2390,7 @@ async function main() {
 	if (bundled && args.piSubcommand === "update") {
 		const plan = bundledUpdatePlan(args.passthrough);
 		if (plan.self) {
-			if (args.passthrough.includes("--force")) fail("gentle-shell update: --force is not supported for managed Pi updates.", 2);
+			if (args.passthrough.includes("--force")) fail("evol-driven update: --force is not supported for managed Pi updates.", 2);
 			updateExitCode = await handleBundledPiLatest(bundled);
 			const next = bundledUpdateNext(plan, updateExitCode);
 			if ("exitCode" in next) process.exit(next.exitCode);
@@ -2348,7 +2401,7 @@ async function main() {
 		const { managedUpdatePlan, updateSelectedPi } = await import("../scripts/pi-update.mjs");
 		const plan = managedUpdatePlan(args.passthrough);
 		if (plan.self) {
-			if (args.passthrough.includes("--force")) fail("gentle-shell update: --force is not supported for managed Pi updates.", 2);
+			if (args.passthrough.includes("--force")) fail("evol-driven update: --force is not supported for managed Pi updates.", 2);
 			updateExitCode = await updateSelectedPi({ runtime, packageRoot, platform: process.platform, currentVersion: versionCheck.version, cwd: tmpdir(), env: process.env, home: homedir(),
 				adapters: await packageManagerAdapters(), out: (line) => process.stdout.write(`${line}\n`) });
 			if (plan.piArgs === undefined) { process.exitCode = updateExitCode; return; }
@@ -2380,7 +2433,7 @@ async function main() {
 			const migration = migrateStandaloneConfig({ source: join(homedir(), ".pi", "gentle-ai"), target: configHome, fs: configMigrationFs });
 			for (const line of migration.lines) process.stderr.write(`${line}\n`);
 		} catch (error) {
-			process.stderr.write(`gentle-shell: could not prepare ${configHome} (${error.message}); continuing\n`);
+			process.stderr.write(`evol-driven: could not prepare ${configHome} (${error.message}); continuing\n`);
 		}
 	}
 
@@ -2388,13 +2441,13 @@ async function main() {
 		try {
 			await ensureBundledNpmCommand(bundled, home, homeHadContentBeforeBootstrap);
 		} catch (error) {
-			process.stderr.write(`gentle-shell: could not give Pi the bundled npm in ${join(home.dir, "settings.json")} (${error.message}); continuing\n`);
+			process.stderr.write(`evol-driven: could not give Pi the bundled npm in ${join(home.dir, "settings.json")} (${error.message}); continuing\n`);
 		}
 	} else {
 		try {
 			await removeMissingNpmCommand(home, homeHadContentBeforeBootstrap);
 		} catch (error) {
-			process.stderr.write(`gentle-shell: could not repair the npmCommand in ${join(home.dir, "settings.json")} (${error.message}); continuing\n`);
+			process.stderr.write(`evol-driven: could not repair the npmCommand in ${join(home.dir, "settings.json")} (${error.message}); continuing\n`);
 		}
 	}
 
@@ -2432,7 +2485,7 @@ async function main() {
 		try {
 			autoProvisionResult = await maybeAutoProvisionHome(home, runtime, { homeHadContentBeforeBootstrap });
 		} catch (error) {
-			process.stderr.write(`gentle-shell: automatic setup failed unexpectedly (${error.message}); starting anyway and retrying next run.\n`);
+			process.stderr.write(`evol-driven: automatic setup failed unexpectedly (${error.message}); starting anyway and retrying next run.\n`);
 			autoProvisionResult = undefined;
 		}
 		// Only an interrupt reaching the spawned child (SIGINT/SIGTERM/SIGHUP)
@@ -2453,7 +2506,7 @@ async function main() {
 			return !homeIsForeign(home, previous, homeHadContentBeforeBootstrap) && ensureBuiltinCodemodeExcluded(settingsPath);
 		});
 		if (excluded) {
-			process.stderr.write(`gentle-shell: disabled Pi's builtin codemode in ${settingsPath} (Gentle Shell ships its own codemode tool)\n`);
+			process.stderr.write(`evol-driven: disabled Pi's builtin codemode in ${settingsPath} (Gentle Shell ships its own codemode tool)\n`);
 		}
 	}
 
@@ -2501,7 +2554,7 @@ async function main() {
 		// once so an operator does not assume --package-root took effect.
 		if (packageRootExplicit && home.mode !== "link" && declaration !== undefined) {
 			process.stderr.write(
-				`gentle-shell: --package-root only forces a take-over in --link mode; ${home.dir} declares gentle-pi, so the installed package is used and ${args.packageRoot} is ignored\n`,
+				`evol-driven: --package-root only forces a take-over in --link mode; ${home.dir} declares gentle-pi, so the installed package is used and ${args.packageRoot} is ignored\n`,
 			);
 		}
 		const realEffectivePackageRoot = safeRealpath(effectivePackageRoot);
@@ -2531,7 +2584,7 @@ async function main() {
 			looseExtensionEntries = [join(home.dir, "extensions"), join(process.cwd(), ".pi", "extensions")].flatMap(resolveLooseExtensionEntries);
 			const declaredFrom = declaration === undefined ? "the requested package root" : declaration.kind === "npm" ? "npm:gentle-pi" : declaration.dir;
 			process.stderr.write(
-				`gentle-shell: taking over gentle-pi from ${declaredFrom} for this run (settings unchanged; its skills, prompts, and themes still load alongside this launcher's).\n`,
+				`evol-driven: taking over gentle-pi from ${declaredFrom} for this run (settings unchanged; its skills, prompts, and themes still load alongside this launcher's).\n`,
 			);
 		}
 	}
@@ -2554,7 +2607,7 @@ async function main() {
 			// S1/S4: with the shared server ready, the live GET /runtime-contract is
 			// compared with the companion's file. Warn only.
 			if (bundledMemory.policy === "allow") await warnLiveEngramContractMismatch(home);
-			if (bundledMemory.notice) process.stderr.write(`gentle-shell: ${bundledMemory.notice}\n`);
+			if (bundledMemory.notice) process.stderr.write(`evol-driven: ${bundledMemory.notice}\n`);
 		}
 		bundledEnv = bundledProcessEnv();
 	}
@@ -2646,12 +2699,12 @@ async function main() {
 				const companion = await ensureEngramCompanion(home, runtime, ["ignore", 2, 2], 10000, homeHadContentBeforeBootstrap);
 				if (companion.ok) {
 					const version = JSON.parse(readJsonIfExists(join(home.dir, "npm", "node_modules", "gentle-engram", "package.json")) ?? "null")?.version;
-					if (typeof version === "string") await writeStderrAndFlush(`gentle-shell: gentle-engram ${version} verified after the extensions update\n`);
+					if (typeof version === "string") await writeStderrAndFlush(`evol-driven: gentle-engram ${version} verified after the extensions update\n`);
 				} else {
 					await writeStderrAndFlush(`${companion.message}\n`);
 				}
 			} catch (error) {
-				await writeStderrAndFlush(`gentle-shell: could not verify the gentle-engram companion after the extensions update (${error.message}); continuing\n`);
+				await writeStderrAndFlush(`evol-driven: could not verify the gentle-engram companion after the extensions update (${error.message}); continuing\n`);
 			}
 		}
 		process.exit(exitCode);

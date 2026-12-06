@@ -290,7 +290,7 @@ test("P9: a permission-mode change while the marker check runs blocks instead of
 		getActiveTools: () => [], appendEntry() {} };
 	createGentleAiExtension({ nativeReviewCli: { reviewMode: async () => ({ status: { effective: "off", global: "off", cloneLocal: "", source: "global" } }), assess: async () => { throw new Error("none"); } } as never,
 		processEnv: { GENTLE_AI_TELEMETRY: "0", GENTLE_PI_CONFIG_HOME: join(scratch, "config") }, candidateViews: null,
-		resolveTelemetryTriggerBinary: () => { throw new Error("disabled"); } } as never)(pi as never);
+		} as never)(pi as never);
 	const ctx = { cwd: root, mode: "tui", hasUI: true, sessionManager: manager, signal: new AbortController().signal,
 		ui: { notify() {}, setStatus() {}, setWidget() {}, confirm: async () => true } };
 	const call = async (command: string) => {

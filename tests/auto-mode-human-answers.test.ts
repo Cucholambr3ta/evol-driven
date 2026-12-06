@@ -31,7 +31,6 @@ for (const toolName of ["ask_user_choice", "ask_user_question"] as const) {
   };
   createGentleAiExtension({processEnv:{GENTLE_PI_CONFIG_HOME:home},nativeReviewCli:null,candidateViews:null,
    autoPermissionClassifier:{cancel(){},async run(request:any){requests.push(request);return {status:"available",decision:allow?"allow":"deny",reason:"Fixture scope"};}},
-   resolveTelemetryTriggerBinary:()=>{throw Error("native disabled in fixture");},
   })(pi);
   choiceExtension(pi);questionnaireExtension(pi);
   const emit=async(name:string,event:any)=>{

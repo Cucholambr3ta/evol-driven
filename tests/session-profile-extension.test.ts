@@ -225,9 +225,6 @@ async function fixture(t: test.TestContext, memory = false, flushed = true, acti
        nativeReviewCli: null,
        candidateViews: null,
        processEnv: startup?.env ?? { GENTLE_PI_AGENTS_CHILD: "1" },
-       resolveTelemetryTriggerBinary: () => {
-        throw Error("disabled fixture telemetry");
-       },
       })(pi);
      },
      root,

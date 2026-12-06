@@ -62,7 +62,6 @@ export function harness(overrides: NodeJS.ProcessEnv = {}) {
 		getActiveTools: () => [],
 	} as unknown as ExtensionAPI;
 	createGentleAiExtension({ nativeReviewCli: null, candidateViews: null, processEnv: env,
-		resolveTelemetryTriggerBinary: () => { throw new Error("disabled in test"); },
 	})(pi);
 	return { ctx, commands, tools, notices, statuses, widgets, confirmations: () => confirmations,
 		setSessionId: (id: string) => { sessionId = id; },

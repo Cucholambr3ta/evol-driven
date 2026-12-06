@@ -100,8 +100,6 @@ function harness(nativeReviewCli: NativeReviewCli | null, entries: CustomEntry[]
 	createGentleAiExtension({
 		nativeReviewCli,
 		processEnv: { ...fixtureEnvironment, GENTLE_PI_AGENTS_CHILD: "0", ...processEnv, GENTLE_AI_TELEMETRY: "0" },
-		resolveTelemetryTriggerBinary: () => join(fixtureCwd, "never-executed"),
-		telemetryTriggerSpawn: () => assert.fail("Preflight fixtures must not spawn telemetry"),
 	})(pi);
 	return { handlers, sent, tools };
 }

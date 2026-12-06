@@ -107,7 +107,6 @@ function hookFixture(t: TestContext, child = false) {
 	createGentleAiExtension({
 		nativeReviewCli: null,
 		processEnv: { GENTLE_PI_CONFIG_HOME: join(cwd, "config"), GENTLE_PI_AGENTS_CHILD: child ? "1" : "0" },
-		resolveTelemetryTriggerBinary: () => "/usr/bin/true", telemetryTriggerSpawn: (() => undefined) as never,
 	})(pi);
 	const ctx = { cwd, hasUI: false, mode: "interactive", ui: { notify() {} },
 		sessionManager: { getSessionId: () => "reply-language-test", getCwd: () => cwd },

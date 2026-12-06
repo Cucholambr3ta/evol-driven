@@ -102,8 +102,6 @@ function beforeAgentStart(processEnv: NodeJS.ProcessEnv = {}): Handler {
 	createGentleAiExtension({
 		nativeReviewCli: null,
 		processEnv: { ...fixtureEnvironment, GENTLE_PI_AGENTS_CHILD: "0", ...processEnv, GENTLE_AI_TELEMETRY: "0" },
-		resolveTelemetryTriggerBinary: () => join(fixtureRoot!, "never-executed"),
-		telemetryTriggerSpawn: () => assert.fail("Context file fixtures must not spawn telemetry"),
 	})(pi);
 	return handlers.get("before_agent_start")!;
 }

@@ -166,8 +166,7 @@ async function createHost(t: TestContext): Promise<Host> {
 		pi: { command: "pi", args: [] },
 		resolveWorktree: () => undefined,
 		sessionTransport,
-		runtimeMetricsPolicy: { resolve: () => { throw new Error("Policy not configured in fixture"); } },
-	});
+			});
 	const resourceLoader = new DefaultResourceLoader({
 		cwd, agentDir, noExtensions: true, noSkills: true, noPromptTemplates: true, noThemes: true, noContextFiles: true,
 		extensionFactories: [probe, agents, inputGate],

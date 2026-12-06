@@ -62,7 +62,7 @@ const UNAVAILABLE_VERIFIER = "an unavailable verifier or subagent is reported as
 async function deliveredPrompt(): Promise<string> {
 	const handlers = new Map<string, (event: unknown, ctx: ExtensionContext) => unknown>();
 	const pi = { on(name: string, handler: (event: unknown, ctx: ExtensionContext) => unknown) { handlers.set(name, handler); }, events: { emit() {} }, registerCommand() {}, registerTool() {} } as unknown as ExtensionAPI;
-	createGentleAiExtension({ nativeReviewCli: null, processEnv: { ...env, GENTLE_PI_AGENTS_CHILD: "0", GENTLE_AI_TELEMETRY: "0" }, resolveTelemetryTriggerBinary: () => join(cwd, "never-executed"), telemetryTriggerSpawn: () => assert.fail("fixture must not spawn telemetry") })(pi);
+	createGentleAiExtension({ nativeReviewCli: null, processEnv: { ...env, GENTLE_PI_AGENTS_CHILD: "0", GENTLE_AI_TELEMETRY: "0" }, })(pi);
 	const event = { systemPrompt: "base", systemPromptOptions: { appendSystemPrompt: "" } };
 	const ctx = { cwd, hasUI: true, ui: { notify() {}, setWidget() {} }, sessionManager: { getSessionId: () => "continuity-test", getBranch: () => [] } } as unknown as ExtensionContext;
 	await handlers.get("before_agent_start")!(event, ctx);

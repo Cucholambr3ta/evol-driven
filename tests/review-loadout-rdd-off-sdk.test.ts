@@ -94,7 +94,6 @@ async function runSession(
 				nativeReviewCli: nativeCli(mode, run.nativeCalls),
 				candidateViews: null,
 				processEnv: { ...bindings, GENTLE_AI_TELEMETRY: "0" },
-				resolveTelemetryTriggerBinary: () => { throw new Error("fixture"); },
 			})(pi);
 			extra?.install(pi);
 			pi.on("tool_result", (event) => {

@@ -1,0 +1,218 @@
+// Human acts of the pipeline, as subcommands of the single `evol-driven` executable (D2, D12):
+// approve, next, interrogate, disciplines, backup-key, plus status and doctor. Approving and advancing need a
+// real terminal and a person typing; there is no `--yes`, no environment switch and no tool that does it (D22).
+import { homedir, userInfo } from "node:os";
+import { resolve } from "node:path";
+import { createInterface } from "node:readline";
+import { writeKeyBackup } from "./backup.ts";
+import { ensureProjectKey } from "./controller.ts";
+import { changeDisciplines } from "./disciplines-change.ts";
+import { NotInteractiveError, UserError } from "./errors.ts";
+import { t } from "./i18n.ts";
+import { recordInterrogation } from "./interrogation.ts";
+import { findProjectRoot } from "./paths.ts";
+import { isPhase } from "./phases.ts";
+import { advance, approvePhase, controllerOf, loadContext } from "./pipeline.ts";
+import { protectedModeSupport } from "./protected.ts";
+import { renderStatus, statusReport } from "./status.ts";
+
+export interface CliIo {
+	/** True only when both input and output are a real terminal. */
+	interactive: boolean;
+	ask(prompt: string, options?: { hidden?: boolean }): Promise<string>;
+	out(line: string): void;
+	err(line: string): void;
+	cwd: string;
+	env: NodeJS.ProcessEnv;
+	user: string;
+}
+
+export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key"] as const;
+export const READ_COMMANDS = ["status", "doctor"] as const;
+export const isEvolCommand = (name: string | undefined): boolean => name !== undefined && ([...HUMAN_COMMANDS, ...READ_COMMANDS] as string[]).includes(name);
+
+function askHidden(prompt: string): Promise<string> {
+	return new Promise((resolveAnswer) => {
+		const stdin = process.stdin;
+		process.stdout.write(prompt);
+		stdin.setRawMode(true);
+		stdin.resume();
+		let value = "";
+		const onData = (chunk: Buffer): void => {
+			for (const char of chunk.toString("utf8")) {
+				if (char === "\r" || char === "\n" || char === "\u0004") {
+					stdin.setRawMode(false);
+					stdin.pause();
+					stdin.off("data", onData);
+					process.stdout.write("\n");
+					resolveAnswer(value);
+					return;
+				}
+				if (char === "\u0003") {
+					stdin.setRawMode(false);
+					process.stdout.write("\n");
+					process.exit(130);
+				}
+				if (char === "\u007f") value = value.slice(0, -1);
+				else value += char;
+			}
+		};
+		stdin.on("data", onData);
+	});
+}
+
+export function terminalIo(): CliIo {
+	return {
+		interactive: Boolean(process.stdin.isTTY && process.stdout.isTTY),
+		ask: (prompt, options) => {
+			if (options?.hidden) return askHidden(prompt);
+			const rl = createInterface({ input: process.stdin, output: process.stdout });
+			return new Promise((resolveAnswer) => rl.question(prompt, (answer) => { rl.close(); resolveAnswer(answer); }));
+		},
+		out: (line) => process.stdout.write(`${line}\n`),
+		err: (line) => process.stderr.write(`${line}\n`),
+		cwd: process.cwd(),
+		env: process.env,
+		user: safeUser(),
+	};
+}
+
+function safeUser(): string {
+	try {
+		return userInfo().username;
+	} catch {
+		return homedir();
+	}
+}
+
+function requireInteractive(io: CliIo): void {
+	if (!io.interactive) throw new NotInteractiveError();
+}
+
+function option(args: string[], name: string): string | undefined {
+	const index = args.indexOf(name);
+	return index === -1 ? undefined : args[index + 1];
+}
+
+function listOption(args: string[], name: string): string[] {
+	return (option(args, name) ?? "").split(",").map((s) => s.trim()).filter((s) => s !== "");
+}
+
+function context(io: CliIo) {
+	const root = findProjectRoot(io.cwd);
+	if (!root) throw new UserError("cli.no_project", { cwd: io.cwd });
+	const extra = io.env["EVOL_DRIVEN_CONTROLLER_DIR"] ? { controllerDir: resolve(io.env["EVOL_DRIVEN_CONTROLLER_DIR"]) } : {};
+	return loadContext(root, extra);
+}
+
+async function approve(args: string[], io: CliIo): Promise<number> {
+	requireInteractive(io);
+	const ctx = context(io);
+	const phase = args[0] ?? ctx.state.currentPhase;
+	if (!isPhase(phase)) throw new UserError("cli.unknown_phase", { phase });
+	const reason = option(args, "--sin-interrogar");
+	const result = await approvePhase(
+		ctx,
+		phase,
+		async (confirmed, evidence) => {
+			io.out(t("gate.approval.evidence"));
+			for (const [file, hash] of Object.entries(evidence)) io.out(`  ${file}  sha256:${hash}`);
+			// Typing the phase name is the act: anything else, including an empty answer, approves nothing.
+			const typed = (await io.ask(t("gate.approval.type_phase", { phase: confirmed }))).trim();
+			if (typed !== confirmed) throw new UserError("gate.approval.not_confirmed");
+			return { approver: io.user };
+		},
+		reason === undefined ? {} : { sinInterrogar: reason },
+	);
+	io.out(t("gate.approval.done", { phase, seq: result.seq, count: result.artifacts }));
+	if (result.anulacion) io.out(t("gate.approval.override_recorded"));
+	return 0;
+}
+
+async function next(io: CliIo): Promise<number> {
+	requireInteractive(io);
+	const ctx = context(io);
+	const result = await advance(ctx);
+	if (!result.advanced) {
+		io.err(t("pipeline.cannot_advance", { phase: result.phase }));
+		for (const problem of result.problems) io.err(problem);
+		return 1;
+	}
+	io.out(result.phase === "done" ? t("pipeline.finished") : t("pipeline.advanced", { phase: result.phase }));
+	return 0;
+}
+
+async function interrogate(args: string[], io: CliIo): Promise<number> {
+	requireInteractive(io);
+	if (!args[0]) throw new UserError("cli.usage", { usage: "evol-driven interrogate <documento>" });
+	const mark = recordInterrogation(context(io), args[0], io.user);
+	io.out(t("interrogation.recorded", { file: mark.documento }));
+	return 0;
+}
+
+async function disciplines(args: string[], io: CliIo): Promise<number> {
+	requireInteractive(io);
+	const module = option(args, "--module");
+	if (!module) throw new UserError("cli.usage", { usage: "evol-driven disciplines --module <m> [--enable a,b] [--disable c]" });
+	const summary = await changeDisciplines(
+		context(io),
+		{ module, enable: listOption(args, "--enable"), disable: listOption(args, "--disable") },
+		async (planned) => {
+			io.out(t("change.summary", { module: planned.module, enabled: planned.enabled.join(", ") || "-", disabled: planned.disabled.join(", ") || "-" }));
+			if (planned.rewoundTo) io.out(t("change.rewinds", { phase: planned.rewoundTo }));
+			const typed = (await io.ask(t("change.type_module", { module: planned.module }))).trim();
+			if (typed !== planned.module) throw new UserError("change.not_confirmed");
+			return { approver: io.user };
+		},
+	);
+	io.out(t("change.done", { module: summary.module }));
+	return 0;
+}
+
+async function backupKey(args: string[], io: CliIo): Promise<number> {
+	requireInteractive(io);
+	if (!args[0]) throw new UserError("cli.usage", { usage: "evol-driven backup-key <destino>" });
+	const ctx = context(io);
+	const controller = controllerOf(ctx);
+	ensureProjectKey(controller);
+	const first = await io.ask(t("backup.passphrase"), { hidden: true });
+	const second = await io.ask(t("backup.passphrase_again"), { hidden: true });
+	if (first !== second) throw new UserError("backup.passphrase_mismatch");
+	writeKeyBackup(controller, resolve(io.cwd, args[0]), first);
+	io.out(t("backup.written", { path: resolve(io.cwd, args[0]) }));
+	return 0;
+}
+
+function doctor(io: CliIo): number {
+	const support = protectedModeSupport();
+	io.out(support.ok ? t("doctor.protected_ok") : t("doctor.protected_unavailable", { reason: t(support.reason as string, support.params ?? {}) }));
+	return support.ok ? 0 : 1;
+}
+
+/** Runs one subcommand and returns the exit code. Errors meant for people are printed translated; others propagate. */
+export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): Promise<number> {
+	const [command, ...args] = argv;
+	try {
+		switch (command) {
+			case "approve": return await approve(args, io);
+			case "next": return await next(io);
+			case "interrogate": return await interrogate(args, io);
+			case "disciplines": return await disciplines(args, io);
+			case "backup-key": return await backupKey(args, io);
+			case "status": {
+				for (const line of renderStatus(statusReport(context(io)))) io.out(line);
+				return 0;
+			}
+			case "doctor": return doctor(io);
+			default:
+				io.err(t("cli.unknown_command", { command: command ?? "" }));
+				return 2;
+		}
+	} catch (error) {
+		if (error instanceof UserError) {
+			io.err(error.message);
+			return error instanceof NotInteractiveError ? 3 : 1;
+		}
+		throw error;
+	}
+}

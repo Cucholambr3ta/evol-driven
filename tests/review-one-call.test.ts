@@ -316,7 +316,7 @@ async function promptRequest(root: string, label: string, mode: "on" | "off", to
 			cwd, agentDir: profile, settingsManager: settings,
 			noExtensions: true, noSkills: true, noPromptTemplates: true, noThemes: true, noContextFiles: true,
 			extensionFactories: [(pi) => {
-				createGentleAiExtension({ nativeReviewCli: native, candidateViews: null, processEnv: { ...bindings, ...env, GENTLE_AI_TELEMETRY: "0" }, resolveTelemetryTriggerBinary: () => { throw new Error("fixture"); } })(pi);
+				createGentleAiExtension({ nativeReviewCli: native, candidateViews: null, processEnv: { ...bindings, ...env, GENTLE_AI_TELEMETRY: "0" }, })(pi);
 				pi.registerProvider("one-call-fixture", {
 					api: "one-call-fixture", apiKey: "fixture-only", baseUrl: "http://invalid.local",
 					models: [{ id: model.id, name: model.name, reasoning: false, input: ["text"], cost: model.cost, contextWindow: model.contextWindow, maxTokens: model.maxTokens }],

@@ -1,0 +1,23 @@
+{
+  "id": "SLO",
+  "nombre": "SLO/SLA-Driven Development",
+  "tipo": "extendida",
+  "rol": "operaciones",
+  "skill": "slo",
+  "fases": [
+    "qa"
+  ],
+  "artefactos": [
+    {
+      "patron": "sla/slo_documents/*.json",
+      "formato": "json",
+      "min": 1
+    },
+    {
+      "patron": "sla/error_budget_policy.md",
+      "formato": "md",
+      "min": 0
+    }
+  ],
+  "verificaciones": []
+}

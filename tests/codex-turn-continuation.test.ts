@@ -24,7 +24,6 @@ async function host(t: TestContext, api = codexApi, extra: ExtensionFactory[] = 
 	}
 	const gentle = createGentleAiExtension({
 		nativeReviewCli: null, candidateViews: null, processEnv: env,
-		resolveTelemetryTriggerBinary: () => { throw new Error("offline fixture"); },
 	});
 	const faux = fauxProvider({ api });
 	const modelRuntime = await ModelRuntime.create({

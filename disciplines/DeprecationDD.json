@@ -1,0 +1,23 @@
+{
+  "id": "DeprecationDD",
+  "nombre": "Deprecation-Driven Development",
+  "tipo": "extendida",
+  "rol": "arquitecto",
+  "skill": "deprecationdd",
+  "fases": [
+    "plan"
+  ],
+  "artefactos": [
+    {
+      "patron": "deprecations/*/sunset_policy.json",
+      "formato": "json",
+      "min": 1
+    },
+    {
+      "patron": "deprecations/logs/usage_metrics.json",
+      "formato": "json",
+      "min": 0
+    }
+  ],
+  "verificaciones": []
+}

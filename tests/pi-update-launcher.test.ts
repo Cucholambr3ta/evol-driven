@@ -57,7 +57,7 @@ function launch(args: string[], scenario = 'owned', piVersion = '1.2.0') {
   }
  };
  await import(original);`;
- return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(bootstrap)}`, 'bin/gentle-shell.mjs', ...args], {encoding:'utf8'});
+ return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(bootstrap)}`, 'bin/gentle-shell.mjs', ...args], {encoding:'utf8', env: { ...process.env, EVOL_DRIVEN_ALLOW_UPDATES: '1' }});
 }
 
 for (const scenario of ['owned','adjacent','separate']) test(`public linked-store update succeeds for ${scenario}`, () => {

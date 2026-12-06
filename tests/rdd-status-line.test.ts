@@ -245,7 +245,6 @@ test("primary prompt uses its configured deadline and memoizes an unresponsive p
 	} as unknown as ExtensionAPI;
 	createGentleAiExtension({ nativeReviewCli: cli, candidateViews: null,
 		processEnv: { GENTLE_PI_CONFIG_HOME: home, GENTLE_PI_RDD_STATUS_TIMEOUT_MS: "7000" },
-		resolveTelemetryTriggerBinary: () => { throw new Error("disabled in test"); },
 	})(pi);
 	t.mock.method(AbortSignal, "timeout", (ms: number) => { deadlines.push(ms); return controller.signal; });
 	const ctx = { cwd: home, hasUI: true, mode: "tui", sessionManager: { getSessionId: () => "deadline-session" },

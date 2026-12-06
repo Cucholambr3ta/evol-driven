@@ -493,6 +493,7 @@ If none resolve, `gentle-shell` exits 1 naming all three options. Once a runtime
 | `GENTLE_PI_AGENT_HOME` | Set on the pi child process to the effective home; gentle-pi's own home resolution reads it back. |
 | `GENTLE_SHELL_CONFIG_HOME` | Set on the pi child process only for the isolated home, to its config folder ([config home](#config-home)); removed for `--link`, `--home` and bundled launches. |
 | `GENTLE_PI_CONFIG_HOME` | Your own override of the config home for every mode except a bundled install; outranks the isolated home's folder. |
+| `EVOL_DRIVEN_ACCEPT_DOWNLOADS` | Set to `1` to let a non-interactive `evol-driven setup` download the optional gentle-ai binary. Without it, a terminal run asks `[y/N]` (naming the source, version, license and pinned checksums) and a non-interactive run downloads nothing. |
 | `GENTLE_SHELL_NO_AUTO_SETUP` | Set to `1` to skip automatic first-run provisioning (see "First run in an isolated or custom home" below). |
 | `ENGRAM_STARTUP_POLICY` | Bundled startup recomputes `allow` or `disabled` from safety evidence. Explicit empty/invalid values remain disabled; user `allow` does not override unknown data. Standalone provider behavior with the variable absent is unchanged. |
 | `ENGRAM_STARTUP_NOTICE` | Display-only recovery guidance; never executed. |
@@ -1452,7 +1453,6 @@ The notice appears once per distinct change: further launches stay quiet until t
 | `/gentle:double-esc-cancel`      | Shows or sets the double-esc-cancel preference (`status\|enable\|disable`); no argument toggles it. |
 | `/gentle:animations`            | Shows or sets global animations (`status\|quality\|performance\|potato`); no argument opens a selector. |
 | `/gentle:vim`                   | Shows or sets opt-in prompt Vim mode (`status\|enable\|disable`); no argument opens a selector. |
-| `/gentle:telemetry`              | Shows or changes the local Gentle AI telemetry trigger (`status\|enable\|disable\|preview`).  |
 | `/gentle:rdd`                    | Shows effective RDD mode and source, with explicit repository and machine-wide choices; cancellation changes nothing. |
 | `/gentle:review-mode`            | Shows or sets the receipt-driven development mode (`status\|enable\|disable`); user-initiated only, Pi automation never toggles it. |
 | `/gentle:scratch`               | Lists (`list`, the default) or cleans (`clean`) this session's scratch dir and the clones and worktrees recorded by this and ended sessions; see [Session scratch and artifact ledger](#session-scratch-and-artifact-ledger). |
@@ -1611,19 +1611,10 @@ For large ODD work, the parent reconciles the full `odd/tasks/<feature-name>.md`
 
 ## Telemetry
 
-`gentle-pi` observes approved sanitized runtime usage fields in memory and asynchronously invokes `gentle-ai telemetry runtime send --json` once per accepted event. It never persists metric data, retries, or waits for delivery in provider callbacks; busy or failed attempts are silently discarded. [gentle-ai](https://github.com/Gentleman-Programming/gentle-ai) owns native delivery and the existing opt-out policy. See [Telemetry](telemetry.md) for fields and source limitations.
-
-Separately, at primary session start (never for a named subagent), Gentle Pi asks the local `gentle-ai` binary to handle its own install/heartbeat telemetry: it spawns `gentle-ai telemetry trigger --json` detached, with a 3 s deadline, discards its output, and never blocks session start or surfaces an error — an older binary without the verb is silently treated as nothing to do. This runs at most once per process.
-
-Install counts for `gentle-pi` and `gentle-engram` come from npm download statistics; the package itself never emits an install event.
-
-To opt out:
-
-- `/gentle:telemetry disable` — asks the local `gentle-ai` binary to disable telemetry (also `status` and `preview` to inspect it without leaving Pi).
-- `DO_NOT_TRACK=1` — Gentle Pi suppresses runtime usage telemetry and the install/heartbeat trigger; `gentle-ai` also honors this standard independently.
-- `GENTLE_AI_TELEMETRY=0` — same effect, `gentle-ai`'s own environment switch.
-
-`CI=true` also suppresses runtime usage telemetry and the trigger, since automated runs are not a real usage signal.
+**Retired in evol-driven (E2, R3).** This package sends no usage telemetry, no install/heartbeat trigger and no
+metrics, and has no `/gentle:telemetry` command or GitHub star prompt. It does not contact `gentle-ai.dev`. The
+text that used to describe the inherited behavior is kept in `docs/heredado/README-gentle-shell.md` history only.
+Static and dynamic network checks are in `tests/network-policy.test.ts`.
 
 ## Package contents
 

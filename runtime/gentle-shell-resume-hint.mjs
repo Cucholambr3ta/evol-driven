@@ -15,7 +15,7 @@ import { shellQuote } from "./gentle-shell-launcher.mjs";
 
 export const RESUME_HANDOFF_ENV = "GENTLE_SHELL_RESUME_HANDOFF";
 
-const HINT_LABEL = "To resume in gentle-shell:";
+const HINT_LABEL = "To resume in evol-driven:";
 
 // pi's assertValidSessionId charset. The handoff ends up on the terminal, so
 // anything outside it (or any C0/C1 control in a session dir) is refused
@@ -144,7 +144,7 @@ export function gentleShellResumeCommand(
 		if (handoff.sessionDir !== undefined) values.push("--session-dir", handoff.sessionDir);
 		values.push("--session", handoff.sessionId);
 	}
-	const args = ["gentle-shell"];
+	const args = ["evol-driven"];
 	for (const value of values) {
 		const quoted = quoteArg(value, platform);
 		if (quoted === undefined) return undefined;

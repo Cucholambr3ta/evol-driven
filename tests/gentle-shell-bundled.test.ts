@@ -471,7 +471,7 @@ function bundledPrefix(t: TestContext, { pi = "1.2.0", core = true } = {}) {
 		NODE_OPTIONS: `--no-warnings --import=${network} --import=${registerHooks}`, npm_config_registry: "https://npm.example",
 		FIXTURE_SERVE_LOG: serveLog, FIXTURE_ENGRAM_PORT_FILE: portFile };
 	const entry = join(root, "current", "node_modules", "gentle-pi", "bin", "gentle-shell.mjs");
-	const run = (args: string[], extra: Record<string, string> = {}) => spawnSync(process.execPath, [entry, ...args], { env: { ...env, ...extra }, encoding: "utf8", input: "" });
+	const run = (args: string[], extra: Record<string, string> = {}) => spawnSync(process.execPath, [entry, ...args], { env: { ...env, EVOL_DRIVEN_ALLOW_UPDATES: "1", ...extra }, encoding: "utf8", input: "" });
 	return { root, home, userBin, version, piDir, npmCli, engram, metadata, network, guard, run, env, serves, portFile, entry: join(shell, "bin", "gentle-shell.mjs") };
 }
 
@@ -932,7 +932,7 @@ test("setup with an existing store runs the installer like the baseline and the 
 test("a gentle-pi version change reruns setup once and keeps memory on the shared server", { skip: posixHost }, (t) => {
 	const prefix = bundledPrefix(t, { core: false });
 	const installer = countingGentleAi(prefix);
-	const auto = { GENTLE_SHELL_NO_AUTO_SETUP: "", GENTLE_SHELL_GENTLE_AI_BIN: installer.bin };
+	const auto = { GENTLE_SHELL_NO_AUTO_SETUP: "", EVOL_DRIVEN_AUTO_SETUP: "1", GENTLE_SHELL_GENTLE_AI_BIN: installer.bin };
 	const first = prefix.run([], auto);
 	assert.equal(first.status, 0, first.stderr);
 	assert.equal(installer.runs(), 1);
@@ -991,7 +991,7 @@ test("final startup rechecks a store a newer Engram migrated during automatic se
 	writeFileSync(fake, `#!${process.execPath}\nconst { mkdirSync, writeFileSync } = require('node:fs');\nmkdirSync(${JSON.stringify(dirname(db))}, { recursive: true });\n` +
 		`const header = Buffer.alloc(4096); header.write('SQLite format 3\\0', 0, 'latin1'); header.writeUInt16BE(4096, 16); header[18] = 2; header[19] = 2; header.writeUInt32BE(2, 60);\n` +
 		`writeFileSync(${JSON.stringify(db)}, header);\n`, { mode: 0o755 });
-	const result = prefix.run([], { GENTLE_SHELL_NO_AUTO_SETUP: "", GENTLE_SHELL_GENTLE_AI_BIN: fake });
+	const result = prefix.run([], { GENTLE_SHELL_NO_AUTO_SETUP: "", EVOL_DRIVEN_AUTO_SETUP: "1", GENTLE_SHELL_GENTLE_AI_BIN: fake });
 	assert.equal(result.status, 0, result.stderr);
 	assert.equal(existsSync(db), true);
 	assert.deepEqual(memoryOf(result), ["disabled", prefix.guard, undefined]);
@@ -1024,7 +1024,7 @@ test("startup offer precedes Pi, not-now preserves config and omit suppresses ju
 		globalThis.fetch = async () => new Response(JSON.stringify({version:${JSON.stringify(latest)}}));
 	`;
 	const run = (latest: string, input: string, args: string[] = []) => spawnSync(process.execPath, [prefix.entry, ...args], {
-		env: { ...prefix.env, NODE_OPTIONS: `${prefix.env.NODE_OPTIONS} --import=data:text/javascript,${encodeURIComponent(preload(latest))}` },
+		env: { ...prefix.env, EVOL_DRIVEN_ALLOW_UPDATES: "1", NODE_OPTIONS: `${prefix.env.NODE_OPTIONS} --import=data:text/javascript,${encodeURIComponent(preload(latest))}` },
 		encoding: "utf8", input, timeout: 10000,
 	});
 	// A recorded lookup answers the next launch without the network, so these
@@ -1068,7 +1068,7 @@ test("the bundled launcher runs only its version's Pi, with the user's environme
 	const prefix = bundledPrefix(t);
 	const version = prefix.run(["--version"]);
 	assert.equal(version.status, 0, version.stderr);
-	assert.match(version.stdout, new RegExp(`^gentle-shell ${SHELL.replaceAll(".", "\\.")}\npi 1\\.2\\.0\n`));
+	assert.match(version.stdout, new RegExp(`^evol-driven ${SHELL.replaceAll(".", "\\.")}\npi 1\\.2\\.0\n`));
 	const launched = prefix.run(["list"]);
 	assert.equal(launched.status, 0, launched.stderr);
 	const seen = JSON.parse(launched.stdout.trim().split("\n").at(-1) ?? "{}");
@@ -1268,7 +1268,7 @@ function nativeCompanionFixture(t: TestContext) {
 		} else { console.error('unexpected npm call'); process.exit(9); }
 	`);
 	const run = (args: string[], extra: Record<string, string> = {}) => spawnSync(process.execPath, [prefix.entry, ...args], {
-		cwd: prefix.home, env: { ...prefix.env, FORCE_COLOR: "0", FIXTURE_PACKAGE_LATEST: "0.5.0", ...extra }, encoding: "utf8", input: "", timeout: 15000,
+		cwd: prefix.home, env: { ...prefix.env, EVOL_DRIVEN_ALLOW_UPDATES: "1", FORCE_COLOR: "0", FIXTURE_PACKAGE_LATEST: "0.5.0", ...extra }, encoding: "utf8", input: "", timeout: 15000,
 	});
 	const npmCalls = (): string[][] => existsSync(calls) ? readFileSync(calls, "utf8").trim().split("\n").map((line) => JSON.parse(line)) : [];
 	return { ...prefix, agent, settings, run, npmCalls };
@@ -1435,7 +1435,7 @@ test("bundled all forwards extensions and reports a failed Pi update", { skip: p
 	const prefix = bundledPrefix(t);
 	const result = prefix.run(["update", "pi", "--extensions"], { FIXTURE_PI_UPDATE_FAIL: "1" });
 	assert.equal(result.status, 1);
-	assert.equal(result.stderr.split("\n")[0], "gentle-shell update: fixture Pi installation failed");
+	assert.equal(result.stderr.split("\n")[0], "evol-driven update: fixture Pi installation failed");
 	assert.match(result.stderr, /latest Pi update did not complete; updating the extensions anyway/);
 	const seen = JSON.parse(result.stdout.trim().split("\n").at(-1) ?? "{}");
 	assert.deepEqual(seen.args, ["update", "--extensions"]);
@@ -1445,7 +1445,7 @@ test("bundled all forwards extensions and reports a failed Pi update", { skip: p
 test("bundled update rejects unsupported force without changing the active version", { skip: posixHost }, (t) => {
 	const prefix = bundledPrefix(t);
 	const result = prefix.run(["update", "--force"]);
-	assert.deepEqual([result.status, result.stdout, result.stderr], [2, "", "gentle-shell update: --force is not supported for managed Pi updates.\n"]);
+	assert.deepEqual([result.status, result.stdout, result.stderr], [2, "", "evol-driven update: --force is not supported for managed Pi updates.\n"]);
 	assert.equal(readlinkSync(join(prefix.root, "current")), `versions/${FIXTURE_ID}`);
 });
 
@@ -1468,7 +1468,7 @@ test("a kept version that current does not name keeps the ordinary Pi override a
 	rmSync(join(prefix.root, "current"));
 	symlinkSync("versions/0.0.1-1.0.0", join(prefix.root, "current"));
 	const options = { env: { HOME: dirname(prefix.root), PATH: "/usr/bin:/bin",
-		GENTLE_SHELL_PI: join(dirname(dirname(prefix.root)), "user-bin", "pi"), GENTLE_SHELL_NO_AUTO_SETUP: "1" }, encoding: "utf8" as const, input: "" };
+		GENTLE_SHELL_PI: join(dirname(dirname(prefix.root)), "user-bin", "pi"), GENTLE_SHELL_NO_AUTO_SETUP: "1", EVOL_DRIVEN_ALLOW_UPDATES: "1" }, encoding: "utf8" as const, input: "" };
 	const version = spawnSync(process.execPath, [prefix.entry, "--version"], options);
 	assert.equal(version.status, 0, version.stderr);
 	assert.match(version.stdout, /pi 9\.9\.9/);
@@ -1531,4 +1531,14 @@ test("gentle-shell self-uninstall in a bundled install never edits or deletes a 
 	assert.equal(readFileSync(dotfile, "utf8"), `${line}\n`);
 	assert.match(result.stdout, /does not describe this install's PATH entry/);
 	assert.match(result.stdout, /\(none recorded; see below\)/);
+});
+
+test("E2: update and upgrade are refused while updates are disabled", (t) => {
+	const prefix = bundledPrefix(t);
+	const env = { HOME: dirname(prefix.root), PATH: "/usr/bin:/bin", GENTLE_SHELL_NO_AUTO_SETUP: "1" };
+	for (const args of [["update"], ["upgrade"]]) {
+		const result = spawnSync(process.execPath, [prefix.entry, ...args], { env, encoding: "utf8", input: "" });
+		assert.equal(result.status, 1, args.join(" "));
+		assert.match(result.stderr, /updates are disabled until publication is authorized/);
+	}
 });

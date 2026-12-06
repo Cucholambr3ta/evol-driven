@@ -68,7 +68,7 @@ function fixture(t: test.TestContext) {
   appendEntry(type: string, data: any) { receipts.push({ type, data }); receiptChanged?.(); },
  };
  createGentleAiExtension({ processEnv: { GENTLE_PI_CONFIG_HOME: home }, nativeReviewCli: null,
-  candidateViews: null, resolveTelemetryTriggerBinary: () => { throw Error("network/native disabled"); },
+  candidateViews: null, 
   autoPermissionClassifier: engine })(pi);
  const emit = async (name: string, event: any) => {
   let output: any;

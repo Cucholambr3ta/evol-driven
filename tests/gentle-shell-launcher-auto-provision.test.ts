@@ -51,45 +51,45 @@ interface Case {
 	attempted: boolean;
 }
 
-const failedLine = "gentle-shell: automatic setup failed (exit 1); starting anyway and retrying next run. Run `gentle-shell setup` to see the full output.";
-const firstRunHint = (home: string) => `gentle-shell: using a separate home at ${home}. Run 'gentle-shell --link' to reuse your pi sign-ins and chats.`;
+const failedLine = "evol-driven: automatic setup failed (exit 1); starting anyway and retrying next run. Run `evol-driven setup` to see the full output.";
+const firstRunHint = (home: string) => `evol-driven: using a separate home at ${home}. Run 'evol-driven --link' to reuse your pi sign-ins and chats.`;
 
 const cases: Case[] = [
 	{
 		name: "never provisioned",
-		expect: (_root, home) => [firstRunHint(home), `gentle-shell: first run in ${home}: installing the Gentle AI companion packages (one time; set GENTLE_SHELL_NO_AUTO_SETUP=1 to skip)`, failedLine],
+		expect: (_root, home) => [firstRunHint(home), `evol-driven: first run in ${home}: installing the Gentle AI companion packages (one time; set GENTLE_SHELL_NO_AUTO_SETUP=1 to skip)`, failedLine],
 		attempted: true,
 	},
 	{
 		name: "gentle-ai pin changed",
 		pin: "3.7.0",
 		record: { gentleAi: "3.6.0", gentlePi },
-		expect: (_root, home) => [`gentle-shell: gentle-ai pin changed (3.6.0 -> 3.7.0): updating ${home}`, failedLine],
+		expect: (_root, home) => [`evol-driven: gentle-ai pin changed (3.6.0 -> 3.7.0): updating ${home}`, failedLine],
 		attempted: true,
 	},
 	{
 		name: "gentle-pi changed",
 		record: { gentleAi: "3.6.0", gentlePi: "4.0.0" },
-		expect: (_root, home) => [`gentle-shell: gentle-pi changed (4.0.0 -> ${gentlePi}): updating ${home}`, failedLine],
+		expect: (_root, home) => [`evol-driven: gentle-pi changed (4.0.0 -> ${gentlePi}): updating ${home}`, failedLine],
 		attempted: true,
 	},
 	{
 		name: "both changed",
 		pin: "3.7.0",
 		record: { gentleAi: "3.6.0", gentlePi: "4.0.0" },
-		expect: (_root, home) => [`gentle-shell: gentle-ai pin changed (3.6.0 -> 3.7.0) and gentle-pi changed (4.0.0 -> ${gentlePi}): updating ${home}`, failedLine],
+		expect: (_root, home) => [`evol-driven: gentle-ai pin changed (3.6.0 -> 3.7.0) and gentle-pi changed (4.0.0 -> ${gentlePi}): updating ${home}`, failedLine],
 		attempted: true,
 	},
 	{
 		name: "a record without gentlePi",
 		record: { gentleAi: "3.6.0" },
-		expect: (_root, home) => [`gentle-shell: gentle-pi changed (unknown -> ${gentlePi}): updating ${home}`, failedLine],
+		expect: (_root, home) => [`evol-driven: gentle-pi changed (unknown -> ${gentlePi}): updating ${home}`, failedLine],
 		attempted: true,
 	},
 	{
 		name: "provisioned and current",
 		record: { gentleAi: "3.6.0", gentlePi },
-		expect: (_root, home) => [`gentle-shell: disabled Pi's builtin codemode in ${join(home, "settings.json")} (Gentle Shell ships its own codemode tool)`],
+		expect: (_root, home) => [`evol-driven: disabled Pi's builtin codemode in ${join(home, "settings.json")} (Gentle Shell ships its own codemode tool)`],
 		attempted: false,
 	},
 	{
@@ -99,7 +99,7 @@ const cases: Case[] = [
 			mkdirSync(join(root, "foreign"));
 			writeFileSync(join(root, "foreign", "notes.txt"), "mine\n");
 		},
-		expect: (root) => [`gentle-shell: ${join(root, "foreign")} already has content and was not set up by gentle-shell; run \`gentle-shell --home ${shellQuote(join(root, "foreign"))} setup\` to provision it`],
+		expect: (root) => [`evol-driven: ${join(root, "foreign")} already has content and was not set up by evol-driven; run \`evol-driven --home ${shellQuote(join(root, "foreign"))} setup\` to provision it`],
 		attempted: false,
 	},
 	{
@@ -109,9 +109,15 @@ const cases: Case[] = [
 		attempted: false,
 	},
 	{
+		name: "without opt-in (E2: setup is explicit)",
+		env: { EVOL_DRIVEN_AUTO_SETUP: "" },
+		expect: (_root, home) => [firstRunHint(home), `evol-driven: ${home} is not set up (never-provisioned); nothing is installed automatically. Run \`evol-driven setup\` to download and install the components (or set EVOL_DRIVEN_AUTO_SETUP=1 to allow it on launch)`, `evol-driven: disabled Pi's builtin codemode in ${join(home, "settings.json")} (Gentle Shell ships its own codemode tool)`],
+		attempted: false,
+	},
+	{
 		name: "automatic setup off",
 		env: { GENTLE_SHELL_NO_AUTO_SETUP: "1" },
-		expect: (_root, home) => [firstRunHint(home), `gentle-shell: disabled Pi's builtin codemode in ${join(home, "settings.json")} (Gentle Shell ships its own codemode tool)`],
+		expect: (_root, home) => [firstRunHint(home), `evol-driven: disabled Pi's builtin codemode in ${join(home, "settings.json")} (Gentle Shell ships its own codemode tool)`],
 		attempted: false,
 	},
 ];
@@ -132,6 +138,7 @@ for (const c of cases) {
 			HOME: root, USERPROFILE: root, PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, ComSpec: process.env.ComSpec,
 			GENTLE_SHELL_SKIP_STARTUP_UPDATE: "1", GENTLE_SHELL_PI: pi.path, ENGRAM_URL: "http://127.0.0.1:9",
 			GENTLE_SHELL_GENTLE_AI_PIN: c.pin ?? "3.6.0", GENTLE_SHELL_GENTLE_AI_BIN: join(root, "missing-gentle-ai"), GENTLE_PI_SKIP_GENTLE_AI_INSTALL: "1",
+			EVOL_DRIVEN_AUTO_SETUP: "1",
 			...c.env,
 		};
 		const argv = c.argv?.(root) ?? ["-p", "x"];

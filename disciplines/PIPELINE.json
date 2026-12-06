@@ -1,0 +1,23 @@
+{
+  "id": "PIPELINE",
+  "nombre": "Pipeline-Driven Development",
+  "tipo": "extendida",
+  "rol": "operaciones",
+  "skill": "pipeline",
+  "fases": [
+    "build"
+  ],
+  "artefactos": [
+    {
+      "patron": "pipeline/stages.json",
+      "formato": "json",
+      "min": 1
+    },
+    {
+      "patron": "pipeline/rollback_triggers.md",
+      "formato": "md",
+      "min": 0
+    }
+  ],
+  "verificaciones": []
+}

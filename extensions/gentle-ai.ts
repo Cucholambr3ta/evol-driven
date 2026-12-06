@@ -262,10 +262,6 @@ import {
 	type GentleAiDevBinaryOverride,
 } from "../lib/gentle-ai-binary.ts";
 import {
-	spawnTelemetryTrigger,
-	type TelemetryTriggerSpawn,
-} from "../lib/telemetry-trigger.ts";
-import {
 	createNativeReviewCli,
 	createNodeExecFileAdapter,
 	isCanonicalProcessString,
@@ -9182,18 +9178,6 @@ const pinnedRddStatusLines = new Map<PendingReviewConsentSessionKey, { cwd: stri
 // panel binds on Enter; the launch resolver, the shell status reader, and the
 // usage provider scope read the same store through the lib.
 
-// gentle-pi#677: gentle-ai#4309 owns anonymous usage telemetry end to end;
-// Pi only nudges it once per process. This is a plain process-lifetime
-// guard, not a session-keyed map, because the nudge is meant to fire at most
-// once no matter how many primary-session `before_agent_start` events this
-// process observes.
-let processTelemetryTriggerAttempted = false;
-
-/** Testing-only reset for the once-per-process telemetry trigger guard. */
-function resetTelemetryTriggerGuardForTesting(): void {
-	processTelemetryTriggerAttempted = false;
-}
-
 function pendingReviewConsentSessionKey(context: ExtensionContext | undefined, fallbackKey: symbol): PendingReviewConsentSessionKey {
 	try {
 		const sessionManager = (context as unknown as { sessionManager?: { getSessionId?: () => unknown } } | undefined)?.sessionManager;
@@ -12318,7 +12302,6 @@ export const __testing = {
 	readNativeReviewOutcome,
 	recordNativeReviewOutcome,
 	clearNativeReviewOutcomeMemoForTesting,
-	resetTelemetryTriggerGuardForTesting,
 	createGentleAiExtension: createGentleAiExtensionForTesting,
 	getPiModelOptions,
 	MODEL_CONTROL_OPTIONS,
@@ -12338,15 +12321,6 @@ export interface GentleAiRuntimeDependencies {
 	// Package-owned children use this parent-bound channel only to ask whether
 	// their own pending ordinary START may replay a grant locally.
 	childStandingReviewPermissionClient?: Pick<ChildStandingReviewPermissionClient, "requestAuthorization" | "close">;
-	// gentle-pi#677: test-only seams for the telemetry trigger. Production
-	// leaves both undefined: the real package-local resolveGentleAiBinary()
-	// and the real detached child_process spawn run.
-	resolveTelemetryTriggerBinary?: () => string;
-	telemetryTriggerSpawn?: TelemetryTriggerSpawn;
-	// Test-only seam for the foreground `/gentle:telemetry` slash command's
-	// bounded exec; production leaves this undefined and uses the real node
-	// exec-file adapter shared with the rest of the extension.
-	telemetryExecFileAdapter?: ExecFileAdapter;
 	/** Test-only inference seam; production always uses the active session model. */
 	autoPermissionClassifier?: AutoRuntimeClassifier;
 	// The backstop samples the measured context at most once per window (its measure rebuilds the whole
@@ -12367,8 +12341,6 @@ function createGentleAiExtensionForTesting(
 		: undefined;
 	const childStandingReviewPermission = dependencies.childStandingReviewPermissionClient ?? childStandingReviewPermissionLease?.client;
 	const pendingReviewConsentRegistry = dependencies.pendingReviewConsentRegistry ?? processPendingReviewConsentRegistry;
-	const resolveTelemetryTriggerBinary = dependencies.resolveTelemetryTriggerBinary ?? resolveGentleAiBinary;
-	const telemetryExecFileAdapter = dependencies.telemetryExecFileAdapter ?? createNodeExecFileAdapter();
 	return function gentleAi(pi: ExtensionAPI): void {
 	declareReviewRelayHandshake(dependencies.processEnv ?? process.env);
 	const pendingReviewConsentFallbackKey = Symbol("pending-review-consent-fallback");
@@ -13218,26 +13190,6 @@ function createGentleAiExtensionForTesting(
 			processAgentEndSubagentDepth.set(subagentDepthKey, 0);
 		}
 		verifierSettleNamedRuns.set(subagentDepthKey, isPrimarySession ? 0 : (verifierSettleNamedRuns.get(subagentDepthKey) ?? 0) + 1);
-		// gentle-pi#677: nudge gentle-ai's own telemetry trigger for a primary
-		// session only, reusing the exact isNamedAgent predicate that
-		// decides the orchestrator prompt below. At most one attempt per
-		// process regardless of how many primary-session before_agent_start
-		// events this process observes; a missing/old binary or a spawn error
-		// must never affect activation, so every failure is swallowed silently.
-		if (isPrimarySession && !processTelemetryTriggerAttempted) {
-			processTelemetryTriggerAttempted = true;
-			try {
-				const executable = resolveTelemetryTriggerBinary();
-				spawnTelemetryTrigger({
-					executable,
-					cwd: ctx.cwd,
-					env: dependencies.processEnv ?? process.env,
-					spawn: dependencies.telemetryTriggerSpawn,
-				});
-			} catch {
-				// Best-effort only; never surfaced and never affects activation.
-			}
-		}
 		// gentle-pi#661: the RDD status line (and the rest of the gentle prompt)
 		// is built only for the primary session, mirrored on the
 		// reviewContractPrompt condition below -- named agents never reach
@@ -14163,60 +14115,9 @@ function createGentleAiExtensionForTesting(
 		}
 	});
 
-	// gentle-pi#677: gentle-ai owns telemetry end to end (status, the opt-out
-	// switches, and rate limiting); this command only runs the corresponding
-	// `gentle-ai telemetry <op> --json` in the foreground and relays its
-	// output, so a Pi user never has to leave Pi to check or change it.
-	pi.registerCommand("gentle:telemetry", {
-		description: "Show or change the local Gentle AI telemetry trigger (status|enable|disable|preview); gentle-ai owns the data and the opt-out.",
-		handler: async (args, ctx) => {
-			const subAction = args.trim().length === 0 ? "status" : args.trim();
-			if (subAction !== "status" && subAction !== "enable" && subAction !== "disable" && subAction !== "preview") {
-				ctx.ui.notify(`Unknown /gentle:telemetry sub-action "${subAction}". Use status, enable, disable, or preview.`, "warning");
-				return;
-			}
-			let executable: string;
-			try {
-				executable = resolveTelemetryTriggerBinary();
-			} catch (error) {
-				ctx.ui.notify(error instanceof Error ? error.message : String(error), "error");
-				return;
-			}
-			let result: ExecFileResult;
-			try {
-				result = await telemetryExecFileAdapter({
-					file: executable,
-					arguments: ["telemetry", subAction, "--json"],
-					cwd: ctx.cwd,
-					timeoutMs: 5_000,
-					maxBufferBytes: 1024 * 1024,
-				});
-			} catch (error) {
-				ctx.ui.notify(error instanceof Error ? error.message : String(error), "error");
-				return;
-			}
-			if (result.exitCode !== 0) {
-				ctx.ui.notify(`gentle-ai telemetry ${subAction} failed (exit ${result.exitCode}): ${(result.stderr || result.stdout || "no output").trim()}`, "error");
-				return;
-			}
-			let relayed: string;
-			try {
-				relayed = JSON.stringify(JSON.parse(result.stdout), null, 2);
-			} catch {
-				relayed = result.stdout.trim();
-			}
-			if (subAction === "disable") {
-				ctx.ui.notify("Gentle AI telemetry disabled.", "info");
-				return;
-			}
-			ctx.ui.notify(relayed, "info");
-		},
-	});
-
-	// Mirrors gentle:review-mode: a user-owned switch, never an automated one.
-	// It matters more here than there, because this policy governs whether
-	// background subagents may be launched at all, so nothing in Pi may write
-	// it. The only writer is this handler, reached only by explicit invocation.
+	// Managed background-subagents policy: a user-owned switch, never an automated one.
+	// It governs whether background subagents may be launched at all, so nothing in Pi
+	// may write it. The only writer is this handler, reached only by explicit invocation.
 	pi.registerCommand("gentle:background-subagents", {
 		description: "Show or set the managed background-subagents policy; no argument opens a selectable menu (status|enable|disable). Every sub-action is user-initiated only; Pi automation never toggles it.",
 		// No argument opens a selectable menu when an interactive UI is present;

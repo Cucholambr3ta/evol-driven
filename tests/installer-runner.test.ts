@@ -1730,9 +1730,9 @@ test("the main Shell is added alone and its adjacent Pi is verified like the rel
 
 test("a pnpm-owned Gentle Shell update is verified with a Pi at the minimum or newer beside it; an npm-owned one is not", async () => {
 	const OLD_ROOT = `${PNPM_HOME}/global/v11/old/node_modules/gentle-pi`;
-	const fixed = existingPlan({ shell: { available: true, version: "3.9.0", usable: true, global: true, owner: "pnpm" },
+	const fixed = existingPlan({ shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "pnpm" },
 		gentleAi: { available: null }, setup: { available: null } });
-	const located = [{ root: OLD_ROOT, version: "3.9.0", owner: "pnpm" }, { root: PACKAGE_ROOT, version: requirements.shell, owner: "pnpm" }];
+	const located = [{ root: OLD_ROOT, version: "0.0.9", owner: "pnpm" }, { root: PACKAGE_ROOT, version: requirements.shell, owner: "pnpm" }];
 	const h = updateHarness({ located, texts: { [besidePi(PACKAGE_ROOT)]: piPackage("1.2.1") } });
 	const result = await runStandardInstall({ plan: fixed, consent: true }, h.adapters);
 	assert.equal(result.outcome, "ready");
@@ -1745,7 +1745,7 @@ test("a pnpm-owned Gentle Shell update is verified with a Pi at the minimum or n
 	}
 	// npm keeps resolving its own peer; nothing beside an npm Shell is read.
 	const npm = updateHarness();
-	const npmResult = await runStandardInstall({ plan: existingPlan({ shell: { available: true, version: "3.9.0", usable: true, global: true, owner: "npm" },
+	const npmResult = await runStandardInstall({ plan: existingPlan({ shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" },
 		gentleAi: { available: null }, setup: { available: null } }), consent: true }, npm.adapters);
 	assert.equal(npmResult.outcome, "ready");
 });
@@ -1759,7 +1759,7 @@ test("a setup recovery accepts a newer Pi beside gentle-pi but not one below the
 	assert.equal(h.calls.some((call) => call.args[0] === SHELL_ENTRY), false);
 });
 
-function updateHarness({ located = [{ root: NPM_SHELL_ROOT, version: "3.9.0", owner: "npm" }, { root: NPM_SHELL_ROOT, version: requirements.shell, owner: "npm" }] as Array<object | null>,
+function updateHarness({ located = [{ root: NPM_SHELL_ROOT, version: "0.0.9", owner: "npm" }, { root: NPM_SHELL_ROOT, version: requirements.shell, owner: "npm" }] as Array<object | null>,
 	upgrade = async () => true as boolean, results = {} as Record<string, Result>, texts = {} as Record<string, string> } = {}) {
 	const h = harness({ results: { [`${NPM_SHELL_ROOT}/bin/gentle-shell.mjs setup`]: { code: 0 }, ...results }, texts });
 	const upgrades: object[] = [];
@@ -1775,12 +1775,12 @@ function updateHarness({ located = [{ root: NPM_SHELL_ROOT, version: "3.9.0", ow
 
 test("an older Gentle Shell is updated to the latest release with its owner's logic, verified, then set up", async () => {
 	const h = updateHarness();
-	const result = await runStandardInstall({ plan: existingPlan({ shell: { available: true, version: "3.9.0", usable: true, global: true, owner: "npm" },
+	const result = await runStandardInstall({ plan: existingPlan({ shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" },
 		gentleAi: { available: null }, setup: { available: null } }), consent: true }, h.adapters);
 	assert.equal(result.outcome, "ready");
 	assert.deepEqual(result.completed, ["check-npm", "check-global-bin", "check-installed-shell", "update-shell", "verify-updated-shell",
 		"verify-gentle-ai", "shell-setup"]);
-	assert.deepEqual(h.upgrades, [{ channel: "release", packageRoot: NPM_SHELL_ROOT, currentVersion: "3.9.0" }]);
+	assert.deepEqual(h.upgrades, [{ channel: "release", packageRoot: NPM_SHELL_ROOT, currentVersion: "0.0.9" }]);
 	assert.deepEqual(h.integrityCalls, [{ packageRoot: NPM_SHELL_ROOT, platform: "linux", env: h.adapters.env, home: HOME }]);
 	assert.deepEqual(h.calls.at(-1)?.args, [`${NPM_SHELL_ROOT}/bin/gentle-shell.mjs`, "setup"]);
 	assert.equal(h.calls.some((call) => call.args[1] === "add"), false);
@@ -1815,7 +1815,7 @@ test("updating to main without a usable Go acquires the pinned Go first and hand
 
 test("a missing Pi is installed before the existing Gentle Shell is updated", async () => {
 	const h = updateHarness();
-	const plan = existingPlan({ pi: absent, shell: { available: true, version: "3.9.0", usable: true, global: true, owner: "npm" },
+	const plan = existingPlan({ pi: absent, shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" },
 		gentleAi: { available: null }, setup: { available: null } });
 	const result = await runStandardInstall({ plan, consent: true }, h.adapters);
 	assert.equal(result.outcome, "ready");
@@ -1825,7 +1825,7 @@ test("a missing Pi is installed before the existing Gentle Shell is updated", as
 
 test("a failed Pi installation stops before the existing Gentle Shell is touched", async () => {
 	const h = updateHarness({ results: { add: { code: 1 } } });
-	const plan = existingPlan({ pi: absent, shell: { available: true, version: "3.9.0", usable: true, global: true, owner: "npm" },
+	const plan = existingPlan({ pi: absent, shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" },
 		gentleAi: { available: null }, setup: { available: null } });
 	const result = await runStandardInstall({ plan, consent: true }, h.adapters);
 	assert.deepEqual([result.outcome, result.failedStep], ["failed", "install-pi"]);
@@ -1833,9 +1833,9 @@ test("a failed Pi installation stops before the existing Gentle Shell is touched
 });
 
 test("an update stops before changing anything when the installed Gentle Shell or its owner cannot be confirmed", async () => {
-	const plan = existingPlan({ shell: { available: true, version: "3.9.0", usable: true, global: true, owner: "npm" },
+	const plan = existingPlan({ shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" },
 		gentleAi: { available: null }, setup: { available: null } });
-	for (const located of [[null], [{ root: "/home/u/work/gentle-pi", version: "3.9.0", owner: null }]]) {
+	for (const located of [[null], [{ root: "/home/u/work/gentle-pi", version: "0.0.9", owner: null }]]) {
 		const h = updateHarness({ located });
 		const result = await runStandardInstall({ plan, consent: true }, h.adapters);
 		assert.deepEqual([result.outcome, result.reason], ["blocked", "existing-stack-unverified"]);
@@ -1848,7 +1848,7 @@ test("an update stops before changing anything when the installed Gentle Shell o
 });
 
 test("a failed Gentle Shell update reports the upgrade's main-channel error, the home as ~", async () => {
-	const plan = existingPlan({ shell: { available: true, version: "3.9.0", usable: true, global: true, owner: "npm" },
+	const plan = existingPlan({ shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" },
 		gentleAi: { available: null }, setup: { available: null } });
 	const h = updateHarness({ upgrade: async () => {
 		throw new MainChannelError("main-shell-pack-failed", "the Gentle Shell source archive could not be extracted",
@@ -2012,7 +2012,7 @@ test("a Pi update is only accepted for a Pi that preflight found older and owned
 });
 
 test("an older Pi is updated before an existing Gentle Shell is updated; its failure leaves the Shell untouched", async () => {
-	const plan = existingPlan({ pi: olderPi("pnpm"), shell: { available: true, version: "3.9.0", usable: true, global: true, owner: "npm" },
+	const plan = existingPlan({ pi: olderPi("pnpm"), shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" },
 		gentleAi: { available: null }, setup: { available: null } });
 	const h = locatingPi(updateHarness(), [piBefore, piAfter]);
 	const result = await runStandardInstall({ plan, consent: true }, h.adapters);
@@ -2152,11 +2152,11 @@ test("a private PNPM_HOME that changed, or could not be claimed, stops before an
 
 test("an update with a private PNPM_HOME still persists it with pnpm setup", async () => {
 	const root = "C:\\Users\\u\\AppData\\Roaming\\npm\\node_modules\\gentle-pi";
-	const fixed = plan("win32", { pi: tool("1.2.0"), shell: { available: true, version: "3.9.0", usable: true, global: true, owner: "npm" },
+	const fixed = plan("win32", { pi: tool("1.2.0"), shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" },
 		gentleAi: { available: null }, setup: { available: null } });
 	const h = preparing(harness({ layout: windowsLayout, env: { Path: `${W_NODE_DIR};C:\\Windows` }, results: { [`${root}\\bin\\gentle-shell.mjs setup`]: { code: 0 } } }));
 	let locates = 0;
-	const located = [{ root, version: "3.9.0", owner: "npm" }, { root, version: requirements.shell, owner: "npm" }];
+	const located = [{ root, version: "0.0.9", owner: "npm" }, { root, version: requirements.shell, owner: "npm" }];
 	const adapters = { ...h.adapters, locateShell: async () => located[Math.min(locates++, 1)], upgradeShell: async () => true };
 	const withHome = { ...fixed, tools: { ...fixed.tools, pnpmHome: privatePlan().tools.pnpmHome } };
 	const result = await runStandardInstall({ plan: withHome, consent: true }, adapters);

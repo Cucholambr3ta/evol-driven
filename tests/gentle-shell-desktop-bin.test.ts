@@ -28,7 +28,7 @@ function fixture(t: TestContext) {
 }
 
 test("gentle-shell --help lists the desktop command", () => {
-	assert.match(helpText(), /\n {7}gentle-shell desktop \[--yes\] \[--no-open\] \| --status \| --uninstall\n/);
+	assert.match(helpText(), /\n {7}evol-driven desktop \[--yes\] \[--no-open\] \| --status \| --uninstall\n/);
 	assert.match(helpText(), /\n {2}desktop {10}Install and open Gentle Shell Desktop: Herdr app \(pinned minimum\n/);
 });
 
@@ -45,10 +45,10 @@ test("existing subcommands still parse and stay in the help unchanged", () => {
 	assert.deepEqual(parseLauncherArgs(["--", "desktop"]).passthrough, ["desktop"]);
 	assert.deepEqual(parseLauncherArgs(["hello", "desktop"]).passthrough, ["hello", "desktop"]);
 	for (const line of [
-		"       gentle-shell upgrade [--channel release|main]",
-		"       gentle-shell upgrade --rollback",
-		"       gentle-shell memory migrate --confirm-quiescent",
-		"       gentle-shell self-uninstall [--dry-run] [--yes] [--include-shared]",
+		"       evol-driven upgrade [--channel release|main]",
+		"       evol-driven upgrade --rollback",
+		"       evol-driven memory migrate --confirm-quiescent",
+		"       evol-driven self-uninstall [--dry-run] [--yes] [--include-shared]",
 		"  self-uninstall   Remove Gentle Shell: its own data, the isolated home and the gentle-pi",
 	]) assert.ok(helpText().includes(`${line}\n`), line);
 });
@@ -110,7 +110,7 @@ function bundledPrefix(t: TestContext) {
 	writeFileSync(join(prefix, "versions.history"), `${active}\n${kept}\n`);
 	mkdirSync(join(home, ".gentle-shell", "desktop"), { recursive: true });
 	writeFileSync(join(home, ".gentle-shell", "desktop", "state.json"), "{\"mods\":[\"gentle-chat\"],\"layout\":true}\n");
-	const env = { HOME: home, USERPROFILE: home, PATH: "/usr/bin:/bin", GENTLE_SHELL_NO_AUTO_SETUP: "1" };
+	const env = { HOME: home, USERPROFILE: home, PATH: "/usr/bin:/bin", GENTLE_SHELL_NO_AUTO_SETUP: "1", EVOL_DRIVEN_ALLOW_UPDATES: "1" };
 	const run = (args: string[]) => spawnSync(process.execPath, [join(activePkg, "bin", "gentle-shell.mjs"), ...args], { env, encoding: "utf8", input: "" });
 	return { prefix, active, kept, launches, run };
 }

@@ -1,0 +1,88 @@
+# Avisos de terceros / Third-party notices
+
+Generado a partir de `docs/fusion/legal/inventario-legal.json` (script `docs/fusion/scripts/inventario-legal.mjs`). Solo declara lo que cada componente informa; lo no verificado se marca así.
+
+## Proyecto base / Base project
+
+- **gentle-shell** (paquete `gentle-pi` 5.1.0): licencia MIT, © 2025 Mario Zechner. Aviso completo en [LICENSE](LICENSE). Este producto es un fork independiente; no tiene relación oficial con sus autores.
+
+## Dependencias de producción y peer
+
+| Paquete | Versión | Licencia |
+|---|---|---|
+| @earendil-works/pi-coding-agent (peer) | 1.8.0 | MIT |
+| @earendil-works/pi-ai (peer) | 1.8.0 | MIT |
+| @earendil-works/pi-tui (peer) | 1.8.0 | MIT |
+| typebox (peer) | 1.1.38 | MIT |
+| yaml | 2.9.0 | ISC |
+| @ff-labs/fff-node | 0.10.6 | MIT |
+| @heyhuynhgiabuu/pi-pretty | 0.6.27 | MIT |
+| @shikijs/cli | 4.2.0 | MIT |
+| @shikijs/core | 4.2.0 | MIT |
+| @shikijs/engine-javascript | 4.2.0 | MIT |
+| @shikijs/engine-oniguruma | 4.2.0 | MIT |
+| @shikijs/langs | 4.2.0 | MIT |
+| @shikijs/primitive | 4.2.0 | MIT |
+| @shikijs/themes | 4.2.0 | MIT |
+| @shikijs/types | 4.2.0 | MIT |
+| @shikijs/vscode-textmate | 10.0.2 | MIT |
+| @types/hast | 3.0.4 | MIT |
+| @types/mdast | 4.0.4 | MIT |
+| @types/unist | 3.0.3 | MIT |
+| @ungap/structured-clone | 1.3.2 | ISC |
+| ansis | 4.3.1 | ISC |
+| cac | 7.0.0 | MIT |
+| ccount | 2.0.1 | MIT |
+| character-entities-html4 | 2.1.0 | MIT |
+| character-entities-legacy | 3.0.0 | MIT |
+| comma-separated-tokens | 2.0.3 | MIT |
+| dequal | 2.0.3 | MIT |
+| devlop | 1.1.0 | MIT |
+| ffi-rs | 1.3.2 | MIT |
+| hast-util-to-html | 9.0.5 | MIT |
+| hast-util-whitespace | 3.0.0 | MIT |
+| html-void-elements | 3.0.0 | MIT |
+| mdast-util-to-hast | 13.2.1 | MIT |
+| micromark-util-character | 2.1.1 | MIT |
+| micromark-util-encode | 2.0.1 | MIT |
+| micromark-util-sanitize-uri | 2.0.1 | MIT |
+| micromark-util-symbol | 2.0.1 | MIT |
+| micromark-util-types | 2.0.2 | MIT |
+| oniguruma-parser | 0.12.2 | MIT |
+| oniguruma-to-es | 4.3.6 | MIT |
+| property-information | 7.2.0 | MIT |
+| regex | 6.1.0 | MIT |
+| regex-recursion | 6.0.2 | MIT |
+| regex-utilities | 2.3.0 | MIT |
+| shiki | 4.2.0 | MIT |
+| space-separated-tokens | 2.0.2 | MIT |
+| stringify-entities | 4.0.4 | MIT |
+| trim-lines | 3.0.1 | MIT |
+| unist-util-is | 6.0.1 | MIT |
+| unist-util-position | 5.0.0 | MIT |
+| unist-util-stringify-position | 4.0.0 | MIT |
+| unist-util-visit | 5.1.0 | MIT |
+| unist-util-visit-parents | 6.0.2 | MIT |
+| vfile | 6.0.3 | MIT |
+| vfile-message | 4.0.3 | MIT |
+| zwitch | 2.0.4 | MIT |
+
+## Skills incluidas (heredadas del proyecto base)
+
+- **Apache-2.0**: branch-pr, chained-pr, cognitive-doc-design, comment-writer, design, gentle-ui-design, issue-creation, judgment-day, provider-defect-report, rdd-defect-workflow, skill-creator, skill-improver, tui-design, work-unit-commits
+- **Sin licencia declarada en el SKILL.md (cubierta por la MIT del proyecto base, NO VERIFICADO)**: gentle-ai
+- **MIT**: skill-registry
+
+El texto completo de la licencia Apache-2.0 está en [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) (descargado de https://www.apache.org/licenses/LICENSE-2.0.txt el 2026-12-05, sha256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`).
+
+## Binarios externos / External binaries
+
+- **gentle-ai** (binario opcional, versión fijada 5.1.0; github.com/Gentleman-Programming/gentle-ai): licencia **MIT**, verificada el 2026-12-05 con la API de GitHub (`LICENSE`). Ya no se descarga en `postinstall`: solo `evol-driven setup`, tras confirmación explícita y con SHA-256 fijado. No se redistribuye en este paquete.
+- **Engram** (servidor de memoria, github.com/Gentleman-Programming/engram): licencia **MIT**, verificada el 2026-12-05. Se instala aparte.
+- **gentle-engram** (paquete npm `gentle-engram`, 0.8.0): licencia **MIT**, verificada el 2026-12-05 con `npm view`.
+
+## Activos
+
+- `assets/evol-driven-logo.svg`: propio (wordmark de texto).
+- `assets/sounds/*.wav`: tonos sintéticos originales del proyecto base, con receta de reproducción en `assets/sounds/LICENSE.md`.
+- Imágenes de `docs/assets`, `docs/images`, `docs/heredado` y `herdr/`: heredadas del proyecto base; procedencia y licencia **NO VERIFICADAS** (backlog E1). Las capturas y banners con marca Gentle no son marca propia (ver TRADEMARKS.md).

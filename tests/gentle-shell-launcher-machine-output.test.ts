@@ -135,19 +135,19 @@ test("describeSetupCheck prints a gentle-shell.setup-check/v1 JSON line without 
 
 test("describeSetupCheck prints one readable line without --json", () => {
 	assert.equal(describeSetupCheck({ needsSetup: false, reasons: [] }, { home: isolatedHome, foreign: false, json: false }),
-		"gentle-shell: /gentle-shell/agent is set up");
+		"evol-driven: /gentle-shell/agent is set up");
 	assert.equal(describeSetupCheck({ needsSetup: true, reasons: ["gentle-ai-changed", "gentle-pi-changed"] }, { home: isolatedHome, foreign: false, json: false }),
-		"gentle-shell: /gentle-shell/agent needs setup (gentle-ai changed, gentle-pi changed); run `gentle-shell --isolated setup`");
+		"evol-driven: /gentle-shell/agent needs setup (gentle-ai changed, gentle-pi changed); run `evol-driven --isolated setup`");
 	const custom: ResolvedHome = { mode: "path", dir: "/my home", source: "flag" };
 	assert.equal(describeSetupCheck({ needsSetup: true, reasons: ["never-provisioned"] }, { home: custom, foreign: true, json: false }),
-		"gentle-shell: /my home needs setup (never provisioned; not created by Gentle Shell, so it is never set up automatically); run `gentle-shell --home '/my home' setup`");
+		"evol-driven: /my home needs setup (never provisioned; not created by Gentle Shell, so it is never set up automatically); run `evol-driven --home '/my home' setup`");
 });
 
 // --- help text ----------------------------------------------------------------------
 
 test("helpText documents --version --json and setup --check [--json]", () => {
 	const text = helpText();
-	assert.ok(text.includes("       gentle-shell [home selectors] setup --check [--json]"));
+	assert.ok(text.includes("       evol-driven [home selectors] setup --check [--json]"));
 	assert.match(text, /--version --json/);
 	assert.match(text, /gentle-shell\.version\/v1/);
 	assert.match(text, /gentle-shell\.setup-check\/v1/);
@@ -156,13 +156,13 @@ test("helpText documents --version --json and setup --check [--json]", () => {
 
 test("helpText keeps its previous setup and version lines", () => {
 	const text = helpText();
-	assert.ok(text.includes("       gentle-shell [home selectors] setup [--dry-run]"));
-	assert.ok(text.includes("  --version        Show gentle-shell, pi, and home version information."));
-	assert.ok(text.includes("       gentle-shell tower [--no-open] [--port <n>] [--json]"));
+	assert.ok(text.includes("       evol-driven [home selectors] setup [--dry-run]"));
+	assert.ok(text.includes("  --version        Show evol-driven, pi, and home version information."));
+	assert.ok(text.includes("       evol-driven tower [--no-open] [--port <n>] [--json]"));
 });
 
 test("describeVersion text stays the same three lines", () => {
-	assert.equal(describeVersion({ gentlePiVersion: "3.3.0", piVersion: "1.6.0", home: isolatedHome }), "gentle-shell 3.3.0\npi 1.6.0\nhome isolated /gentle-shell/agent");
+	assert.equal(describeVersion({ gentlePiVersion: "3.3.0", piVersion: "1.6.0", home: isolatedHome }), "evol-driven 3.3.0\npi 1.6.0\nhome isolated /gentle-shell/agent");
 });
 
 // --- the real launcher --------------------------------------------------------------
@@ -206,7 +206,7 @@ function snapshot(root: string): string[] {
 	return entries;
 }
 
-test("gentle-shell --version --json prints the version JSON line and exits 0", () => {
+test("evol-driven --version --json prints the version JSON line and exits 0", () => {
 	const root = scratch();
 	const result = run(root, ["--isolated", "--version", "--json"]);
 	assert.equal(result.status, 0, result.stderr);
@@ -218,14 +218,14 @@ test("gentle-shell --version --json prints the version JSON line and exits 0", (
 	});
 });
 
-test("gentle-shell --version without --json keeps the three text lines", () => {
+test("evol-driven --version without --json keeps the three text lines", () => {
 	const root = scratch();
 	const result = run(root, ["--isolated", "--version"]);
 	assert.equal(result.status, 0, result.stderr);
-	assert.equal(result.stdout, `gentle-shell ${packageVersion}\npi 1.6.0\nhome isolated ${join(root, ".gentle-shell", "agent")}\n`);
+	assert.equal(result.stdout, `evol-driven ${packageVersion}\npi 1.6.0\nhome isolated ${join(root, ".gentle-shell", "agent")}\n`);
 });
 
-test("gentle-shell setup --check --json on a new home reports never-provisioned, exits 1 and writes nothing", () => {
+test("evol-driven setup --check --json on a new home reports never-provisioned, exits 1 and writes nothing", () => {
 	const root = scratch();
 	const before = snapshot(root);
 	const result = run(root, ["setup", "--check", "--json"]);
@@ -235,7 +235,7 @@ test("gentle-shell setup --check --json on a new home reports never-provisioned,
 	assert.deepEqual(snapshot(root), before);
 });
 
-test("gentle-shell setup --check on a provisioned home exits 0, in text and JSON, and writes nothing", () => {
+test("evol-driven setup --check on a provisioned home exits 0, in text and JSON, and writes nothing", () => {
 	const root = scratch();
 	const home = join(root, "custom-home");
 	mkdirSync(home);
@@ -250,14 +250,14 @@ test("gentle-shell setup --check on a provisioned home exits 0, in text and JSON
 	assert.deepEqual(JSON.parse(json.stdout), { schema: "gentle-shell.setup-check/v1", needsSetup: false, home: { mode: "path" }, reasons: [], foreign: false });
 	const text = run(root, ["--home", home, "setup", "--check"], extra);
 	assert.equal(text.status, 0, text.stderr);
-	assert.equal(text.stdout, `gentle-shell: ${home} is set up\n`);
+	assert.equal(text.stdout, `evol-driven: ${home} is set up\n`);
 	const changed = run(root, ["--home", home, "setup", "--check", "--json"], { ...extra, GENTLE_SHELL_GENTLE_AI_PIN: "3.7.0" });
 	assert.equal(changed.status, 1, changed.stderr);
 	assert.deepEqual(JSON.parse(changed.stdout).reasons, ["gentle-ai-changed"]);
 	assert.deepEqual(snapshot(root), before);
 });
 
-test("gentle-shell setup --check reports a foreign --home with content as foreign", () => {
+test("evol-driven setup --check reports a foreign --home with content as foreign", () => {
 	const root = scratch();
 	const home = join(root, "someone-elses");
 	mkdirSync(home);
@@ -269,24 +269,24 @@ test("gentle-shell setup --check reports a foreign --home with content as foreig
 	assert.deepEqual(snapshot(root), before);
 });
 
-test("gentle-shell setup --check rejects other arguments with exit 2", () => {
+test("evol-driven setup --check rejects other arguments with exit 2", () => {
 	const root = scratch();
 	const result = run(root, ["setup", "--check", "--dry-run"]);
 	assert.equal(result.status, 2);
 	assert.equal(result.stdout, "");
-	assert.equal(result.stderr, "Unrecognized argument for 'gentle-shell setup': --dry-run\nRun 'gentle-shell --help' for usage.\n");
+	assert.equal(result.stderr, "Unrecognized argument for 'evol-driven setup': --dry-run\nRun 'evol-driven --help' for usage.\n");
 });
 
-test("gentle-shell setup --json without --check is still rejected as before", () => {
+test("evol-driven setup --json without --check is still rejected as before", () => {
 	const root = scratch();
 	const result = run(root, ["setup", "--json"], { GENTLE_SHELL_GENTLE_AI_BIN: join(root, "missing-gentle-ai") });
 	assert.equal(result.status, 2);
 	// Reached after the home bootstrap, as before, so its first-run hint may come first.
-	assert.match(result.stderr, /^Unrecognized argument for 'gentle-shell setup': --json$/m);
+	assert.match(result.stderr, /^Unrecognized argument for 'evol-driven setup': --json$/m);
 	assert.equal(result.stdout, "");
 });
 
-test("gentle-shell setup --check treats a malformed config.json as no record", () => {
+test("evol-driven setup --check treats a malformed config.json as no record", () => {
 	const root = scratch();
 	mkdirSync(join(root, ".gentle-shell"));
 	writeFileSync(join(root, ".gentle-shell", "config.json"), "{ not json");
@@ -298,7 +298,7 @@ test("gentle-shell setup --check treats a malformed config.json as no record", (
 	assert.deepEqual(snapshot(root), before);
 });
 
-test("gentle-shell setup --check reports an unreadable config with exit 3, as JSON and as text, without paths", () => {
+test("evol-driven setup --check reports an unreadable config with exit 3, as JSON and as text, without paths", () => {
 	const root = scratch();
 	// A directory where config.json should be: reading it fails (EISDIR).
 	mkdirSync(join(root, ".gentle-shell", "config.json"), { recursive: true });
@@ -311,12 +311,12 @@ test("gentle-shell setup --check reports an unreadable config with exit 3, as JS
 	const text = run(root, ["setup", "--check"]);
 	assert.equal(text.status, 3);
 	assert.equal(text.stdout, "");
-	assert.equal(text.stderr, "gentle-shell setup --check: could not read the launcher config or home (EISDIR)\n");
+	assert.equal(text.stderr, "evol-driven setup --check: could not read the launcher config or home (EISDIR)\n");
 	assert.ok(!json.stdout.includes(root) && !text.stderr.includes(root));
 	assert.deepEqual(snapshot(root), before);
 });
 
-test("gentle-shell setup --check reports a home that cannot be listed with exit 3, not as needing setup", () => {
+test("evol-driven setup --check reports a home that cannot be listed with exit 3, not as needing setup", () => {
 	const root = scratch();
 	// A file where the home directory should be: listing it fails (ENOTDIR).
 	const home = join(root, "not-a-dir");
@@ -329,7 +329,7 @@ test("gentle-shell setup --check reports a home that cannot be listed with exit 
 	assert.deepEqual(snapshot(root), before);
 });
 
-test("gentle-shell setup --check reports a --link home as foreign: automatic setup never touches it", () => {
+test("evol-driven setup --check reports a --link home as foreign: automatic setup never touches it", () => {
 	const root = scratch();
 	mkdirSync(join(root, ".pi", "agent"), { recursive: true });
 	writeFileSync(join(root, ".pi", "agent", "settings.json"), "{}\n");
@@ -340,11 +340,11 @@ test("gentle-shell setup --check reports a --link home as foreign: automatic set
 	assert.deepEqual(JSON.parse(result.stdout), { schema: "gentle-shell.setup-check/v1", needsSetup: true, home: { mode: "link" }, reasons: ["never-provisioned"], foreign: true });
 	const text = run(root, ["--link", "setup", "--check"]);
 	assert.equal(text.status, 1);
-	assert.equal(text.stdout, `gentle-shell: ${join(root, ".pi", "agent")} needs setup (never provisioned; not created by Gentle Shell, so it is never set up automatically); run \`gentle-shell --link setup\`\n`);
+	assert.equal(text.stdout, `evol-driven: ${join(root, ".pi", "agent")} needs setup (never provisioned; not created by Gentle Shell, so it is never set up automatically); run \`evol-driven --link setup\`\n`);
 	assert.deepEqual(snapshot(root), before);
 });
 
-test("gentle-shell setup --check reports Pi's default agent home given as --home as foreign, even when empty", () => {
+test("evol-driven setup --check reports Pi's default agent home given as --home as foreign, even when empty", () => {
 	const root = scratch();
 	const piHome = join(root, ".pi", "agent");
 	mkdirSync(piHome, { recursive: true });

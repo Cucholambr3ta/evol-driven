@@ -86,7 +86,7 @@ test("resumeHandoffFromSession carries the session file for a session from anoth
 		fileExists: () => true,
 	});
 	assert.deepEqual(handoff, { sessionId: ID, sessionFile: join(DEFAULT_DIR, "x.jsonl") });
-	assert.equal(gentleShellResumeCommand(handoff!, ["--link"], "linux"), `gentle-shell --link --session ${join(DEFAULT_DIR, "x.jsonl")}`);
+	assert.equal(gentleShellResumeCommand(handoff!, ["--link"], "linux"), `evol-driven --link --session ${join(DEFAULT_DIR, "x.jsonl")}`);
 });
 
 test("resumeHandoffFromSession returns undefined when pi would not print a hint", () => {
@@ -140,15 +140,15 @@ test("handoff rejects values that could inject terminal control sequences", () =
 });
 
 test("gentleShellResumeCommand keeps home selectors and a custom session dir", () => {
-	assert.equal(gentleShellResumeCommand({ sessionId: ID }, [], "linux"), `gentle-shell --session ${ID}`);
-	assert.equal(gentleShellResumeCommand({ sessionId: ID }, ["--link"], "linux"), `gentle-shell --link --session ${ID}`);
+	assert.equal(gentleShellResumeCommand({ sessionId: ID }, [], "linux"), `evol-driven --session ${ID}`);
+	assert.equal(gentleShellResumeCommand({ sessionId: ID }, ["--link"], "linux"), `evol-driven --link --session ${ID}`);
 	assert.equal(
 		gentleShellResumeCommand({ sessionId: ID, sessionDir: "/tmp/my sessions" }, ["--home", "/x y"], "linux"),
-		`gentle-shell --home '/x y' --session-dir '/tmp/my sessions' --session ${ID}`,
+		`evol-driven --home '/x y' --session-dir '/tmp/my sessions' --session ${ID}`,
 	);
 });
 
-test("the gentle-shell command matches pi's real exit hint with the binary swapped", async () => {
+test("the evol-driven command matches pi's real exit hint with the binary swapped", async () => {
 	// formatResumeCommand is not in pi's exports map; load the module file.
 	const piDist = dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-coding-agent")));
 	const modulePath = join(piDist, "modes", "interactive", "interactive-mode.js");
@@ -183,7 +183,7 @@ test("the gentle-shell command matches pi's real exit hint with the binary swapp
 			// so the pi flag is not part of what the gentle-shell command must match.
 			const piArgs = piCommand.replace(/^pi (?:--agent-dir (?:'(?:[^']|'\\'')*'|\S+) )?/, "");
 			// pi quotes the POSIX way on every platform; compare with the same quoting.
-			assert.equal(gentleShellResumeCommand(handoff, [], "linux"), `gentle-shell ${piArgs}`);
+			assert.equal(gentleShellResumeCommand(handoff, [], "linux"), `evol-driven ${piArgs}`);
 		}
 	} finally {
 		if (previousTTY) Object.defineProperty(process.stdout, "isTTY", previousTTY);
@@ -195,20 +195,20 @@ test("the gentle-shell command matches pi's real exit hint with the binary swapp
 });
 
 test("on win32 the command uses double quotes that cmd.exe and PowerShell honor", () => {
-	assert.equal(gentleShellResumeCommand({ sessionId: ID }, ["--link"], "win32"), `gentle-shell --link --session ${ID}`);
+	assert.equal(gentleShellResumeCommand({ sessionId: ID }, ["--link"], "win32"), `evol-driven --link --session ${ID}`);
 	assert.equal(
 		gentleShellResumeCommand({ sessionId: ID, sessionDir: "C:\\Users\\Name With Space\\sessions" }, ["--home", "C:\\Users\\Name With Space\\home"], "win32"),
-		`gentle-shell --home "C:\\Users\\Name With Space\\home" --session-dir "C:\\Users\\Name With Space\\sessions" --session ${ID}`,
+		`evol-driven --home "C:\\Users\\Name With Space\\home" --session-dir "C:\\Users\\Name With Space\\sessions" --session ${ID}`,
 	);
 	// Plain paths need no quotes at all.
 	assert.equal(
 		gentleShellResumeCommand({ sessionId: ID, sessionFile: "C:\\s\\x.jsonl" }, [], "win32"),
-		"gentle-shell --session C:\\s\\x.jsonl",
+		"evol-driven --session C:\\s\\x.jsonl",
 	);
 	// Spaces alone are safe inside double quotes.
 	assert.equal(
 		gentleShellResumeCommand({ sessionId: ID, sessionFile: "C:\\My Sessions\\x.jsonl" }, [], "win32"),
-		'gentle-shell --session "C:\\My Sessions\\x.jsonl"',
+		'evol-driven --session "C:\\My Sessions\\x.jsonl"',
 	);
 });
 
@@ -223,7 +223,7 @@ test("on win32 no command is produced when a value cannot be quoted safely", () 
 		undefined,
 	);
 	// The same characters are harmless inside POSIX single quotes elsewhere.
-	assert.equal(gentleShellResumeCommand({ sessionId: ID }, ["--home", "/tmp/$h"], "linux"), `gentle-shell --home '/tmp/$h' --session ${ID}`);
+	assert.equal(gentleShellResumeCommand({ sessionId: ID }, ["--home", "/tmp/$h"], "linux"), `evol-driven --home '/tmp/$h' --session ${ID}`);
 });
 
 test("a cross-project session file reopens the original session in pi", () => {
@@ -256,14 +256,14 @@ test("a cross-project session file reopens the original session in pi", () => {
 	}
 });
 
-test("planResumeHint prints the gentle-shell line with pi's dim label style", () => {
+test("planResumeHint prints the evol-driven line with pi's dim label style", () => {
 	const hint = planResumeHint({ handoff: { sessionId: ID }, homeFlags: ["--link"], stdoutIsTTY: true, terminalHungUp: false, platform: "linux", color: true });
-	assert.equal(hint, `\u001b[2mTo resume in gentle-shell:\u001b[22m gentle-shell --link --session ${ID}\n`);
+	assert.equal(hint, `\u001b[2mTo resume in evol-driven:\u001b[22m evol-driven --link --session ${ID}\n`);
 });
 
 test("planResumeHint drops the ANSI style when stdout has no colors", () => {
 	const hint = planResumeHint({ handoff: { sessionId: ID }, homeFlags: [], stdoutIsTTY: true, terminalHungUp: false, platform: "linux", color: false });
-	assert.equal(hint, `To resume in gentle-shell: gentle-shell --session ${ID}\n`);
+	assert.equal(hint, `To resume in evol-driven: evol-driven --session ${ID}\n`);
 });
 
 test("planResumeHint prints nothing without a handoff, a TTY, or after a hang-up", () => {

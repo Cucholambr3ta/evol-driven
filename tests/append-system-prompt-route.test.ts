@@ -62,8 +62,6 @@ function gentleAiHandlers(processEnv: NodeJS.ProcessEnv = {}): Map<string, Handl
 	createGentleAiExtension({
 		nativeReviewCli: null,
 		processEnv: { ...fixtureEnvironment, GENTLE_PI_AGENTS_CHILD: "0", ...processEnv, GENTLE_AI_TELEMETRY: "0" },
-		resolveTelemetryTriggerBinary: () => join(fixtureCwd, "never-executed"),
-		telemetryTriggerSpawn: () => assert.fail("Route fixtures must not spawn telemetry"),
 	})(pi);
 	return handlers;
 }

@@ -137,8 +137,6 @@ function beforeAgentStart(processEnv: NodeJS.ProcessEnv = {}): Handler {
 	createGentleAiExtension({
 		nativeReviewCli: null,
 		processEnv: { ...fixtureEnvironment, GENTLE_PI_AGENTS_CHILD: "0", ...processEnv, GENTLE_AI_TELEMETRY: "0" },
-		resolveTelemetryTriggerBinary: () => join(root, "never-executed"),
-		telemetryTriggerSpawn: () => assert.fail("prompt fixtures must not spawn telemetry"),
 	})(pi);
 	return handlers.get("before_agent_start")!;
 }
@@ -186,7 +184,7 @@ test("the first work request after a transition carries one reminder, including 
 	const settingsManager = SettingsManager.inMemory({ retry: { enabled: false }, compaction: { enabled: true, keepRecentTokens: 1 } });
 	const resourceLoader = new DefaultResourceLoader({
 		cwd, agentDir: root, settingsManager, noExtensions: true, noSkills: true, noContextFiles: true, noPromptTemplates: true, noThemes: true,
-		extensionFactories: [createGentleAiExtension({ processEnv: fixtureEnvironment, nativeReviewCli: null, candidateViews: null, resolveTelemetryTriggerBinary: () => { throw new Error("offline fixture"); } })],
+		extensionFactories: [createGentleAiExtension({ processEnv: fixtureEnvironment, nativeReviewCli: null, candidateViews: null, })],
 	});
 	await resourceLoader.reload();
 	const { session } = await createAgentSession({ cwd, agentDir: root, modelRuntime, model: faux.getModel(), resourceLoader, settingsManager, sessionManager: SessionManager.inMemory(cwd), noTools: "all" });
@@ -318,8 +316,6 @@ async function reminderRequest(sessionId: string, processEnv: NodeJS.ProcessEnv,
 	createGentleAiExtension({
 		nativeReviewCli: null,
 		processEnv: { ...fixtureEnvironment, GENTLE_PI_AGENTS_CHILD: "0", ...processEnv, GENTLE_AI_TELEMETRY: "0" },
-		resolveTelemetryTriggerBinary: () => join(root, "never-executed"),
-		telemetryTriggerSpawn: () => assert.fail("prompt fixtures must not spawn telemetry"),
 	})(pi);
 	const base = ctx(sessionId) as unknown as Record<string, unknown>;
 	const withModel = (id: string) => ({ ...base, model: { provider: "p", id } }) as unknown as ExtensionContext;

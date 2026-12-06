@@ -1,18 +1,18 @@
 {
-	"name": "gentle-pi",
-	"version": "5.1.0",
+	"name": "evol-driven",
+	"version": "0.1.0",
+	"private": true,
 	"description": "Turn Pi into el Gentleman: an ODD development harness with focused subagents, configured TDD evidence, native review, and skill discovery.",
 	"license": "MIT",
 	"type": "module",
 	"bin": {
-		"gentle-shell": "bin/gentle-shell.mjs"
+		"evol-driven": "bin/gentle-shell.mjs"
 	},
 	"keywords": [
 		"pi-package",
 		"pi",
 		"pi-coding-agent",
-		"gentle-pi",
-		"gentle-ai",
+		"evol-driven",
 		"odd",
 		"subagents",
 		"tdd",
@@ -22,12 +22,13 @@
 	],
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/Gentleman-Programming/gentle-shell.git"
+		"url": "git+https://github.com/Cucholambr3ta/evol-driven.git"
 	},
 	"files": [
 		"assets/",
 		"bin/",
 		"contracts/",
+		"disciplines/",
 		"docs/",
 		"extensions/",
 		"herdr/",
@@ -46,11 +47,14 @@
 		"!tests/fixtures/legacy/sdd-research-v2.5.0.md",
 		"themes/",
 		"web/tower/dist/",
-		"README.md"
+		"README.md",
+		"README.en.md",
+		"THIRD_PARTY_NOTICES.md",
+		"LICENSES/",
+		"TRADEMARKS.md"
 	],
 	"scripts": {
 		"check:provider-contract": "node scripts/check-provider-contract.mjs",
-		"postinstall": "node scripts/install-gentle-ai.mjs",
 		"test": "node scripts/run-test-suite.mjs",
 		"test:harness": "node --experimental-strip-types tests/runtime-harness.mjs",
 		"test:dev-binary": "node --experimental-strip-types --test tests/devbinary/*.devtest.ts",
@@ -66,7 +70,7 @@
 		"build:tower": "cd web/tower && pnpm install --frozen-lockfile && pnpm build"
 	},
 	"pi": {
-		"image": "https://cdn.jsdelivr.net/npm/gentle-pi/assets/gentle-logo-only.png",
+		"image": "assets/evol-driven-logo.svg",
 		"extensions": [
 			"./extensions"
 		],
@@ -81,11 +85,12 @@
 		]
 	},
 	"dependencies": {
-		"@heyhuynhgiabuu/pi-pretty": "0.6.27"
+		"@heyhuynhgiabuu/pi-pretty": "0.6.27",
+		"yaml": "2.9.0"
 	},
 	"peerDependencies": {
-		"@earendil-works/pi-coding-agent": ">=1.2.0",
 		"@earendil-works/pi-ai": "*",
+		"@earendil-works/pi-coding-agent": ">=1.2.0",
 		"@earendil-works/pi-tui": "*",
 		"typebox": "*"
 	},
@@ -101,8 +106,8 @@
 		}
 	},
 	"devDependencies": {
-		"@earendil-works/pi-coding-agent": ">=1.2.0",
 		"@earendil-works/pi-ai": ">=1.2.0",
+		"@earendil-works/pi-coding-agent": ">=1.2.0",
 		"@earendil-works/pi-tui": ">=1.2.0",
 		"@types/node": "^24.13.3",
 		"typescript": "^5.9.3"

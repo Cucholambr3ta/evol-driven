@@ -1,0 +1,17 @@
+# i18n — backlog de textos heredados (E3)
+
+Fecha: 2026-12-05. Núcleo entregado en `lib/i18n/` (locale, `t()`, plurales, paridad, variantes, override de proyecto).
+
+Reglas vigentes: todo texto visible nuevo pasa por `t()`; los identificadores persistentes (journal, estado, gate-log,
+topics de Engram) usan claves o códigos, nunca texto traducido; una sola variante lingüística por recurso.
+
+## Pendiente (no migrado en E3)
+- Textos heredados en inglés del shell: launcher (`bin/gentle-shell.mjs`, `lib/gentle-shell-launcher.ts`), instalador,
+  `/gentle:*`, widgets, extensiones. Migración gradual sin romper contratos de texto (OSC 7501, tests de mensajes).
+- Prompts del orquestador (`assets/orchestrator*.md`): núcleo en español bajo los topes de D50 (E6); hoy solo inglés.
+- Skills y agentes bilingües: cableado de `selectVariants` a `resources_discover` (S3) llega con el registro único (E9) y
+  los agentes (E8). Pendiente S3: recarga en caliente al cambiar de idioma y skills empaquetadas en el tarball.
+- Locale por configuración (`evol.config.json`): se pasa como `configured`; el esquema typebox llega con E4a.
+- Tokens por idioma (R14): sin tokenizador en el entorno; medir con uno real cuando exista.
+- Prueba «sin texto fijo»: hoy vigila `console.*` en `lib/evol/` (aún inexistente); extender a `ctx.ui.*` y mensajes de
+  herramientas Pi al portar E4a/E7.

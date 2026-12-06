@@ -79,8 +79,7 @@ async function launch(agents: string[], parentEnv: NodeJS.ProcessEnv = {}): Prom
 		resolveWorktree: (path, base) => ({ root: resolve(base, path), commonDir: "/fixture/common" }),
 		sessionTransport: inertSessionTransport,
 		childExtensionPaths: [],
-		runtimeMetricsPolicy: { resolve: () => { throw new Error("no metrics policy in fixture"); } },
-	});
+			});
 	const ctx = {
 		cwd,
 		hasUI: false,

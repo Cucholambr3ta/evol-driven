@@ -51,7 +51,6 @@ function session(t: TestContext, options: { child?: boolean } = {}) {
 	createGentleAiExtension({
 		nativeReviewCli: null,
 		processEnv: { GENTLE_PI_CONFIG_HOME: join(cwd, "config"), GENTLE_PI_AGENTS_CHILD: options.child ? "1" : "0" },
-		resolveTelemetryTriggerBinary: () => "/usr/bin/true", telemetryTriggerSpawn: (() => undefined) as never,
 	})(api("gentle-ai"));
 	installGentleTodo(api("gentle-todo"), {});
 

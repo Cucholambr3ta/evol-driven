@@ -110,8 +110,6 @@ function beforeAgentStart(options: { processEnv?: NodeJS.ProcessEnv } = {}): Han
 	createGentleAiExtension({
 		nativeReviewCli: null,
 		processEnv: { ...fixtureEnvironment, GENTLE_PI_AGENTS_CHILD: "0", ...options.processEnv, GENTLE_AI_TELEMETRY: "0" },
-		resolveTelemetryTriggerBinary: () => join(fixtureCwd, "never-executed"),
-		telemetryTriggerSpawn: () => assert.fail("Primary context fixtures must not spawn telemetry"),
 	})(pi);
 	return handlers.get("before_agent_start")!;
 }

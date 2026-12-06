@@ -1137,8 +1137,24 @@ export class NativeReviewCliError extends Error {
 // individual operation. In a bundled install it also keeps Gentle AI's state
 // inside the prefix (gentleAiIsolationEnv, S9).
 const BOUND_SELECTION_CONTRACT_ENV = "GENTLE_AI_BOUND_SELECTION_CONTRACT";
+// E2 (R21): the optional gentle-ai binary runs with a minimal environment. Provider API keys, tokens and
+// anything else not listed here (NODE_OPTIONS included) never reach it.
+const BINARY_ENV_ALLOW = new Set([
+	"PATH", "HOME", "USER", "LOGNAME", "SHELL", "TERM", "TZ", "LANG", "NO_COLOR", "FORCE_COLOR", "CI", "DO_NOT_TRACK",
+	"TMPDIR", "TEMP", "TMP", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "SYSTEMROOT", "COMSPEC", "PATHEXT", "WINDIR", "PROGRAMDATA",
+	"SSL_CERT_FILE", "SSL_CERT_DIR", "ENGRAM_BIN", "ENGRAM_URL", "ENGRAM_PORT", "ENGRAM_DATA_DIR", "ENGRAM_STARTUP_POLICY",
+]);
+const BINARY_ENV_ALLOW_PREFIX = ["LC_", "XDG_", "GENTLE_", "PI_", "GIT_"];
+export function minimalBinaryEnvironment(base                   )                    {
+	const kept                    = {};
+	for (const [key, value] of Object.entries(base)) {
+		const upper = key.toUpperCase();
+		if (value !== undefined && (BINARY_ENV_ALLOW.has(upper) || BINARY_ENV_ALLOW_PREFIX.some((prefix) => upper.startsWith(prefix)))) kept[key] = value;
+	}
+	return kept;
+}
 export function gentleAiProcessEnvironment(base                    = process.env, boundSelection       )                    {
-	const environment = { ...gentleAiIsolationEnv(base), [GENTLE_PI_REVIEW_RELAY_CONTRACT_ENV]: GENTLE_PI_REVIEW_RELAY_CONTRACT };
+	const environment = { ...gentleAiIsolationEnv(minimalBinaryEnvironment(base)), [GENTLE_PI_REVIEW_RELAY_CONTRACT_ENV]: GENTLE_PI_REVIEW_RELAY_CONTRACT };
 	// Never inherit a negotiation from ambient state (including Windows aliases).
 	for (const key of Object.keys(environment)) if (key.toUpperCase() === BOUND_SELECTION_CONTRACT_ENV) delete environment[key];
 	if (boundSelection === true) environment[BOUND_SELECTION_CONTRACT_ENV] = "gentle-ai.review-bound-selection/v1";

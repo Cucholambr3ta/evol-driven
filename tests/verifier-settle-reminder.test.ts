@@ -204,7 +204,7 @@ test("a real Pi session appends one settle reminder and continues once after a d
 		const loader = new sdk.DefaultResourceLoader({
 			cwd: root, agentDir: profile, settingsManager: settings, noExtensions: true, noSkills: true, noPromptTemplates: true, noThemes: true, noContextFiles: true, systemPrompt: "fixture",
 			extensionFactories: [(pi: ExtensionAPI) => {
-				createGentleAiExtension({ nativeReviewCli: null, candidateViews: null, processEnv: bindings, resolveTelemetryTriggerBinary: () => { throw new Error("fixture"); } } as any)(pi);
+				createGentleAiExtension({ nativeReviewCli: null, candidateViews: null, processEnv: bindings, } as any)(pi);
 				pi.registerProvider("fx", {
 					api: "fx", apiKey: "x", baseUrl: "http://invalid.local",
 					models: [{ id: model.id, name: model.name, reasoning: false, input: ["text"], cost, contextWindow: model.contextWindow, maxTokens: model.maxTokens }],

@@ -142,7 +142,7 @@ async function fixture(t: { after(fn: () => Promise<void>): void }, initial: Sta
 					};
 					return on;
 				} });
-				createGentleAiExtension({ nativeReviewCli: nativeCli, candidateViews: null, processEnv: { ...bindings, GENTLE_AI_TELEMETRY: "0" }, resolveTelemetryTriggerBinary: () => { throw new Error("fixture"); } })(capture);
+				createGentleAiExtension({ nativeReviewCli: nativeCli, candidateViews: null, processEnv: { ...bindings, GENTLE_AI_TELEMETRY: "0" }, })(capture);
 				pi.registerProvider(provider, { api: provider, apiKey: "fixture-only", baseUrl: "http://invalid.local", models: [{ id: model.id, name: model.name, reasoning: false, input: ["text"], cost: model.cost, contextWindow: model.contextWindow, maxTokens: model.maxTokens }],
 					streamSimple(_model, context) {
 						requests.push({ system: ai.getCurrentSystemPrompt(context.messages), tools: ai.getCurrentTools(context.messages).map((tool) => tool.name) });

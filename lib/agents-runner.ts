@@ -171,21 +171,10 @@ export interface TaskRequest {
 	beforeSpawn?: () => void;
 	// Captures the originating session; invoked only after successful OS spawn.
 	onLaunch?: () => void;
-	/** Default off. Parent owns policy before opting into bounded local buffering,
-	 * and must recheck policy/catalog privacy before recording or forwarding.
-	 * This flag does not authorize telemetry export or perform policy subprocesses.
+	/** Default off. Opts into bounded local buffering of the child's final
+	 * assistant responses; nothing is exported by the runner.
 	 */
 	collectResponseObservations?: boolean;
-	/** Optional parallel preparation after dequeue; never delays OS spawn.
-	 * Unready at the first observation checkpoint permanently drops collection. */
-	prepareResponseObservations?: () => Promise<boolean>;
-	/** Optional synchronous parent-local grant check; never perform I/O here.
-	 * Parent checks environment, known revocation and a monotonic expiry against
-	 * its fresh native policy grant. False/throw permanently discards this task's
-	 * buffer. Checked once ready, on RPC values, and finish; this is not a watcher.
-	 * Omission preserves the explicit opt-in producer API, not policy authority.
-	 */
-	canCollectResponseObservations?: () => boolean;
 	// This closure stays only in the parent process. Its presence creates an
 	// inherited fd, never an environment boolean or model-visible permission.
 	authorizeParentStandingReviewPermission?: (repositoryIdentity: string) => boolean;
@@ -221,8 +210,6 @@ interface LiveTask {
 	/** Models this run already used or tried, so a chain never loops. */
 	triedModels?: Set<string>;
 	observations?: ChildObservationBuffer;
-	observationGuard?: () => boolean;
-	observationPreparation?: () => boolean;
 	pending: Map<string, Pending>;
 	queries: Map<string, PendingQuery>;
 	replies: Map<string, PendingReply>;
@@ -728,13 +715,6 @@ export class AgentRunner {
 		return true;
 	}
 
-	/** Parent-known revocation clears buffered metadata immediately, including
-	 * during an idle provider call. No task/store/status mutation. */
-	discardResponseObservations(id: string): void {
-		const live = this.live.get(id);
-		if (live) { live.observations = undefined; live.observationGuard = undefined; }
-	}
-
 	cancelAll(reason = "cancelled"): number {
 		const ids = [...this.queue.map((entry) => entry.task.id), ...this.live.keys()];
 		return ids.filter((id) => this.cancel(id, reason)).length;
@@ -858,16 +838,8 @@ export class AgentRunner {
 		launch.announce?.();
 		const processGroup = detached && typeof child.pid === "number" && child.pid > 0 ? child.pid : undefined;
 		const live: LiveTask = { child, sawRunEvent: false, mutationStarts: new Map(), inFlightTools: new Map(), argumentProgress: new ToolArgumentProgress(), pending: new Map(), queries: new Map(), replies: new Map(), cancelStall: () => {}, cancelGrace: () => {}, processGroup, terminal: undefined, childExit: undefined, childExitSignal: undefined, instructionsTransportDir, scratchDir, cleanupDeadlineAt: undefined, quarantined: false, nextId: 0, ipcClosed: false, acknowledgedIpcIds: new Set(), acknowledgedIpcOrder: [], stderrTail: "" };
-		if (request.prepareResponseObservations) {
-			let ready = false;
-			live.observationPreparation = () => ready;
-			void Promise.resolve().then(() => this.live.get(id) === live && !live.terminal
-				? request.prepareResponseObservations!() : false).then(allowed => { ready = allowed === true; }).catch(() => {});
-		}
-		if (request.collectResponseObservations === true || request.prepareResponseObservations) {
-			live.observationGuard = request.canCollectResponseObservations;
+		if (request.collectResponseObservations === true) {
 			live.observations = { agentSettled: false, responses: [], droppedResponses: 0 };
-			if (!request.prepareResponseObservations) this.checkObservationGrant(live);
 		}
 		this.live.set(id, live);
 		const permissionPipe = child.stdio?.[3];
@@ -1197,26 +1169,12 @@ export class AgentRunner {
 		}
 	}
 
-	private checkObservationGrant(live: LiveTask): void {
-		if (live.observationPreparation) {
-			if (!live.observationPreparation()) live.observations = undefined;
-			live.observationPreparation = undefined; // One chance; late readiness cannot attach.
-		}
-		if (!live.observations || !live.observationGuard) return;
-		try {
-			if (live.observationGuard() === true) return;
-		} catch { /* Policy bookkeeping must not interrupt child execution. */ }
-		live.observations = undefined;
-		live.observationGuard = undefined;
-	}
-
 	private receive(id: string, request: TaskRequest, value: unknown): void {
 		const live = this.live.get(id);
 		if (!live || live.terminal || !value || typeof value !== "object") return;
 		const raw = value as Record<string, unknown>;
 		if (raw.type === "response") {
 			this.armStall(id, live);
-			if (!live.observationPreparation) this.checkObservationGrant(live);
 			const pending = typeof raw.id === "string" ? live.pending.get(raw.id) : undefined;
 			if (pending) {
 				live.pending.delete(raw.id as string);
@@ -1224,7 +1182,6 @@ export class AgentRunner {
 			}
 			return;
 		}
-		this.checkObservationGrant(live);
 		const events = normalizeRpcEvent(raw, { observeResponses: live.observations !== undefined });
 		// A parsed object is not progress by itself. Only a recognized run event
 		// renews the watchdog here, so fire-and-forget UI traffic that normalizes
@@ -1546,16 +1503,12 @@ export class AgentRunner {
 		if (!current || isFinished(current.status)) return;
 		const finished = this.store.update(id, { status, endedAt: this.deps.now(), error, lastStep: error ?? "done" });
 		if (finished) {
-			if (live) this.checkObservationGrant(live);
 			const buffer = live?.observations;
 			const snapshot: ChildObservationSnapshot | undefined = buffer ? Object.freeze({
 				coverage: "final_assistant_messages_only", agentSettled: buffer.agentSettled,
 				responses: Object.freeze(buffer.responses.slice()), droppedResponses: buffer.droppedResponses,
 			}) : undefined;
-			if (live) {
-				live.observations = undefined; // Also release quarantined buffers.
-				live.observationGuard = undefined;
-			}
+			if (live) live.observations = undefined; // Also release quarantined buffers.
 			this.hooks.onFinish?.(finished, snapshot);
 			for (const resolve of this.waiters.get(id) ?? []) resolve(finished);
 			this.waiters.delete(id);

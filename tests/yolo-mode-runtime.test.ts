@@ -101,7 +101,6 @@ for (const shellFirst of [false, true]) test(`SDK loads both extensions on one b
 	const cwd = process.cwd(), runtime = createExtensionRuntime(), bus = createEventBus();
 	const env = { GENTLE_PI_CONFIG_HOME: home, GENTLE_PI_SHELL_CHANGES_WATCH_MS: "off" };
 	const ownerFactory = createGentleAiExtension({ nativeReviewCli: null, candidateViews: null, processEnv: env,
-		resolveTelemetryTriggerBinary: () => { throw new Error("disabled in test"); },
 	});
 	const shellFactory = (pi: Parameters<typeof gentleShell>[0]) => gentleShell(pi, env, {
 		fetch: async () => { assert.fail("no network calls"); }, devBinary: () => undefined, activeProfile: () => undefined,

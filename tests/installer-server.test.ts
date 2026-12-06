@@ -301,14 +301,14 @@ test("/api/plan names the found and required version of an older Gentle Shell an
 	const { version: releaseVersion } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 	const { host, port, login } = await start({ collect: async () => collected({
 		pi: { available: true, version: "1.2.4", usable: true },
-		shell: { available: true, version: "3.4.0", usable: false, global: true },
+		shell: { available: true, version: "0.0.4", usable: false, global: true },
 		gentleAi: { available: null }, setup: { available: null },
 	}) });
 	try {
 		const view = await plan(port, await login());
 		assert.deepEqual(view.blockers.map((blocker: { code: string; tool: string }) => [blocker.code, blocker.tool]), [["incompatible-tool", "shell"]]);
 		assert.equal(view.blockers[0].guidance,
-			`Gentle Shell 3.4.0 is installed globally with pnpm, but this installer needs ${releaseVersion} or newer. Nothing was replaced. ` +
+			`Gentle Shell 0.0.4 is installed globally with pnpm, but this installer needs ${releaseVersion} or newer. Nothing was replaced. ` +
 			`Update it with \`pnpm add -g gentle-pi@${releaseVersion}\`, or remove it with \`pnpm remove -g gentle-pi\`, then select Check again.`);
 		assert.deepEqual(view.actions, []);
 	} finally {
@@ -681,7 +681,7 @@ test("the outcome says which Pi Gentle Shell runs whenever a valid version is re
 });
 
 test("/api/plan describes updating an existing Gentle Shell on either channel", async () => {
-	const shell = { available: true, version: "3.9.0", usable: true, global: true, owner: "npm" };
+	const shell = { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" };
 	const { host, port, login } = await start({ collect: async (channel) => collectedFor(channel, { pi: { available: true, version: "1.2.4", usable: true },
 		shell, go: { available: true, version: "1.26.0", usable: true }, gentleAi: { available: null }, setup: { available: null } }) });
 	try {

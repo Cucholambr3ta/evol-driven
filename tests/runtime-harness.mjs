@@ -254,8 +254,6 @@ async function run() {
 			XDG_CONFIG_HOME: process.env.XDG_CONFIG_HOME,
 			GENTLE_PI_AGENTS_CHILD: "0", GENTLE_AI_TELEMETRY: "0",
 		},
-		resolveTelemetryTriggerBinary: () => join(globalAgentHome, "never-executed"),
-		telemetryTriggerSpawn: () => assert.fail("Runtime fixtures must not spawn telemetry"),
 	};
 	const globalModelsPath = join(globalConfigHome, "models.json");
 	const globalSubagentsPath = join(globalAgentHome, "subagents.json");

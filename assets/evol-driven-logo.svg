@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="evol-driven">
+  <rect width="640" height="160" rx="16" fill="#101418"/>
+  <text x="40" y="100" font-family="monospace" font-size="64" font-weight="700" fill="#e8eef2">evol<tspan fill="#4cc2a0">-driven</tspan></text>
+</svg>

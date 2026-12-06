@@ -83,7 +83,7 @@ test("parseLauncherArgs reserves explicit memory recovery without consuming prio
 		assert.deepEqual(parsed.commandArgs, ["--help"]);
 	}
 	assert.deepEqual(parseLauncherArgs(["--", "memory"]).passthrough, ["memory"]);
-	assert.match(helpText(), /gentle-shell memory migrate --confirm-quiescent/);
+	assert.match(helpText(), /evol-driven memory migrate --confirm-quiescent/);
 });
 
 test("parseLauncherArgs captures a --package-root value from the next argument", () => {
@@ -199,22 +199,22 @@ test("parseLauncherArgs keeps uninstall as pi's own alias for remove", () => {
 	assert.deepEqual(parsed.passthrough, ["uninstall", "npm:x"]);
 });
 
-test("help text documents gentle-shell self-uninstall and its flags", () => {
+test("help text documents evol-driven self-uninstall and its flags", () => {
 	const text = helpText();
-	assert.ok(text.includes("       gentle-shell self-uninstall [--dry-run] [--yes] [--include-shared]"));
+	assert.ok(text.includes("       evol-driven self-uninstall [--dry-run] [--yes] [--include-shared]"));
 	assert.ok(text.includes("  self-uninstall   Remove Gentle Shell: its own data, the isolated home and the gentle-pi"));
-	assert.match(text, /'gentle-shell uninstall <source>' is pi's own alias for 'remove'/);
+	assert.match(text, /'evol-driven uninstall <source>' is pi's own alias for 'remove'/);
 });
 
-test("help text documents gentle-shell upgrade and its channels", () => {
+test("help text documents evol-driven upgrade and its channels", () => {
 	const text = helpText();
-	assert.ok(text.includes("       gentle-shell upgrade [--channel release|main]"));
+	assert.ok(text.includes("       evol-driven upgrade [--channel release|main]"));
 	assert.ok(text.includes("  upgrade          Update Gentle Shell along its channel: the latest release, or the latest"));
 });
 
 test("help text documents the bundled upgrade, its rollback and the pinned Pi update", () => {
 	const text = helpText();
-	assert.ok(text.includes("       gentle-shell upgrade --rollback"));
+	assert.ok(text.includes("       evol-driven upgrade --rollback"));
 	assert.match(text, /bundled install.*release channel only.*--rollback switches back to the previous kept version/s);
 	assert.match(text, /In a bundled install 'update' installs the newest stable Pi\n\s+without the release's verified lockfile; --latest is an alias\./);
 	assert.match(text, /--all also updates extensions; explicit package pins remain pinned\./);
@@ -245,20 +245,20 @@ test("parseLauncherArgs accepts home selectors ahead of home import-pi only", ()
 	assert.deepEqual(parseLauncherArgs(["-p", "home", "import-pi"]).passthrough, ["-p", "home", "import-pi"]);
 });
 
-test("help text documents gentle-shell home import-pi", () => {
+test("help text documents evol-driven home import-pi", () => {
 	const text = helpText();
-	assert.ok(text.includes("       gentle-shell [home selectors] home import-pi [--dry-run]"));
+	assert.ok(text.includes("       evol-driven [home selectors] home import-pi [--dry-run]"));
 	assert.match(text, /import-pi\s+Copy your pi sign-ins \(auth\.json\) and MCP servers \(mcp\.json\)/);
 });
 
 test("separateHomeHint mentions home import-pi only when the user's pi home has sign-ins", () => {
 	const isolated: ResolvedHome = { mode: "isolated", dir: "/h/.gentle-shell/agent", source: "default" };
 	const without = separateHomeHint(isolated, { piSignIns: false });
-	assert.equal(without, "gentle-shell: using a separate home at /h/.gentle-shell/agent. Run 'gentle-shell --link' to reuse your pi sign-ins and chats.");
+	assert.equal(without, "evol-driven: using a separate home at /h/.gentle-shell/agent. Run 'evol-driven --link' to reuse your pi sign-ins and chats.");
 	const withSignIns = separateHomeHint(isolated, { piSignIns: true });
-	assert.match(withSignIns, /Run 'gentle-shell --link' to reuse your pi sign-ins and chats, or 'gentle-shell home import-pi' to copy your sign-ins and MCP servers into this home\.$/);
+	assert.match(withSignIns, /Run 'evol-driven --link' to reuse your pi sign-ins and chats, or 'evol-driven home import-pi' to copy your sign-ins and MCP servers into this home\.$/);
 	const path = separateHomeHint({ mode: "path", dir: "/custom", source: "flag" }, { piSignIns: true });
-	assert.match(path, /'gentle-shell --home \/custom home import-pi'/);
+	assert.match(path, /'evol-driven --home \/custom home import-pi'/);
 });
 
 // --- setup subcommand ----------------------------------------------------
@@ -1286,7 +1286,7 @@ test("buildPiInvocation activates program identity only in its child environment
 			packageRoot: "/pkg", declaration: { kind: "npm" }, takeOver: false,
 			otherPackagePaths: [], passthrough: [], baseEnv, homedir: "/home/u", cwd: "/work",
 		});
-		assert.equal(built.env.PI_PROGRAM_STATUS_APP, "gentle-shell");
+		assert.equal(built.env.PI_PROGRAM_STATUS_APP, "evol-driven");
 		assert.equal(built.env.PI_PROGRAM_STATUS, "0");
 		assert.equal(built.env.PI_CODING_AGENT_DIR, home.dir);
 		assert.deepEqual(baseEnv, { PATH: "/usr/bin", PI_PROGRAM_STATUS_APP: "pi", PI_PROGRAM_STATUS: "0" });
@@ -1306,7 +1306,7 @@ test("buildPiInvocation injects the launcher env into baseEnv", () => {
 		homedir: "/home/u",
 		cwd: "/work",
 	});
-	assert.deepEqual(built.env, { ...NON_INTERACTIVE_GIT_ENV, PATH: "/usr/bin", PI_CODING_AGENT_DIR: "/pi/agent", PI_PROGRAM_STATUS_APP: "gentle-shell", GENTLE_PI_AGENT_HOME: "/pi/agent", GENTLE_SHELL_USER_PI_HOME: join("/home/u", ".pi", "agent") });
+	assert.deepEqual(built.env, { ...NON_INTERACTIVE_GIT_ENV, PATH: "/usr/bin", PI_CODING_AGENT_DIR: "/pi/agent", PI_PROGRAM_STATUS_APP: "evol-driven", GENTLE_PI_AGENT_HOME: "/pi/agent", GENTLE_SHELL_USER_PI_HOME: join("/home/u", ".pi", "agent") });
 });
 
 // An editor git opens from Pi's bash tool has no terminal anyone can reach, so
@@ -1445,7 +1445,7 @@ test("buildPiInvocation still injects the launcher env for a pi subcommand", () 
 		...NON_INTERACTIVE_GIT_ENV,
 		PATH: "/usr/bin",
 		PI_CODING_AGENT_DIR: "/gentle-shell/agent",
-		PI_PROGRAM_STATUS_APP: "gentle-shell",
+		PI_PROGRAM_STATUS_APP: "evol-driven",
 		GENTLE_PI_AGENT_HOME: "/gentle-shell/agent",
 		GENTLE_SHELL_USER_PI_HOME: join("/home/u", ".pi", "agent"),
 	});
@@ -1467,7 +1467,7 @@ test("buildPiInvocation in link mode with a pi subcommand is exactly pi <subcomm
 	});
 	assert.equal(built.command, "/usr/bin/pi");
 	assert.deepEqual(built.args, ["auth", "status"]);
-	assert.deepEqual(built.env, { ...NON_INTERACTIVE_GIT_ENV, PI_CODING_AGENT_DIR: "/pi/agent", PI_PROGRAM_STATUS_APP: "gentle-shell", GENTLE_PI_AGENT_HOME: "/pi/agent", GENTLE_SHELL_USER_PI_HOME: "/pi/agent" });
+	assert.deepEqual(built.env, { ...NON_INTERACTIVE_GIT_ENV, PI_CODING_AGENT_DIR: "/pi/agent", PI_PROGRAM_STATUS_APP: "evol-driven", GENTLE_PI_AGENT_HOME: "/pi/agent", GENTLE_SHELL_USER_PI_HOME: "/pi/agent" });
 });
 
 // The isolated home overrides PI_CODING_AGENT_DIR for the session, so the
@@ -2148,12 +2148,12 @@ test("shellQuote escapes an embedded single quote as '\\''", () => {
 
 test("describeVersion formats the three-line report with a found pi version", () => {
 	const text = describeVersion({ gentlePiVersion: "3.3.0", piVersion: "0.85.1", home: linkHome });
-	assert.equal(text, "gentle-shell 3.3.0\npi 0.85.1\nhome link /pi/agent");
+	assert.equal(text, "evol-driven 3.3.0\npi 0.85.1\nhome link /pi/agent");
 });
 
 test("describeVersion reports pi as not found when no pi version is available", () => {
 	const text = describeVersion({ gentlePiVersion: "3.3.0", piVersion: undefined, home: isolatedHomeResolved });
-	assert.equal(text, "gentle-shell 3.3.0\npi not found\nhome isolated /gentle-shell/agent");
+	assert.equal(text, "evol-driven 3.3.0\npi not found\nhome isolated /gentle-shell/agent");
 });
 
 test("helpText documents the launcher flags, the home subcommand, the env vars, and passthrough forwarding", () => {

@@ -264,7 +264,7 @@ test("selector-selected super-yolo preserves the private-path gate and human que
 			confirm: async () => { confirms++; return false; } },
 	} as unknown as ExtensionContext;
 	createGentleAiExtension({ nativeReviewCli: native as never, candidateViews: null, processEnv: { GENTLE_PI_CONFIG_HOME: home },
-		resolveTelemetryTriggerBinary: () => { throw new Error("disabled in fixture"); } })(pi);
+		})(pi);
 	const command = commands.get("gentle:yolo"); assert.ok(command);
 	assert.equal(await command.handler("", ctx), undefined);
 	assert.deepEqual(notices, [["Permissions: SUPER-YOLO", "info"]]);

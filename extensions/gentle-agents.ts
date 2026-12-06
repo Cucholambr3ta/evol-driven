@@ -80,8 +80,6 @@ import { openInExternalEditor } from "./gentle-shell.ts";
 import { gentlePiConfigHome } from "../lib/agent-home.ts";
 import { resolveAgentHomeDirectory } from "../lib/agent-model-resolution.ts";
 import { allowedEditSurfaces, inheritAllowedEditSurfaces, isBoundedWriter, isDevelopmentSurface, isGenericBoundedWriter, prepareBoundSessionRepository, rejectUnscopedBoundedWriterDispatch, safeBootstrapDirectory, sessionRepositoryAuthority } from "../lib/bounded-writer-admission.ts";
-import { CHILD_METRICS_EVENT, CHILD_METRICS_REVOKED, childEvent, launchSelection, type LaunchSelection } from "../lib/runtime-metrics-children.ts";
-import { runtimeMetricsEnvAllows, type RuntimeMetricsPolicyDeps } from "../lib/runtime-metrics-policy.ts";
 import { publishTaskStatusChanges } from "../lib/notification-events.ts";
 import { appendSystemPromptOnce } from "../lib/append-system-prompt.ts";
 import { codemodeReaches, COORDINATION_TOOLS_ROUTE, hideBehindCodemode } from "../lib/hidden-tools.ts";
@@ -213,9 +211,6 @@ export interface AgentsDeps extends RunnerDeps {
 	sessionTransport?: SessionTransportFactory;
 	env: NodeJS.ProcessEnv;
 	resolveWorktree: WorktreeResolver;
-	runtimeMetricsPolicy?: RuntimeMetricsPolicyDeps;
-	metricsNow?: () => number;
-	metricsSchedule?: RunnerDeps["schedule"];
 	// Extensions every child loads with --extension (gentle-shell#1587).
 	childExtensionPaths?: string[];
 	/** Shell for background jobs; defaults to Pi's configured Bash. */
@@ -996,25 +991,7 @@ export default function gentleAgents(pi: ExtensionAPI, env: NodeJS.ProcessEnv = 
 	const droppedAttributionGuards = new Set<string>();
 	const stoppingTaskIds = new Set<string>();
 	const yieldedTaskIds = new Set<string>();
-	const metricsNow = deps.metricsNow ?? (() => performance.now());
-	let metricsOwner = {};
-	const metricTasks = new Map<string, { selection?: LaunchSelection; started: number; launched: boolean; finished: boolean; current(): boolean; valid(): boolean }>();
-	const unsubscribeMetrics = pi.events.on(CHILD_METRICS_REVOKED, id => {
-		if (id === activeSessionId()) {
-			metricsOwner = {};
-			for (const taskId of metricTasks.keys()) runner.discardResponseObservations(taskId);
-			metricTasks.clear();
-		}
-	});
-	const clearTaskMetrics = () => {
-		metricsOwner = {};
-		for (const taskId of metricTasks.keys()) runner.discardResponseObservations(taskId);
-		metricTasks.clear();
-	};
-	pi.on("session_start", clearTaskMetrics);
 	pi.on("session_shutdown", () => {
-		clearTaskMetrics();
-		unsubscribeMetrics();
 		unsubscribeScope();
 		unsubscribeTodoProgress();
 		scopeCache.clear();
@@ -2193,19 +2170,7 @@ export default function gentleAgents(pi: ExtensionAPI, env: NodeJS.ProcessEnv = 
 		},
 		onFinish: (task, observations) => {
 			herdrQueries.delete(task.id);
-			// Completion is the only forwarding opportunity. No pending event, policy
-			// query or promise survives this callback; the receiver drops when busy.
 			const { id, parentSessionId, status } = task;
-			const metrics = metricTasks.get(id);
-			metricTasks.delete(id); // Deliver at most once, even if forwarding fails.
-			try {
-				const authorized = metrics?.valid();
-				if (metrics) metrics.finished = true;
-				if (authorized && metrics?.launched && metrics.selection && observations) {
-					const event = childEvent(parentSessionId, id, metrics.selection, status, observations, metrics.started);
-					if (event && metrics.current()) pi.events.emit(CHILD_METRICS_EVENT, event);
-				}
-			} catch { /* Metrics must never interrupt task finalization. */ }
 			try {
 				// Record the final-assistant token breakdown so the Desktop list can
 				// project per-helper usage; in-flight tasks stay without it. This is a
@@ -2894,34 +2859,17 @@ export default function gentleAgents(pi: ExtensionAPI, env: NodeJS.ProcessEnv = 
 		if (isSingleShotMode(ctx.mode) && request.mode === AGENT_MODE.BACKGROUND) throw new Error(SINGLE_SHOT_BACKGROUND_ERROR);
 		if (retiredSddAgent(request.agent.name)) throw new Error("Retired SDD agents cannot be dispatched.");
 
-		// Bounded live observation only. Native send owns the fresh policy decision;
-		// child execution never starts a telemetry policy process or renewal timer.
-		const owner = metricsOwner;
-		const metrics = { selection: undefined as LaunchSelection | undefined,
-			started: 0, launched: false, finished: false,
-			current: () => owner === metricsOwner && request.parentSessionId === activeSessionId() && runtimeMetricsEnvAllows(deps.env),
-			valid: () => !metrics.finished && metrics.current() };
-		const observe = runtimeMetricsEnvAllows(deps.env) && metricTasks.size < 256;
 		let launched = false;
 		let launchedTaskId: string | undefined;
-		const task = runner.run({ ...request, collectResponseObservations: false,
+		const task = runner.run({ ...request, collectResponseObservations: true,
 			onLaunch: () => {
-				metrics.launched = true;
 				request.onLaunch?.();
 				launched = true;
 				const foreign = foreignRequests.get(request);
 				if (foreign && launchedTaskId) foreignTasks.set(launchedTaskId, foreign);
 				if (launchedTaskId) persistLaunch(launchedTaskId);
 			},
-			...(observe ? { canCollectResponseObservations: metrics.valid, prepareResponseObservations: async () => {
-				if (metrics.finished || owner !== metricsOwner || request.parentSessionId !== activeSessionId() || !runtimeMetricsEnvAllows(deps.env)) return false;
-				if (!metrics.valid()) return false;
-				metrics.selection = launchSelection(request.agent, request.model, request.thinking);
-				metrics.started = metricsNow();
-				return metrics.valid();
-			} } : {}),
 		});
-		if (observe) metricTasks.set(task.id, metrics);
 		launchedTaskId = task.id;
 		const foreignRequest = foreignRequests.get(request);
 		if (launched && foreignRequest) foreignTasks.set(task.id, foreignRequest);

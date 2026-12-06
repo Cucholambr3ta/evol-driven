@@ -348,14 +348,14 @@ export function migrateStandaloneConfig(input                                   
 	try {
 		fs.mkdirPrivate(target);
 	} catch (error) {
-		return { lines: [`gentle-shell: could not create ${target} for your Gentle Shell settings (${reason(error)}); continuing`] };
+		return { lines: [`evol-driven: could not create ${target} for your Gentle Shell settings (${reason(error)}); continuing`] };
 	}
 	if (fs.kind(source) === "missing") return { lines: [] };
 	let names          ;
 	try {
 		names = fs.list(source).sort();
 	} catch (error) {
-		return { lines: [`gentle-shell: could not copy your settings from ${source} to ${target} (${reason(error)}); continuing`] };
+		return { lines: [`evol-driven: could not copy your settings from ${source} to ${target} (${reason(error)}); continuing`] };
 	}
 	const copied           = [];
 	const failed           = [];
@@ -369,10 +369,10 @@ export function migrateStandaloneConfig(input                                   
 		}
 	}
 	if (failed.length > 0) {
-		return { lines: [`gentle-shell: could not copy ${failed.join("; ")} from ${source} to ${target}; continuing with ${copied.length} copied file(s)`] };
+		return { lines: [`evol-driven: could not copy ${failed.join("; ")} from ${source} to ${target}; continuing with ${copied.length} copied file(s)`] };
 	}
 	if (copied.length === 0) return { lines: [] };
-	return { lines: [`gentle-shell: copied ${copied.length} settings file(s) from ${source} to ${target}, Gentle Shell's own config folder from now on (one-time copy; ${source} stays for Pi)`] };
+	return { lines: [`evol-driven: copied ${copied.length} settings file(s) from ${source} to ${target}, Gentle Shell's own config folder from now on (one-time copy; ${source} stays for Pi)`] };
 }
 
 export function resolveHome(input                  )               {
@@ -408,9 +408,9 @@ export function homeSelectorFlags(home              )           {
 // The first-run line of a separate home. `home import-pi` is offered only
 // when the user's pi home has sign-ins (auth.json) to copy.
 export function separateHomeHint(home              , input                        )         {
-	const base = `gentle-shell: using a separate home at ${home.dir}. Run 'gentle-shell --link' to reuse your pi sign-ins and chats`;
+	const base = `evol-driven: using a separate home at ${home.dir}. Run 'evol-driven --link' to reuse your pi sign-ins and chats`;
 	if (!input.piSignIns) return `${base}.`;
-	const command = ["gentle-shell", ...homeSelectorFlags(home).map(shellQuote), "home", "import-pi"].join(" ");
+	const command = ["evol-driven", ...homeSelectorFlags(home).map(shellQuote), "home", "import-pi"].join(" ");
 	return `${base}, or '${command}' to copy your sign-ins and MCP servers into this home.`;
 }
 
@@ -570,7 +570,7 @@ export function setupCheckErrorMessage(error         )         {
 
 // The failed check: one `{schema, error}` JSON line (stdout) or one text line (stderr).
 export function describeSetupCheckError(message        , json         )         {
-	return json ? JSON.stringify({ schema: "gentle-shell.setup-check/v1", error: message }) : `gentle-shell setup --check: ${message}`;
+	return json ? JSON.stringify({ schema: "gentle-shell.setup-check/v1", error: message }) : `evol-driven setup --check: ${message}`;
 }
 
 // The `setup --check` report: one `gentle-shell.setup-check/v1` JSON line
@@ -582,14 +582,14 @@ export function describeSetupCheck(result                                       
 	if (json) {
 		return JSON.stringify({ schema: "gentle-shell.setup-check/v1", needsSetup: result.needsSetup, home: { mode: home.mode }, reasons: result.reasons, foreign });
 	}
-	if (!result.needsSetup) return `gentle-shell: ${home.dir} is set up`;
+	if (!result.needsSetup) return `evol-driven: ${home.dir} is set up`;
 	const why = result.reasons.map((reason) => SETUP_CHECK_REASON_TEXT[reason]).join(", ");
 	const foreignNote = foreign ? "; not created by Gentle Shell, so it is never set up automatically" : "";
 	// An isolated home is named explicitly: when the saved default is another
 	// home, a bare `gentle-shell setup` would set up that one instead.
 	const selectors = home.mode === "isolated" ? ["--isolated"] : homeSelectorFlags(home);
-	const command = ["gentle-shell", ...selectors.map(shellQuote), "setup"].join(" ");
-	return `gentle-shell: ${home.dir} needs setup (${why}${foreignNote}); run \`${command}\``;
+	const command = ["evol-driven", ...selectors.map(shellQuote), "setup"].join(" ");
+	return `evol-driven: ${home.dir} needs setup (${why}${foreignNote}); run \`${command}\``;
 }
 
 // Returns a new config object recording `homeDir` as provisioned at `pin`
@@ -1008,7 +1008,7 @@ export function otherPackageInjections(input                             )      
 
 		if (kind === "git") {
 			warnings.push(
-				`gentle-shell: skipping git-sourced package "${source}" during takeover (its install directory is not derivable without pi's own package manager).`,
+				`evol-driven: skipping git-sourced package "${source}" during takeover (its install directory is not derivable without pi's own package manager).`,
 			);
 			continue;
 		}
@@ -1016,13 +1016,13 @@ export function otherPackageInjections(input                             )      
 		const filters = entryFilterKeys(entry);
 		if (filters.length > 0) {
 			warnings.push(
-				`gentle-shell: package "${source}" has ${filters.join("/")} filters that this takeover cannot honour for extensions; its skills, prompts, and themes still load through settings discovery.`,
+				`evol-driven: package "${source}" has ${filters.join("/")} filters that this takeover cannot honour for extensions; its skills, prompts, and themes still load through settings discovery.`,
 			);
 		}
 
 		const dir = kind === "npm" ? join(input.agentDir, "npm", "node_modules", npmPackageName(source)) : resolvePath(input.agentDir, source);
 		if (!isDirectory(dir)) {
-			warnings.push(`gentle-shell: skipping declared package "${source}": ${dir} is not a directory`);
+			warnings.push(`evol-driven: skipping declared package "${source}": ${dir} is not a directory`);
 			continue;
 		}
 		paths.push(dir);
@@ -1247,7 +1247,7 @@ export function buildPiInvocation(input                        )               {
 		...input.baseEnv,
 		...nonInteractiveGitEnv(input.baseEnv, input.platform),
 		PI_CODING_AGENT_DIR: input.home.dir,
-		PI_PROGRAM_STATUS_APP: "gentle-shell",
+		PI_PROGRAM_STATUS_APP: "evol-driven",
 		GENTLE_PI_AGENT_HOME: input.home.dir,
 		[USER_PI_HOME_ENV]: userPiHome(input.baseEnv, input.homedir),
 	};
@@ -1450,7 +1450,7 @@ export function forceJsonFieldIfAbsentInOriginal(originalText        , currentTe
 
 export function describeVersion(input                      )         {
 	return [
-		`gentle-shell ${input.gentlePiVersion}`,
+		`evol-driven ${input.gentlePiVersion}`,
 		`pi ${input.piVersion ?? "not found"}`,
 		`home ${input.home.mode} ${input.home.dir}`,
 	].join("\n");
@@ -1469,17 +1469,17 @@ export function describeVersionJson(input                      )         {
 
 export function helpText()         {
 	return [
-		"Usage: gentle-shell [options] [-- pi-args...]",
-		"       gentle-shell home [link|isolated|<path>]",
-		"       gentle-shell [home selectors] home import-pi [--dry-run]",
-		"       gentle-shell [home selectors] setup [--dry-run]",
-		"       gentle-shell [home selectors] setup --check [--json]",
-		"       gentle-shell upgrade [--channel release|main]",
-		"       gentle-shell upgrade --rollback",
-		"       gentle-shell memory migrate --confirm-quiescent",
-		"       gentle-shell self-uninstall [--dry-run] [--yes] [--include-shared]",
-		"       gentle-shell desktop [--yes] [--no-open] | --status | --uninstall",
-		"       gentle-shell tower [--no-open] [--port <n>] [--json]",
+		"Usage: evol-driven [options] [-- pi-args...]",
+		"       evol-driven home [link|isolated|<path>]",
+		"       evol-driven [home selectors] home import-pi [--dry-run]",
+		"       evol-driven [home selectors] setup [--dry-run]",
+		"       evol-driven [home selectors] setup --check [--json]",
+		"       evol-driven upgrade [--channel release|main]",
+		"       evol-driven upgrade --rollback",
+		"       evol-driven memory migrate --confirm-quiescent",
+		"       evol-driven self-uninstall [--dry-run] [--yes] [--include-shared]",
+		"       evol-driven desktop [--yes] [--no-open] | --status | --uninstall",
+		"       evol-driven tower [--no-open] [--port <n>] [--json]",
 		"",
 		"Opens pi with the Gentle Shell package loaded, without touching your",
 		"vanilla pi installation.",
@@ -1492,7 +1492,7 @@ export function helpText()         {
 		"  --package-root <dir>  Force this directory as the gentle-pi package to load, taking over",
 		"                        from any conflicting package the target settings.json already declares.",
 		"  --help, -h       Show this help text.",
-		"  --version        Show gentle-shell, pi, and home version information.",
+		"  --version        Show evol-driven, pi, and home version information.",
 		"                   --version --json prints one JSON line instead (gentle-shell.version/v1).",
 		"",
 		"Commands:",
@@ -1530,32 +1530,32 @@ export function helpText()         {
 		"  desktop          Install and open Gentle Shell Desktop: Herdr app (pinned minimum",
 		"                   version, downloaded from releases.herdr.dev and checked against its pinned",
 		"                   SHA-256 when missing or older) with Gentle Shell's gentle-* mods and",
-		"                   gentle-shell layout. Shows the plan and asks first (--yes skips the",
-		"                   question); --status and --uninstall; 'gentle-shell desktop --help'.",
+		"                   evol-driven layout. Shows the plan and asks first (--yes skips the",
+		"                   question); --status and --uninstall; 'evol-driven desktop --help'.",
 		"  tower            Open the Gentle Tower outside any session: every open Gentle Shell session",
 		"                   as a floor, in your browser. Prints the local URL and serves until Ctrl+C.",
 		"                   --no-open only prints the URL; --port <n> fixes the port (127.0.0.1 only);",
 		"                   --json prints one JSON line with the URL instead, for programs.",
 		"",
 		"Managing packages:",
-		"  gentle-shell install npm:<pkg>   Run pi's own 'install' against the resolved home.",
-		"  gentle-shell remove <source>     Run pi's own 'remove' against the resolved home.",
-		"  gentle-shell list                Run pi's own 'list' against the resolved home.",
-		"  gentle-shell update [target]     Update Pi through its supported owner, or packages in the resolved home.",
+		"  evol-driven install npm:<pkg>   Run pi's own 'install' against the resolved home.",
+		"  evol-driven remove <source>     Run pi's own 'remove' against the resolved home.",
+		"  evol-driven list                Run pi's own 'list' against the resolved home.",
+		"  evol-driven update [target]     Update Pi through its supported owner, or packages in the resolved home.",
 		"                                   In a bundled install 'update' installs the newest stable Pi",
 		"                                   without the release's verified lockfile; --latest is an alias.",
 		"                                   --all also updates extensions; explicit package pins remain pinned.",
 		"                                   --force is not supported for managed Pi self updates.",
-		"  gentle-shell config              Run pi's own 'config' against the resolved home.",
-		"  gentle-shell auth <command>      Run pi's own 'auth' against the resolved home.",
-		"  gentle-shell mcp <command>       Run pi's own 'mcp' (add, list, login, logout) against the",
-		"                                   resolved home, e.g. gentle-shell mcp add <name> -- <command>.",
+		"  evol-driven config              Run pi's own 'config' against the resolved home.",
+		"  evol-driven auth <command>      Run pi's own 'auth' against the resolved home.",
+		"  evol-driven mcp <command>       Run pi's own 'mcp' (add, list, login, logout) against the",
+		"                                   resolved home, e.g. evol-driven mcp add <name> -- <command>.",
 		"                                   'mcp list --json' is Pi's own JSON listing.",
-		"  'gentle-shell uninstall <source>' is pi's own alias for 'remove'; to remove Gentle",
-		"  Shell itself, use 'gentle-shell self-uninstall'.",
+		"  'evol-driven uninstall <source>' is pi's own alias for 'remove'; to remove Gentle",
+		"  Shell itself, use 'evol-driven self-uninstall'.",
 		"  These run pi's own commands, forwarded verbatim, against the --isolated home",
-		"  (or your own pi home with --link). Running 'gentle-shell install npm:gentle-pi'",
-		"  inside the isolated home is unnecessary: gentle-shell already loads the",
+		"  (or your own pi home with --link). Running 'evol-driven install npm:gentle-pi'",
+		"  inside the isolated home is unnecessary: evol-driven already loads the",
 		"  package itself.",
 		"",
 		"Bundled interactive startup:",

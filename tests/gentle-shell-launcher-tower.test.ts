@@ -53,9 +53,9 @@ test("parseTowerArgs reads --json alone and with the other options", () => {
 	assert.deepEqual(parseTowerArgs(["--json=yes"]), { open: true, error: 'unknown tower argument "--json=yes"' });
 });
 
-test("help text lists gentle-shell tower and its options", () => {
+test("help text lists evol-driven tower and its options", () => {
 	const text = helpText();
-	assert.ok(text.includes("       gentle-shell tower [--no-open] [--port <n>] [--json]"));
+	assert.ok(text.includes("       evol-driven tower [--no-open] [--port <n>] [--json]"));
 	assert.match(text, /\n  tower +Open the Gentle Tower/);
 });
 
@@ -74,15 +74,15 @@ function isolatedEnv(root: string): NodeJS.ProcessEnv {
 	return { HOME: root, USERPROFILE: root, PATH: process.env.PATH, GENTLE_TOWER_HOME: join(root, "hub"), GENTLE_SHELL_NO_AUTO_SETUP: "1" };
 }
 
-test("gentle-shell tower --port with a bad value fails with exit 2 and the error on stderr", () => {
+test("evol-driven tower --port with a bad value fails with exit 2 and the error on stderr", () => {
 	const result = spawnSync(process.execPath, [binPath, "tower", "--port", "abc"], { env: isolatedEnv(scratch()), encoding: "utf8", timeout: 20000 });
 	assert.equal(result.status, 2);
 	assert.equal(result.stdout, "");
-	assert.equal(result.stderr, `gentle-shell tower: --port needs a whole number from 1 to 65535 (got "abc")\nRun 'gentle-shell --help' for usage.\n`);
+	assert.equal(result.stderr, `evol-driven tower: --port needs a whole number from 1 to 65535 (got "abc")\nRun 'evol-driven --help' for usage.\n`);
 });
 
 const built = existsSync(join(packageRoot, "web", "tower", "dist", "index.html"));
-test("gentle-shell tower --no-open serves until SIGINT, then exits 0", { skip: built ? false : "web/tower/dist is not built" }, async (t) => {
+test("evol-driven tower --no-open serves until SIGINT, then exits 0", { skip: built ? false : "web/tower/dist is not built" }, async (t) => {
 	const child = spawn(process.execPath, [binPath, "tower", "--no-open"], { env: isolatedEnv(scratch()), stdio: ["ignore", "pipe", "pipe"] });
 	// A failed assertion must not leave the server running and the test file hanging.
 	t.after(() => { if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL"); });

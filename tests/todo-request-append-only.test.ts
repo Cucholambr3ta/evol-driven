@@ -49,7 +49,6 @@ function session(t: TestContext, transcript: Message[] = [{ role: "system", cont
 	createGentleAiExtension({
 		nativeReviewCli: null,
 		processEnv: { GENTLE_PI_CONFIG_HOME: join(cwd, "config"), GENTLE_PI_AGENTS_CHILD: "0" },
-		resolveTelemetryTriggerBinary: () => "/usr/bin/true", telemetryTriggerSpawn: (() => undefined) as never,
 	})(api);
 	installGentleTodo(api, {});
 	const ctx = {

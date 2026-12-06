@@ -107,7 +107,7 @@ function fixture(t: TestContext, options: { owner?: boolean; child?: boolean; pr
 		async read() { return { effective: "on", source: "invalid" }; }, open() { assert.fail("an invalid status cannot open"); },
 	}));
 	if (options.owner !== false) createGentleAiExtension({ nativeReviewCli: options.provider === false ? null : native, candidateViews: null,
-		processEnv: env, resolveTelemetryTriggerBinary: () => { throw new Error("disabled"); } })(makePi(ownerHandlers));
+		processEnv: env, })(makePi(ownerHandlers));
 	gentleShell(makePi(shellHandlers), env, { fetch: async () => { throw new Error("network disabled"); }, activeProfile: () => undefined, devBinary: () => undefined });
 	const emit = async (handlers: typeof ownerHandlers, name: string) => { for (const fn of handlers.get(name) ?? []) await fn({ type: name, reason: "startup" }, ctx); };
 	const text = () => { assert.ok(view); return view.render(140).join("\n"); };

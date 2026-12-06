@@ -1,0 +1,47 @@
+{
+  "id": "ADD",
+  "nombre": "Architecture-Driven Development",
+  "tipo": "base",
+  "rol": "arquitecto",
+  "skill": "add",
+  "fases": [
+    "spec"
+  ],
+  "artefactos": [
+    {
+      "patron": "docs/adr/*.md",
+      "formato": "md",
+      "min": 1
+    },
+    {
+      "patron": "docs/adr/*-poc/results.json",
+      "formato": "json",
+      "min": 0
+    }
+  ],
+  "verificaciones": [
+    {
+      "tipo": "secciones",
+      "patron": "docs/adr/*.md",
+      "nivel": "aviso",
+      "secciones": [
+        {
+          "nombre": "Contexto"
+        },
+        {
+          "nombre": "Opciones"
+        },
+        {
+          "nombre": "Decisión"
+        },
+        {
+          "nombre": "Consecuencias"
+        },
+        {
+          "nombre": "Referencias",
+          "motivo": "enlaza la decisión con su implementación y sus pruebas"
+        }
+      ]
+    }
+  ]
+}
