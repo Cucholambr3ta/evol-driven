@@ -6,7 +6,7 @@ Fecha: 2026-12-05 · Rama: `fusion/e1-rebrand`
 - `package.json`: nombre `evol-driven`, versión `0.1.0`, `private: true`, bin `evol-driven` (apunta aún a `bin/gentle-shell.mjs`), repositorio `Cucholambr3ta/evol-driven`, keywords sin Gentle, sin `pi.image` remoto.
 - Superficie visible del launcher (`bin/gentle-shell.mjs`, `lib/gentle-shell-launcher.ts`, `lib/gentle-shell-resume-hint.ts`; `runtime/` regenerado): el nombre del comando en ayuda y mensajes es `evol-driven`.
 - Instalador: las versiones «antiguas» de los fixtures bajan de 3.x a 0.0.x (la línea 0.1.0 reinicia la numeración).
-- README es/en, TRADEMARKS propio, logo propio (wordmark SVG), README y política de marcas heredados archivados en `docs/heredado/`; logo Gentle retirado.
+- README es/en, TRADEMARKS propio, logo oficial de la marca Evol (ver «Marca visual»; el wordmark provisional de E1 se retiró), README y política de marcas heredados archivados en `docs/heredado/`; logo Gentle retirado.
 - `THIRD_PARTY_NOTICES.md` + inventario reproducible `docs/fusion/legal/inventario-legal.json`.
 - `publish.yml` queda inerte: todos sus jobs exigen `github.repository == 'Gentleman-Programming/gentle-shell'` y el paquete es `private` (T28/RN8).
 
@@ -37,3 +37,6 @@ logotipo y la O de Buddy están protegidos: no se redibujan ni se proponen alter
 | Herdr (`herdr/mods`, `herdr/themes`, `herdr/layouts`) y `design/` | Pendiente: pantallas y tokens basados en Gentleman-Cute; rediseño con el sistema de la marca |
 | Iconos Fine Line del pack de la marca | No incluidos: su índice de licencias no concede distribución a terceros |
 | Tipografías Manrope y Atkinson Hyperlegible | Solo en superficies web (primera en la pila del asistente); no se empaquetan fuentes. Verificar licencia (OFL) antes de empaquetarlas |
+
+## Cierre
+APROBACIÓN HUMANA: APROBADA por la persona el 2026-12-06. Lo no migrado (renombrado interno `GENTLE_*`/`gentle-*`, textos heredados) queda como backlog gradual con dueño en E3, E10 y E11; la marca visual de Tower, Herdr y `design/` queda como trabajo aparte de la persona (rediseño de Tower en carpeta separada).

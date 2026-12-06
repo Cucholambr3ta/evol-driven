@@ -15,3 +15,6 @@ topics de Engram) usan claves o códigos, nunca texto traducido; una sola varian
 - Tokens por idioma (R14): sin tokenizador en el entorno; medir con uno real cuando exista.
 - Prueba «sin texto fijo»: hoy vigila `console.*` en `lib/evol/` (aún inexistente); extender a `ctx.ui.*` y mensajes de
   herramientas Pi al portar E4a/E7.
+
+## Cierre de E3
+APROBACIÓN HUMANA: APROBADA por la persona el 2026-12-06. Los textos heredados pendientes de esta lista tienen dueño: orquestador (E6), skills y agentes bilingües (E9), instalador y setup (E10), launcher y resto (migración gradual).
