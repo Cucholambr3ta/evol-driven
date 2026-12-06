@@ -46,11 +46,19 @@ export interface DocumentFinding {
 	nivel?: "bloqueo" | "aviso";
 }
 
+/** A document that lacks a section, or (`problema`) one that could not be read at all, which always blocks. */
+export interface SectionFinding {
+	archivo: string;
+	seccion: string;
+	motivo?: string;
+	problema?: string;
+}
+
 /** Capabilities that other stages provide (documentation checks and the security scan: E4c). A missing one blocks, never passes. */
 export interface VerifyProviders {
 	documents?: (part: string, moduleRoot: string) => DocumentFinding[];
 	/** Findings for documents matching `pattern` that lack a heading for any of `sections`. */
-	sections?: (moduleRoot: string, files: string[], sections: { nombre: string; motivo?: string }[]) => { archivo: string; seccion: string; motivo?: string }[];
+	sections?: (moduleRoot: string, files: string[], sections: { nombre: string; motivo?: string }[]) => SectionFinding[];
 	securityScan?: SecurityScanner;
 }
 
@@ -172,6 +180,10 @@ export function verifyDiscipline(d: Discipline, ctx: VerifyContext): Finding[] {
 					break;
 				}
 				for (const miss of check(ctx.moduleRoot, matchFiles(v.patron, ctx.moduleRoot), v.secciones)) {
+					if (miss.problema !== undefined) {
+						findings.push(finding(t("verify.unreadable", { file: miss.archivo, reason: miss.problema })));
+						continue;
+					}
 					findings.push(finding(t("verify.no_section", { file: miss.archivo, section: miss.seccion, reason: miss.motivo ? `: ${miss.motivo}` : "" }), v.nivel));
 				}
 				break;

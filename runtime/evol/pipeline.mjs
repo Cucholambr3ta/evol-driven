@@ -13,6 +13,7 @@ import { sha256File } from "./hash.mjs";
 import { t } from "./i18n.mjs";
 import { interrogationState, MIN_OVERRIDE_REASON } from "./interrogation.mjs";
 import { CONFIG_FILE, controllerDir } from "./paths.mjs";
+import { defaultProviders } from "./providers.mjs";
 import { nextPhase } from "./phases.mjs";
 
 import { loadState, markCompleted, saveState } from "./state.mjs";
@@ -45,7 +46,8 @@ import { artifactFiles, isBlocking, matchFiles, verifyDiscipline } from "./verif
 
 export function loadContext(root        , extra                           = {})                  {
 	const registry = loadDisciplines();
-	return { root, registry, config: loadConfig(root, registry), state: loadState(root), ...extra };
+	// the documentation checks, the section check and the security scan come with the product (E4c); a caller may replace any of them
+	return { root, registry, config: loadConfig(root, registry), state: loadState(root), ...extra, providers: { ...defaultProviders(), ...extra.providers } };
 }
 
 export function controllerOf(ctx                 )                    {

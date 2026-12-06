@@ -12,6 +12,7 @@ import { sha256File } from "./hash.ts";
 import { t } from "./i18n.ts";
 import { interrogationState, MIN_OVERRIDE_REASON } from "./interrogation.ts";
 import { CONFIG_FILE, controllerDir } from "./paths.ts";
+import { defaultProviders } from "./providers.ts";
 import { nextPhase } from "./phases.ts";
 import type { Phase } from "./phases.ts";
 import { loadState, markCompleted, saveState } from "./state.ts";
@@ -44,7 +45,8 @@ export interface PipelineContext {
 
 export function loadContext(root: string, extra: Partial<PipelineContext> = {}): PipelineContext {
 	const registry = loadDisciplines();
-	return { root, registry, config: loadConfig(root, registry), state: loadState(root), ...extra };
+	// the documentation checks, the section check and the security scan come with the product (E4c); a caller may replace any of them
+	return { root, registry, config: loadConfig(root, registry), state: loadState(root), ...extra, providers: { ...defaultProviders(), ...extra.providers } };
 }
 
 export function controllerOf(ctx: PipelineContext): ControllerContext {

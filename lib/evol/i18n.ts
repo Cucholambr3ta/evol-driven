@@ -16,3 +16,8 @@ function translator(): Translator {
 export function t(key: string, params?: Params): string {
 	return translator().t(key, params);
 }
+
+/** The language people currently read (for tools that need a region, like the Word generator). */
+export function currentLocale(): "es" | "en" {
+	return translator().locale;
+}
