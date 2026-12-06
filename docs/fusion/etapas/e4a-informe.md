@@ -72,4 +72,4 @@ más el despacho en `bin/` y los scripts de empaquetado.
 ## PRÓXIMO PASO
 Tu aprobación de cierre de E4a; luego E4b, E4c y E4d (dependen solo de E4a).
 
-APROBACIÓN HUMANA: PENDIENTE
+APROBACIÓN HUMANA: APROBADA por la persona el 2026-12-06
