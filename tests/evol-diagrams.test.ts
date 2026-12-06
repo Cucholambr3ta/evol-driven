@@ -326,7 +326,7 @@ describe.skipIf(!hasVectorCraft)(
   () => {
     it("los 14 se convierten a PNG sin error ni avisos de fuente", () => {
       const out = tempDir("evol-raster-");
-      const diagrams = generateDiagrams(loadContext(codeProject()));
+      const diagrams = generateDiagrams(codeProject());
       for (const d of diagrams.filter((x) => x.svg)) {
         const svg = join(out, `${d.numero}.svg`);
         write(out, `${d.numero}.svg`, d.svg ?? "");

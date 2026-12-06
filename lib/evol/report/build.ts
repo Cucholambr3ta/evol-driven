@@ -37,7 +37,7 @@ export interface KnowledgeSource {
 }
 
 const approvalText = (state: string): string => {
-  const key = `report.approval.${state}`;
+  const key = `report.approval.${state.replaceAll("-", "_")}`;
   return ["vigente", "pendiente", "obsoleta", "no-verificable", "no-integro"].includes(state) ? t(key) : state;
 };
 

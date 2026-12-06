@@ -111,8 +111,8 @@ export async function securityToolStatus(): Promise<ToolStatus[]> {
     SECURITY_TOOLS.map(async (tool) => {
       const bin = toolPath(tool.tool);
       const version = bin ? await securityToolVersionAsync(tool.tool, bin) : undefined;
-      const etiqueta = `${t(`security.required.${tool.obligatoria}`)}${tool.auditaSkills ? t("security.skills_audit") : ""}`;
-      const uso = t(`security.use.${tool.tool}`);
+      const etiqueta = `${t(`security.required.${tool.obligatoria.replaceAll("-", "_")}`)}${tool.auditaSkills ? t("security.skills_audit") : ""}`;
+      const uso = t(`security.use.${tool.tool.replaceAll("-", "_")}`);
       return {
         ...tool,
         uso,

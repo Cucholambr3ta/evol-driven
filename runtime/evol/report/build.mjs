@@ -38,7 +38,7 @@ import { oneLine } from "./model.mjs";
 
 
 const approvalText = (state        )         => {
-  const key = `report.approval.${state}`;
+  const key = `report.approval.${state.replaceAll("-", "_")}`;
   return ["vigente", "pendiente", "obsoleta", "no-verificable", "no-integro"].includes(state) ? t(key) : state;
 };
 

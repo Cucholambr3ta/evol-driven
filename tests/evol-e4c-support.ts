@@ -156,15 +156,21 @@ export const expect: Expect = Object.assign((actual: unknown, label?: string) =>
 }) as Expect;
 
 type TestFn = (t: unknown) => unknown;
-type Each = <T extends unknown[]>(rows: T[] | readonly T[]) => (name: string, fn: (...args: T) => unknown) => void;
+type Each = {
+	<T extends unknown[]>(rows: readonly T[]): (name: string, fn: (...args: T) => unknown) => void;
+	<T>(rows: readonly T[]): (name: string, fn: (arg: T) => unknown) => void;
+};
 
 const format = (name: string, row: unknown[]): string => name.replace(/%[sdij]/g, () => String(row.shift()));
 
 /** `it` of Vitest on top of node:test, with `each` and `skipIf`. */
 export const it = Object.assign((name: string, fn: TestFn, timeout?: number) => nodeIt(name, timeout ? { timeout } : {}, fn as never), {
-	each: ((rows) => (name, fn) => {
-		for (const row of rows) nodeIt(format(name, Array.isArray(row) ? [...row] : [row]), () => fn(...(Array.isArray(row) ? row : [row]) as never));
-	}) as Each,
+	each: (((rows: readonly unknown[]) => (name: string, fn: (...args: unknown[]) => unknown) => {
+		for (const row of rows) {
+			const args: unknown[] = Array.isArray(row) ? row : [row];
+			nodeIt(format(name, [...args]), () => fn(...args) as never);
+		}
+	}) as unknown) as Each,
 	skipIf: (condition: boolean) => (name: string, fn: TestFn, timeout?: number) => nodeIt(name, { skip: condition, ...(timeout ? { timeout } : {}) }, fn as never),
 });
 

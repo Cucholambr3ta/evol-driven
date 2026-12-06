@@ -4,7 +4,7 @@ Fecha: 2026-12-06 · Rama: `fusion/e4c-docs`
 
 ```text
 ETAPA: E4c — Documentación verificable, 14 diagramas UML, informes DOCX/PDF/MD, herramientas de seguridad y límites
-ESTADO: Implementada; verificación INCOMPLETA (ver PRUEBAS); pendiente de aprobación humana
+ESTADO: Implementada y verificada (con las salvedades de PRUEBAS); pendiente de aprobación humana
 REQUISITOS: D5 (i18n es/en), D7 (typebox), D8 (herramientas opcionales)
 ```
 
@@ -20,10 +20,14 @@ Procesos externos: sin shell, plazo, tope de salida, entorno mínimo. Archivos g
 simbólicos, tope de tamaño, escritura atómica. `projectFiles` ya no sigue enlaces.
 
 ## PRUEBAS EJECUTADAS
-- Pruebas nuevas de E4c ejecutadas una a una: en verde (docs, security-docs, security 29, areas 16, diagrams 22, report 20, providers 10, limits 15, english 3).
-- Sin Graphviz en esta máquina: diagramas e informe usan un sustituto de `dot` (solo coloca cajas); herramientas reales
-  (trivy, checkov, syft, WordCraft, PdfCraft, VectorCraft…) NO probadas: esas pruebas quedan omitidas.
-- **NO ejecutado/confirmado**: `pnpm test` completo, `check-types` (quedó en curso), `check:runtime-modules` y `verify-package-files` tras el último cambio.
+- `pnpm test` completo: **12.394 pruebas, 12.281 pasan, 0 fallos, 113 omitidas** (omitidas por entorno: sin Graphviz real,
+  trivy, checkov, syft, WordCraft, PdfCraft, VectorCraft, etc.). Nota: una segunda edición menor (claves `security.required.*`)
+  se aplicó mientras corría esa ejecución; después se repitieron `i18n` (13/13), `evol-security` (29/29) y
+  `evol-security-areas` (16/16) en verde.
+- `node scripts/check-types.mjs`: 0 diagnósticos, sin regresiones (corregidos los 15 de las pruebas: `it.each` con filas escalares).
+- `check:runtime-modules`: 95 módulos coinciden. `verify-package-files`: pasa (373 archivos).
+- Diagramas e informe usan un sustituto de `dot` (solo coloca cajas) porque Graphviz no está instalado aquí; las herramientas reales NO se probaron.
+- Correcciones surgidas de la suite: claves i18n con guion (`report.approval.*`, `security.use.*`, `security.required.*`) renombradas a snake_case.
 
 ## RIESGOS Y LIMITACIONES
 - Las áreas activas (api, tls) siguen sin confirmación TTY (CLI en E7). Los comandos `comando` de verify siguen con shell, por diseño.
