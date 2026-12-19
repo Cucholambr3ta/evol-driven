@@ -4,7 +4,7 @@ Fecha: 2026-12-06 · Rama: `fusion/e4d-skills` (cortada de `fusion/e4a-core`) ·
 
 ```text
 ETAPA: E4d — Skills y mejora
-ESTADO: Implementada y verificada; pendiente de aprobación humana
+ESTADO: Implementada y verificada; cierre aprobado (2026-12-19)
 OBJETIVO: Portar la maquinaria (no el contenido) de skills, mejora, sprints y catálogo de setup: registro único,
   auditoría de skills externas, aprobación por hash de contenido y capacidades (D27), instalación y variantes es/en.
 REQUISITOS: D14 (registro único, auditoría, i18n), D27, D8 (herramientas opcionales), D5 (i18n), D7 (zod→typebox)
@@ -69,4 +69,4 @@ Revertir los commits de `fusion/e4d-skills`; no toca el origen ni el estado de p
 ## PRÓXIMO PASO
 Cierre humano de E4d; E4c cablea las herramientas opcionales; E9 unifica el cargador con `skill-registry`.
 
-APROBACIÓN HUMANA: PENDIENTE
+APROBACIÓN HUMANA: CONCEDIDA el 2026-12-19 (cierre aprobado sobre la integración `fusion/integracion-e4-e6`).

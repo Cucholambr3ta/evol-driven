@@ -2,7 +2,7 @@
 
 Fecha: 2026-12-19. Autorizada por la persona tras `revision-previa-e7.md` («Sí, intégralas»).
 Rama: `fusion/integracion-e4-e6` (worktree `wt-integracion`), cortada de `fusion/e6-flujo` (`a2f1755ab`). Sin push; las ramas de origen y `main` no se tocaron.
-ESTADO: integrada; verificación completa en curso (ver «Verificación»). Los cierres de E4b, E4c, E4d, E5 y E6 siguen **pendientes de aprobación humana**: esta integración no los sustituye.
+ESTADO: integrada; verificación completa en curso (ver «Verificación»). Los cierres de E4b, E4c, E4d, E5 y E6 fueron **aprobados por la persona el 2026-12-19**, después de esta integración.
 
 ## Qué se fusionó y cómo
 | Paso | Fusión (merge `--no-ff`) | Conflictos | Resolución |

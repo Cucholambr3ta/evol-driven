@@ -4,7 +4,7 @@ Fecha: 2026-12-06 · Rama: `fusion/e5-engram` · Requisitos: R7, R19, R20
 
 ```text
 ETAPA: E5 — Memoria Engram
-ESTADO: Implementada y verificada contra gentle-engram 0.8.0 y una Engram aislada; pendiente de aprobación humana
+ESTADO: Implementada y verificada contra gentle-engram 0.8.0 y una Engram aislada; cierre aprobado (2026-12-19)
 OBJETIVO: Proyectar el journal local a Engram con estados de espejo, reintentos, reconciliación y redacción,
   sin cliente propio de Engram (CLAUDE.md §4) y sin que la memoria pueda aprobar ni avanzar nada (D22).
 REQUISITOS: R7, R19, R20 · DECISIONES: D11, D26, D29, D51
@@ -73,4 +73,4 @@ provider-contract y runtime-harness en PASS.
 ## REVERSIÓN
 Descartar la rama; aditivo salvo `events.ts`, `cli.ts` y los scripts de empaquetado.
 
-APROBACIÓN HUMANA: PENDIENTE
+APROBACIÓN HUMANA: CONCEDIDA el 2026-12-19 (cierre aprobado sobre la integración `fusion/integracion-e4-e6`).

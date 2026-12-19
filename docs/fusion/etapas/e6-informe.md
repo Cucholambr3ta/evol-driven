@@ -1,6 +1,6 @@
 # E6 — Flujo evol y orquestador · informe de avance (tramos 1 a 4)
 
-Rama `fusion/e6-flujo` (desde `fusion/e1b-marca-visual`, que contiene E1, E3 y el cierre de E4a). Sin commits. Autorizada por la persona el 2026-12-18. **E6 no está terminada ni propuesta para cierre.**
+Rama `fusion/e6-flujo` (desde `fusion/e1b-marca-visual`, que contiene E1, E3 y el cierre de E4a). Sin commits. Autorizada por la persona el 2026-12-18. **Cierre de E6 aprobado por la persona el 2026-12-19** (sobre la integración `fusion/integracion-e4-e6`; pendientes declarados abajo).
 
 ## Hecho en este tramo
 | Pieza | Archivo | Qué hace |
@@ -78,4 +78,4 @@ Hallazgo del tramo 5: `before_agent_start` ya sigue el locale, y en esta máquin
 - **Preexistente:** `pnpm typecheck` falla por `tests/evol-theme.test.ts` (TS2339), de la rama de marca visual; ocurre igual sin mis cambios. No lo toqué.
 - **Entorno:** con Node 26 (el del sistema) el generador de runtime reescribe cuatro módulos ajenos por diferencias de espacios; con Node 24.20.0 no. Siempre hay que usar Node 24 para `build:runtime-modules`.
 
-## Aprobación humana: PENDIENTE (E6 sigue en curso)
+## Aprobación humana: CONCEDIDA el 2026-12-19

@@ -4,7 +4,7 @@ Fecha: 2026-12-06 · Rama: `fusion/e4a-core` · Requisitos: R6, R17, R18, R22 (p
 
 ```text
 ETAPA: E4a — Core, estado, gate y seguridad
-ESTADO: Implementada y verificada; pendiente de aprobación humana
+ESTADO: Implementada y verificada; cierre aprobado (2026-12-06, ver CLAUDE.md §10)
 OBJETIVO: Portar el núcleo de evol (pipeline, gate, disciplinas, verificación…) a lib/evol con el controlador
   confiable y las protecciones de E0-S, sin exponer un gate funcional sin sus controles.
 REQUISITOS: R6, R17, R18, R11 (i18n del núcleo), D20 (compatibilidad 0.5)

@@ -4,7 +4,7 @@ Fecha: 2026-12-06 · Rama: `fusion/e4c-docs`
 
 ```text
 ETAPA: E4c — Documentación verificable, 14 diagramas UML, informes DOCX/PDF/MD, herramientas de seguridad y límites
-ESTADO: Implementada y verificada (con las salvedades de PRUEBAS); pendiente de aprobación humana
+ESTADO: Implementada y verificada (con las salvedades de PRUEBAS); cierre aprobado (2026-12-19)
 REQUISITOS: D5 (i18n es/en), D7 (typebox), D8 (herramientas opcionales)
 ```
 
@@ -37,4 +37,4 @@ simbólicos, tope de tamaño, escritura atómica. `projectFiles` ya no sigue enl
 ## REVERSIÓN
 Descartar la rama `fusion/e4c-docs`.
 
-APROBACIÓN HUMANA: PENDIENTE
+APROBACIÓN HUMANA: CONCEDIDA el 2026-12-19 (cierre aprobado sobre la integración `fusion/integracion-e4-e6`).

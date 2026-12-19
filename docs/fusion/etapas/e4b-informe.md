@@ -4,7 +4,7 @@ Fecha: 2026-12-06 · Rama: `fusion/e4b-codeintel` · Requisitos: R6, R17 (parcia
 
 ```text
 ETAPA: E4b — Code intelligence y conocimiento
-ESTADO: Implementada y verificada; pendiente de aprobación humana
+ESTADO: Implementada y verificada; cierre aprobado (2026-12-19)
 OBJETIVO: Indexador nativo (ts-morph + node:sqlite), risk/coverage, conocimiento sin piloto, esquemas versionados, invalidación y pruebas de corrupción/concurrencia.
 REQUISITOS: R6, R17
 ARCHIVOS MODIFICADOS: lib/evol/{codeintel/*,knowledge/*,code-tools,coverage,risk,providers}.ts; runtime/evol/* (generado); catálogos es/en; scripts/build-runtime-modules.mjs; scripts/verify-package-files.mjs; package.json y pnpm-lock.yaml (ts-morph 28.0.0 exacto); THIRD_PARTY_NOTICES.md; docs/fusion/legal/inventario-legal.json; docs/fusion/trazabilidad.md; tests/evol-{codeintel,codeintel-resilience,codeintel-readonly,coverage-risk,knowledge,knowledge-index}.test.ts y tests/support/*
@@ -15,5 +15,5 @@ RIESGOS: sin búsqueda semántica (solo léxica); los gates reconstruyen el graf
 BLOQUEOS: ninguno. Instalación de ts-morph hecha desde el checkout principal (pnpm purgaba node_modules desde el worktree); sus package.json/lock se restauraron.
 REVERSIÓN: descartar la rama; quitar ts-morph de package.json/lock.
 PRÓXIMO PASO: correr `pnpm test` completo y typecheck; revisión humana.
-APROBACIÓN HUMANA: PENDIENTE
+APROBACIÓN HUMANA: CONCEDIDA el 2026-12-19 (cierre aprobado sobre la integración `fusion/integracion-e4-e6`).
 ```
