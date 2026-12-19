@@ -47,6 +47,14 @@ export const defaultRunner                = (command, cwd) => {
 
 
 
+/** A document that lacks a section, or (`problema`) one that could not be read at all, which always blocks. */
+
+
+
+
+
+
+
 /** Capabilities that other stages provide (documentation checks and the security scan: E4c). A missing one blocks, never passes. */
 
 
@@ -173,6 +181,10 @@ export function verifyDiscipline(d            , ctx               )            {
 					break;
 				}
 				for (const miss of check(ctx.moduleRoot, matchFiles(v.patron, ctx.moduleRoot), v.secciones)) {
+					if (miss.problema !== undefined) {
+						findings.push(finding(t("verify.unreadable", { file: miss.archivo, reason: miss.problema })));
+						continue;
+					}
 					findings.push(finding(t("verify.no_section", { file: miss.archivo, section: miss.seccion, reason: miss.motivo ? `: ${miss.motivo}` : "" }), v.nivel));
 				}
 				break;
