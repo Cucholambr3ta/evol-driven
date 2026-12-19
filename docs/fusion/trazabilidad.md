@@ -82,3 +82,10 @@ La evidencia de ejecución (resultado de las pruebas) **no existe todavía**: se
 - Los proveedores `documents`, `sections` y `securityScan` llegan en **E4c**; hasta entonces su ausencia es un hallazgo bloqueante, nunca un pase.
 - Id `RDD` de disciplina (evol) y RDD como nombre interno del motor de revisión nativa (D37) conviven: son espacios distintos (disciplinas vs. motor); se desambigua en la etapa de flujo (D15).
 - T31 (revisión solo dentro del sandbox) y T30 (fallo cerrado fuera de Linux) quedan cubiertas en E4a por `tests/evol-cli.test.ts`; la integración del binario de revisión con el sandbox del controlador se cablea en E7.
+
+## Ajustes de alcance de E4b (2026-12-06)
+- **GitNexus no existe** (D1): solo el proveedor nativo; `codeIntel: "gitnexus"` en la configuración se rechaza con un error (`config.gitnexus_unsupported`, E4a). La interfaz `CodeIntelProvider` conserva solo las consultas de lectura (`findSymbol`, `impact`, `trace`); desaparece `available()` (no hay otro proveedor al que preguntar).
+- **Conocimiento sin piloto** (D1): `src/knowledge/engine.ts` (docs-mcp-server, Ollama, vectores) no se porta. La búsqueda es **léxica** (SQLite FTS5, BM25) sobre lo que pasó la revisión; se declara como límite: no hay búsqueda semántica en 0.1.0.
+- La revisión de capturas (`reviewCapture`) necesita el escaneo de secretos (gitleaks, E4c) y el detector de instrucciones (E4d): el gate define la interfaz `ReviewScanners` y **se niega a revisar sin ellos**; E4c/E4d los cablean.
+- Los comandos `evol knowledge …` (CLI) llegan con la extensión y el CLI (E7); aquí se portan como funciones de biblioteca (`lib/evol/knowledge/sources.ts`). Aceptar un documento rechazado y retirar una fuente son actos de persona: las herramientas del agente no los alcanzan.
+- `package-lock.json` como fuente de versiones (`lockedVersion`) se conserva tal cual; leer `pnpm-lock.yaml` queda como mejora.
