@@ -1087,8 +1087,11 @@ test("packed tarball excludes retired workflow paths while source retains legacy
 		]) {
 			assert.ok(packed.files.some(file => file.path === path), `${path} must be packed`);
 		}
-		// The evol disciplines (disciplines/SDD.json, ESDD, OBSDD...) are product data, not the retired workflow.
-		assert.deepEqual(packed.files.filter(file => !file.path.startsWith("disciplines/") && /sdd|openspec/i.test(file.path)).map(file => file.path), []);
+		// The evol disciplines (disciplines/SDD.json, ESDD, OBSDD...) and the agents generated from them
+		// (assets/evol-agents/<locale>/evol-sdd.md...) are product data, not the retired workflow.
+		const productData = (path: string) => path.startsWith("disciplines/") || path.startsWith("assets/evol-agents/");
+		assert.deepEqual(packed.files.filter(file => !productData(file.path) && /sdd|openspec/i.test(file.path)).map(file => file.path), []);
+		assert.ok(packed.files.some(file => file.path === "assets/evol-agents/en/evol-sdd.md"), "the discipline agents are packed");
 		assert.ok(packed.files.some(file => file.path === "disciplines/BDD.json") && packed.files.some(file => file.path === "runtime/evol/cli.mjs") && packed.files.some(file => file.path === "runtime/i18n/catalogs/es.json"), "the evol core ships");
 	} finally {
 		rmSync(destination, { recursive: true, force: true });

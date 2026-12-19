@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
+import { projectAgents } from "./agents/switch.ts";
 import { loadConfig } from "./config.ts";
 import type { EvolConfig, ModuleConfig } from "./config.ts";
 import { approveWithController, ensureProjectKey, snapshotArtifacts, verifyGate } from "./controller.ts";
@@ -80,6 +81,17 @@ function lessonFindings(ctx: PipelineContext): Finding[] {
 	return has ? [] : [{ modulo: "-", disciplina: "RETRO", mensaje: t("pipeline.retro_needs_lesson") }];
 }
 
+/** A mandatory agent switched off without a signed human act is a gate problem, not just a doctor warning (D43). */
+function agentFindings(ctx: PipelineContext): Finding[] {
+	try {
+		projectAgents(ctx);
+		return [];
+	} catch (error) {
+		if (!(error instanceof UserError)) throw error;
+		return [{ modulo: "-", disciplina: "AGENTES", mensaje: error.message }];
+	}
+}
+
 export async function verifyPhase(ctx: PipelineContext, phase: Phase): Promise<Finding[]> {
 	const findings: Finding[] = [];
 	for (const { module, discipline } of activeDisciplines(ctx, phase)) {
@@ -93,6 +105,7 @@ export async function verifyPhase(ctx: PipelineContext, phase: Phase): Promise<F
 			}),
 		);
 	}
+	findings.push(...agentFindings(ctx));
 	if (phase === "retro") findings.push(...lessonFindings(ctx));
 	if (phase === "plan") {
 		const state = interrogationState(ctx);

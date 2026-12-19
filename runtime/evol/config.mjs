@@ -3,6 +3,7 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, normalize } from "node:path";
 import { Type,             } from "typebox";
 import Value from "typebox/value";
+import { AgentOverrideSchema, resolveAgents } from "./agents/config.mjs";
 import { canonicalDisciplineId, firstSchemaProblem, validateModuleOverrides } from "./disciplines.mjs";
 
 import { UserError } from "./errors.mjs";
@@ -40,6 +41,8 @@ const ConfigSchema = Type.Object({
 		}),
 	),
 	modules: Type.Array(ModuleSchema, { minItems: 1 }),
+	/** Per-discipline agents (E8, plan §10.1): `agentes.<ID>`. Validated against the ceilings of the role on load. */
+	agentes: Type.Optional(Type.Record(Type.String({ minLength: 1 }), AgentOverrideSchema)),
 	/** The reference documentation the agents of this project may query. Off unless the project turns it on. */
 	knowledge: Type.Optional(Type.Object({ activo: Type.Optional(Type.Boolean()), fuentes: Type.Optional(Type.Array(nonEmpty())) })),
 	/** Security tests that talk to a running service: only what is declared here counts as the project's own. */
@@ -97,6 +100,7 @@ export function parseConfig(raw         , registry                     )        
 		}
 		modules.push(resolved);
 	}
+	if (registry && config.agentes) resolveAgents(registry.all(), config.agentes, { sinComprobarObligatorios: true });
 	const { memory, qa, security, ...rest } = config;
 	return {
 		...rest,

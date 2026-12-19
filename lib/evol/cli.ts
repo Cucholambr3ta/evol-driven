@@ -8,6 +8,8 @@ import { writeKeyBackup } from "./backup.ts";
 import { ensureProjectKey } from "./controller.ts";
 import { changeDisciplines } from "./disciplines-change.ts";
 import { NotInteractiveError, UserError } from "./errors.ts";
+import { installAgents } from "./agents/install.ts";
+import { changeAgentSwitch, projectAgents } from "./agents/switch.ts";
 import { t } from "./i18n.ts";
 import { recordInterrogation } from "./interrogation.ts";
 import { checkEngramProject } from "./memory/project.ts";
@@ -30,7 +32,7 @@ export interface CliIo {
 	user: string;
 }
 
-export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key"] as const;
+export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key", "agents"] as const;
 export const READ_COMMANDS = ["status", "doctor", "memoria", ...LIBRARY_COMMANDS] as const;
 export const isEvolCommand = (name: string | undefined): boolean => name !== undefined && ([...HUMAN_COMMANDS, ...READ_COMMANDS] as string[]).includes(name);
 
@@ -172,6 +174,34 @@ async function disciplines(args: string[], io: CliIo): Promise<number> {
 	return 0;
 }
 
+async function agents(args: string[], io: CliIo): Promise<number> {
+	const [sub, id] = args;
+	if (sub === "list") {
+		const ctx = context(io);
+		for (const a of projectAgents(ctx)) io.out(t("agents.list.line", { id: a.discipline, role: a.role, permission: a.permiso, state: t(a.activo ? "agents.state.on" : "agents.state.off"), tools: a.herramientas.length }));
+		return 0;
+	}
+	if (sub === "install") {
+		const result = installAgents(context(io), io.env);
+		io.out(t("agents.installed", { dir: result.dir, written: result.written.length, unchanged: result.unchanged.length, removed: result.removed.length }));
+		return 0;
+	}
+	if ((sub === "enable" || sub === "disable") && id) {
+		// A person decides: it can loosen the checks of a mandatory agent (D43).
+		requireInteractive(io);
+		const on = sub === "enable";
+		const summary = await changeAgentSwitch(context(io), id, on, async (planned) => {
+			io.out(t("agent.switch.summary", { id: planned.id, state: t(on ? "agent.switch.on" : "agent.switch.off"), mandatory: planned.obligatorio ? t("agent.switch.mandatory") : "" }));
+			if (planned.rewoundTo) io.out(t("agent.switch.rewinds", { phase: planned.rewoundTo }));
+			if ((await io.ask(t("agent.switch.type_id", { id: planned.id }))).trim() !== planned.id) throw new UserError("agent.switch.not_confirmed");
+			return { approver: io.user };
+		});
+		io.out(t("agent.switch.done", { id: summary.id, state: t(on ? "agent.switch.on" : "agent.switch.off") }));
+		return 0;
+	}
+	throw new UserError("agents.usage");
+}
+
 async function backupKey(args: string[], io: CliIo): Promise<number> {
 	requireInteractive(io);
 	if (!args[0]) throw new UserError("cli.usage", { usage: "evol-driven backup-key <destino>" });
@@ -192,7 +222,16 @@ function doctor(io: CliIo): number {
 	let healthy = support.ok;
 	const root = findProjectRoot(io.cwd);
 	if (root) {
-		const check = checkEngramProject(root, loadContext(root).state.projectId);
+		const doctorCtx = loadContext(root);
+		try {
+			const list = projectAgents(doctorCtx);
+			io.out(t("doctor.agents_ok", { count: list.filter((a) => a.activo).length, total: list.length }));
+		} catch (error) {
+			if (!(error instanceof UserError)) throw error;
+			healthy = false;
+			io.out(t("doctor.agents_problem", { problem: error.message }));
+		}
+		const check = checkEngramProject(root, doctorCtx.state.projectId);
 		if (check.ok) io.out(t("doctor.memory_project_ok", { project: check.expected }));
 		else {
 			healthy = false;
@@ -221,7 +260,7 @@ export function evolHelpLines(): string[] {
 		`  ${t("cli.help.human")}`,
 		...["approve", "next", "interrogate", "disciplines", "backup_key"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
 		`  ${t("cli.help.read")}`,
-		...["status", "doctor", "memoria", "library"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
+		...["status", "doctor", "memoria", "agents", "library"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
 	];
 }
 
@@ -235,6 +274,7 @@ export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): 
 			case "interrogate": return await interrogate(args, io);
 			case "disciplines": return await disciplines(args, io);
 			case "backup-key": return await backupKey(args, io);
+			case "agents": return await agents(args, io);
 			case "status": {
 				for (const line of renderStatus(statusReport(context(io)))) io.out(line);
 				return 0;
