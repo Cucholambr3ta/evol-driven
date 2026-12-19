@@ -64,7 +64,7 @@ function list(io       , paths             , dir        , v                     
 		else if (waiting.length === 0) io.out(t("skills.list.all_approved", { dir }));
 		else {
 			io.out(t("skills.list.pending_header", { dir, count: waiting.length }));
-			for (const w of waiting) io.out(`  ${w.id}  (${t(`skills.pending.${w.motivo}`)})`);
+			for (const w of waiting) io.out(`  ${w.id}  (${t(`skills.pending.${w.motivo.replaceAll("-", "_")}`)})`);
 			io.out(t("skills.list.pending_hint"));
 		}
 		return 0;
@@ -86,7 +86,7 @@ function list(io       , paths             , dir        , v                     
 		const entry = manifest.skills[s.id];
 		const phases = entry && entry.fases.length > 0 ? entry.fases.join(",") : t("skills.list.no_phase");
 		const state = states.find((x) => x.id === s.id)?.estado ?? "sin-auditar";
-		io.out(`${s.id}  ${t(`skills.state.${state}`)}  [${phases}]  — ${s.descripcion.length > 70 ? `${s.descripcion.slice(0, 69)}…` : s.descripcion}`);
+		io.out(`${s.id}  ${t(`skills.state.${String(state).replaceAll("-", "_")}`)}  [${phases}]  — ${s.descripcion.length > 70 ? `${s.descripcion.slice(0, 69)}…` : s.descripcion}`);
 		if (s.error) io.out(`  ⚠ ${t("skills.list.broken", { reason: s.error })}`);
 	}
 	io.out(t("skills.list.disciplines_covered", { covered, total: disciplines.length }));
@@ -244,7 +244,7 @@ function install(io       , paths             , name                    , v     
 	if (!name) throw new UserError("cli.usage", { usage: "skills install <name> [--global] [--reemplazar]" });
 	const outcome = installSkill({ paths, name, locale, scope, projectRoot: root, replace: v.reemplazar === true, env: io.env });
 	if (v.json === true) io.out(JSON.stringify(outcome, null, 2));
-	else io.out(`${outcome.resultado === "instalada" || outcome.resultado === "reemplazada" ? "+" : outcome.resultado === "sin-cambios" ? "=" : "!"} ${outcome.skill}: ${t(`skills.install.result.${outcome.resultado}`)}${outcome.carpeta ? ` (${outcome.carpeta})` : ""}${outcome.codigo ? ` — ${t(outcome.codigo, outcome.params)}` : ""}`);
+	else io.out(`${outcome.resultado === "instalada" || outcome.resultado === "reemplazada" ? "+" : outcome.resultado === "sin-cambios" ? "=" : "!"} ${outcome.skill}: ${t(`skills.install.result.${outcome.resultado.replaceAll("-", "_")}`)}${outcome.carpeta ? ` (${outcome.carpeta})` : ""}${outcome.codigo ? ` — ${t(outcome.codigo, outcome.params)}` : ""}`);
 	return outcome.resultado === "existe" || outcome.resultado === "rechazada" || outcome.resultado === "no-aplica" ? 1 : 0;
 }
 
@@ -252,7 +252,7 @@ function uninstall(io       , paths             , name                    , v   
 	if (!name) throw new UserError("cli.usage", { usage: "skills uninstall <name> [--global]" });
 	const outcome = uninstallSkill({ paths, name, scope: v.global === true ? "global" : "proyecto", projectRoot: findProjectRoot(io.cwd), env: io.env });
 	if (v.json === true) io.out(JSON.stringify(outcome, null, 2));
-	else io.out(`${outcome.resultado === "quitada" ? "-" : "="} ${name}: ${t(`skills.uninstall.result.${outcome.resultado}`)}${outcome.carpeta ? ` (${outcome.carpeta})` : ""}`);
+	else io.out(`${outcome.resultado === "quitada" ? "-" : "="} ${name}: ${t(`skills.uninstall.result.${outcome.resultado.replaceAll("-", "_")}`)}${outcome.carpeta ? ` (${outcome.carpeta})` : ""}`);
 	return outcome.resultado === "ajena" ? 1 : 0;
 }
 
@@ -288,7 +288,7 @@ export async function runSkillsCommand(argv          , io       )               
 		case "registry": {
 			const rows = skillRegistry(paths, dir);
 			if (v.json === true) io.out(JSON.stringify(rows, null, 2));
-			else for (const r of rows) io.out(`${r.id}  ${r.version ?? "-"}  ${r.licencia ?? "-"}  ${r.idiomas.join("+") || "-"}  ${r.huella.slice(0, 12)}  ${t(`skills.state.${r.estado}`)}`);
+			else for (const r of rows) io.out(`${r.id}  ${r.version ?? "-"}  ${r.licencia ?? "-"}  ${r.idiomas.join("+") || "-"}  ${r.huella.slice(0, 12)}  ${t(`skills.state.${r.estado.replaceAll("-", "_")}`)}`);
 			return 0;
 		}
 		default:

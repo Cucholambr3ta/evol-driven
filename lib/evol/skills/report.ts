@@ -96,7 +96,7 @@ export interface AuditReport {
 }
 
 export function verdictLabel(v: Veredicto): string {
-	return t(`skills.verdict.${v}`);
+	return t(`skills.verdict.${v.replaceAll("-", "_")}`);
 }
 
 export function verdictOf(findings: AuditFinding[], incomplete: boolean): Veredicto {

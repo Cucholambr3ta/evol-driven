@@ -97,7 +97,7 @@ export function toolText(r            )         {
 
 
 export function verdictLabel(v           )         {
-	return t(`skills.verdict.${v}`);
+	return t(`skills.verdict.${v.replaceAll("-", "_")}`);
 }
 
 export function verdictOf(findings                , incomplete         )            {

@@ -1,4 +1,5 @@
 import { isEnvFilePath, matchesSensitivePathPattern, SSH_DIRECTORY_PATTERN } from "../lib/sensitive-paths.ts";
+import { resolveLocale } from "../lib/i18n/locale.ts";
 import { emptyFallbacksFile, fallbacksFilePath, followProfileRename, readFallbacksFile, setChain, writeFallbacksFile, type FallbackStep } from "../lib/model-fallback-store.ts";
 import { getSupportedThinkingLevels } from "@earendil-works/pi-ai";
 import { PROFILE_TIER_EVENT, supportsOpenAIFast } from "../lib/openai-fast-tier.ts";
@@ -1567,9 +1568,20 @@ const RDD_ONLY_SENTENCES: readonly string[] = [
 	" The native review candidate is a work-unit commit or a PR slice, never a TODO checkbox and never the accumulated feature branch; native review runs only under the user-owned RDD switch.",
 ];
 
-function projectForRddState(text: string, rddStatusLine: string): string {
+// E6 / D50: the Spanish core (assets/orchestrator.es.md) carries the same sentences, translated, in the same places.
+// tests/evol-core-es.test.ts pins that each one occurs exactly once, so a drifted translation cannot silently stay
+// in a prompt whose RDD is off.
+const RDD_ONLY_SENTENCES_ES: readonly string[] = [
+	" Con RDD activo y la evaluación nativa devolviendo un nivel, ese nivel manda.",
+	" (evaluación `escalate` con RDD activo o desconocido)",
+	" RDD activo: `escalate` hace debida la revisión.",
+	"- Un host Pi interactivo elegible puede resolver `gentle-ai.review-integration.consent/v3` antes de que el sobre llegue al modelo. Permiso: del host. Si `gentle_review` devuelve el sobre sin resolver, sigue siendo el contrato original de dos opciones del proveedor. Usa `ask_user_choice` exactamente o reléalo sin pérdidas y detente. Nunca añadas la acción del host a un sobre del proveedor decodificado o relevado.\n",
+];
+
+function projectForRddState(text: string, rddStatusLine: string, locale: CoreLocale = "en"): string {
 	if (!isRddStatusLineOff(rddStatusLine)) return text;
-	return RDD_ONLY_SENTENCES.reduce((projected, sentence) => projected.replace(sentence, ""), text);
+	const sentences = locale === "es" ? RDD_ONLY_SENTENCES_ES : RDD_ONLY_SENTENCES;
+	return sentences.reduce((projected, sentence) => projected.replace(sentence, ""), text);
 }
 
 function projectOddStepsForMode(steps: string, mode: OrchestratorMode): string {
@@ -1596,6 +1608,7 @@ function getOrchestratorPrompt(
 	rddStatusLine: string = renderRddStatusLine(undefined),
 	hostMode?: string,
 	delegationMode: OrchestratorMode = DEFAULT_ORCHESTRATOR_MODE,
+	locale: CoreLocale = "en",
 ): string {
 	const background: BackgroundSubagentsRendering = {
 		policy: loadBackgroundSubagentsPolicy(cwd),
@@ -1604,13 +1617,54 @@ function getOrchestratorPrompt(
 	};
 	// The workflow mode is part of the key: without it a profile switch would keep
 	// serving the previous profile's rules for the rest of the process.
-	const cacheKey = `${background.policy}:${background.capability}:${background.singleShot}:${rddStatusLine}:${delegationMode}`;
+	const evolProject = existsSync(join(cwd, EVOL_CONFIG_FILE));
+	const cacheKey = `${background.policy}:${background.capability}:${background.singleShot}:${rddStatusLine}:${delegationMode}:${evolProject}:${locale}`;
 	let prompt = orchestratorPromptCache.get(cacheKey);
 	if (prompt === undefined) {
-		prompt = renderOrchestratorPrompt(ASSETS_DIR, background, rddStatusLine, delegationMode);
+		prompt = renderOrchestratorPrompt(ASSETS_DIR, background, rddStatusLine, delegationMode, evolProject, locale);
 		orchestratorPromptCache.set(cacheKey, prompt);
 	}
 	return prompt;
+}
+
+// E6 / D50: the evol flow lives in the lazy module `orchestrator-evol.md`. The core has no byte to spare, so only a
+// project that has `evol.config.json` swaps one informational clause for the pointer (net -5 B): a project without it
+// renders the core byte for byte as before.
+const EVOL_CONFIG_FILE = "evol.config.json";
+const EVOL_POINTER_FROM = "Bind this to the parent Pi session only; subagents get bounded task instructions.";
+const EVOL_POINTER_TO = "Bind this to the parent Pi session only. Evol project: orchestrator-evol.md.";
+const EVOL_POINTER_FROM_ES = "Aplícalo solo a la sesión Pi padre; los subagentes reciben instrucciones de tarea acotadas.";
+const EVOL_POINTER_TO_ES = "Aplícalo solo a la sesión Pi padre. Proyecto evol: orchestrator-evol.md.";
+function projectEvolPointer(text: string, evolProject: boolean, locale: CoreLocale = "en"): string {
+	if (!evolProject) return text;
+	return locale === "es" ? text.replace(EVOL_POINTER_FROM_ES, EVOL_POINTER_TO_ES) : text.replace(EVOL_POINTER_FROM, EVOL_POINTER_TO);
+}
+
+// E6 / D50: the orchestrator core ships in Spanish too. It is only the organic core: the full delegation variant, the
+// lazy modules and the mirrored provider text stay English (agent-facing text; replies follow the person's language).
+// Any doubt (locale en, another mode, a missing or damaged asset) renders the English core, never a half-translated one.
+export type CoreLocale = "en" | "es";
+const SPANISH_CORE_FILE = "orchestrator.es.md";
+function readSpanishCore(assetsDir: string, mode: OrchestratorMode): string | null {
+	if (mode !== DEFAULT_ORCHESTRATOR_MODE) return null;
+	try {
+		const text = readFileSync(join(assetsDir, SPANISH_CORE_FILE), "utf8");
+		return text.includes("{{GENTLE_PI_ASSETS_ROOT}}") && text.includes("{{GENTLE_PI_BACKGROUND_POLICY}}") ? text : null;
+	} catch {
+		return null;
+	}
+}
+
+/** The language of the core for a project: `locale` of `evol.config.json` if it names one, else the system locale (D5). */
+function orchestratorCoreLocale(cwd: string): CoreLocale {
+	let configured: string | undefined;
+	try {
+		const parsed = JSON.parse(readFileSync(join(cwd, EVOL_CONFIG_FILE), "utf8")) as { locale?: unknown };
+		if (typeof parsed.locale === "string") configured = parsed.locale;
+	} catch {
+		// no evol project, or a config that is not readable here: the system locale decides
+	}
+	return resolveLocale(process.env, configured);
 }
 
 function renderOrchestratorPrompt(
@@ -1618,9 +1672,18 @@ function renderOrchestratorPrompt(
 	background: BackgroundSubagentsRendering = DEFAULT_BACKGROUND_SUBAGENTS_RENDERING,
 	rddStatusLine: string = renderRddStatusLine(undefined),
 	delegationMode: OrchestratorMode = DEFAULT_ORCHESTRATOR_MODE,
+	evolProject = false,
+	locale: CoreLocale = "en",
 ): string {
 	const backgroundPolicyBlock = `${renderBackgroundSubagentsStatusLine(background)}\n${rddStatusLine}`;
-	return projectForRddState(applyDelegationMode(assetsDir, readFileSync(join(assetsDir, "orchestrator.md"), "utf8"), delegationMode), rddStatusLine)
+	const spanish = locale === "es" ? readSpanishCore(assetsDir, delegationMode) : null;
+	if (spanish !== null) {
+		return projectEvolPointer(projectForRddState(spanish, rddStatusLine, "es"), evolProject, "es")
+			.replaceAll("{{GENTLE_PI_ASSETS_ROOT}}", assetsDir)
+			.replaceAll("{{GENTLE_PI_BACKGROUND_POLICY}}", backgroundPolicyBlock)
+			.trim();
+	}
+	return projectEvolPointer(projectForRddState(applyDelegationMode(assetsDir, readFileSync(join(assetsDir, "orchestrator.md"), "utf8"), delegationMode), rddStatusLine), evolProject)
 		.replaceAll("{{GENTLE_PI_ASSETS_ROOT}}", assetsDir)
 		.replaceAll(
 			"{{GENTLE_PI_BACKGROUND_POLICY}}",
@@ -1891,6 +1954,7 @@ function buildGentlePrompt(
 	rddStatusLine: string = renderRddStatusLine(undefined),
 	hostMode?: string,
 	delegationMode: OrchestratorMode = DEFAULT_ORCHESTRATOR_MODE,
+	locale: CoreLocale = "en",
 ): string {
 	// cost-speed-painpoints S5, P14 (PD-57): each persona states its Spanish register once, in its
 	// own bullets, so no second Language line repeats it.
@@ -1946,7 +2010,7 @@ ${testFirstPrinciple}
 - When the user asks to stop receipt-driven development, run \`gentle-ai review mode disable\` without arguing, working around it, or proposing alternatives first; never enable it unless the user explicitly asks.
 - Protect the human reviewer: avoid oversized changes, surface review workload risk, and ask before turning one task into a large multi-area change.
 
-${getOrchestratorPrompt(cwd, activeTools, rddStatusLine, hostMode, delegationMode)}${headlessDeliveryNote(hostMode)}`;
+${getOrchestratorPrompt(cwd, activeTools, rddStatusLine, hostMode, delegationMode, locale)}${headlessDeliveryNote(hostMode)}`;
 }
 
 // Bench gate-p53-r1-BS40 x6 run 3: in a headless RPC session the ask-on-risk
@@ -12276,6 +12340,7 @@ export const __testing = {
 	piThinkingSupport: getPiThinkingSupport,
 	getOrchestratorPrompt,
 	renderOrchestratorPrompt,
+	orchestratorCoreLocale,
 	loadReviewContractPromptFragment,
 	readMirroredReviewContractFragment,
 	readMirroredOddProtocolSteps,
@@ -13251,6 +13316,7 @@ function createGentleAiExtensionForTesting(
 					// Enter back restores them. A child or named-agent session keeps the
 					// organic rules: its own instructions are the bounded task it received.
 					sessionWorkflow?.orchestratorMode ?? DEFAULT_ORCHESTRATOR_MODE,
+					orchestratorCoreLocale(ctx.cwd),
 				)}`;
 		// gentle-pi#560 / gentle-ai#4056, #4057: inject the mirrored provider
 		// contract bundle's review execution contract for the primary session

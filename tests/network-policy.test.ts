@@ -39,6 +39,8 @@ const NETWORK_ALLOWLIST: Record<string, string> = {
 	"lib/agents-session-transport.ts": "local unix-socket/loopback transport between sessions",
 	"lib/windows-session-transport.ts": "local named-pipe transport",
 	"extensions/gentle-herdr-agent.ts": "local Herdr socket",
+	"lib/evol/skills/reader/runner.ts": "skill audit reader (E4d): only the endpoint the person configures; no tools, no redirects, fails closed",
+	"runtime/evol/skills/reader/runner.mjs": "generated copy of lib/evol/skills/reader/runner.ts",
 };
 
 test("static: only allowlisted files can open network connections", () => {

@@ -1,6 +1,7 @@
 // The checks the pipeline asks for by name: documentation, sections of a document and the security scan (E4c), and
 // code intelligence and criteria coverage (E4b). Without one of them a phase that needs it blocks (verify.ts); with
-// them it is checked for real. The integration (E4b + E4c) composes both sets so `loadContext` gets all of them.
+// them it is checked for real. The integration (E4b + E4c) keeps both sets in one file: `defaultProviders()` is E4c's,
+// and the code-intelligence ones are exported next to it for the caller to pass.
 import { changedSymbolsWithoutTests } from "./codeintel/changes.ts";
 import { coverageFindings, coverageReport } from "./coverage.ts";
 import { comprobarParte, PARTES } from "./docs/check.ts";
@@ -62,6 +63,11 @@ export const codeIntelExportProviders: Required<ExportProviders> = {
 	risk: (ctx) => riskReport(ctx.root),
 };
 
-export function defaultProviders(): VerifyProviders & Pick<PipelineProviders, "changedSymbolsWithoutTests" | "criteriaCoverage"> {
-	return { documents: documentsProvider, sections: sectionsProvider, securityScan: securityScanProvider, ...codeIntelPipelineProviders };
+/**
+ * What `loadContext` wires on its own: the three checks of E4c. The code-intelligence providers of E4b stay opt-in
+ * (`loadContext(root, { providers: codeIntelPipelineProviders })`): without them a strict QA blocks, and that contract
+ * is pinned by tests (E4a/E4b/E4c). The extension passes them explicitly (E7).
+ */
+export function defaultProviders(): VerifyProviders {
+	return { documents: documentsProvider, sections: sectionsProvider, securityScan: securityScanProvider };
 }

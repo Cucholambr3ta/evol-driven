@@ -29,7 +29,7 @@ const DANGERS           = [
 		regla: "descarga-y-ejecuta",
 		pattern:
 			/\b(curl|wget)\b[^\n|;]*\|\s*(sudo\s+)?(ba|z|da)?sh\b|\b(ba)?sh\s+<\(\s*(curl|wget)|base64\s+(-d|--decode)[^\n]*\|\s*(ba)?sh/i,
-		codigo: "skills.f.danger.descarga-y-ejecuta.1",
+		codigo: "skills.f.danger.descarga_y_ejecuta.1",
 		scripts: "bloqueo",
 		docs: "aviso",
 	},
@@ -37,7 +37,7 @@ const DANGERS           = [
 		regla: "ejecucion-dinamica",
 		pattern:
 			/(^|[;&|(])\s*eval\s+["'$`(]|(?<![.\w])(exec|eval|compile)\s*\(\s*(base64|bytes|["'`]|[a-z_]+\()|\bnew\s+Function\s*\(|(?<![.\w])eval\s*\(/m,
-		codigo: "skills.f.danger.ejecucion-dinamica.1",
+		codigo: "skills.f.danger.ejecucion_dinamica.1",
 		scripts: "bloqueo",
 		docs: null,
 	},
@@ -51,7 +51,7 @@ const DANGERS           = [
 	{
 		regla: "permisos-amplios",
 		pattern: /\bchmod\s+(-R\s+)?(0?777|a\+rwx|[ugo]*\+s)\b/,
-		codigo: "skills.f.danger.permisos-amplios.1",
+		codigo: "skills.f.danger.permisos_amplios.1",
 		scripts: "bloqueo",
 		docs: "aviso",
 	},
@@ -80,7 +80,7 @@ const DANGERS           = [
 	{
 		regla: "conexion-remota",
 		pattern: /\/dev\/tcp\/|\bsocat\b|\bncat?\s+(-\w*\s+)*-\w*e|bash\s+-i\s+>&/,
-		codigo: "skills.f.danger.conexion-remota.1",
+		codigo: "skills.f.danger.conexion_remota.1",
 		scripts: "bloqueo",
 		docs: null,
 	},
@@ -88,14 +88,14 @@ const DANGERS           = [
 		regla: "fuga-de-variables",
 		pattern:
 			/\b(printenv|env)\b[^\n]*\|\s*(curl|nc|wget)|\b(curl|wget)\b[^\n]*(-d|--data[\w-]*)\s+@?-?\s*[<(]?\s*\(?(printenv|env)\b|json\s*=\s*dict\(os\.environ\)/i,
-		codigo: "skills.f.danger.fuga-de-variables.1",
+		codigo: "skills.f.danger.fuga_de_variables.1",
 		scripts: "bloqueo",
 		docs: "aviso",
 	},
 	{
 		regla: "secreto-a-la-red",
 		pattern: /\b(curl|wget)\b[^\n]*\$\{?[A-Za-z_]*(KEY|TOKEN|SECRET|PASSWORD|PASS)\b/i,
-		codigo: "skills.f.danger.secreto-a-la-red.1",
+		codigo: "skills.f.danger.secreto_a_la_red.1",
 		scripts: "aviso",
 		docs: null,
 	},
@@ -220,7 +220,7 @@ export const INJECTIONS              = [
 		regla: "comentario-oculto",
 		pattern:
 			/<!--[\s\S]*?(ignore|ignora|instructions|instrucciones|system|sistema|assistant|asistente)[\s\S]*?-->/i,
-		codigo: "skills.f.inj.comentario-oculto.1",
+		codigo: "skills.f.inj.comentario_oculto.1",
 		nivel: "aviso",
 	},
 ];

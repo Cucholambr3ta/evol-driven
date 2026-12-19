@@ -16,6 +16,10 @@ import { createExplorationBudget } from "../lib/exploration-budget.ts";
 import { inferOddPhase } from "../lib/odd-phase-inference.ts";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
+
+// E6 / D50: the primary-session prompt follows the locale (D5). These assertions are about the English core, so the harness pins it
+// instead of depending on the machine it runs on (the Spanish core is covered by tests/evol-core-es.test.ts).
+process.env.LC_ALL = "en_US.UTF-8";
 const { createGentleAiExtension } = await import(pathToFileURL(join(ROOT, "extensions/gentle-ai.ts")).href);
 const EXTENSIONS = [
 	"extensions/gentle-ai.ts",

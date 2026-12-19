@@ -9,6 +9,10 @@ import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-a
 import { createGentleAiExtension, __testing } from "../extensions/gentle-ai.ts";
 import type { NativeReviewCli } from "../lib/native-review-cli.ts";
 
+// E6 / D50: the before_agent_start hook picks the core language from the locale (D5). These assertions are about the English
+// core, so the test pins the locale instead of depending on the machine it runs on.
+process.env.LC_ALL = "en_US.UTF-8";
+
 // gentle-pi#560 / gentle-ai#4056, #4057: since 2026-08-01 Gentle AI stopped
 // writing a runtime-specific review execution contract into Pi's generated
 // APPEND_SYSTEM composition. This package now injects the mirrored provider

@@ -1642,6 +1642,8 @@ Static and dynamic network checks are in `tests/network-policy.test.ts`.
 | `assets/orchestrator-writer.md` | Lazy-loaded allowed edit surfaces and Judgment Day fix dispatch. |
 | `assets/orchestrator-prompts.md` | Lazy-loaded lossless blocking-prompt relays and the provider-defect classification stub; the report workflow loads from the `gentle-ai-provider-defect-report` skill. |
 | `assets/orchestrator-memory.md` | Lazy-loaded ODD feature continuity and memory lifecycle rules. |
+| `assets/orchestrator.es.md` | Spanish variant of the always-on core (organic mode). It is used when the locale resolves to `es` (`locale` in `evol.config.json`, else the system locale); full delegation mode, a missing or damaged file, and `en` render the English core. |
+| `assets/orchestrator-evol.md` | Lazy-loaded evol flow: scale, phase, working document, verification verdicts and the human-only approval and advance rules; the core points at it only in a project with `evol.config.json`. |
 | `assets/orchestrator-skills.md` | Lazy-loaded skill registry fallback semantics and intent-driven skill discovery.                          |
 | `assets/agents/`               | Delegation and review agents installed as global Pi runtime assets. |
 | `assets/chains/`               | Review chains installed as global Pi runtime assets. |
