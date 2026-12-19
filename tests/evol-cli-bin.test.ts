@@ -40,3 +40,35 @@ test("evol-driven memoria reads the local mirror from the real executable, witho
 		rmSync(dir, { recursive: true, force: true });
 	}
 });
+
+test("the launcher help lists the evol commands in the language of the session, and `evol` alone prints it too", () => {
+	for (const [lang, title, human] of [["en_US.UTF-8", /evol commands/, /Acts of a person/], ["es_ES.UTF-8", /Comandos de evol/, /Actos de una persona/]] as const) {
+		const env = { PATH: process.env.PATH, HOME: tmpdir(), LC_ALL: lang };
+		const help = spawnSync(process.execPath, [bin, "--help"], { env, encoding: "utf8", timeout: 60000 });
+		assert.equal(help.status, 0, help.stderr);
+		assert.match(help.stdout, title);
+		assert.match(help.stdout, human);
+		for (const command of ["approve", "next", "interrogate", "disciplines", "backup-key", "status", "doctor", "memoria", "skills"]) assert.ok(help.stdout.includes(`evol-driven ${command}`), `${lang}: ${command}`);
+		const alone = spawnSync(process.execPath, [bin, "evol"], { env, encoding: "utf8", timeout: 60000 });
+		assert.equal(alone.status, 0, alone.stderr);
+		assert.match(alone.stdout, title);
+	}
+});
+
+test("every command of the surface dispatches without opening the agent; an unknown one is refused with exit code 2", () => {
+	const dir = mkdtempSync(join(tmpdir(), "evol-bin-"));
+	try {
+		const env = { PATH: process.env.PATH, HOME: dir, LC_ALL: "en_US.UTF-8", EVOL_DRIVEN_CONTROLLER_DIR: join(dir, "ctl") };
+		const run = (...args: string[]) => spawnSync(process.execPath, [bin, ...args], { cwd: dir, env, encoding: "utf8", timeout: 60000, input: "" });
+		for (const args of [["status"], ["evol", "status"], ["memoria"], ["evol", "memoria"], ["doctor"], ["evol", "doctor"]]) {
+			const r = run(...args);
+			assert.ok(r.status === 0 || r.status === 1, `${args.join(" ")} -> ${r.status} ${r.stderr}`);
+			assert.doesNotMatch(r.stdout + r.stderr, /Opens pi|Unknown command/i, args.join(" "));
+		}
+		const unknown = run("evol", "no-such-command");
+		assert.equal(unknown.status, 2);
+		assert.match(unknown.stderr, /Unknown command: no-such-command/);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});

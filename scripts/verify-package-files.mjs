@@ -37,6 +37,7 @@ export const designCanvasAssetPaths = Object.freeze(Object.keys(DESIGN_CANVAS_AS
 export const requiredPaths = [
   "bin/gentle-shell.mjs",
   ...installerPaths,
+  "extensions/evol.ts",
   "extensions/gentle-notifications.ts",
   "extensions/gentle-tower.ts",
   "lib/tower-server.ts",
@@ -231,6 +232,9 @@ export const requiredPaths = [
 	"runtime/evol/codeintel/native-provider.mjs",
 	"runtime/evol/codeintel/provider.mjs",
 	"runtime/evol/codeintel/store.mjs",
+	"runtime/evol/agent-tools.mjs",
+	"runtime/evol/guard.mjs",
+	"runtime/evol/session-commands.mjs",
 	"runtime/evol/code-tools.mjs",
 	"runtime/evol/coverage.mjs",
 	"runtime/evol/providers.mjs",

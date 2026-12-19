@@ -214,6 +214,17 @@ function memoria(io: CliIo): number {
 }
 
 /** Runs one subcommand and returns the exit code. Errors meant for people are printed translated; others propagate. */
+/** The help of the evol commands, in the language of the session. It is printed after the launcher's own help. */
+export function evolHelpLines(): string[] {
+	return [
+		t("cli.help.title"),
+		`  ${t("cli.help.human")}`,
+		...["approve", "next", "interrogate", "disciplines", "backup_key"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
+		`  ${t("cli.help.read")}`,
+		...["status", "doctor", "memoria", "library"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
+	];
+}
+
 export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): Promise<number> {
 	// D12: everything but approve/next may also be written under `evol` (`evol-driven evol skills list`).
 	const [command, ...args] = argv[0] === "evol" ? argv.slice(1) : argv;
@@ -226,6 +237,13 @@ export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): 
 			case "backup-key": return await backupKey(args, io);
 			case "status": {
 				for (const line of renderStatus(statusReport(context(io)))) io.out(line);
+				return 0;
+			}
+			case "help":
+			case "--help":
+			case "-h":
+			case undefined: {
+				for (const line of evolHelpLines()) io.out(line);
 				return 0;
 			}
 			case "doctor": return doctor(io);
