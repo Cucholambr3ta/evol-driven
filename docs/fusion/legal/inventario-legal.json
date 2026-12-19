@@ -500,5 +500,391 @@
       "etapa": "E4d"
     }
   ],
-  "binariosExternos": []
+  "binariosExternos": [],
+  "skillsEvol": [
+    {
+      "skill": "a11ydd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "add",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "afinar-idea",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "analista",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "apivdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "arqueologia-codigo",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "arquitecto",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "atdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "bdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "ccdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "cdcdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "chaos",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "compliance",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "constructor",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "construir-mcp",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "costes-proyecto",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "ddd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "debtbudgetdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "deprecationdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "descubrir-necesidades",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "diseno-frontend",
+      "license": "MIT AND Apache-2.0",
+      "manifiesto": "MIT AND Apache-2.0",
+      "atribucion": true
+    },
+    {
+      "skill": "documentacion",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "dominio-finanzas",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "dominio-marketing",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "dominio-ventas",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "eda",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "effectcraft",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "esdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "evaluar-skill",
+      "license": "MIT AND Apache-2.0",
+      "manifiesto": "MIT AND Apache-2.0",
+      "atribucion": true
+    },
+    {
+      "skill": "evol",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "fdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "filmcraft",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "granular",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "incorporar-dependencia",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "incorporar-skill",
+      "license": "MIT AND Apache-2.0",
+      "manifiesto": "MIT AND Apache-2.0",
+      "atribucion": true
+    },
+    {
+      "skill": "interrogar-plan",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "investigacion",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "iodd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "mdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "oapidd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "obsdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "operaciones",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "pdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "pipeline",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "privacydd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "rdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "readme",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "reqdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "respuestas-compactas",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "revisar-secretos",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "sdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "secdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "seguridad",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "seo-tecnico",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "sin-sobreingenieria",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "slo",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "sprintdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "stdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "tdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "threat",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "udd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "uxdd",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "verificador",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    },
+    {
+      "skill": "verificar-afirmaciones",
+      "license": "MIT",
+      "manifiesto": "MIT",
+      "atribucion": false
+    }
+  ]
 }

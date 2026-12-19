@@ -1115,5 +1115,16 @@
 	"agent.run.halted": "The batch was halted after a scope violation; this agent was stopped or did not run.",
 	"agent.run.failed": "The agent failed; its error is not passed on.",
 	"agent.run.rejected": "The answer was rejected and not used: {reasons}.",
-	"agent.run.next_after_stop": "Review the reason and decide whether to run it again with a narrower task."
+	"agent.run.next_after_stop": "Review the reason and decide whether to run it again with a narrower task.",
+	"skills.catalog.row": "{id}: {result}",
+	"skills.catalog.result.copiada": "copied",
+	"skills.catalog.result.sin_cambios": "unchanged",
+	"skills.catalog.result.diferente": "differs from the packaged unit (left as it is; use --reemplazar to replace it, the old folder is kept aside)",
+	"skills.catalog.result.reemplazada": "replaced (previous folder kept in .reemplazadas/; any approval of it no longer applies)",
+	"skills.catalog.sync_summary": "Catalog synced into {dir}: {copied} copied, {same} unchanged, {different} differ, {replaced} replaced. Nothing was audited, approved or installed.",
+	"skills.catalog.audit_row": "{id}: {verdict} ({blocks} blocking, {warns} warnings){tools}",
+	"skills.catalog.audit_tools": "; missing tools: {tools}",
+	"skills.catalog.audit_summary": "{total} units audited (pass 1): {pass} pass, {warn} warn, {block} block, {noaudit} not audited. None is approved: approval is a human act (skills approve <name>), after pass 2.",
+	"skills.catalog.audit_missing": "Not in the library (run skills catalog sync first): {ids}",
+	"skills.catalog.usage": "Usage: skills catalog <sync|audit> [--reemplazar] [--json]"
 }

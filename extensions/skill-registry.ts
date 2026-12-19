@@ -62,6 +62,35 @@ async function pathExists(path: string): Promise<boolean> {
 	}
 }
 
+/**
+ * The evol skills gate (E9/T2). Dynamic import so a session that never touches evol skills does not load it.
+ * Fails open to "no gate" only when the evol library cannot be read at all, never by letting a blocked skill through:
+ * anything inside the evol library or quarantine that is not currently approved is dropped.
+ */
+async function loadEvolGate(): Promise<{ allows: (filePath: string) => boolean } | undefined> {
+	try {
+		const { defaultSkillsPaths } = await import("../lib/evol/skills/dirs.ts");
+		const { skillGate, mayAdvertise } = await import("../lib/evol/skills/gate.ts");
+		const { resolveLocale } = await import("../lib/i18n/index.ts");
+		const gate = skillGate(defaultSkillsPaths(), resolveLocale(process.env));
+		return { allows: (filePath: string) => mayAdvertise(gate, filePath) };
+	} catch {
+		return undefined;
+	}
+}
+
+async function revokeEvolLinks(cwd: string, notify: (message: string) => void): Promise<void> {
+	try {
+		const { defaultSkillsPaths } = await import("../lib/evol/skills/dirs.ts");
+		const { revokeObsoleteLinks } = await import("../lib/evol/skills/gate.ts");
+		const { resolveLocale } = await import("../lib/i18n/index.ts");
+		const removed = revokeObsoleteLinks({ paths: defaultSkillsPaths(), locale: resolveLocale(process.env), projectRoot: cwd });
+		if (removed.length > 0) notify(`Skills without a standing approval were unlinked: ${removed.map((r) => r.skill).join(", ")}`);
+	} catch {
+		// No evol skills state: nothing to revoke.
+	}
+}
+
 interface SkillEntry {
 	name: string;
 	path: string;
@@ -885,6 +914,8 @@ async function startSkillRegistryWatcher(
 }
 
 export const __testing = {
+	loadEvolGate,
+	revokeEvolLinks,
 	projectSkillDirs,
 	userSkillDirs,
 	findSkillFiles,
@@ -942,6 +973,7 @@ export default function (pi: ExtensionAPI) {
 		const notifyWarning = (message: string) => notifyIfLive(ctx, message, "warning");
 		const regenerate = async () => {
 			if (generation !== startupGeneration) return;
+			await revokeEvolLinks(cwd, notifyWarning);
 			try {
 				const ignoreWarning = await ensureAtlIgnored(cwd);
 				if (ignoreWarning) notifyWarning(ignoreWarning);
@@ -1001,9 +1033,12 @@ export default function (pi: ExtensionAPI) {
 			lastResolvedSkills = skills.map(trimResolvedSkill);
 		}
 		try {
-			const { entries } = await scanDisk(resolve(ctx.cwd));
+			const gate = await loadEvolGate();
+			const allowed = (entry: SkillEntry) => gate === undefined || gate.allows(entry.path);
+			const { entries: scanned } = await scanDisk(resolve(ctx.cwd));
+			const entries = scanned.filter(allowed);
 			const resolved = lastResolvedSkills.map((skill) => toResolvedEntry(skill, ctx.cwd))
-				.filter((entry): entry is SkillEntry => entry !== undefined);
+				.filter((entry): entry is SkillEntry => entry !== undefined && allowed(entry));
 			const effective = mergeResolvedWithLoose(resolved, entries, ctx.cwd, lastResolvedSkills.map((skill) => skill.filePath));
 			const piListed = piRendersAvailableSkills(options as { selectedTools?: unknown });
 			const advertised = unlistedEntries(effective, piListed ? resolved : []);

@@ -1,0 +1,1681 @@
+{
+ "fecha": "2026-12-19",
+ "total": 80,
+ "skills": [
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "a11ydd",
+   "id_actual": "a11ydd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2828,
+   "evals": true,
+   "sha256": "b0814dafec6ea58796a720abfc8659a3395ba8a09c15e166e490257ab5e7632d",
+   "fases": [
+    "briefing",
+    "qa"
+   ],
+   "disciplina": "A11yDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "add",
+   "id_actual": "add",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2926,
+   "evals": true,
+   "sha256": "08bd2d0741852f7225a332cd9f1c282b6acade93b0fbcd94b1fe5e47fbfb383a",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "ADD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "afinar-idea",
+   "id_actual": "afinar-idea",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2741,
+   "evals": true,
+   "sha256": "65f3a589597892ddbae8d2ce353a91cc25637ce522f1514dbf3f3883c4420d82",
+   "fases": [
+    "briefing"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "analista",
+   "id_actual": "analista",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2741,
+   "evals": true,
+   "sha256": "89450706314da8354cb2b41f41aff323db7b6be5136ed154e34da34d2c2fa4fc",
+   "fases": [
+    "briefing",
+    "plan",
+    "qa"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Rol de agente (D13); su agente generado existe desde E8",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "apivdd",
+   "id_actual": "apivdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2689,
+   "evals": true,
+   "sha256": "3baceceb2af7841382b553af793a6a7709624c7aeef0f59253536378c776c5e5",
+   "fases": [
+    "plan"
+   ],
+   "disciplina": "APIVDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "arqueologia-codigo",
+   "id_actual": "arqueologia-codigo",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2695,
+   "evals": true,
+   "sha256": "8cce956055fdb0ed6b6e03cf534d91833bd5cf274ddc4e4eff8e09194d192e42",
+   "fases": [
+    "briefing",
+    "plan"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "arquitecto",
+   "id_actual": "arquitecto",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2758,
+   "evals": true,
+   "sha256": "2c86a2b2155c72eb105e6a290b28c1788fbfe5d2f05e5c43c8ab0f29c3f39821",
+   "fases": [
+    "spec",
+    "plan",
+    "build",
+    "qa",
+    "retro"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Rol de agente (D13); su agente generado existe desde E8",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "atdd",
+   "id_actual": "atdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2761,
+   "evals": true,
+   "sha256": "2e09b83269444fa615db8928b20454e44670fc2b43cab56cf71d66e230ba0c80",
+   "fases": [
+    "briefing",
+    "qa"
+   ],
+   "disciplina": "ATDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "bdd",
+   "id_actual": "bdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2607,
+   "evals": true,
+   "sha256": "09873d2ce2c285529835a52a589505b371ff7af5108dc2e56350458d383dd072",
+   "fases": [
+    "briefing",
+    "qa"
+   ],
+   "disciplina": "BDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "ccdd",
+   "id_actual": "ccdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2582,
+   "evals": true,
+   "sha256": "05ea6638ab6791d0d44f978ad897dd941f00fcab815b53f4b9e659b502ecca7c",
+   "fases": [
+    "qa"
+   ],
+   "disciplina": "CCDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "cdcdd",
+   "id_actual": "cdcdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2702,
+   "evals": true,
+   "sha256": "8bc120a249ab9e3404e484702198c8fb69f90f3446e06779e4e8fb7ae0f664ad",
+   "fases": [
+    "plan"
+   ],
+   "disciplina": "CDCDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "chaos",
+   "id_actual": "chaos",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2592,
+   "evals": true,
+   "sha256": "28d11797950f1f974f07dfd2c2249d3fa640ddee32ac8b05a956d390d89b8d45",
+   "fases": [
+    "qa"
+   ],
+   "disciplina": "CHAOS",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "compliance",
+   "id_actual": "compliance",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2644,
+   "evals": true,
+   "sha256": "d44b22d09b6c095aeb2932230a71f42c20fef8d6d6a5f69bef3da6d011c2c2b5",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "COMPLIANCE",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "constructor",
+   "id_actual": "constructor",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2437,
+   "evals": true,
+   "sha256": "afffc0bcd7c43bc16a8ed8108b2d3388ecc1249b99a55ec2e11234b14847ab4b",
+   "fases": [
+    "plan",
+    "build"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Rol de agente (D13); su agente generado existe desde E8",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "construir-mcp",
+   "id_actual": "construir-mcp",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2912,
+   "evals": true,
+   "sha256": "f8761e2a9cb353162fac5e7eba6a2fc8ad733345739fd1520ea1561f86500a5d",
+   "fases": [
+    "spec",
+    "build"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "costes-proyecto",
+   "id_actual": "costes-proyecto",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2465,
+   "evals": true,
+   "sha256": "8af6bc9dee39a8f329a83c67111a00954e817df5a90749553a0660c77e69d5af",
+   "fases": [
+    "briefing",
+    "plan"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "ddd",
+   "id_actual": "ddd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2674,
+   "evals": true,
+   "sha256": "b83fc017a42026653f22c40d9bd0b9853587b9bf41d81d1ff8610e2feecf352b",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "DDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "debtbudgetdd",
+   "id_actual": "debtbudgetdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2500,
+   "evals": true,
+   "sha256": "9890ffd154fcda9f0f642d7d195c1ca23a20364dc775508f9878c936e7bb7af7",
+   "fases": [
+    "plan"
+   ],
+   "disciplina": "DebtBudgetDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "deprecationdd",
+   "id_actual": "deprecationdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2410,
+   "evals": true,
+   "sha256": "8b34feb853a375d35a33351f6bcc0f5e46a27145671b0ce46543facdf93b1dd9",
+   "fases": [
+    "plan"
+   ],
+   "disciplina": "DeprecationDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "descubrir-necesidades",
+   "id_actual": "descubrir-necesidades",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2749,
+   "evals": true,
+   "sha256": "a1ce1d43f51af3903d628b3c6396d943e18e94c3e0ed3e145a98c41423fd7048",
+   "fases": [
+    "briefing"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "diseno-frontend",
+   "id_actual": "diseno-frontend",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2872,
+   "evals": true,
+   "sha256": "71d81cbc5e8badddad6628cddb36de46fadb03d6719cb46da7b78e82ec982f3e",
+   "fases": [
+    "briefing",
+    "build"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Unidad que prevalece en una fusión de §11.5 (T4): absorbe contenido del shell con atribución",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "documentacion",
+   "id_actual": "documentacion",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3942,
+   "evals": true,
+   "sha256": "f209f867e4dc7c265b5b0e1e558ff10674bf8a9335df2d2f2f9ec4b248e6a8e5",
+   "fases": [
+    "build",
+    "qa",
+    "retro"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "dominio-finanzas",
+   "id_actual": "dominio-finanzas",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2993,
+   "evals": true,
+   "sha256": "9cc6ecc674188bae9a382f2142c02beca1187c65c7d4836e7aaf3cdcae3b0676",
+   "fases": [
+    "briefing",
+    "spec"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "dominio-marketing",
+   "id_actual": "dominio-marketing",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2802,
+   "evals": true,
+   "sha256": "e5474a2bc4d39c766396ba24d0a2f8331134e801421eb86f983583fb31d6e2bf",
+   "fases": [
+    "briefing",
+    "spec"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "dominio-ventas",
+   "id_actual": "dominio-ventas",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2873,
+   "evals": true,
+   "sha256": "56b31b1512f8acb85b9a04b916537042c3bf6903a8f6f46b64ce4c32a890a546",
+   "fases": [
+    "briefing",
+    "spec"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "eda",
+   "id_actual": "eda",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2605,
+   "evals": true,
+   "sha256": "b4cba47b8f15e1763c18ff06c4e8c52b3b3a52276d7fe156bfb8d2959b2ed398",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "EDA",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "effectcraft",
+   "id_actual": "effectcraft",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3137,
+   "evals": true,
+   "sha256": "06d8f1389502347d4d285a9d80118b6daeffdabf01a5f3ded58e96685488812e",
+   "fases": [
+    "build"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "esdd",
+   "id_actual": "esdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2785,
+   "evals": true,
+   "sha256": "313d14152fea0811d0a66e2bc86a4dbf8b0161a2c919eb32fa8b7cf134856100",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "ESDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "evaluar-skill",
+   "id_actual": "evaluar-skill",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2559,
+   "evals": true,
+   "sha256": "ead3aba688c3da6bc9171c944298023f8912ea145a1573c6bf48abb5b63a9f76",
+   "fases": [
+    "qa"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Unidad que prevalece en una fusión de §11.5 (T4): absorbe contenido del shell con atribución",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "evol",
+   "id_actual": "evol",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 8052,
+   "evals": true,
+   "sha256": "196383ebde3df7f4a299f1fd680d8393854e7396c12fc59f8a79e34e90d5d8d5",
+   "fases": [
+    "briefing",
+    "spec",
+    "plan",
+    "build",
+    "qa",
+    "retro"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill transversal del flujo evol",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "fdd",
+   "id_actual": "fdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2645,
+   "evals": true,
+   "sha256": "c04b95de3245839264f68aed6ee0a1f3919d5f5a91f850bb20dcb2cebf6ea11d",
+   "fases": [
+    "briefing",
+    "plan"
+   ],
+   "disciplina": "FDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "filmcraft",
+   "id_actual": "filmcraft",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3137,
+   "evals": true,
+   "sha256": "9b744eb328e85c23cee3200491c0ca9658b0c1633ea90210b9ba7b80d7a8d711",
+   "fases": [
+    "build"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "granular",
+   "id_actual": "granular",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3375,
+   "evals": true,
+   "sha256": "cbde61a75633457b32e9d6839f4a22f60af6ae2f890f08aba898aa12392d2672",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "GRANULAR",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "incorporar-dependencia",
+   "id_actual": "incorporar-dependencia",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3010,
+   "evals": true,
+   "sha256": "8ce55b7d78a98b803eab946a0280098f1e799f17c31b970a17bd8dd5c9ccb948",
+   "fases": [
+    "plan",
+    "build"
+   ],
+   "disciplina": "SecDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "incorporar-skill",
+   "id_actual": "incorporar-skill",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3628,
+   "evals": true,
+   "sha256": "edfd88d74ffe0276bb55722881eb895d4255800f01a0add2cd60adee4101e715",
+   "fases": [
+    "briefing",
+    "spec",
+    "plan",
+    "build",
+    "qa",
+    "retro"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Unidad que prevalece en una fusión de §11.5 (T4): absorbe contenido del shell con atribución",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "interrogar-plan",
+   "id_actual": "interrogar-plan",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3219,
+   "evals": true,
+   "sha256": "1121bf95602e4bf7ad4a7892d4d8089a137051e442d906cbea2ebb9e5bf3c264",
+   "fases": [
+    "plan"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "investigacion",
+   "id_actual": "investigacion",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3385,
+   "evals": true,
+   "sha256": "b12224c1194cc6c911464221fe99e4a768fe63d1aa6a814bb8c1de702349e77b",
+   "fases": [
+    "briefing",
+    "spec"
+   ],
+   "disciplina": "INVESTIGACION",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "iodd",
+   "id_actual": "iodd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2478,
+   "evals": true,
+   "sha256": "08f968213dab6b3af748e83ba65883f15580f4dc69cec146333d1cbce21834a6",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "IODD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "mdd",
+   "id_actual": "mdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2592,
+   "evals": true,
+   "sha256": "690d60e665d50b9b501f563f28896649e7a4ac413b01b809ad912ec66f185737",
+   "fases": [
+    "plan"
+   ],
+   "disciplina": "MDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "odd-api",
+   "id_actual": "odd-api",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2528,
+   "evals": true,
+   "sha256": "aae9a5da140332b03cab956a274f11350b64753a36f09000a720154de6716f7d",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "ODD_API",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "renombrar",
+   "id_nuevo": "oapidd",
+   "alias_heredado": "odd-api",
+   "motivo": "Colisión de siglas con ODD (D15): la disciplina ODD_API pasa a OAPIDD; se conserva el alias",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "odd-obs",
+   "id_actual": "odd-obs",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2579,
+   "evals": true,
+   "sha256": "d09ea7764ffb7cbe416db54a49252e116b1308ff695ccda84ebdf1995d6824a4",
+   "fases": [
+    "qa"
+   ],
+   "disciplina": "ODD_OBS",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "renombrar",
+   "id_nuevo": "obsdd",
+   "alias_heredado": "odd-obs",
+   "motivo": "Colisión de siglas con ODD (D15): ODD_OBS pasa a OBSDD; se conserva el alias",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "operaciones",
+   "id_actual": "operaciones",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2442,
+   "evals": true,
+   "sha256": "6870c74c8afb3bbac44f198de43d3a9a1c5c679b48953a8aca1e5eb98294e100",
+   "fases": [
+    "spec",
+    "build",
+    "qa"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Rol de agente (D13); su agente generado existe desde E8",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "pdd",
+   "id_actual": "pdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2444,
+   "evals": true,
+   "sha256": "3bae562eaee736bff98c0051071bac3f3d64bb7c3a3fdf0e13b7519d87195903",
+   "fases": [
+    "qa"
+   ],
+   "disciplina": "PDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "pipeline",
+   "id_actual": "pipeline",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2554,
+   "evals": true,
+   "sha256": "b77219683daafc7164c378c32679b30694204c5f9872838ba18c7aa5b135e517",
+   "fases": [
+    "build"
+   ],
+   "disciplina": "PIPELINE",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill transversal del flujo evol",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "privacydd",
+   "id_actual": "privacydd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2511,
+   "evals": true,
+   "sha256": "e9e494043efe76f1badde4cb5a8a1a3ae291ae328057958324f81d8f73ffb548",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "PrivacyDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "rdd",
+   "id_actual": "rdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2452,
+   "evals": true,
+   "sha256": "bb36a8d4300de53e555caca1c76ddc863d3a5464b268457f16e30ffda345adfc",
+   "fases": [
+    "build"
+   ],
+   "disciplina": "RDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Disciplina RDD; etiqueta visible «revisión nativa» (D37)",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "readme",
+   "id_actual": "readme",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2628,
+   "evals": true,
+   "sha256": "9b00cd2590201726ca8b078f77213d57c968b46d13a57a8ed8e9c65230d0b91d",
+   "fases": [
+    "build",
+    "retro"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "reqdd",
+   "id_actual": "reqdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3053,
+   "evals": true,
+   "sha256": "a7e49e054fcc93c4213dced07012fd09a70dc54a3c085cfa0366d851e0ed7164",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "REQDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "respuestas-compactas",
+   "id_actual": "respuestas-compactas",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2560,
+   "evals": true,
+   "sha256": "a8d5d347a0c8887bf2c309ed8361a212eaba1d02ff3c7ed690e05a335c07ffdc",
+   "fases": [
+    "briefing",
+    "spec",
+    "plan",
+    "build",
+    "qa",
+    "retro"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill transversal del flujo evol",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "revisar-secretos",
+   "id_actual": "revisar-secretos",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2561,
+   "evals": true,
+   "sha256": "69eccf130f0735f01c41ea8781f8f8682039d40ae3ae0319c2d23115f9ad2eb7",
+   "fases": [
+    "build",
+    "qa"
+   ],
+   "disciplina": "SecDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "sdd",
+   "id_actual": "sdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2921,
+   "evals": true,
+   "sha256": "216a1c722397dfe204c8c442ba80be85a14e28298df753b87852bdc3ea7edd11",
+   "fases": [
+    "spec",
+    "plan",
+    "build",
+    "qa",
+    "retro"
+   ],
+   "disciplina": "SDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "secdd",
+   "id_actual": "secdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3247,
+   "evals": true,
+   "sha256": "d04f5a3e2e619da12f6ce33a3951cf2409fe10828b193d14f8a813f65877563d",
+   "fases": [
+    "qa"
+   ],
+   "disciplina": "SecDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "seguridad",
+   "id_actual": "seguridad",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3108,
+   "evals": true,
+   "sha256": "9e4dcfd33013b0cbd5cf17395b51ac5638d07e66f3a24e7ef9a4cdd81ee9942e",
+   "fases": [
+    "spec",
+    "build",
+    "qa"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Rol de agente (D13); su agente generado existe desde E8",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "seo-tecnico",
+   "id_actual": "seo-tecnico",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2728,
+   "evals": true,
+   "sha256": "07d32a583a35924f1f6d8ab0148c12a9fba6d594e3b325f1f8e5af98bf355422",
+   "fases": [
+    "build",
+    "qa"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "sin-sobreingenieria",
+   "id_actual": "sin-sobreingenieria",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2791,
+   "evals": true,
+   "sha256": "f543ed31cffe5afd48789ec27f62f3efb6ad77bfa437692cae54f31de8a17cfc",
+   "fases": [
+    "plan",
+    "build"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "slo",
+   "id_actual": "slo",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2505,
+   "evals": true,
+   "sha256": "f97fbd97de54b0fd8575739382076382a0e23afebc3b0e48461ddb2d167aec35",
+   "fases": [
+    "qa"
+   ],
+   "disciplina": "SLO",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "sprintdd",
+   "id_actual": "sprintdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3265,
+   "evals": true,
+   "sha256": "d95efca28b21e3873c3e0b5582bfa8cbbac0c6f5384d184cdfa8265e8a911dba",
+   "fases": [
+    "plan"
+   ],
+   "disciplina": "SPRINTDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "stdd",
+   "id_actual": "stdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2952,
+   "evals": true,
+   "sha256": "d3381e9ccce49af86750908f1a267263756dc13b1631d888af80cc07d2acd586",
+   "fases": [
+    "build"
+   ],
+   "disciplina": "STDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "tdd",
+   "id_actual": "tdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2632,
+   "evals": true,
+   "sha256": "b1d3e9a64fe025144996676dc1e2a249cf2db2ccffaf34bccb1b3e98f854e233",
+   "fases": [
+    "build"
+   ],
+   "disciplina": "TDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "threat",
+   "id_actual": "threat",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2847,
+   "evals": true,
+   "sha256": "685690f9bf9d97b519c23f7fd0dfa28a1cd7fc0d709ba765935f12db4d5470ce",
+   "fases": [
+    "spec"
+   ],
+   "disciplina": "THREAT",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "udd",
+   "id_actual": "udd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2492,
+   "evals": true,
+   "sha256": "a633b6002e0c4f70a5ccefc7511d8b46491dfe7877eb731bcb0021918aca0360",
+   "fases": [
+    "briefing"
+   ],
+   "disciplina": "UDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "uxdd",
+   "id_actual": "uxdd",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 3137,
+   "evals": true,
+   "sha256": "674f97a8f70cad3d08b05ad1f59f026154165f9a2e944c706f02ccb0edd381e3",
+   "fases": [
+    "briefing"
+   ],
+   "disciplina": "UXDD",
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Una skill por disciplina (R10); se traduce a en",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "verificador",
+   "id_actual": "verificador",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2935,
+   "evals": true,
+   "sha256": "4733c6171b2193511def2f07455ba72cacaca7a6fff38e9650f9bbcc709a6119",
+   "fases": [
+    "briefing",
+    "qa"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Rol de agente (D13); enlaza la revisión opcional `judgment-day` (T4)",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "evol-driven-system",
+   "carpeta": "verificar-afirmaciones",
+   "id_actual": "verificar-afirmaciones",
+   "licencia_actual": "UNLICENSED",
+   "bytes": 2922,
+   "evals": true,
+   "sha256": "9735e141b8b565679c96e82006bedd6662b2f55ee6f664f1c0692877e742bfd0",
+   "fases": [
+    "spec",
+    "qa"
+   ],
+   "disciplina": null,
+   "idiomas_actuales": [
+    "es"
+   ],
+   "licencia_destino": "MIT (código propio, D19)",
+   "disposicion": "mantener",
+   "motivo": "Skill de dominio/oficio del origen",
+   "requiere_decision": false,
+   "traducir_a": "en"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "branch-pr",
+   "id_actual": "gentle-ai-branch-pr",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 10025,
+   "evals": false,
+   "sha256": "96c2b7d00b189fdc410a78dd1b417d25a4c92bb36134c08e17b2214169c78eb4",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "mantener",
+   "motivo": "Flujo de trabajo útil independiente de Gentle AI (git/PR/commits/documentación)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "chained-pr",
+   "id_actual": "gentle-ai-chained-pr",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 6749,
+   "evals": false,
+   "sha256": "73f8648be387937dd626a244072d4968b12ed4874c6fad493cc9c051a49a40eb",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "mantener",
+   "motivo": "Flujo de trabajo útil independiente de Gentle AI (git/PR/commits/documentación)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "cognitive-doc-design",
+   "id_actual": "gentle-ai-cognitive-doc-design",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 2388,
+   "evals": false,
+   "sha256": "a06b276b512e457a1bc7434390017ac5f608033dc7882706afbd606bc260b19a",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "mantener",
+   "motivo": "Flujo de trabajo útil independiente de Gentle AI (git/PR/commits/documentación)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "comment-writer",
+   "id_actual": "gentle-ai-comment-writer",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 2533,
+   "evals": false,
+   "sha256": "e591244126277ecb47a02ac99bd698c31277f2ec3c4528bdfc6d39c62cfa2af0",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "mantener",
+   "motivo": "Flujo de trabajo útil independiente de Gentle AI (git/PR/commits/documentación)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "design",
+   "id_actual": "gentle-design",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 13029,
+   "evals": false,
+   "sha256": "93e2b272ece459eb4c8e41c626fad4e6f1ae4b90ef82912565dc4f8eccb12b2f",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "mantener",
+   "motivo": "Skill del lienzo de diseño del producto (`extensions/gentle-design.ts`, `design/<slug>/`): es una función, no una guía; se mantiene y se enlaza desde `diseno-frontend`",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "gentle-ai",
+   "id_actual": "gentle-ai",
+   "licencia_actual": "(sin campo)",
+   "bytes": 5862,
+   "evals": false,
+   "sha256": "d5d2ec1ead286b1789bec9fcbf707ef82a252d5268f729797c6d02086fe63809",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "MIT (código propio)",
+   "disposicion": "producto",
+   "motivo": "Producto: la skill del producto es `evol` (flujo, E6) y la disciplina de trabajo ya vive en el orquestador; `gentle-ai` no se copia (licencia sin declarar, persona «el Gentleman») y se retira con la infraestructura Gentle AI (E10/E11)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "gentle-ui-design",
+   "id_actual": "gentle-ui-design",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 2740,
+   "evals": false,
+   "sha256": "2c0084ee8056cb997c35342321f87dc4e70061d30c6413906ccbff4fb7ceaf2f",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "fusionar",
+   "con": "diseno-frontend",
+   "motivo": "Fusionada en `diseno-frontend` (T4, referencias literales); original conservada porque `lib/gentle-design.ts` y pruebas la usan",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "issue-creation",
+   "id_actual": "gentle-ai-issue-creation",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 9822,
+   "evals": false,
+   "sha256": "dc737b4aa9342185358d1091326c5a3334ea53c3720e0165578852d861bc7659",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "mantener",
+   "motivo": "Flujo de trabajo útil independiente de Gentle AI (git/PR/commits/documentación)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "judgment-day",
+   "id_actual": "gentle-ai-judgment-day",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 6454,
+   "evals": false,
+   "sha256": "747249a9023a9a1d62b931823d4bf6e179edd4e971f94ff237a23c39216b5301",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "mantener",
+   "motivo": "Revisión opcional que D18 conserva (agentes `jd-*`, políticas de revisión); `verificador` la propone sin fundirla (T4)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "provider-defect-report",
+   "id_actual": "gentle-ai-provider-defect-report",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 9416,
+   "evals": false,
+   "sha256": "6c57edbf0b48bd3f25f7ac3afb7e7550cae3de3d129c649d5b104aa78f517938",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "decidir",
+   "motivo": "Específica del flujo de gentle-shell/Gentle AI; D18 elimina esa infraestructura salvo la revisión opcional · Por defecto se mantienen hasta decidir (acoplados a código y pruebas)",
+   "requiere_decision": true,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "rdd-defect-workflow",
+   "id_actual": "gentle-ai-rdd-defect-workflow",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 4079,
+   "evals": false,
+   "sha256": "26336cf319dedbca9ba9c27934c0a0cb2054c4211dadf9a5e6f0f5413cae7f01",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "renombrar",
+   "id_nuevo": "revision-nativa-defectos",
+   "motivo": "Renombrar a `revision-nativa-defectos` (D37) al retirar la infraestructura Gentle AI: hoy la nombran código, pruebas y el contrato de revisión (E10/E11)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "skill-creator",
+   "id_actual": "gentle-ai-skill-creator",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 3230,
+   "evals": false,
+   "sha256": "2b8c2c19fbd43a71f8de6a0081d66338cddda682bdea026c67d72abb0c990883",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "fusionar",
+   "con": "incorporar-skill",
+   "motivo": "Fusionada en `incorporar-skill` (T4); la original se conserva en `skills/` porque tests y documentación del shell la nombran; se retira con la infraestructura Gentle AI (E10/E11)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "skill-improver",
+   "id_actual": "gentle-ai-skill-improver",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 2891,
+   "evals": false,
+   "sha256": "7d79e53e6ec739be3405f6c1503e3bb68200ecd800efd188ba96dde7a4398529",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "fusionar",
+   "con": "evaluar-skill",
+   "motivo": "Fusionada en `evaluar-skill` (T4); original conservada por dependencias del shell",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "skill-registry",
+   "id_actual": "gentle-ai-skill-registry",
+   "licencia_actual": "MIT",
+   "bytes": 2698,
+   "evals": false,
+   "sha256": "4c3862590056d501fccb0de48cda56736d836799c2537dc02b97732b35b654d1",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "MIT (se conserva)",
+   "disposicion": "mantener",
+   "motivo": "La extensión `skill-registry` sigue activa; su skill describe ese contrato. Se mantiene (T2 unió el registro con el portón de aprobación)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "tui-design",
+   "id_actual": "gentle-ai-tui-design",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 3406,
+   "evals": false,
+   "sha256": "eb96c640d52fe0a214a1ac222f237627ac9e885945adc24ba75a4c03fda01b40",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "decidir",
+   "motivo": "Diseño de TUI (7 archivos); no está en las fusiones del plan. ¿Aplica al producto? · Por defecto se mantienen hasta decidir (acoplados a código y pruebas)",
+   "requiere_decision": true,
+   "traducir_a": "es"
+  },
+  {
+   "origen": "gentle-shell",
+   "carpeta": "work-unit-commits",
+   "id_actual": "gentle-ai-work-unit-commits",
+   "licencia_actual": "Apache-2.0",
+   "bytes": 5254,
+   "evals": false,
+   "sha256": "212abda456399428124e6224aa8e0ad28d619f1b0b8c8db8d29f4708fc1b038d",
+   "idiomas_actuales": [
+    "en"
+   ],
+   "licencia_destino": "Apache-2.0 (se conserva)",
+   "disposicion": "mantener",
+   "motivo": "Flujo de trabajo útil independiente de Gentle AI (git/PR/commits/documentación)",
+   "requiere_decision": false,
+   "traducir_a": "es"
+  }
+ ]
+}

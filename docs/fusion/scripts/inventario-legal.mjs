@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 const root = new URL("../../../", import.meta.url).pathname;
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const out = { generado: "determinista", paquete: { name: pkg.name, version: pkg.version, license: pkg.license }, dependencias: [], peer: [], skills: [], activos: [], binariosExternos: [] };
+const out = { generado: "determinista", paquete: { name: pkg.name, version: pkg.version, license: pkg.license }, dependencias: [], peer: [], skills: [], skillsEvol: [], activos: [], binariosExternos: [] };
 
 function licenseOf(p) {
 	const l = p.license ?? (Array.isArray(p.licenses) ? p.licenses.map((x) => x.type).join(" OR ") : undefined);
@@ -33,6 +33,15 @@ for (const d of readdirSync(join(root, "skills"))) {
 	if (!existsSync(f)) continue;
 	const m = readFileSync(f, "utf8").match(/^license:\s*(.+)$/m);
 	out.skills.push({ skill: d, license: m ? m[1].trim() : "NO DECLARADA" });
+}
+// catálogo propio de evol (E9): licencia por unidad (frontmatter es/) y la declarada en el manifiesto
+if (existsSync(join(root, "skills-evol", "manifest.json"))) {
+	const manifest = JSON.parse(readFileSync(join(root, "skills-evol", "manifest.json"), "utf8")).skills;
+	for (const d of readdirSync(join(root, "skills-evol"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort()) {
+		const f = join(root, "skills-evol", d, "es", "SKILL.md");
+		const m = existsSync(f) ? readFileSync(f, "utf8").match(/^license:\s*(.+)$/m) : null;
+		out.skillsEvol.push({ skill: d, license: m ? m[1].trim() : "NO DECLARADA", manifiesto: manifest[d]?.licencia ?? "NO DECLARADA", atribucion: existsSync(join(root, "skills-evol", d, "references", "ATRIBUCION.md")) });
+	}
 }
 for (const f of ["assets/brand/EVOL_LOGOTIPO_MASTER.svg", "assets/brand/EVOL-O.svg", "assets/sounds/attention.wav", "assets/sounds/error.wav", "assets/sounds/success.wav"]) {
 	if (existsSync(join(root, f))) out.activos.push({ ruta: f, bytes: statSync(join(root, f)).size });

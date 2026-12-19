@@ -1,0 +1,50 @@
+{
+ "fecha": "2026-12-19",
+ "fusiones": [
+  {
+   "unidad": "incorporar-skill",
+   "absorbe": [
+    {
+     "origen": "skill-creator",
+     "ruta": "skills/skill-creator",
+     "licencia": "Apache-2.0",
+     "autor": "gentleman-programming"
+    }
+   ],
+   "enlaza": null,
+   "seccion_añadida": "Crear o actualizar una skill propia"
+  },
+  {
+   "unidad": "evaluar-skill",
+   "absorbe": [
+    {
+     "origen": "skill-improver",
+     "ruta": "skills/skill-improver",
+     "licencia": "Apache-2.0",
+     "autor": "gentleman-programming"
+    }
+   ],
+   "enlaza": null,
+   "seccion_añadida": "Mejorar una skill existente"
+  },
+  {
+   "unidad": "diseno-frontend",
+   "absorbe": [
+    {
+     "origen": "gentle-ui-design",
+     "ruta": "skills/gentle-ui-design",
+     "licencia": "Apache-2.0",
+     "autor": "gentleman-programming"
+    }
+   ],
+   "enlaza": null,
+   "seccion_añadida": "Referencias de diseño de interfaz"
+  },
+  {
+   "unidad": "verificador",
+   "absorbe": [],
+   "enlaza": "judgment-day",
+   "seccion_añadida": "Revisión adversarial doble (opcional)"
+  }
+ ]
+}

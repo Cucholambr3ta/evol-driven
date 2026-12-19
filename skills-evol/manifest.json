@@ -1,0 +1,669 @@
+{
+  "version": 1,
+  "skills": {
+    "a11ydd": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "A11yDD"
+    },
+    "add": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "ADD"
+    },
+    "afinar-idea": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "analista": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "plan",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "apivdd": {
+      "alcance": "paquete",
+      "fases": [
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "APIVDD"
+    },
+    "arqueologia-codigo": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "arquitecto": {
+      "alcance": "paquete",
+      "fases": [
+        "spec",
+        "plan",
+        "build",
+        "qa",
+        "retro"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "atdd": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "ATDD"
+    },
+    "bdd": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "BDD"
+    },
+    "ccdd": {
+      "alcance": "paquete",
+      "fases": [
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "CCDD"
+    },
+    "cdcdd": {
+      "alcance": "paquete",
+      "fases": [
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "CDCDD"
+    },
+    "chaos": {
+      "alcance": "paquete",
+      "fases": [
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "CHAOS"
+    },
+    "compliance": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "COMPLIANCE"
+    },
+    "constructor": {
+      "alcance": "paquete",
+      "fases": [
+        "plan",
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "construir-mcp": {
+      "alcance": "paquete",
+      "fases": [
+        "spec",
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "costes-proyecto": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "ddd": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "DDD"
+    },
+    "debtbudgetdd": {
+      "alcance": "paquete",
+      "fases": [
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "DebtBudgetDD"
+    },
+    "deprecationdd": {
+      "alcance": "paquete",
+      "fases": [
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "DeprecationDD"
+    },
+    "descubrir-necesidades": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "diseno-frontend": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0 + gentle-ui-design (gentle-shell, Apache-2.0)",
+      "licencia": "MIT AND Apache-2.0",
+      "version": "0.1.0"
+    },
+    "documentacion": {
+      "alcance": "paquete",
+      "fases": [
+        "build",
+        "qa",
+        "retro"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "dominio-finanzas": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "dominio-marketing": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "dominio-ventas": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "eda": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "EDA"
+    },
+    "effectcraft": {
+      "alcance": "paquete",
+      "fases": [
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "esdd": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "ESDD"
+    },
+    "evaluar-skill": {
+      "alcance": "paquete",
+      "fases": [
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0 + skill-improver (gentle-shell, Apache-2.0)",
+      "licencia": "MIT AND Apache-2.0",
+      "version": "0.1.0"
+    },
+    "evol": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "spec",
+        "plan",
+        "build",
+        "qa",
+        "retro"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "fdd": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "FDD"
+    },
+    "filmcraft": {
+      "alcance": "paquete",
+      "fases": [
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "granular": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "GRANULAR"
+    },
+    "incorporar-dependencia": {
+      "alcance": "paquete",
+      "fases": [
+        "plan",
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "SecDD"
+    },
+    "incorporar-skill": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "spec",
+        "plan",
+        "build",
+        "qa",
+        "retro"
+      ],
+      "origen": "evol-driven-system v0.5.0 + skill-creator (gentle-shell, Apache-2.0)",
+      "licencia": "MIT AND Apache-2.0",
+      "version": "0.1.0"
+    },
+    "interrogar-plan": {
+      "alcance": "paquete",
+      "fases": [
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "investigacion": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "INVESTIGACION"
+    },
+    "iodd": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "IODD"
+    },
+    "mdd": {
+      "alcance": "paquete",
+      "fases": [
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "MDD"
+    },
+    "oapidd": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "OAPIDD"
+    },
+    "obsdd": {
+      "alcance": "paquete",
+      "fases": [
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "OBSDD"
+    },
+    "operaciones": {
+      "alcance": "paquete",
+      "fases": [
+        "spec",
+        "build",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "pdd": {
+      "alcance": "paquete",
+      "fases": [
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "PDD"
+    },
+    "pipeline": {
+      "alcance": "paquete",
+      "fases": [
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "PIPELINE"
+    },
+    "privacydd": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "PrivacyDD"
+    },
+    "rdd": {
+      "alcance": "paquete",
+      "fases": [
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "RDD"
+    },
+    "readme": {
+      "alcance": "paquete",
+      "fases": [
+        "build",
+        "retro"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "reqdd": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "REQDD"
+    },
+    "respuestas-compactas": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "spec",
+        "plan",
+        "build",
+        "qa",
+        "retro"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "revisar-secretos": {
+      "alcance": "paquete",
+      "fases": [
+        "build",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "SecDD"
+    },
+    "sdd": {
+      "alcance": "paquete",
+      "fases": [
+        "spec",
+        "plan",
+        "build",
+        "qa",
+        "retro"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "SDD"
+    },
+    "secdd": {
+      "alcance": "paquete",
+      "fases": [
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "SecDD"
+    },
+    "seguridad": {
+      "alcance": "paquete",
+      "fases": [
+        "spec",
+        "build",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "seo-tecnico": {
+      "alcance": "paquete",
+      "fases": [
+        "build",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "sin-sobreingenieria": {
+      "alcance": "paquete",
+      "fases": [
+        "plan",
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "slo": {
+      "alcance": "paquete",
+      "fases": [
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "SLO"
+    },
+    "sprintdd": {
+      "alcance": "paquete",
+      "fases": [
+        "plan"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "SPRINTDD"
+    },
+    "stdd": {
+      "alcance": "paquete",
+      "fases": [
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "STDD"
+    },
+    "tdd": {
+      "alcance": "paquete",
+      "fases": [
+        "build"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "TDD"
+    },
+    "threat": {
+      "alcance": "paquete",
+      "fases": [
+        "spec"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "THREAT"
+    },
+    "udd": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "UDD"
+    },
+    "uxdd": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0",
+      "disciplina": "UXDD"
+    },
+    "verificador": {
+      "alcance": "paquete",
+      "fases": [
+        "briefing",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    },
+    "verificar-afirmaciones": {
+      "alcance": "paquete",
+      "fases": [
+        "spec",
+        "qa"
+      ],
+      "origen": "evol-driven-system v0.5.0",
+      "licencia": "MIT",
+      "version": "0.1.0"
+    }
+  }
+}

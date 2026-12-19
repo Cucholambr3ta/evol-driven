@@ -86,6 +86,12 @@ Generado a partir de `docs/fusion/legal/inventario-legal.json` (script `docs/fus
 - **Sin licencia declarada en el SKILL.md (cubierta por la MIT del proyecto base, NO VERIFICADO)**: gentle-ai
 - **MIT**: skill-registry
 
+## Catálogo de skills de evol (E9)
+
+- `skills-evol/` (64 unidades, es/en): código y texto propios del proyecto, licencia **MIT** (D19). Origen: evol-driven-system v0.5.0 (mismo titular); las variantes en inglés se generaron por traducción automática a partir del texto en español (sin revisión humana completa; ver `docs/fusion/etapas/e9-plan.md`).
+- **MIT AND Apache-2.0** (fusión con skills del shell, texto original conservado sin cambios en `references/` y atribución en `references/ATRIBUCION.md`): `incorporar-skill` (con `skill-creator`), `evaluar-skill` (con `skill-improver`), `diseno-frontend` (con `gentle-ui-design`; autor gentleman-programming).
+- Los `evals/` usan **promptfoo 0.124.1** (MIT, herramienta externa opcional detectada en runtime, D8): no se empaqueta ni se instala; `scripts/run-skill-evals.mjs` se niega a correr con otra versión. Inventario reproducible en `docs/fusion/legal/inventario-legal.json` (`skillsEvol`).
+
 El texto completo de la licencia Apache-2.0 está en [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) (descargado de https://www.apache.org/licenses/LICENSE-2.0.txt el 2026-12-05, sha256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`).
 
 ## Binarios externos / External binaries

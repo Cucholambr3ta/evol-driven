@@ -25,13 +25,14 @@ import { requireReaders } from "./reader/config.mjs";
 import { secondPass } from "./reader/pass2.mjs";
 import { selfTest } from "./reader/selftest.mjs";
 import { installedSkills, installSkill, uninstallSkill } from "./install.mjs";
+import { auditCatalog, syncCatalog } from "./catalog.mjs";
 import { skillRegistry, skillState } from "./registry.mjs";
 import { findingText, toolText, verdictLabel } from "./report.mjs";
 
 import { verifySnapshot } from "./snapshot.mjs";
 import { pendingApprovals, readApprovals, readManifest } from "./store.mjs";
 
-export const USAGE = "skills <list|check|export|audit|approve|revoke|incorporar|install|uninstall|registry> [name|origin] [--dir <folder>] [--json] [--disciplinas] [--pendientes] [--salida <file.zip>] [--propia] [--capacidades <file.json>] [--subproceso] [--autoprueba] [--lector <id>] [--global] [--reemplazar] [--estado] [--motivo <text>]";
+export const USAGE = "skills <list|check|export|audit|approve|revoke|incorporar|install|uninstall|registry|catalog> [name|origin] [--dir <folder>] [--json] [--disciplinas] [--pendientes] [--salida <file.zip>] [--propia] [--capacidades <file.json>] [--subproceso] [--autoprueba] [--lector <id>] [--global] [--reemplazar] [--estado] [--motivo <text>]";
 
 const MARK                        = { ok: "✓", aviso: "!", error: "×" };
 
@@ -256,6 +257,31 @@ function uninstall(io       , paths             , name                    , v   
 	return outcome.resultado === "ajena" ? 1 : 0;
 }
 
+function catalog(io       , paths             , sub                    , v                                          )         {
+	if (sub === "sync") {
+		const rows = syncCatalog({ paths, replace: v.reemplazar === true });
+		const count = (r        ) => rows.filter((x) => x.resultado === r).length;
+		if (v.json === true) io.out(JSON.stringify(rows, null, 2));
+		else {
+			for (const row of rows.filter((x) => x.resultado !== "sin-cambios")) io.out(t("skills.catalog.row", { id: row.id, result: t(`skills.catalog.result.${row.resultado.replaceAll("-", "_")}`) }));
+			io.out(t("skills.catalog.sync_summary", { dir: paths.library, copied: count("copiada"), same: count("sin-cambios"), different: count("diferente"), replaced: count("reemplazada") }));
+		}
+		return count("diferente") > 0 ? 1 : 0;
+	}
+	if (sub === "audit") {
+		const { filas, ausentes } = auditCatalog({ paths });
+		if (v.json === true) io.out(JSON.stringify({ filas, ausentes }, null, 2));
+		else {
+			for (const f of filas) io.out(t("skills.catalog.audit_row", { id: f.id, verdict: verdictLabel(f.veredicto), blocks: f.bloqueos, warns: f.avisos, tools: f.herramientasFaltan.length ? t("skills.catalog.audit_tools", { tools: f.herramientasFaltan.join(", ") }) : "" }));
+			if (ausentes.length > 0) io.out(t("skills.catalog.audit_missing", { ids: ausentes.join(", ") }));
+			const n = (x        ) => filas.filter((f) => f.veredicto === x).length;
+			io.out(t("skills.catalog.audit_summary", { total: filas.length, pass: n("pass"), warn: n("warn"), block: n("block"), noaudit: n("no-auditada") }));
+		}
+		return ausentes.length > 0 || filas.some((f) => f.veredicto === "block" || f.veredicto === "no-auditada") ? 1 : 0;
+	}
+	throw new UserError("skills.catalog.usage");
+}
+
 export async function runSkillsCommand(argv          , io       )                  {
 	let parsed;
 	try {
@@ -285,6 +311,7 @@ export async function runSkillsCommand(argv          , io       )               
 		case "incorporar": return incorporar(io, paths, dir, name, v);
 		case "install": return install(io, paths, name, v);
 		case "uninstall": return uninstall(io, paths, name, v);
+		case "catalog": return catalog(io, paths, name, v);
 		case "registry": {
 			const rows = skillRegistry(paths, dir);
 			if (v.json === true) io.out(JSON.stringify(rows, null, 2));

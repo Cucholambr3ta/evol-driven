@@ -1115,5 +1115,16 @@
 	"agent.run.halted": "El lote se detuvo tras una violación de alcance; este agente se detuvo o no se ejecutó.",
 	"agent.run.failed": "El agente falló; su error no se transmite.",
 	"agent.run.rejected": "La respuesta se rechazó y no se usó: {reasons}.",
-	"agent.run.next_after_stop": "Revisa el motivo y decide si lo ejecutas de nuevo con una tarea más acotada."
+	"agent.run.next_after_stop": "Revisa el motivo y decide si lo ejecutas de nuevo con una tarea más acotada.",
+	"skills.catalog.row": "{id}: {result}",
+	"skills.catalog.result.copiada": "copiada",
+	"skills.catalog.result.sin_cambios": "sin cambios",
+	"skills.catalog.result.diferente": "difiere de la unidad empaquetada (se deja como está; usa --reemplazar para reemplazarla, la carpeta anterior se conserva aparte)",
+	"skills.catalog.result.reemplazada": "reemplazada (la carpeta anterior queda en .reemplazadas/; cualquier aprobación suya deja de valer)",
+	"skills.catalog.sync_summary": "Catálogo sincronizado en {dir}: {copied} copiadas, {same} sin cambios, {different} distintas, {replaced} reemplazadas. No se auditó, aprobó ni instaló nada.",
+	"skills.catalog.audit_row": "{id}: {verdict} ({blocks} bloqueos, {warns} avisos){tools}",
+	"skills.catalog.audit_tools": "; faltan herramientas: {tools}",
+	"skills.catalog.audit_summary": "{total} unidades auditadas (pasada 1): {pass} pasan, {warn} con avisos, {block} bloqueadas, {noaudit} no auditadas. Ninguna está aprobada: aprobar es un acto humano (skills approve <nombre>), tras la pasada 2.",
+	"skills.catalog.audit_missing": "No están en la biblioteca (ejecuta antes skills catalog sync): {ids}",
+	"skills.catalog.usage": "Uso: skills catalog <sync|audit> [--reemplazar] [--json]"
 }
