@@ -99,3 +99,7 @@ El texto completo de la licencia Apache-2.0 está en [LICENSES/Apache-2.0.txt](L
 - `assets/brand/*`: logotipo e isotipo oficiales de la marca Evol (propiedad del responsable del proyecto), copiados sin modificar desde el repositorio de branding; hashes en `assets/brand/BRAND_ASSETS.json`. No se redibujan ni se alteran.
 - `assets/sounds/*.wav`: tonos sintéticos originales del proyecto base, con receta de reproducción en `assets/sounds/LICENSE.md`.
 - Imágenes de `docs/assets`, `docs/images`, `docs/heredado` y `herdr/`: heredadas del proyecto base; procedencia y licencia **NO VERIFICADAS** (backlog E1). Las capturas y banners con marca Gentle no son marca propia (ver TRADEMARKS.md).
+
+## Reglas de auditoría de skills (E4d)
+
+- `rules/semgrep/*`: reglas propias de semgrep para auditar skills, copiadas de evol-driven-system (mismo titular, licencia **MIT**). Se ejecutan con semgrep, herramienta externa opcional detectada en runtime (D8) que no se empaqueta. E4d no añade dependencias npm nuevas.

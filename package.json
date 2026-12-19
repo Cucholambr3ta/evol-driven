@@ -40,6 +40,7 @@
 		"!herdr/PERF.md",
 		"lib/",
 		"prompts/",
+		"rules/",
 		"runtime/",
 		"skills/",
 		"scripts/",

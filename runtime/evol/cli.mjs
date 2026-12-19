@@ -15,6 +15,7 @@ import { checkEngramProject } from "./memory/project.mjs";
 import { memoryStatus } from "./memory/sync.mjs";
 import { findProjectRoot } from "./paths.mjs";
 import { isPhase } from "./phases.mjs";
+import { LIBRARY_COMMANDS, runLibraryCommand } from "./cli-library.mjs";
 import { advance, approvePhase, controllerOf, loadContext } from "./pipeline.mjs";
 import { protectedModeSupport } from "./protected.mjs";
 import { renderStatus, statusReport } from "./status.mjs";
@@ -31,7 +32,7 @@ import { renderStatus, statusReport } from "./status.mjs";
 
 
 export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key"]         ;
-export const READ_COMMANDS = ["status", "doctor", "memoria"]         ;
+export const READ_COMMANDS = ["status", "doctor", "memoria", ...LIBRARY_COMMANDS]         ;
 export const isEvolCommand = (name                    )          => name !== undefined && ([...HUMAN_COMMANDS, ...READ_COMMANDS]            ).includes(name);
 
 function askHidden(prompt        )                  {
@@ -215,7 +216,8 @@ function memoria(io       )         {
 
 /** Runs one subcommand and returns the exit code. Errors meant for people are printed translated; others propagate. */
 export async function runEvolCommand(argv          , io        = terminalIo())                  {
-	const [command, ...args] = argv;
+	// D12: everything but approve/next may also be written under `evol` (`evol-driven evol skills list`).
+	const [command, ...args] = argv[0] === "evol" ? argv.slice(1) : argv;
 	try {
 		switch (command) {
 			case "approve": return await approve(args, io);
@@ -229,9 +231,12 @@ export async function runEvolCommand(argv          , io        = terminalIo())  
 			}
 			case "doctor": return doctor(io);
 			case "memoria": return memoria(io);
-			default:
+			default: {
+				const handled = await runLibraryCommand(command, args, io);
+				if (handled !== undefined) return handled;
 				io.err(t("cli.unknown_command", { command: command ?? "" }));
 				return 2;
+			}
 		}
 	} catch (error) {
 		if (error instanceof UserError) {

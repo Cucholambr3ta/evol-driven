@@ -492,6 +492,12 @@
     {
       "ruta": "assets/brand/EVOL-O.svg",
       "bytes": 2724
+    },
+    {
+      "ruta": "rules/semgrep/*",
+      "licencia": "MIT",
+      "procedencia": "evol-driven-system (mismo titular)",
+      "etapa": "E4d"
     }
   ],
   "binariosExternos": []
