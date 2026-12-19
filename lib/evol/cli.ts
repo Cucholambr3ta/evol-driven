@@ -10,6 +10,8 @@ import { changeDisciplines } from "./disciplines-change.ts";
 import { NotInteractiveError, UserError } from "./errors.ts";
 import { t } from "./i18n.ts";
 import { recordInterrogation } from "./interrogation.ts";
+import { checkEngramProject } from "./memory/project.ts";
+import { memoryStatus } from "./memory/sync.ts";
 import { findProjectRoot } from "./paths.ts";
 import { isPhase } from "./phases.ts";
 import { advance, approvePhase, controllerOf, loadContext } from "./pipeline.ts";
@@ -28,7 +30,7 @@ export interface CliIo {
 }
 
 export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key"] as const;
-export const READ_COMMANDS = ["status", "doctor"] as const;
+export const READ_COMMANDS = ["status", "doctor", "memoria"] as const;
 export const isEvolCommand = (name: string | undefined): boolean => name !== undefined && ([...HUMAN_COMMANDS, ...READ_COMMANDS] as string[]).includes(name);
 
 function askHidden(prompt: string): Promise<string> {
@@ -186,7 +188,28 @@ async function backupKey(args: string[], io: CliIo): Promise<number> {
 function doctor(io: CliIo): number {
 	const support = protectedModeSupport();
 	io.out(support.ok ? t("doctor.protected_ok") : t("doctor.protected_unavailable", { reason: t(support.reason as string, support.params ?? {}) }));
-	return support.ok ? 0 : 1;
+	let healthy = support.ok;
+	const root = findProjectRoot(io.cwd);
+	if (root) {
+		const check = checkEngramProject(root, loadContext(root).state.projectId);
+		if (check.ok) io.out(t("doctor.memory_project_ok", { project: check.expected }));
+		else {
+			healthy = false;
+			io.out(t("doctor.memory_project_problem", { problem: t(check.problem as string, { expected: check.expected, actual: check.actual ?? "-" }) }));
+		}
+	}
+	return healthy ? 0 : 1;
+}
+
+/** Read-only view of the memory mirror. Searching memory happens inside the agent session, never from this CLI. */
+function memoria(io: CliIo): number {
+	const root = findProjectRoot(io.cwd);
+	if (!root) throw new UserError("cli.no_project", { cwd: io.cwd });
+	const status = memoryStatus(root);
+	io.out(t("memory.status", { total: status.total, pending: status.byState.pendiente, unverified: status.byState["enviado-no-verificado"], confirmed: status.byState.confirmado, failed: status.byState["error-recuperable"] + status.byState["error-bloqueante"] }));
+	if (status.unreadable > 0) io.out(t("memory.unreadable", { count: status.unreadable }));
+	io.out(t("memory.search_in_session"));
+	return 0;
 }
 
 /** Runs one subcommand and returns the exit code. Errors meant for people are printed translated; others propagate. */
@@ -204,6 +227,7 @@ export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): 
 				return 0;
 			}
 			case "doctor": return doctor(io);
+			case "memoria": return memoria(io);
 			default:
 				io.err(t("cli.unknown_command", { command: command ?? "" }));
 				return 2;

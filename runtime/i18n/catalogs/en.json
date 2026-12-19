@@ -647,5 +647,12 @@
 	"security.zap.alert": "ZAP alert",
 	"security.tls.ciphers": "{count} cipher suite(s) rated {severity} (see testssl for the list)",
 	"verify.unreadable": "«{file}»: {reason}",
-	"docs.unknown_part": "unknown documentation part: «{part}»"
+	"docs.unknown_part": "unknown documentation part: «{part}»",
+	"doctor.memory_project_ok": "Memory: Engram project {project}.",
+	"doctor.memory_project_problem": "Memory: {problem}",
+	"memory.project.missing": ".engram/config.json is missing; it must name the project {expected}.",
+	"memory.project.mismatch": "the Engram project is {actual} and should be {expected}.",
+	"memory.status": "evol memory: {total} events; {pending} pending, {unverified} unverified, {confirmed} confirmed, {failed} failed.",
+	"memory.unreadable": "{count} memory queue lines could not be read and were ignored.",
+	"memory.search_in_session": "Searching memory happens inside the agent session, not from this command."
 }
