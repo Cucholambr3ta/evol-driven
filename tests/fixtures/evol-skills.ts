@@ -1,5 +1,5 @@
 // Shared fixtures of the skills tests: isolated paths, stub external tools and a fake local reader API.
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,7 +8,7 @@ import type { CliIo } from "../../lib/evol/cli.ts";
 import type { SkillsPaths } from "../../lib/evol/skills/dirs.ts";
 
 export function sandbox(t: test.TestContext): { root: string; paths: SkillsPaths; env: NodeJS.ProcessEnv } {
-	const root = mkdtempSync(join(tmpdir(), "evol-skills-"));
+	const root = realpathSync(mkdtempSync(join(tmpdir(), "evol-skills-")));
 	t.after(() => rmSync(root, { recursive: true, force: true }));
 	const paths: SkillsPaths = { library: join(root, "library"), state: join(root, "controller", "skills"), config: join(root, "config") };
 	mkdirSync(paths.library, { recursive: true });

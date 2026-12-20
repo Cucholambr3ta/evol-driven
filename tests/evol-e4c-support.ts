@@ -2,7 +2,7 @@
 // their assertions readable on top of `node:test` and `node:assert` (no Vitest, no extra dependency). Semantics follow
 // Vitest's: `toEqual` ignores properties that are `undefined`, `toMatchObject` checks a subset, `not` negates.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { loadDisciplines } from "../lib/evol/disciplines.ts";
@@ -189,7 +189,8 @@ after(() => {
 
 /** A temporary folder that disappears when the test file ends. */
 export function tempDir(prefix = "evol-test-"): string {
-	const dir = mkdtempSync(join(tmpdir(), prefix));
+	// the real path: on macOS tmpdir() goes through the /var -> /private/var link
+	const dir = realpathSync(mkdtempSync(join(tmpdir(), prefix)));
 	created.push(dir);
 	return dir;
 }

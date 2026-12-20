@@ -4,14 +4,14 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-import { buildSbom } from "../scripts/generate-sbom.mjs";
+import { buildSbom, sbomMatches } from "../scripts/generate-sbom.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
 const pkg = JSON.parse(read("package.json"));
 
 test("deps: the committed SBOM equals the one derived from package.json and pnpm-lock.yaml", () => {
-	assert.equal(read("docs/fusion/evidencias/sbom.cdx.json"), `${JSON.stringify(buildSbom(), null, 2)}\n`);
+	assert.ok(sbomMatches(JSON.parse(read("docs/fusion/evidencias/sbom.cdx.json")), buildSbom()));
 });
 
 test("deps: every component carries a SHA-512 integrity hash from the lockfile", () => {

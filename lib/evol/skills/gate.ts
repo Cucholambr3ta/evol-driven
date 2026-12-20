@@ -4,7 +4,7 @@
 // only as the audited read-only copy of the chosen locale. Skills from anywhere else (Pi's own, the person's) are
 // not this gate's business and pass through. Links that lost their approval are removed (automatic revocation).
 import { realpathSync } from "node:fs";
-import { resolve, sep } from "node:path";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import type { Locale } from "../../i18n/index.ts";
 import { quarantineRoot } from "./dirs.ts";
 import type { SkillsPaths } from "./dirs.ts";
@@ -21,11 +21,15 @@ export interface SkillGate {
 
 export type GateVerdict = "aprobada" | "bloqueada" | "ajena";
 
+// The real path; for a path that does not exist yet, the real path of its nearest existing folder
+// plus the rest, so a link in the way (macOS /var -> /private/var) cannot make a path look foreign.
 const real = (path: string): string => {
+	const absolute = resolve(path);
 	try {
-		return realpathSync(path);
+		return realpathSync(absolute);
 	} catch {
-		return resolve(path);
+		const parent = dirname(absolute);
+		return parent === absolute ? absolute : join(real(parent), basename(absolute));
 	}
 };
 const inside = (path: string, root: string): boolean => path === root || path.startsWith(root + sep);

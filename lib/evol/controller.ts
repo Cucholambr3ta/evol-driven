@@ -41,7 +41,8 @@ const intentFile = (ctx: ControllerContext) => join(ctx.stateDir, "anchors", `${
 const lockFile = (ctx: ControllerContext) => join(ctx.stateDir, "anchors", `${ctx.projectId}.lock`);
 
 function fsyncPath(path: string): void {
-	const fd = openSync(path, "r");
+	// Windows flushes through a handle with write access; a read-only one fails with EPERM.
+	const fd = openSync(path, process.platform === "win32" ? "r+" : "r");
 	try {
 		fsyncSync(fd);
 	} finally {
