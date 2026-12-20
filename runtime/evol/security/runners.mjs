@@ -116,15 +116,17 @@ export const done = (
 });
 
 export const rel = (root        , path        )         => {
-  if (!isAbsolute(path)) return path.replace(/^\.\//, "");
+  // always `/`: the ignore list and the reports name files the same way on every system
+  const slashed = (p        )         => p.replaceAll("\\", "/");
+  if (!isAbsolute(path)) return slashed(path).replace(/^\.\//, "");
   const direct = relative(root, path);
-  if (!direct.startsWith("..")) return direct;
+  if (!direct.startsWith("..")) return slashed(direct);
   // A tool may report the real path while the root is spelled through a link (macOS /var -> /private/var).
   try {
     const real = relative(realpathSync(root), path);
-    return real.startsWith("..") ? direct : real;
+    return slashed(real.startsWith("..") ? direct : real);
   } catch {
-    return direct;
+    return slashed(direct);
   }
 };
 
