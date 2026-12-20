@@ -39,7 +39,7 @@ const NODE = "/opt/node/bin/node";
 const ENTRY = "/tools/pnpm/bin/pnpm.mjs";
 const NPM_CLI = "/opt/node/lib/node_modules/npm/bin/npm-cli.js";
 const PACKAGE_ROOT = `${PNPM_HOME}/global/v11/node_modules/gentle-pi`;
-const SHELL_ENTRY = `${PACKAGE_ROOT}/bin/gentle-shell.mjs`;
+const SHELL_ENTRY = `${PACKAGE_ROOT}/bin/evol-driven.mjs`;
 
 const W_NODE_DIR = "C:\\Program Files\\nodejs";
 const W_NODE = `${W_NODE_DIR}\\node.exe`;
@@ -113,7 +113,7 @@ const posixLayout: Layout = {
 };
 // The user's Path already holds the global bin, spelled with different case.
 const windowsLayout: Layout = {
-	platform: "win32", node: W_NODE, entry: W_ENTRY, npmCli: W_NPM_CLI, shellEntry: `${W_ROOT}\\bin\\gentle-shell.mjs`,
+	platform: "win32", node: W_NODE, entry: W_ENTRY, npmCli: W_NPM_CLI, shellEntry: `${W_ROOT}\\bin\\evol-driven.mjs`,
 	bin: W_BIN, root: W_ROOT,
 	env: { LOCALAPPDATA: "C:\\Users\\u\\AppData\\Local", USERPROFILE: "C:\\Users\\u",
 		Path: `c:\\users\\u\\appdata\\local\\PNPM\\bin\\;${W_NODE_DIR};C:\\Windows`,
@@ -375,7 +375,7 @@ test("Windows uses the case-insensitive Path key for the child env and bin -g co
 		assert.equal(call.env.PNPM_HOME, W_PNPM_HOME);
 		assert.equal(call.env.Path.split(";")[0], W_BIN);
 	}
-	assert.deepEqual(h.calls.at(-1)?.args, [`${W_ROOT}\\bin\\gentle-shell.mjs`, "setup"]);
+	assert.deepEqual(h.calls.at(-1)?.args, [`${W_ROOT}\\bin\\evol-driven.mjs`, "setup"]);
 	const missing = harness({ layout: windowsLayout, env: { Path: `${W_NODE_DIR};C:\\Windows` } });
 	const persisted = await runStandardInstall({ plan: plan("win32"), consent: true }, missing.adapters);
 	assert.equal(persisted.outcome, "terminal-action-required");
@@ -1203,7 +1203,7 @@ test("gentle-shell setup receives no GENTLE_BOOTSTRAP_* or GENTLE_INSTALL_* keys
 	assert.equal(h.calls.find((call) => call.args[1] === "add")?.env.GENTLE_INSTALL_PNPM_ENTRY, ENTRY);
 	const w = harness({ layout: windowsLayout, env: { gentle_bootstrap_tools: "C:\\x", Gentle_Install_Other: "y" } });
 	assert.equal((await runStandardInstall({ plan: plan("win32"), consent: true }, w.adapters)).outcome, "ready");
-	const wSetup = w.calls.find((call) => call.args[0] === `${W_ROOT}\\bin\\gentle-shell.mjs`);
+	const wSetup = w.calls.find((call) => call.args[0] === `${W_ROOT}\\bin\\evol-driven.mjs`);
 	assert.deepEqual(Object.keys(wSetup?.env ?? {}).filter((key) => /^gentle_/i.test(key)), []);
 });
 
@@ -1457,7 +1457,7 @@ test("Windows setup recovery needs no Go: it never runs add -g, and the native b
 	assert.equal(result.outcome, "ready");
 	assert.deepEqual(result.completed, RECOVERY_STEPS);
 	assert.equal(h.pnpmCalls().some((call) => call.startsWith("add")), false);
-	assert.deepEqual(h.calls.at(-1)?.args, [`${W_ROOT}\\bin\\gentle-shell.mjs`, "setup"]);
+	assert.deepEqual(h.calls.at(-1)?.args, [`${W_ROOT}\\bin\\evol-driven.mjs`, "setup"]);
 	// A clean Windows install still provides Go before gentle-pi's postinstall.
 	assert.ok(plan("win32", { go: absent }).actions.some((action: { id: string }) => action.id === "acquire-go"));
 });
@@ -1500,7 +1500,7 @@ const MAIN_ADD = `add -g ${MAIN_TGZ} --allow-build=gentle-pi`;
 function mainHarness(mainListing = listing(PI_INSTALL_VERSION, MAIN_VERSION, MAIN_ROOT), extra: { texts?: Record<string, string>; results?: object } = {}) {
 	const h = harness({ files: ["/usr/bin/go"], realpaths: { [MAIN_ROOT]: MAIN_ROOT },
 		results: { [LIST]: [emptyList, { code: 0, stdout: listing() }, { code: 0, stdout: mainListing }],
-			[`${MAIN_ROOT}/bin/gentle-shell.mjs setup`]: { code: 0 } }, ...extra,
+			[`${MAIN_ROOT}/bin/evol-driven.mjs setup`]: { code: 0 } }, ...extra,
 		texts: { [besidePi(MAIN_ROOT)]: piPackage(), ...extra.texts } });
 	const main = mainChannel();
 	return { ...h, main, adapters: { ...h.adapters, mainChannel: main.adapter } };
@@ -1521,7 +1521,7 @@ test("the main plan builds Gentle AI and installs the main Shell after the verif
 		["packShell", { commit: SHELL_SHA, ctx, platform: "linux" }],
 		["writeChannel", { ctx, state: { channel: "main", shellCommit: SHELL_SHA, gentleAiCommit: AI_SHA } }],
 	]);
-	assert.deepEqual(h.calls.at(-1)?.args, [`${MAIN_ROOT}/bin/gentle-shell.mjs`, "setup"]);
+	assert.deepEqual(h.calls.at(-1)?.args, [`${MAIN_ROOT}/bin/evol-driven.mjs`, "setup"]);
 	// The release package's own integrity check ran before the override was registered.
 	assert.deepEqual(h.integrityCalls, [{ packageRoot: PACKAGE_ROOT, platform: "linux", env: h.adapters.env, home: HOME }]);
 });
@@ -1551,7 +1551,7 @@ test("a main plan with a missing or older Go builds Gentle AI with the pinned Go
 		const fixed = mainPlan({ go });
 		assert.deepEqual(fixed.blockers, []);
 		const h = withGo(mainHarness(undefined, { results: { [LIST]: [emptyList, { code: 0, stdout: listing() },
-			{ code: 0, stdout: listing(PI_INSTALL_VERSION, MAIN_VERSION, MAIN_ROOT) }], [`${MAIN_ROOT}/bin/gentle-shell.mjs setup`]: { code: 0 },
+			{ code: 0, stdout: listing(PI_INSTALL_VERSION, MAIN_VERSION, MAIN_ROOT) }], [`${MAIN_ROOT}/bin/evol-driven.mjs setup`]: { code: 0 },
 			version: goVersion() } }));
 		const result = await runStandardInstall({ plan: fixed, consent: true }, h.adapters);
 		assert.equal(result.outcome, "ready");
@@ -1761,7 +1761,7 @@ test("a setup recovery accepts a newer Pi beside gentle-pi but not one below the
 
 function updateHarness({ located = [{ root: NPM_SHELL_ROOT, version: "0.0.9", owner: "npm" }, { root: NPM_SHELL_ROOT, version: requirements.shell, owner: "npm" }] as Array<object | null>,
 	upgrade = async () => true as boolean, results = {} as Record<string, Result>, texts = {} as Record<string, string> } = {}) {
-	const h = harness({ results: { [`${NPM_SHELL_ROOT}/bin/gentle-shell.mjs setup`]: { code: 0 }, ...results }, texts });
+	const h = harness({ results: { [`${NPM_SHELL_ROOT}/bin/evol-driven.mjs setup`]: { code: 0 }, ...results }, texts });
 	const upgrades: object[] = [];
 	let locates = 0;
 	const adapters = { ...h.adapters,
@@ -1782,7 +1782,7 @@ test("an older Gentle Shell is updated to the latest release with its owner's lo
 		"verify-gentle-ai", "shell-setup"]);
 	assert.deepEqual(h.upgrades, [{ channel: "release", packageRoot: NPM_SHELL_ROOT, currentVersion: "0.0.9" }]);
 	assert.deepEqual(h.integrityCalls, [{ packageRoot: NPM_SHELL_ROOT, platform: "linux", env: h.adapters.env, home: HOME }]);
-	assert.deepEqual(h.calls.at(-1)?.args, [`${NPM_SHELL_ROOT}/bin/gentle-shell.mjs`, "setup"]);
+	assert.deepEqual(h.calls.at(-1)?.args, [`${NPM_SHELL_ROOT}/bin/evol-driven.mjs`, "setup"]);
 	assert.equal(h.calls.some((call) => call.args[1] === "add"), false);
 });
 
@@ -2154,7 +2154,7 @@ test("an update with a private PNPM_HOME still persists it with pnpm setup", asy
 	const root = "C:\\Users\\u\\AppData\\Roaming\\npm\\node_modules\\gentle-pi";
 	const fixed = plan("win32", { pi: tool("1.2.0"), shell: { available: true, version: "0.0.9", usable: true, global: true, owner: "npm" },
 		gentleAi: { available: null }, setup: { available: null } });
-	const h = preparing(harness({ layout: windowsLayout, env: { Path: `${W_NODE_DIR};C:\\Windows` }, results: { [`${root}\\bin\\gentle-shell.mjs setup`]: { code: 0 } } }));
+	const h = preparing(harness({ layout: windowsLayout, env: { Path: `${W_NODE_DIR};C:\\Windows` }, results: { [`${root}\\bin\\evol-driven.mjs setup`]: { code: 0 } } }));
 	let locates = 0;
 	const located = [{ root, version: "0.0.9", owner: "npm" }, { root, version: requirements.shell, owner: "npm" }];
 	const adapters = { ...h.adapters, locateShell: async () => located[Math.min(locates++, 1)], upgradeShell: async () => true };

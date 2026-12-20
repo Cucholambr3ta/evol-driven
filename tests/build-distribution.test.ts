@@ -131,7 +131,7 @@ posixTest("the assets install with installVersion: it writes the recorded worksp
 		const shell = join(cwd, "node_modules", "gentle-pi"); const pi = join(cwd, "node_modules", "@earendil-works", "pi-coding-agent");
 		mkdirSync(join(shell, "bin"), { recursive: true }); mkdirSync(pi, { recursive: true });
 		writeFileSync(join(shell, "package.json"), JSON.stringify({ name: "gentle-pi", version: read.shell }));
-		writeFileSync(join(shell, "bin", "gentle-shell.mjs"), "");
+		writeFileSync(join(shell, "bin", "evol-driven.mjs"), "");
 		writeFileSync(join(pi, "package.json"), JSON.stringify({ name: "@earendil-works/pi-coding-agent", version: read.pi }));
 		return { status: 0, stdout: "", stderr: "" };
 	};
@@ -155,7 +155,7 @@ posixTest("verifyDistribution installs the pair with our runtimes, activates it 
 		const shell = join(cwd, "node_modules", "gentle-pi"); const pi = join(cwd, "node_modules", "@earendil-works", "pi-coding-agent");
 		mkdirSync(join(shell, "bin"), { recursive: true }); mkdirSync(pi, { recursive: true });
 		writeFileSync(join(shell, "package.json"), JSON.stringify({ name: "gentle-pi", version: manifest.shell }));
-		writeFileSync(join(shell, "bin", "gentle-shell.mjs"), "");
+		writeFileSync(join(shell, "bin", "evol-driven.mjs"), "");
 		writeFileSync(join(pi, "package.json"), JSON.stringify({ name: "@earendil-works/pi-coding-agent", version: manifest.pi }));
 		return { status: 0, stdout: "", stderr: "" };
 	};
@@ -236,8 +236,8 @@ function jobs(workflow: string) {
 test("publish.yml builds the distribution after npm publication, verifies it on three systems and only then uploads it", () => {
 	const workflow = readFileSync(join(ROOT, ".github", "workflows", "publish.yml"), "utf8");
 	const all = jobs(workflow);
-	assert.deepEqual([...all.keys()], ["publish", "installers", "distribution", "distribution-verify", "distribution-assets"]);
-	for (const name of ["publish", "installers"]) assert.doesNotMatch(all.get(name)!, /distribution/, `${name} is unchanged`);
+	assert.deepEqual([...all.keys()], ["publish", "distribution", "distribution-verify", "distribution-assets"]);
+	for (const name of ["publish"]) assert.doesNotMatch(all.get(name)!, /distribution/, `${name} is unchanged`);
 	assert.match(workflow, /^permissions:\n {2}contents: read\n/m, "the workflow default stays read-only");
 	for (const use of workflow.matchAll(/uses: (\S+)/g)) assert.match(use[1], /^[\w-]+\/[\w-]+@[0-9a-f]{40}$/, `${use[1]} is pinned by commit SHA`);
 

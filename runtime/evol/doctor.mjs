@@ -26,6 +26,8 @@ import { runBounded } from "./process.mjs";
 
 export const MIN_NODE_MAJOR = 24;
 export const PI_PEER_RANGE_MIN = "1.2.0";
+/** The one Pi version the suites ran against (D44); any other works at the person's risk and doctor says so. */
+export const PI_PINNED = "1.8.0";
 export const DEFAULT_ENGRAM_PORT = 7437;
 
 
@@ -270,7 +272,9 @@ export async function runDoctor(probes              )                        {
 		pi === null
 			? check("pi", "aviso", "doctor.pi_missing")
 			: versionAtLeast(pi, PI_PEER_RANGE_MIN)
-				? check("pi", "ok", "doctor.pi_ok", { version: pi })
+				? pi === PI_PINNED
+					? check("pi", "ok", "doctor.pi_ok", { version: pi })
+					: check("pi", "aviso", "doctor.pi_unverified", { version: pi, pinned: PI_PINNED })
 				: check("pi", "fallo", "doctor.pi_old", { version: pi, min: PI_PEER_RANGE_MIN }),
 	);
 

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import test, { after } from "node:test";
 import { helpText, parseLauncherArgs, parseTowerArgs } from "../lib/gentle-shell-launcher.ts";
 
-const binPath = fileURLToPath(new URL("../bin/gentle-shell.mjs", import.meta.url));
+const binPath = fileURLToPath(new URL("../bin/evol-driven.mjs", import.meta.url));
 const packageRoot = dirname(dirname(binPath));
 const roots: string[] = [];
 after(() => roots.forEach((r) => rmSync(r, { recursive: true, force: true })));
@@ -56,7 +56,7 @@ test("parseTowerArgs reads --json alone and with the other options", () => {
 test("help text lists evol-driven tower and its options", () => {
 	const text = helpText();
 	assert.ok(text.includes("       evol-driven tower [--no-open] [--port <n>] [--json]"));
-	assert.match(text, /\n  tower +Open the Gentle Tower/);
+	assert.match(text, /\n  tower +Open the Evol Tower/);
 });
 
 test("existing subcommands still parse as before", () => {
@@ -92,7 +92,7 @@ test("evol-driven tower --no-open serves until SIGINT, then exits 0", { skip: bu
 		const timer = setTimeout(() => { child.kill("SIGKILL"); reject(new Error(`no URL; stderr: ${stderr}`)); }, 20000);
 		child.stdout.on("data", (d) => {
 			stdout += d;
-			const m = /Gentle Tower: (\S+)\n/.exec(stdout);
+			const m = /Evol Tower: (\S+)\n/.exec(stdout);
 			if (m) { clearTimeout(timer); resolve(m[1]); }
 		});
 	});
@@ -105,6 +105,6 @@ test("evol-driven tower --no-open serves until SIGINT, then exits 0", { skip: bu
 	const code = await exited;
 	if (process.platform !== "win32") assert.equal(code, 0);
 	assert.equal(stderr, "");
-	assert.equal(stdout, `Gentle Tower: ${url}\nPress Ctrl+C to stop.\n`);
+	assert.equal(stdout, `Evol Tower: ${url}\nPress Ctrl+C to stop.\n`);
 	await assert.rejects(fetch(url));
 });

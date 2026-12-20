@@ -747,6 +747,12 @@ test("checkPeerVersionPin reports a mismatched minimum clearly", () => {
 	assert.match(result.message, new RegExp(MIN_PI_VERSION.replace(/\./g, "\\.")));
 });
 
+test("checkPeerVersionPin accepts an exact peer at or above the minimum and refuses one below it (D44)", () => {
+	const peer = (range: string) => checkPeerVersionPin({ peerDependencies: { "@earendil-works/pi-coding-agent": range } }, "@earendil-works/pi-coding-agent", "1.2.0");
+	assert.deepEqual(peer("1.8.0"), { ok: true, pinned: "1.8.0" });
+	assert.equal(peer("1.1.0").ok, false);
+});
+
 test("checkPeerVersionPin passes for a matching pin", () => {
 	const result = checkPeerVersionPin({ peerDependencies: { "@earendil-works/pi-coding-agent": ">=0.85.1" } }, "@earendil-works/pi-coding-agent", "0.85.1");
 	assert.deepEqual(result, { ok: true, pinned: ">=0.85.1" });
@@ -755,18 +761,19 @@ test("checkPeerVersionPin passes for a matching pin", () => {
 test("Pi 1.2.0 baseline and host peers follow the open development range policy", () => {
 	const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 	assert.equal(MIN_PI_VERSION, "1.2.0");
-	assert.equal(pkg.peerDependencies["@earendil-works/pi-coding-agent"], ">=1.2.0");
-	assert.equal(pkg.engines.node, "^22.19.0 || >=23.6.0");
+	assert.equal(pkg.peerDependencies["@earendil-works/pi-coding-agent"], "1.8.0");
+	assert.equal(pkg.engines.node, ">=24.0.0");
 	for (const name of ["@earendil-works/pi-ai", "@earendil-works/pi-tui"]) {
-		assert.equal(pkg.peerDependencies[name], "*");
+		assert.equal(pkg.peerDependencies[name], "1.8.0");
 		assert.equal(pkg.peerDependenciesMeta[name].optional, true);
 		assert.equal(pkg.dependencies[name], undefined);
 	}
 	// Development ranges are policy specifiers; their floor never drops below
 	// the runtime minimum the launcher enforces.
 	for (const name of ["@earendil-works/pi-coding-agent", "@earendil-works/pi-ai", "@earendil-works/pi-tui"]) {
-		assert.equal(pkg.devDependencies[name], ">=1.2.0", name);
-		assert.equal(checkPiVersion(pkg.devDependencies[name].slice(2)).ok, true, name);
+		// D44: exact, verified release for development; never below the launcher's runtime minimum.
+		assert.equal(pkg.devDependencies[name], "1.8.0", name);
+		assert.equal(checkPiVersion(pkg.devDependencies[name]).ok, true, name);
 	}
 });
 
@@ -1227,7 +1234,7 @@ test("otherPackageInjections excludes a settings path entry that resolves via re
 	const result = otherPackageInjections({
 		settingsText: '{"packages":["link-other","npm:some-other"]}',
 		agentDir: "/agent",
-		// skip.dir mirrors bin/gentle-shell.mjs's --package-root case, where
+		// skip.dir mirrors bin/evol-driven.mjs's --package-root case, where
 		// it is already the realpath of the effective package root.
 		skip: { kind: "path", dir: "/real/other" },
 		realpath: (dir) => (dir === linkOtherDir ? "/real/other" : dir),
@@ -1926,7 +1933,7 @@ test("discoverLooseExtensionEntries returns an empty list when readdir throws (m
 
 // --- planSpawn / quoteForCmdExe ----------------------------------------------
 //
-// R3-001: on win32, `findOnPath` in bin/gentle-shell.mjs can resolve a PATHEXT
+// R3-001: on win32, `findOnPath` in bin/evol-driven.mjs can resolve a PATHEXT
 // candidate such as a .CMD or .BAT shim (exactly how an npm-installed `pi`
 // lands on PATH). Node refuses to spawn a batch file directly without
 // `shell: true` (EINVAL), so both the version probe and the real launch must
@@ -2010,7 +2017,7 @@ test("quoteForCmdExe quotes an empty token", () => {
 
 // --- restoreJsonField ---------------------------------------------------------
 //
-// Pure JSON merge used by bin/gentle-shell.mjs's setup flow to restore a
+// Pure JSON merge used by bin/evol-driven.mjs's setup flow to restore a
 // single field of `~/.gentle-ai/state.json` (managed_asset_digest) after the
 // pinned gentle-ai spawn rewrites it, the same way the whole-file
 // snapshot/restore already protects `~/.pi/gentle-ai/persona.json` — but
@@ -2069,7 +2076,7 @@ test("restoreJsonField matches compact formatting (no indent, no trailing newlin
 
 // --- forceJsonFieldIfAbsentInOriginal ------------------------------------------
 //
-// Pure JSON merge used by bin/gentle-shell.mjs's setup flow to make sure a
+// Pure JSON merge used by bin/evol-driven.mjs's setup flow to make sure a
 // home gentle-shell provisions ends up with the default Gentle Shell theme
 // unless the home (or the user) already had an opinion about it — even when
 // gentle-ai's own managed install wrote a *different* default theme into
@@ -2126,7 +2133,7 @@ test("forceJsonFieldIfAbsentInOriginal matches the current text's own indentatio
 
 // --- shellQuote ---------------------------------------------------------------
 //
-// Used by bin/gentle-shell.mjs to build the copy-pasteable
+// Used by bin/evol-driven.mjs to build the copy-pasteable
 // `gentle-shell <home selector> remove <source>` remediation command it
 // prints after a failed conflicting-package removal: an unquoted --home
 // <dir> containing a space would silently split into two shell words if
@@ -2196,7 +2203,7 @@ test("the isolated-home bootstrap creates ~/.gentle-shell as 0700 under umask 00
 		const piScript = join(root, "fake-pi.mjs");
 		writeFileSync(piScript, "#!/usr/bin/env node\nif (process.argv.includes('--version')) console.log('1.2.0');\n");
 		chmodSync(piScript, 0o755);
-		const binPath = fileURLToPath(new URL("../bin/gentle-shell.mjs", import.meta.url));
+		const binPath = fileURLToPath(new URL("../bin/evol-driven.mjs", import.meta.url));
 		const env = { HOME: root, USERPROFILE: root, PATH: process.env.PATH ?? "/usr/bin:/bin", GENTLE_SHELL_PI: piScript, GENTLE_SHELL_NO_AUTO_SETUP: "1" };
 		const result = spawnSync("/bin/sh", ["-c", 'umask 002; exec "$0" "$@"', process.execPath, binPath, "hello"], { env, encoding: "utf8", input: "" });
 		assert.equal(result.status, 0, result.stderr);

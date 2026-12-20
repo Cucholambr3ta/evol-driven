@@ -196,7 +196,7 @@ test("runBundledInstall on Windows installs the pinned Go, writes the user Path 
 	assert.ok(h.calls.includes("path registry true"));
 	// A .cmd launcher would need cmd.exe: setup runs the same Node and entry it runs.
 	assert.equal(h.runs[0].command, h.layout.node);
-	assert.deepEqual(h.runs[0].args, ["C:\\L\\gentle-shell\\versions\\4.1.0-1.0.2\\node_modules\\gentle-pi\\bin\\gentle-shell.mjs", "setup"]);
+	assert.deepEqual(h.runs[0].args, ["C:\\L\\gentle-shell\\versions\\4.1.0-1.0.2\\node_modules\\gentle-pi\\bin\\evol-driven.mjs", "setup"]);
 });
 
 // T6 (S7): the applied PATH entry is kept in the prefix, so self-uninstall reverts exactly it.

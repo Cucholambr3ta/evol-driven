@@ -14,6 +14,7 @@ import { changeAgentSwitch, projectAgents } from "./agents/switch.mjs";
 import { t } from "./i18n.mjs";
 import { recordInterrogation } from "./interrogation.mjs";
 import { memoryStatus } from "./memory/sync.mjs";
+import { initProject } from "./init.mjs";
 import { findProjectRoot } from "./paths.mjs";
 import { isPhase } from "./phases.mjs";
 import { LIBRARY_COMMANDS, runLibraryCommand } from "./cli-library.mjs";
@@ -33,7 +34,8 @@ import { renderStatus, statusReport } from "./status.mjs";
 
 
 export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key", "restore-key", "agents"]         ;
-export const READ_COMMANDS = ["status", "doctor", "memoria", ...LIBRARY_COMMANDS]         ;
+// `init` adopts a folder as a project: it creates files and the gate key but never approves or advances anything.
+export const READ_COMMANDS = ["init", "status", "doctor", "memoria", ...LIBRARY_COMMANDS]         ;
 export const isEvolCommand = (name                    )          => name !== undefined && ([...HUMAN_COMMANDS, ...READ_COMMANDS]            ).includes(name);
 
 function askHidden(prompt        )                  {
@@ -240,6 +242,43 @@ async function doctor(args          , io       )                  {
 	return report.healthy ? 0 : 1;
 }
 
+function init(args          , io       )         {
+	const valued = new Set(["--name", "--perfil", "--disciplinas", "--modulo", "--lenguaje"]);
+	const modules           = [];
+	const values                         = {};
+	let dir                    ;
+	for (let i = 0; i < args.length; i += 1) {
+		const arg = args[i]          ;
+		if (valued.has(arg)) {
+			const value = args[i + 1];
+			if (value === undefined) throw new UserError("init.missing_value", { option: arg });
+			if (arg === "--modulo") modules.push(value);
+			else values[arg] = value;
+			i += 1;
+		} else if (arg === "--no-memory") values[arg] = "";
+		else if (arg.startsWith("-")) throw new UserError("init.unknown_option", { option: arg });
+		else if (dir === undefined) dir = arg;
+		else throw new UserError("init.unknown_option", { option: arg });
+	}
+	const extra = io.env["EVOL_DRIVEN_CONTROLLER_DIR"] ? { controllerDir: resolve(io.env["EVOL_DRIVEN_CONTROLLER_DIR"]) } : {};
+	const result = initProject({
+		dir: resolve(io.cwd, dir ?? "."),
+		...(values["--name"] === undefined ? {} : { name: values["--name"] }),
+		...(values["--perfil"] === undefined ? {} : { profile: values["--perfil"] }),
+		...(values["--disciplinas"] === undefined ? {} : { disciplines: values["--disciplinas"].split(",").map((id) => id.trim()).filter((id) => id !== "") }),
+		...(modules.length === 0 ? {} : { modules }),
+		...(values["--lenguaje"] === undefined ? {} : { stack: values["--lenguaje"] }),
+		...("--no-memory" in values ? { memory: false } : {}),
+		...extra,
+	});
+	io.out(t("init.done", { name: result.name, root: result.root }));
+	io.out(t("init.created"));
+	io.out(t("init.engram", { project: result.engramProject }));
+	for (const note of result.notes) io.out(`  · ${note}`);
+	io.out(t("init.next"));
+	return 0;
+}
+
 /** Read-only view of the memory mirror. Searching memory happens inside the agent session, never from this CLI. */
 function memoria(io       )         {
 	const root = findProjectRoot(io.cwd);
@@ -259,7 +298,7 @@ export function evolHelpLines()           {
 		`  ${t("cli.help.human")}`,
 		...["approve", "next", "interrogate", "disciplines", "backup_key", "restore_key"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
 		`  ${t("cli.help.read")}`,
-		...["status", "doctor", "memoria", "agents", "library"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
+		...["init", "status", "doctor", "memoria", "agents", "library"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
 	];
 }
 
@@ -286,6 +325,7 @@ export async function runEvolCommand(argv          , io        = terminalIo())  
 				for (const line of evolHelpLines()) io.out(line);
 				return 0;
 			}
+			case "init": return init(args, io);
 			case "doctor": return await doctor(args, io);
 			case "memoria": return memoria(io);
 			default: {

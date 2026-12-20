@@ -1,4 +1,4 @@
-// Gentle Tower publisher: every top-level Gentle Shell session keeps one private
+// Evol Tower publisher: every top-level Gentle Shell session keeps one private
 // snapshot of itself in the tower hub, so the web tower can draw it as a floor.
 // Read-only: it reuses the existing todo replay, session stats, ODD phase and
 // the desktop agents adapter; it owns no state of its own beyond the file.
@@ -176,7 +176,7 @@ export function createTowerPublisher(pi: ExtensionAPI, options: TowerPublisherOp
 					// Not bounded on purpose: the person may take as long as they need to decide.
 					if (c.hasUI !== true || typeof c.ui?.confirm !== "function") return say(`Raising permissions to ${action.mode} needs the terminal: this session cannot ask`, false);
 					let approved = false;
-					try { approved = (await c.ui.confirm("Gentle Tower", `The tower asks to raise this session's permissions from ${from} to ${action.mode}. Allow?`)) === true; } catch { approved = false; }
+					try { approved = (await c.ui.confirm("Evol Tower", `The tower asks to raise this session's permissions from ${from} to ${action.mode}. Allow?`)) === true; } catch { approved = false; }
 					if (!approved) return say(`Raising permissions to ${action.mode} was declined in the terminal`, false);
 				}
 				const applied = `Permissions: ${action.mode}${raise ? " (approved in the terminal)" : ""}`;
@@ -278,19 +278,19 @@ export function createTowerPublisher(pi: ExtensionAPI, options: TowerPublisherOp
 		void opened?.then((s) => s.close()).catch(() => undefined);
 	});
 
-	pi.registerCommand("gentle:tower", {
-		description: "Open the Gentle Tower: every Gentle Shell session as a floor, in your browser",
+	pi.registerCommand("evol-tower", {
+		description: "Open the Evol Tower: every Gentle Shell session as a floor, in your browser",
 		handler: async (_args, c) => {
 			// Same startup as `gentle-shell tower`: hub, web app, token, presence, new floors.
 			server ??= openTowerServer(env, { webDir });
 			try {
 				const s = await server;
-				c.ui.notify(`Gentle Tower: ${s.url}`, "info");
+				c.ui.notify(`Evol Tower: ${s.url}`, "info");
 				openUrl(s.url);
 			} catch (error) {
 				server = undefined;
 				if (error instanceof TowerNotBuiltError) return c.ui.notify(error.message, "warning");
-				c.ui.notify(`Gentle Tower could not start: ${error instanceof Error ? error.message : String(error)}`, "error");
+				c.ui.notify(`Evol Tower could not start: ${error instanceof Error ? error.message : String(error)}`, "error");
 			}
 		},
 	});

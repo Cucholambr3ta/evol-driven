@@ -194,10 +194,8 @@ test("both walks report no drift when sources, runtime/*.mjs, requiredPaths, and
 	}
 });
 
-test("required package paths include every browser installation wizard file", () => {
+test("required package paths include every kept installation file (the browser wizard is retired)", () => {
 	const expected = [
-		"bin/gentle-shell-install.mjs",
-		"scripts/installer-server.mjs",
 		"scripts/installer-runner.mjs",
 		"scripts/installer-preflight.mjs",
 		"scripts/installer-probes.mjs",
@@ -208,11 +206,6 @@ test("required package paths include every browser installation wizard file", ()
 		// The bundled install the wizard runs for a new release installation (T1c).
 		"scripts/bundled-wizard.mjs",
 		"scripts/bundled-install.mjs",
-		"scripts/bootstrap.sh",
-		"scripts/bootstrap.cmd",
-		"assets/install-wizard/index.html",
-		"assets/install-wizard/wizard.js",
-		"assets/install-wizard/wizard.css",
 	];
 	assert.deepEqual([...installerPaths].sort(), [...expected].sort());
 	for (const relativePath of expected) assert.ok(requiredPaths.includes(relativePath), relativePath);
@@ -224,12 +217,12 @@ test("missing required paths are reported, including directories in place of fil
 	const fixtureRoot = makeFixtureRoot();
 	try {
 		mkdirSync(join(fixtureRoot, "bin"), { recursive: true });
-		mkdirSync(join(fixtureRoot, "assets/install-wizard/index.html"), { recursive: true });
-		writeFileSync(join(fixtureRoot, "bin/gentle-shell-install.mjs"), "// entry\n");
+		mkdirSync(join(fixtureRoot, "assets/some-dir/index.html"), { recursive: true });
+		writeFileSync(join(fixtureRoot, "bin/entry.mjs"), "// entry\n");
 
 		assert.deepEqual(
-			missingRequiredPaths(fixtureRoot, ["bin/gentle-shell-install.mjs", "assets/install-wizard/index.html", "scripts/installer-server.mjs"]),
-			["assets/install-wizard/index.html", "scripts/installer-server.mjs"],
+			missingRequiredPaths(fixtureRoot, ["bin/entry.mjs", "assets/some-dir/index.html", "scripts/absent.mjs"]),
+			["assets/some-dir/index.html", "scripts/absent.mjs"],
 		);
 	} finally {
 		rmSync(fixtureRoot, { recursive: true, force: true });

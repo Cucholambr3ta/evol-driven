@@ -121,15 +121,15 @@ function uiCtx(messages: string[]): ExtensionContext {
 	return { ...fakeCtx([]), ui: { notify: (m: string) => messages.push(m) } } as unknown as ExtensionContext;
 }
 
-test("/gentle:tower opens the local tower once and reuses it", async () => {
+test("/evol-tower opens the local tower once and reuses it", async () => {
 	const dir = hub();
 	const web = join(dir, "..", "web");
 	(await import("node:fs")).mkdirSync(web, { recursive: true });
-	(await import("node:fs")).writeFileSync(join(web, "index.html"), "<title>Gentle Tower</title>");
+	(await import("node:fs")).writeFileSync(join(web, "index.html"), "<title>Evol Tower</title>");
 	const { pi, commands } = commandPi();
 	const opened: string[] = [];
 	const tower = createTowerPublisher(pi, { env: { GENTLE_TOWER_HOME: dir }, debounceMs: 0, webDir: web, openUrl: (u) => opened.push(u) });
-	const cmd = commands.get("gentle:tower");
+	const cmd = commands.get("evol-tower");
 	assert.ok(cmd, "command registered");
 	assert.match(cmd.description ?? "", /tower/i);
 	const messages: string[] = [];
@@ -138,17 +138,17 @@ test("/gentle:tower opens the local tower once and reuses it", async () => {
 	assert.equal(opened.length, 2);
 	assert.equal(opened[0], opened[1]);
 	assert.match(opened[0], /^http:\/\/127\.0\.0\.1:\d+\/[A-Za-z0-9_-]{32,}\/$/);
-	assert.match(messages[0], /Gentle Tower: http:\/\/127\.0\.0\.1/);
+	assert.match(messages[0], /Evol Tower: http:\/\/127\.0\.0\.1/);
 	await tower?.close();
 });
 
-test("/gentle:tower explains when the web app is not built", async () => {
+test("/evol-tower explains when the web app is not built", async () => {
 	const dir = hub();
 	const { pi, commands } = commandPi();
 	const opened: string[] = [];
 	createTowerPublisher(pi, { env: { GENTLE_TOWER_HOME: dir }, webDir: join(dir, "missing"), openUrl: (u) => opened.push(u) });
 	const messages: string[] = [];
-	await commands.get("gentle:tower")!.handler("", uiCtx(messages));
+	await commands.get("evol-tower")!.handler("", uiCtx(messages));
 	assert.deepEqual(opened, []);
 	assert.match(messages[0], /web app is not built/);
 });
@@ -329,7 +329,7 @@ test("raising permissions from the web applies only after the terminal approves"
 	const asked: Array<[string, string]> = [];
 	const { modes, current, s } = await doorCase("normal", "yolo", confirmCtx(async (t, m) => { asked.push([t, m]); return true; }));
 	assert.equal(asked.length, 1);
-	assert.equal(asked[0][0], "Gentle Tower");
+	assert.equal(asked[0][0], "Evol Tower");
 	assert.match(asked[0][1], /from normal to yolo/);
 	assert.deepEqual(modes, ["yolo"]);
 	assert.equal(current(), "yolo");
@@ -415,13 +415,13 @@ test("closing the session that opened the tower closes its server", async () => 
 	const dir = hub();
 	const web = join(dir, "..", "web");
 	(await import("node:fs")).mkdirSync(web, { recursive: true });
-	(await import("node:fs")).writeFileSync(join(web, "index.html"), "<title>Gentle Tower</title>");
+	(await import("node:fs")).writeFileSync(join(web, "index.html"), "<title>Evol Tower</title>");
 	const { pi, commands, fire } = commandPi();
 	const opened: string[] = [];
 	const tower = createTowerPublisher(pi, { env: { GENTLE_TOWER_HOME: dir }, debounceMs: 0, webDir: web, openUrl: (u) => opened.push(u) });
 	const ctx = fakeCtx([assistant(0.1)]);
 	await fire("session_start", ctx);
-	await commands.get("gentle:tower")!.handler("", uiCtx([]));
+	await commands.get("evol-tower")!.handler("", uiCtx([]));
 	assert.equal((await fetch(opened[0])).status, 200);
 	await fire("session_shutdown", ctx);
 	await wait(50);

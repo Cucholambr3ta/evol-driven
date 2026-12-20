@@ -17,7 +17,7 @@ import { readBannerConfig } from "../extensions/startup-banner.ts";
 // ~/.pi/gentle-ai that a Pi install with gentle-pi also uses.
 
 const posixOnly = { skip: process.platform === "win32" };
-const binPath = fileURLToPath(new URL("../bin/gentle-shell.mjs", import.meta.url));
+const binPath = fileURLToPath(new URL("../bin/evol-driven.mjs", import.meta.url));
 const MARKER = "GENTLE_SHELL_CONFIG_HOME";
 
 function scratch(): string {
@@ -145,7 +145,7 @@ test("the main-channel dev-binary registration ignores the marker and an empty G
 
 // --- migration -----------------------------------------------------------------
 
-// The same real filesystem bin/gentle-shell.mjs gives migrateStandaloneConfig.
+// The same real filesystem bin/evol-driven.mjs gives migrateStandaloneConfig.
 const fs = {
 	kind: (path: string) => {
 		try {

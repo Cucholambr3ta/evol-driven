@@ -6,7 +6,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-const bin = fileURLToPath(new URL("../bin/gentle-shell.mjs", import.meta.url));
+const bin = fileURLToPath(new URL("../bin/evol-driven.mjs", import.meta.url));
 
 // The real executable, with no terminal: the human acts refuse without opening the agent.
 test("evol-driven approve and next refuse without a terminal, with exit code 3 and no way around it", () => {

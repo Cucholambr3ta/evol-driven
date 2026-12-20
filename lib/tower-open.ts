@@ -1,4 +1,4 @@
-// Gentle Tower startup shared by `/gentle:tower` (inside a session) and
+// Evol Tower startup shared by `/evol-tower` (inside a session) and
 // `gentle-shell tower` (standalone): same hub, same built web app, same
 // localhost-only server with a fresh token, same "new floor" launcher.
 
@@ -15,11 +15,11 @@ import { startTowerServer, type TowerServer } from "./tower-server.ts";
 // lib/ and its generated runtime/ copy both sit one level under the package root.
 const PACKAGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const TOWER_WEB_DIR = join(PACKAGE_ROOT, "web", "tower", "dist");
-const LAUNCHER = join(PACKAGE_ROOT, "bin", "gentle-shell.mjs");
+const LAUNCHER = join(PACKAGE_ROOT, "bin", "evol-driven.mjs");
 
 export class TowerNotBuiltError extends Error {
 	constructor(webDir: string) {
-		super(`Gentle Tower: the web app is not built (${webDir}). Run: pnpm build:tower`);
+		super(`Evol Tower: the web app is not built (${webDir}). Run: pnpm build:tower`);
 		this.name = "TowerNotBuiltError";
 	}
 }
@@ -89,14 +89,14 @@ export async function runTower(options: RunTowerOptions): Promise<number> {
 	try {
 		server = await openTowerServer(options.env, options);
 	} catch (error) {
-		const message = error instanceof TowerNotBuiltError ? error.message : `Gentle Tower could not start: ${error instanceof Error ? error.message : String(error)}`;
+		const message = error instanceof TowerNotBuiltError ? error.message : `Evol Tower could not start: ${error instanceof Error ? error.message : String(error)}`;
 		options.stderr(`${message}\n`);
 		return 1;
 	}
 	try {
 		options.stdout(options.json
 			? `${JSON.stringify({ schema: TOWER_JSON_SCHEMA, url: server.url, host: server.host, port: server.port })}\n`
-			: `Gentle Tower: ${server.url}\nPress Ctrl+C to stop.\n`);
+			: `Evol Tower: ${server.url}\nPress Ctrl+C to stop.\n`);
 		if (options.open) (options.openUrl ?? openInBrowser)(server.url);
 		await (options.untilStopped ?? untilSignal)(server);
 	} finally {

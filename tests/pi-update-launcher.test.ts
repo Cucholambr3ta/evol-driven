@@ -29,7 +29,7 @@ function launch(args: string[], scenario = 'owned', piVersion = '1.2.0') {
  }
  const roots = [nodeModules, '/global/v11/other/node_modules', shellRoot, piRoot, `${piRoot}/dist/bundle/cli.js`, `${shellRoot}/.git`, `${shellRoot}/package.json`, `${shellRoot}/package-lock.json`];
  const bootstrap = `import { registerHooks } from 'node:module';
- const original = ${JSON.stringify(new URL('../bin/gentle-shell.mjs', import.meta.url).href)};
+ const original = ${JSON.stringify(new URL('../bin/evol-driven.mjs', import.meta.url).href)};
  registerHooks({load(url, context, next) {
   if (url === original) {
    let source = next(url, context).source.toString();
@@ -57,7 +57,7 @@ function launch(args: string[], scenario = 'owned', piVersion = '1.2.0') {
   }
  };
  await import(original);`;
- return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(bootstrap)}`, 'bin/gentle-shell.mjs', ...args], {encoding:'utf8', env: { ...process.env, EVOL_DRIVEN_ALLOW_UPDATES: '1' }});
+ return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(bootstrap)}`, 'bin/evol-driven.mjs', ...args], {encoding:'utf8', env: { ...process.env, EVOL_DRIVEN_ALLOW_UPDATES: '1' }});
 }
 
 for (const scenario of ['owned','adjacent','separate']) test(`public linked-store update succeeds for ${scenario}`, () => {

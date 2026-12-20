@@ -102,7 +102,7 @@ test("shared Engram environment reaches an actual Windows Node child with explic
 test("shared Engram environment retains sanitization and detached spawn wiring", () => {
 	assert.deepEqual(shell.sharedEngramEnv({ ENGRAM_BIN: "chosen", ENGRAM_OTHER: "value", ENGRAM_NO_UPDATE_CHECK: "0", GH_TOKEN: "token", GITHUB_TOKEN: "token", HOME: "home", TEMP: "chosen" }),
 		{ HOME: "home", TEMP: "chosen", ENGRAM_NO_UPDATE_CHECK: "1" });
-	const launcher = readFileSync(join(repository, "bin", "gentle-shell.mjs"), "utf8");
+	const launcher = readFileSync(join(repository, "bin", "evol-driven.mjs"), "utf8");
 	assert.match(launcher, /const env = sharedEngramEnv\(process\.env\);/);
 	assert.match(launcher, /spawn\(core, \["serve"\], \{ cwd: homedir\(\), env, detached: true, stdio: "ignore", windowsHide: true \}\)/);
 });
@@ -330,7 +330,7 @@ test("the live contract probe reads only /runtime-contract and answers the parse
 });
 
 test("the launcher wires the warn-only contract gate into companion verification and the ready shared server", () => {
-	const launcher = readFileSync(join(repository, "bin", "gentle-shell.mjs"), "utf8");
+	const launcher = readFileSync(join(repository, "bin", "evol-driven.mjs"), "utf8");
 	// ensureEngramCompanion reads <home>/npm/node_modules/gentle-engram/runtime-contract.json and warns only.
 	assert.match(launcher, /async function ensureEngramCompanion[\s\S]{0,300}warnEngramContractMismatch\(home\);/);
 	assert.match(launcher, /function warnEngramContractMismatch\([\s\S]{0,600}runtime-contract\.json/);
@@ -351,7 +351,7 @@ test("the launcher wires the warn-only contract gate into companion verification
 });
 
 test("the extensions update re-verifies the managed companion after the child completes", () => {
-	const launcher = readFileSync(join(repository, "bin", "gentle-shell.mjs"), "utf8");
+	const launcher = readFileSync(join(repository, "bin", "evol-driven.mjs"), "utf8");
 	// T4 (S2, S5): after the pi update --extensions child completes for a
 	// bundled, Shell-owned home, the same companion verification that setup and
 	// launch run runs even though a piSubcommand is set. Warn only: never a

@@ -1,4 +1,4 @@
-// Gentle Tower: every live Gentle Shell session, from the peer presence registry
+// Evol Tower: every live Gentle Shell session, from the peer presence registry
 // Gentle Agents already keeps (<home>/gentle-agents/presence). Read-only and
 // bounded. A session without the tower extension becomes a *basic* floor: name,
 // project and its live helpers, no tasks or cost, and it takes no actions.

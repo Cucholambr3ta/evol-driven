@@ -31,7 +31,7 @@ test("guard: a shell command that approves or advances is refused, in every spel
 		"evol approve",
 		"evol-dev next",
 		"evol-driven evol next",
-		"node bin/gentle-shell.mjs approve spec",
+		"node bin/evol-driven.mjs approve spec",
 		"cd /p && evol-driven approve briefing",
 		"echo ok; evol-driven next",
 	]) assert.match(evolToolCallVerdict("bash", { command }, root) ?? "", /person|persona/i, command);

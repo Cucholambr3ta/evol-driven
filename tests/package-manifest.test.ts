@@ -136,10 +136,11 @@ test("public docs and metadata advertise ODD and review without retired phase wo
 
 test("technical reference declares the tested Pi minimum required for agent_settled", () => {
 	const manifest = readPackageJson();
-	assert.equal(manifest.peerDependencies?.["@earendil-works/pi-coding-agent"], ">=1.2.0");
-	assert.equal(manifest.devDependencies?.["@earendil-works/pi-coding-agent"], ">=1.2.0");
+	// D44: the peer and the development install are the one exact, verified Pi release.
+	assert.equal(manifest.peerDependencies?.["@earendil-works/pi-coding-agent"], "1.8.0");
+	assert.equal(manifest.devDependencies?.["@earendil-works/pi-coding-agent"], "1.8.0");
 	assert.equal(manifest.peerDependenciesMeta?.["@earendil-works/pi-coding-agent"]?.optional, true);
-	assert.equal(manifest.engines?.node, "^22.19.0 || >=23.6.0");
+	assert.equal(manifest.engines?.node, ">=24.0.0");
 	for (const path of ["docs/readme-reference.md", "docs/gentle-shell.md"]) {
 		const source = readFileSync(join(PACKAGE_ROOT, path), "utf8");
 		assert.match(source, /Pi 1\.2\.0 or newer/, path);
@@ -158,14 +159,14 @@ test("technical reference declares the tested Pi minimum required for agent_sett
 test("packed runtime uses optional Pi host peers with one open development range and no duplicate direct dependencies", () => {
 	const manifest = readPackageJson();
 	for (const name of ["@earendil-works/pi-ai", "@earendil-works/pi-tui"]) {
-		assert.equal(manifest.peerDependencies?.[name], "*", name);
+		assert.equal(manifest.peerDependencies?.[name], "1.8.0", name);
 		assert.equal(manifest.peerDependenciesMeta?.[name]?.optional, true, name);
 	}
 	// The devDependency specifier is policy (a range); the resolved install is
 	// one exact release shared by every Pi host package.
 	const installed = new Set<string>();
 	for (const name of ["@earendil-works/pi-coding-agent", "@earendil-works/pi-ai", "@earendil-works/pi-tui"]) {
-		assert.equal(manifest.devDependencies?.[name], ">=1.2.0", name);
+		assert.equal(manifest.devDependencies?.[name], "1.8.0", name);
 		const metadata = JSON.parse(readFileSync(join(PACKAGE_ROOT, "node_modules", name, "package.json"), "utf8")) as { name: string; version: string };
 		assert.equal(metadata.name, name);
 		installed.add(metadata.version);
@@ -255,25 +256,6 @@ test("package verification names the native review runtime boundary and packaged
 		/createNativeReviewCli\(\)/,
 		"the production extension must construct its native client from the packaged runtime module",
 	);
-});
-
-test("double-click installers are attached to the release only after the verified publication", () => {
-	const workflow = readFileSync(join(PACKAGE_ROOT, ".github", "workflows", "publish.yml"), "utf8");
-	const job = workflow.match(/^ {2}installers:\n([\s\S]*?)(?=^ {2}[A-Za-z0-9_-]+:\n|(?![\s\S]))/m)?.[1];
-	assert.ok(job, "publish.yml has an installers job");
-	assert.match(job, /^ {4}needs: publish$/m, "installers wait for the verified npm publication");
-	assert.match(job, /^ {4}if: github\.repository == 'Gentleman-Programming\/gentle-shell'$/m);
-	assert.match(job, /^ {6}contents: write$/m, "only this job may write the release");
-	assert.match(job, /ref: \$\{\{ github\.sha \}\}/, "the installers come from the verified release commit");
-	assert.match(job, /persist-credentials: false/);
-	assert.match(job, /node scripts\/build-installer-bundles\.mjs --out "\$\{RUNNER_TEMP\}\/installers"/);
-	assert.match(job, /RELEASE_TAG: \$\{\{ needs\.publish\.outputs\.tag \}\}/, "the tag the publish job verified, not the raw input");
-	assert.match(job, /package-manager-cache: false/);
-	assert.match(workflow, /^ {4}outputs:\n {6}tag: \$\{\{ steps\.release\.outputs\.tag \}\}$/m, "publish exports its verified tag");
-	assert.match(job, /gh release upload "\$\{RELEASE_TAG\}" "\$\{RUNNER_TEMP\}"\/installers\/\* --repo "\$\{GITHUB_REPOSITORY\}" --clobber/);
-	const publish = workflow.match(/^ {2}publish:\n([\s\S]*?)(?=^ {2}installers:\n)/m)?.[1];
-	assert.ok(publish);
-	assert.doesNotMatch(publish, /contents: write/, "the npm publication job keeps read-only contents");
 });
 
 test("npm publication is bound to the exact package tag and triggering commit", () => {
@@ -1957,7 +1939,7 @@ test("pi-pretty wrapper uses cached ESM loading for compiled and pnpm symlink in
 test("evol-driven 0.1.0 package manifest declares the product identity", () => {
 	const packageJson = readPackageJson();
 	assert.equal(packageJson.name, "evol-driven");
-	assert.deepEqual(packageJson.bin, { "evol-driven": "bin/gentle-shell.mjs" });
+	assert.deepEqual(packageJson.bin, { "evol-driven": "bin/evol-driven.mjs" });
 	assert.equal(packageJson.version, "0.1.0", "the manifest is pinned to 0.1.0 (D21)");
 	assert.equal(packageJson.scripts?.test, "node scripts/run-test-suite.mjs");
 	assert.ok(packageJson.files?.includes("assets/"));

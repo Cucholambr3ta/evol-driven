@@ -1195,5 +1195,22 @@
 	"backup.restored": "Key restored from the copy.",
 	"backup.restored_gate_ok": "The restored key opens the signed gate log ({entries} entries verified).",
 	"backup.restored_gate_failed": "The key was restored, but the gate still does not verify: {reason}. Do not approve anything until this is understood.",
-	"doctor.journal_damaged": "{count} damaged line(s) in .evol/journal.jsonl. The valid events are still read; nothing is rewritten."
+	"doctor.journal_damaged": "{count} damaged line(s) in .evol/journal.jsonl. The valid events are still read; nothing is rewritten.",
+	"doctor.pi_unverified": "Pi {version} is not the verified version ({pinned}); it may work, but the suites ran on {pinned}.",
+	"cli.help.init": "init [folder]            adopt a folder as an evol project (--name, --perfil, --disciplinas, --modulo, --lenguaje, --no-memory)",
+	"init.done": "Project «{name}» created in {root} (phase briefing).",
+	"init.created": "Created: evol.config.json, .evol/ and the gate key (in the controller's directory, outside the project).",
+	"init.engram": "Memory: Engram project «{project}» in .engram/config.json.",
+	"init.next": "Next: fill in what `evol-driven status` flags and, when a phase is ready, approve it yourself with `evol-driven approve` (no agent does).",
+	"init.no_folder": "The folder {dir} does not exist.",
+	"init.already_project": "{dir} is already an evol project ({file}).",
+	"init.inside_project": "{dir} is inside the evol project {enclosing}. For a submodule, define it in its {file}.",
+	"init.state_exists": "There is already an evol state in {dir}; it is not overwritten.",
+	"init.profile_and_disciplines": "Use --perfil or --disciplinas, not both.",
+	"init.bad_stack": "--lenguaje must be one of: {stacks}.",
+	"init.bad_name": "Could not derive a valid name from «{raw}». Give one with --name (lowercase, digits and hyphens; starts with a letter).",
+	"init.bad_module": "--modulo «{spec}» is not valid. Format: name=path[:ID,ID,...]",
+	"init.module_folder_missing": "The folder of module «{name}» does not exist: {dir}",
+	"init.missing_value": "{option} needs a value.",
+	"init.unknown_option": "Unrecognized option or argument: {option}."
 }

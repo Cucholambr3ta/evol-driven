@@ -22,7 +22,7 @@ import {
 // `--version --json` and a read-only `setup --check [--json]`. `mcp list --json`
 // stays Pi's own command, forwarded unchanged.
 
-const binPath = fileURLToPath(new URL("../bin/gentle-shell.mjs", import.meta.url));
+const binPath = fileURLToPath(new URL("../bin/evol-driven.mjs", import.meta.url));
 const packageVersion = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version as string;
 const roots: string[] = [];
 after(() => roots.forEach((root) => rmSync(root, { recursive: true, force: true })));

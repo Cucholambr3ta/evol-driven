@@ -13,14 +13,14 @@ test("relaunch resolves the activated version's own Node and preserves arguments
 	mkdirSync(join(pkg, "scripts"), { recursive: true });
 	mkdirSync(join(pkg, "bin"));
 	writeFileSync(join(version, ".gentle-shell-version"), "4.2.0-1.2.0\n");
-	writeFileSync(join(pkg, "bin", "gentle-shell.mjs"), "// verified launcher\n");
+	writeFileSync(join(pkg, "bin", "evol-driven.mjs"), "// verified launcher\n");
 	writeFileSync(join(pkg, "scripts", "bundled-install.mjs"), `export function prefixLayout({root}) { return {node: root + '/runtime/new node/bin/node'}; }`);
 	if (process.platform === "win32") writeFileSync(join(root, "current"), "4.2.0-1.2.0\n");
 	else symlinkSync("versions/4.2.0-1.2.0", join(root, "current"));
 	const argv = ["--home", "path with spaces", "--continue", "a;literal"];
 	const result = await resolveStartupRelaunch({ root, home: tmpdir(), platform: process.platform, env: {}, argv });
 	assert.equal(result.command, root + "/runtime/new node/bin/node");
-	assert.deepEqual(result.args, [join(pkg, "bin", "gentle-shell.mjs"), ...argv]);
+	assert.deepEqual(result.args, [join(pkg, "bin", "evol-driven.mjs"), ...argv]);
 	assert.equal(result.env.GENTLE_SHELL_SKIP_STARTUP_UPDATE, "1");
 });
 

@@ -561,7 +561,7 @@ Every session with the tower extension writes a small snapshot of itself to `~/.
 To test a checkout's Tower with your existing Pi home, run this from the checkout root (after building its web app and runtime modules):
 
 ```sh
-node bin/gentle-shell.mjs --link --package-root "$PWD"
+node bin/evol-driven.mjs --link --package-root "$PWD"
 ```
 
 `--link` alone may use the `gentle-pi` already installed in that home, rather than the checkout; `--package-root` explicitly selects the checkout for this linked launch.

@@ -20,8 +20,8 @@ export const PROTECTED_FILES = [
 
 const SHELL_TOOLS = new Set(["bash", "shell", "execute_bash", "run_command"]);
 const WRITE_TOOLS = new Set(["write", "edit", "multi_edit", "multiedit", "apply_patch", "write_file", "edit_file", "str_replace_editor", "notebook_edit"]);
-// `evol-driven approve`, `evol approve`, `evol-dev next`, `evol-driven evol next`, `gentle-shell.mjs approve`...
-const HUMAN_ACT = /(?:^|[\s;&|(`"'/])(?:evol-driven|evol-dev|evol|gentle-shell(?:\.mjs)?)(?:\s+(?:evol|--?\S+))*\s+(approve|next)\b/;
+// `evol-driven approve`, `evol approve`, `evol-dev next`, `evol-driven evol next`, `evol-driven.mjs approve`...
+const HUMAN_ACT = /(?:^|[\s;&|(`"'/])(?:evol-driven(?:\.mjs)?|evol-dev|evol|gentle-shell(?:\.mjs)?)(?:\s+(?:evol|--?\S+))*\s+(approve|next)\b/;
 const WRITES_FILES = /(?:>>?|\btee\b|\bsed\s+(?:-\S*i|--in-place)|\bmv\b|\bcp\b|\brm\b|\btruncate\b|\bdd\b|\binstall\b|\bln\b)/;
 
 function pathsOf(input         )           {

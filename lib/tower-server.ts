@@ -1,4 +1,4 @@
-// Gentle Tower web server: serves the built web app and the hub's floors.
+// Evol Tower web server: serves the built web app and the hub's floors.
 // Closed by default: 127.0.0.1 only, a random port, a per-launch token on every
 // request, and any Origin other than its own is refused. Read-only for now:
 // actions come later and reuse Gentle Shell's own authority.
@@ -40,7 +40,7 @@ export interface TowerServer {
 
 const TYPES: Record<string, string> = {
 	".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-	".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ico": "image/x-icon",
+	".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ttf": "font/ttf", ".txt": "text/plain; charset=utf-8", ".ico": "image/x-icon",
 };
 const SECURITY_HEADERS = {
 	"X-Content-Type-Options": "nosniff",

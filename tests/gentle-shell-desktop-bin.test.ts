@@ -11,7 +11,7 @@ import { desktopUsage, HERDR_APP_VERSION } from "../lib/gentle-shell-desktop.ts"
 // `gentle-shell desktop` through the real bin with an isolated HOME and a fake
 // herdr-app on PATH; nothing is downloaded and the real Herdr is never touched.
 
-const binPath = fileURLToPath(new URL("../bin/gentle-shell.mjs", import.meta.url));
+const binPath = fileURLToPath(new URL("../bin/evol-driven.mjs", import.meta.url));
 const packageRoot = dirname(dirname(binPath));
 
 function fixture(t: TestContext) {
@@ -93,7 +93,7 @@ function bundledPrefix(t: TestContext) {
 	const launches = join(root, "launches.log");
 	const activePkg = join(prefix, "versions", active, "node_modules", "gentle-pi");
 	mkdirSync(join(activePkg, "bin"), { recursive: true });
-	writeFileSync(join(activePkg, "bin", "gentle-shell.mjs"), readFileSync(binPath));
+	writeFileSync(join(activePkg, "bin", "evol-driven.mjs"), readFileSync(binPath));
 	writeFileSync(join(activePkg, "package.json"), readFileSync(join(packageRoot, "package.json")));
 	for (const dir of ["runtime", "scripts"]) symlinkSync(join(packageRoot, dir), join(activePkg, dir));
 	const keptPkg = join(prefix, "versions", kept, "node_modules", "gentle-pi");
@@ -104,14 +104,14 @@ function bundledPrefix(t: TestContext) {
 		"export const ensureRuntime = async () => {};",
 		"export const ensureLauncher = () => ({ written: false });",
 	].join("\n"));
-	writeFileSync(join(keptPkg, "bin", "gentle-shell.mjs"), `import { appendFileSync } from "node:fs";\nappendFileSync(${JSON.stringify(launches)}, process.argv.slice(2).join(" ") + "\\n");\n`);
+	writeFileSync(join(keptPkg, "bin", "evol-driven.mjs"), `import { appendFileSync } from "node:fs";\nappendFileSync(${JSON.stringify(launches)}, process.argv.slice(2).join(" ") + "\\n");\n`);
 	for (const id of [active, kept]) writeFileSync(join(prefix, "versions", id, ".gentle-shell-version"), `${id}\n`);
 	symlinkSync(`versions/${active}`, join(prefix, "current"));
 	writeFileSync(join(prefix, "versions.history"), `${active}\n${kept}\n`);
 	mkdirSync(join(home, ".gentle-shell", "desktop"), { recursive: true });
 	writeFileSync(join(home, ".gentle-shell", "desktop", "state.json"), "{\"mods\":[\"gentle-chat\"],\"layout\":true}\n");
 	const env = { HOME: home, USERPROFILE: home, PATH: "/usr/bin:/bin", GENTLE_SHELL_NO_AUTO_SETUP: "1", EVOL_DRIVEN_ALLOW_UPDATES: "1" };
-	const run = (args: string[]) => spawnSync(process.execPath, [join(activePkg, "bin", "gentle-shell.mjs"), ...args], { env, encoding: "utf8", input: "" });
+	const run = (args: string[]) => spawnSync(process.execPath, [join(activePkg, "bin", "evol-driven.mjs"), ...args], { env, encoding: "utf8", input: "" });
 	return { prefix, active, kept, launches, run };
 }
 

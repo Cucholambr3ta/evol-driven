@@ -1195,5 +1195,22 @@
 	"backup.restored": "Clave restaurada desde la copia.",
 	"backup.restored_gate_ok": "La clave restaurada abre el registro firmado del gate ({entries} entradas verificadas).",
 	"backup.restored_gate_failed": "La clave se restauró, pero el gate sigue sin verificar: {reason}. No apruebes nada hasta entender por qué.",
-	"doctor.journal_damaged": "{count} línea(s) dañada(s) en .evol/journal.jsonl. Los eventos válidos se siguen leyendo; no se reescribe nada."
+	"doctor.journal_damaged": "{count} línea(s) dañada(s) en .evol/journal.jsonl. Los eventos válidos se siguen leyendo; no se reescribe nada.",
+	"doctor.pi_unverified": "Pi {version} no es la versión verificada ({pinned}); puede funcionar, pero las pruebas corrieron con {pinned}.",
+	"cli.help.init": "init [carpeta]            adopta una carpeta como proyecto evol (--name, --perfil, --disciplinas, --modulo, --lenguaje, --no-memory)",
+	"init.done": "Proyecto «{name}» creado en {root} (fase briefing).",
+	"init.created": "Creado: evol.config.json, .evol/ y la clave del gate (en la carpeta del controlador, fuera del proyecto).",
+	"init.engram": "Memoria: proyecto de Engram «{project}» en .engram/config.json.",
+	"init.next": "Siguiente: completa lo que marque `evol-driven status` y, cuando una fase esté lista, apruébala tú con `evol-driven approve` (ningún agente lo hace).",
+	"init.no_folder": "No existe la carpeta {dir}.",
+	"init.already_project": "{dir} ya es un proyecto evol ({file}).",
+	"init.inside_project": "{dir} está dentro del proyecto evol {enclosing}. Para un submódulo, defínelo en su {file}.",
+	"init.state_exists": "Ya hay un estado de evol en {dir}; no se sobrescribe.",
+	"init.profile_and_disciplines": "Usa --perfil o --disciplinas, no los dos.",
+	"init.bad_stack": "--lenguaje debe ser uno de: {stacks}.",
+	"init.bad_name": "No se pudo derivar un nombre válido de «{raw}». Indica uno con --name (minúsculas, números y guiones; empieza con letra).",
+	"init.bad_module": "--modulo «{spec}» no es válido. Formato: nombre=ruta[:ID,ID,...]",
+	"init.module_folder_missing": "La carpeta del módulo «{name}» no existe: {dir}",
+	"init.missing_value": "{option} necesita un valor.",
+	"init.unknown_option": "Opción o argumento no reconocido: {option}."
 }

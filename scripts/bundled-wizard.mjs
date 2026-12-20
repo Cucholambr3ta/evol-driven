@@ -212,7 +212,7 @@ export async function runBundledInstall(request, adapters) {
 		}]] : []),
 		// The .cmd launcher would need cmd.exe on Windows: there setup runs the Node and entry it runs.
 		...(planned("bundled-setup") ? [["shell-setup", async () => {
-			const entry = win32.join(layout.versions, consented.id, "node_modules", "gentle-pi", "bin", "gentle-shell.mjs");
+			const entry = win32.join(layout.versions, consented.id, "node_modules", "gentle-pi", "bin", "evol-driven.mjs");
 			const [command, args] = platform === "win32" ? [layout.node, [entry, "setup"]] : [layout.launcher, ["setup"]];
 			const result = await ops.run(command, args, { cwd: layout.root, env: setupEnvironment(layout, { platform, env, id: consented.id }), timeout: SETUP_TIMEOUT });
 			if (result?.status === 0) return;

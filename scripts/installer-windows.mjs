@@ -2,7 +2,7 @@ import { lstatSync, readdirSync, readFileSync, realpathSync, mkdirSync, writeFil
 import { dirname, extname, join, parse, resolve, win32 } from "node:path";
 import { spawnSync } from "node:child_process";
 import { gunzipSync } from "node:zlib";
-import { artifactFor, verifiedDownload, compatibleEngine, launchWizard, nodeRequirementSatisfied, pinnedPnpmCompatible } from "./installer-downloads.mjs";
+import { artifactFor, verifiedDownload, compatibleEngine, nodeRequirementSatisfied, pinnedPnpmCompatible } from "./installer-downloads.mjs";
 
 export const windowsNodeFloor = ">=24.3.0";
 const maxExpandedBytes = 128 * 1024 * 1024;
@@ -757,26 +757,3 @@ export function windowsBootstrapReason(error, step) {
 	return code ? `${code} (${step})` : `unexpected-${step}`;
 }
 
-export async function bootstrapWindows({ bundle, tools, env }) {
-	let step = "bundle";
-	try {
-		if (process.platform !== "win32") throw new Error("Windows bootstrap requires native Windows");
-		for (const file of ["package.json", "bin/gentle-shell-install.mjs", "scripts/installer-downloads.mjs", "scripts/installer-windows.mjs", "scripts/installer-windows-artifacts.json"]) {
-			if (!regular(join(bundle, file))) throw new Error("Required wizard bundle file missing");
-		}
-		const metadata = JSON.parse(readFileSync(join(bundle, "package.json"), "utf8"));
-		if (!compatibleEngine(windowsNodeFloor, process.versions.node) || !nodeRequirementSatisfied(metadata.engines?.node, process.versions.node) || metadata.packageManager !== `pnpm@${artifactFor("pnpm").version}`) throw new Error("Windows repository prerequisite rejected");
-		step = "tools-storage";
-		verifyWindowsStorage(tools, env);
-		const result = await ensureWindowsPnpm({ tools, env, onStep: (next) => { step = next; } });
-		// Fixed data handoff for the future T5 entry. No caller-controlled command text.
-		step = "launch";
-		// A native pnpm.exe is handed off as the command itself, a JS entry with its Node.
-		const handoff = result.prefix.length === 0 ? { GENTLE_INSTALL_PNPM_COMMAND: result.command }
-			: { GENTLE_INSTALL_PNPM_NODE: result.command, GENTLE_INSTALL_PNPM_ENTRY: result.prefix[0] };
-		const inherited = Object.entries(result.env).filter(([key]) => !/^GENTLE_INSTALL_PNPM_(?:NODE|ENTRY|COMMAND)$/i.test(key));
-		await launchWizard({ bundle, env: { ...Object.fromEntries(inherited), ...handoff } });
-	} catch (error) {
-		throw Object.assign(new Error("Windows bootstrap rejected"), { reason: windowsBootstrapReason(error, step) });
-	}
-}

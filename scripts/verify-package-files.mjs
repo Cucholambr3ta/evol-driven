@@ -10,10 +10,8 @@ import { DESIGN_CANVAS_ASSETS } from "../runtime/design-canvas-assets.mjs";
 
 const root = join(fileURLToPath(new URL("..", import.meta.url)));
 
-// Browser installation wizard: bootstrap scripts, entry, host and static assets.
+// Bundled installation machinery kept after retiring the browser wizard (E11): downloads, probes, runner, bundled install.
 export const installerPaths = Object.freeze([
-  "bin/gentle-shell-install.mjs",
-  "scripts/installer-server.mjs",
   "scripts/installer-runner.mjs",
   "scripts/installer-preflight.mjs",
   "scripts/installer-probes.mjs",
@@ -23,11 +21,6 @@ export const installerPaths = Object.freeze([
   "scripts/installer-windows-artifacts.json",
   "scripts/bundled-wizard.mjs",
   "scripts/bundled-install.mjs",
-  "scripts/bootstrap.sh",
-  "scripts/bootstrap.cmd",
-  "assets/install-wizard/index.html",
-  "assets/install-wizard/wizard.js",
-  "assets/install-wizard/wizard.css",
 ]);
 
 // The canvas server serves exactly these files; one list keeps the server and
@@ -35,7 +28,7 @@ export const installerPaths = Object.freeze([
 export const designCanvasAssetPaths = Object.freeze(Object.keys(DESIGN_CANVAS_ASSETS).map((name) => `assets/design-canvas/${name}`));
 
 export const requiredPaths = [
-  "bin/gentle-shell.mjs",
+  "bin/evol-driven.mjs",
   ...installerPaths,
   "extensions/evol.ts",
   "extensions/gentle-notifications.ts",
@@ -243,6 +236,7 @@ export const requiredPaths = [
 	"runtime/evol/agents/policy.mjs",
 	"runtime/evol/agents/switch.mjs",
 	"runtime/evol/guard.mjs",
+	"runtime/evol/init.mjs",
 	"runtime/evol/session-commands.mjs",
 	"runtime/evol/code-tools.mjs",
 	"runtime/evol/coverage.mjs",
@@ -646,10 +640,21 @@ export function reconcileGeneratedRuntimeSources(packageRoot, sources, paths) {
   return { drifted };
 }
 
-// Gentle Tower: /gentle:tower serves this built web app. It is a build output
+// Evol Tower: /evol-tower serves this built web app. It is a build output
 // (gitignored), so it is required only when the caller built it first:
 // prepack and prepublishOnly pass --with-built-web right after `pnpm build:tower`.
-export const builtWebPaths = Object.freeze(["web/tower/dist/index.html"]);
+export const builtWebPaths = Object.freeze([
+  "web/tower/dist/index.html",
+  // Fonts with their licenses, the brand mark and the Nexus floor: a build that drops them ships a broken or unlicensed tower.
+  "web/tower/dist/identidad/manrope.ttf",
+  "web/tower/dist/identidad/manrope-LICENSE.txt",
+  "web/tower/dist/identidad/atkinsonhyperlegible.ttf",
+  "web/tower/dist/identidad/atkinsonhyperlegible-LICENSE.txt",
+  "web/tower/dist/identidad/EVOL_LOGOTIPO_MASTER.svg",
+  "web/tower/dist/identidad/front.png",
+  "web/tower/dist/nexus/cutaway/base.png",
+  "web/tower/dist/nexus/puertas/frame_00001.png",
+]);
 export function packageRequiredPaths(argv = process.argv) {
   return argv.includes("--with-built-web") ? [...requiredPaths, ...builtWebPaths] : requiredPaths;
 }

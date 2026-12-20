@@ -26,17 +26,22 @@ pipeline de fases con aprobación humana firmada de *evol-driven-system* en un h
 
 ## Flujo de trabajo
 
-El harness heredado trabaja con **ODD (Organic Driven Development)**: exploración proporcional, documento de
-feature, delegación con razón y evidencia observada, más una *revisión nativa* (native review) elegida por la persona. Detalle en
-[docs/readme-reference.md](docs/readme-reference.md#organic-driven-development). La fusión con el pipeline de fases
-y su gate humano (D3) se incorpora en etapas posteriores.
+Pipeline de seis fases (`briefing → spec → plan → build → qa → retro`) fusionado con ODD: exploración proporcional,
+documento de trabajo, delegación con razón y evidencia observada, más una *revisión nativa* (native review) opcional. Cada fase avanza
+solo con disciplinas verificadas **y** aprobación humana firmada; el agente nunca aprueba ni avanza.
+Detalle en [docs/evol/flujo.md](docs/evol/flujo.md); el ODD heredado, en [docs/readme-reference.md](docs/readme-reference.md#organic-driven-development).
 
 ## Uso
 
 ```bash
-pnpm install        # requiere Node ^22.19.0 || >=23.6.0 (a ≥ 24 en una etapa posterior)
+pnpm install        # requiere Node ≥ 24
 evol-driven --help
+evol-driven evol --help   # comandos del pipeline
+evol-driven init          # adopta la carpeta actual como proyecto evol
+evol-driven doctor        # diagnóstico de solo lectura
 ```
 
-Referencia técnica heredada del harness: [docs/readme-reference.md](docs/readme-reference.md).
-Los comandos humanos (`approve`, `next`) llegarán en etapas posteriores del plan.
+- Comandos, comandos de sesión `/evol-*` y herramientas del agente: [docs/evol/referencia.md](docs/evol/referencia.md).
+- Seguridad, privacidad, compatibilidad con evol 0.5 y recuperación: [docs/evol/seguridad.md](docs/evol/seguridad.md).
+- Referencia técnica heredada del harness (en inglés): [docs/readme-reference.md](docs/readme-reference.md).
+- Plan, decisiones e informes de cada etapa: `docs/fusion/`.

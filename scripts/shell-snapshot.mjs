@@ -28,7 +28,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const launcher = join(repoRoot, "bin", "gentle-shell.mjs");
+const launcher = join(repoRoot, "bin", "evol-driven.mjs");
 // Pi stores a project's sessions under `--<absolute path with / as ->--`.
 const sessionsDirFor = (projectDir) => join(homedir(), ".gentle-shell", "agent", "sessions", `--${resolve(projectDir).replace(/^\//, "").replaceAll("/", "-")}--`);
 const chromeCandidates = [

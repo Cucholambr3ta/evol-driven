@@ -6,7 +6,7 @@
 	"license": "MIT",
 	"type": "module",
 	"bin": {
-		"evol-driven": "bin/gentle-shell.mjs"
+		"evol-driven": "bin/evol-driven.mjs"
 	},
 	"keywords": [
 		"pi-package",
@@ -52,6 +52,8 @@
 		"README.md",
 		"README.en.md",
 		"THIRD_PARTY_NOTICES.md",
+		"DEPENDENCIES.md",
+		"CHANGELOG.md",
 		"LICENSES/",
 		"TRADEMARKS.md"
 	],
@@ -95,9 +97,9 @@
 		"yaml": "2.9.0"
 	},
 	"peerDependencies": {
-		"@earendil-works/pi-ai": "*",
-		"@earendil-works/pi-coding-agent": ">=1.2.0",
-		"@earendil-works/pi-tui": "*",
+		"@earendil-works/pi-ai": "1.8.0",
+		"@earendil-works/pi-coding-agent": "1.8.0",
+		"@earendil-works/pi-tui": "1.8.0",
 		"typebox": "*"
 	},
 	"peerDependenciesMeta": {
@@ -112,14 +114,14 @@
 		}
 	},
 	"devDependencies": {
-		"@earendil-works/pi-ai": ">=1.2.0",
-		"@earendil-works/pi-coding-agent": ">=1.2.0",
-		"@earendil-works/pi-tui": ">=1.2.0",
+		"@earendil-works/pi-ai": "1.8.0",
+		"@earendil-works/pi-coding-agent": "1.8.0",
+		"@earendil-works/pi-tui": "1.8.0",
 		"@types/node": "^24.13.3",
 		"typescript": "^5.9.3"
 	},
 	"engines": {
-		"node": "^22.19.0 || >=23.6.0"
+		"node": ">=24.0.0"
 	},
 	"packageManager": "pnpm@11.1.1"
 }

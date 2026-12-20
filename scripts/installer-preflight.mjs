@@ -8,10 +8,7 @@ import { artifactFor, goPinVersion, nodeRequirementClauses, nodeRequirementSatis
 
 // Read package metadata only: never import the launcher or execute postinstall.
 const metadata = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-function minimum(range) {
-	if (!/^>=\d+\.\d+\.\d+$/.test(range)) throw new Error("Unsupported preflight requirement range");
-	return range.slice(2);
-}
+const PI_RUNTIME_FLOOR = "1.2.0";
 // Node keeps the whole range (for example ^22.19.0 || >=23.6.0): a single
 // minimum would accept the unsupported 23.0-23.5 releases.
 function nodeRange(range) {
@@ -20,7 +17,9 @@ function nodeRange(range) {
 }
 export const requirements = Object.freeze({
 	node: nodeRange(metadata.engines.node),
-	pi: minimum(metadata.peerDependencies["@earendil-works/pi-coding-agent"]),
+	// The installer's floor is the launcher's runtime minimum. The peer is one exact, verified release (D44) and is
+	// enforced by npm at install time and reported by `doctor`; the installer does not refuse a newer-than-floor Pi.
+	pi: PI_RUNTIME_FLOOR,
 	// pnpm pack can omit packageManager; acquisition still has a verified pin.
 	pnpm: metadata.packageManager?.replace(/^pnpm@/, "") ?? artifactFor("pnpm").version,
 	shell: metadata.version,

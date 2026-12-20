@@ -49,7 +49,7 @@ export function gentleAiBinaryPath(
 }
 
 // ---------------------------------------------------------------------------
-// Bundled isolation (S9). The bundled launcher (bin/gentle-shell.mjs) gives Pi
+// Bundled isolation (S9). The bundled launcher (bin/evol-driven.mjs) gives Pi
 // and setup GENTLE_SHELL_PREFIX, its prefix. Every gentle-ai run a bundled
 // gentle-pi starts gets Gentle AI's own variables (gentle-ai #5462): its state,
 // backups and telemetry under <prefix>/gentle-ai, the gentle-pi config folder

@@ -15,7 +15,7 @@ import { translatorFromEnv } from "../lib/i18n/index.ts";
 // Limit (D22, spike S5): a process of the same user can fabricate a pty (`script`, python pty). That is what the OS
 // sandbox and the controller outside it are for (E0-S/E4a); no test here pretends the CLI alone stops it.
 
-const bin = fileURLToPath(new URL("../bin/gentle-shell.mjs", import.meta.url));
+const bin = fileURLToPath(new URL("../bin/evol-driven.mjs", import.meta.url));
 const ptyRun = fileURLToPath(new URL("./helpers/pty_run.py", import.meta.url));
 setTranslator(translatorFromEnv({ env: {}, configured: "en" }));
 

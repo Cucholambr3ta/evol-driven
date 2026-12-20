@@ -313,17 +313,8 @@ jobs:
         shell: bash
         run: |
           set +e
-          node --experimental-strip-types --test --test-reporter=tap tests/install-wizard.test.ts tests/installer-server.test.ts tests/verify-package-files.test.ts tests/installer-probes.test.ts tests/installer-runner.test.ts tests/installer-preflight.test.ts tests/installer-posix-bootstrap.test.ts tests/installer-windows-bootstrap.test.ts | tee "$RUNNER_TEMP/installer.tap"
-          status=("${PIPESTATUS[@]}")
-          if [ "${status[0]}" -ne 0 ]; then exit "${status[0]}"; fi
-          if [ "${status[1]}" -ne 0 ]; then exit "${status[1]}"; fi
-          if [ "$RUNNER_OS" = Windows ]; then
-            node scripts/verify-installer-tap.mjs < "$RUNNER_TEMP/installer.tap"
-            exit $?
-          fi
-
-      - name: Test installer TAP verifier
-        run: node --experimental-strip-types --test tests/verify-installer-tap.test.ts
+          node --experimental-strip-types --test --test-reporter=tap tests/verify-package-files.test.ts tests/installer-probes.test.ts tests/installer-runner.test.ts tests/installer-preflight.test.ts | tee "$RUNNER_TEMP/installer.tap"
+          exit "${PIPESTATUS[0]}"
 
       - name: Upload node.exe crash dumps (Windows, on failure)
         if: failure() && runner.os == 'Windows'

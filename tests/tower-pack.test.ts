@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import test from "node:test";
 import { builtWebPaths, packedFileList } from "../scripts/verify-package-files.mjs";
 
@@ -24,6 +24,12 @@ function scratchPackage({ withNpmignore }: { withNpmignore: boolean }): string {
 	if (withNpmignore) copyFileSync(join(towerDir, ".npmignore"), join(tower, ".npmignore"));
 	writeFileSync(join(tower, "dist", "index.html"), "<!doctype html><script type=\"module\" src=\"./assets/index.js\"></script>\n");
 	writeFileSync(join(tower, "dist", "assets", "index.js"), "console.log(\"tower\");\n");
+	// Every other built-web path the guard requires (fonts + licenses, brand mark, Nexus floor).
+	for (const path of builtWebPaths.filter((p) => p !== "web/tower/dist/index.html")) {
+		const file = join(dir, path);
+		mkdirSync(dirname(file), { recursive: true });
+		writeFileSync(file, "x\n");
+	}
 	mkdirSync(join(tower, "node_modules", "dep"), { recursive: true });
 	writeFileSync(join(tower, "node_modules", "dep", "index.js"), "\n");
 	return dir;

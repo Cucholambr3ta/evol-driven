@@ -115,6 +115,7 @@ const sources = [
 	"evol/agents/policy",
 	"evol/agents/switch",
 	"evol/guard",
+	"evol/init",
 	"evol/session-commands",
 	"evol/code-tools",
 	"evol/coverage",

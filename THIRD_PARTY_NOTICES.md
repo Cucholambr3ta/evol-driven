@@ -80,6 +80,16 @@ Generado a partir de `docs/fusion/legal/inventario-legal.json` (script `docs/fus
 
 **ts-morph 28.0.0 (E4b, D7).** Dependencia directa, versión exacta, sin scripts de instalación. La usa el indexador de código nativo (`lib/evol/codeintel/`) para resolver llamadas, herencia e importaciones de TypeScript/JavaScript; no hay alternativa en la biblioteca estándar. Trae `@ts-morph/common`, `code-block-writer`, `path-browserify`, `tinyglobby` (con `fdir` y `picomatch`) y `minimatch` (con `brace-expansion` y `balanced-match`, `@isaacs/nonrecursive-glob-match`); todas MIT salvo `minimatch` y `@isaacs/nonrecursive-glob-match`, que declaran **BlueOak-1.0.0** (licencia permisiva; el texto va con cada paquete). Se instaló respetando `minimumReleaseAge` (4320 min) y `trustPolicy: no-downgrade`; ts-morph 28.0.0 se publicó el 2026-04-12.
 
+## Binarios por plataforma de dependencias opcionales
+
+`@ff-labs/fff-node` y `ffi-rs` traen un paquete binario por plataforma como dependencia opcional; solo se instala el de la
+máquina. Versiones del lockfile: `@ff-labs/fff-bin-*` 0.10.6 (android-arm64, darwin-arm64, darwin-x64, linux-arm64-gnu,
+linux-arm64-musl, linux-x64-gnu, linux-x64-musl, win32-arm64, win32-x64) y `@yuuang/ffi-rs-*` 1.3.2 (android-arm64,
+darwin-arm64, darwin-x64, linux-arm-gnueabihf, linux-arm64-gnu, linux-arm64-musl, linux-x64-gnu, linux-x64-musl,
+win32-arm64-msvc, win32-ia32-msvc, win32-x64-msvc). Licencia **MIT** verificada en las copias instaladas de
+`@ff-labs/fff-bin-linux-x64-gnu` y `@yuuang/ffi-rs-linux-x64-gnu` y en sus paquetes padre; las demás plataformas
+**NO VERIFICADO** una a una (misma publicación y mismo padre MIT).
+
 ## Skills incluidas (heredadas del proyecto base)
 
 - **Apache-2.0**: branch-pr, chained-pr, cognitive-doc-design, comment-writer, design, gentle-ui-design, issue-creation, judgment-day, provider-defect-report, rdd-defect-workflow, skill-creator, skill-improver, tui-design, work-unit-commits
@@ -105,6 +115,7 @@ El texto completo de la licencia Apache-2.0 está en [LICENSES/Apache-2.0.txt](L
 
 - `assets/brand/*`: logotipo e isotipo oficiales de la marca Evol (propiedad del responsable del proyecto), copiados sin modificar desde el repositorio de branding; hashes en `assets/brand/BRAND_ASSETS.json`. No se redibujan ni se alteran.
 - `assets/sounds/*.wav`: tonos sintéticos originales del proyecto base, con receta de reproducción en `assets/sounds/LICENSE.md`.
+- **Evol Tower (`web/tower`)**: diseño espacial «Nexus» (capas del piso, puerta y geometría en `web/tower/public/nexus/`) y sprite de Buddy (`web/tower/public/identidad/front.png`): obra propia del responsable del proyecto, distribuida con el producto bajo MIT (confirmado por la persona el 2026-12-20). Tipografías **Manrope** (© 2018 The Manrope Project Authors) y **Atkinson Hyperlegible** (© 2020 Braille Institute of America, Inc.), ambas bajo **SIL Open Font License 1.1**; el texto de cada licencia viaja junto a la fuente en `web/tower/dist/identidad/`. Dependencia de la vista: `mermaid` (MIT, para diagramas); `vite` y `typescript` solo en tiempo de compilación. La vista no hace peticiones a hosts externos (comprobado en ET5).
 - Imágenes de `docs/assets`, `docs/images`, `docs/heredado` y `herdr/`: heredadas del proyecto base; procedencia y licencia **NO VERIFICADAS** (backlog E1). Las capturas y banners con marca Gentle no son marca propia (ver TRADEMARKS.md).
 
 ## Reglas de auditoría de skills (E4d)

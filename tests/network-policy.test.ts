@@ -9,7 +9,7 @@ import { gentleAiProcessEnvironment, minimalBinaryEnvironment } from "../lib/nat
 
 // E2 (R3, R21): static and dynamic checks that the package does not talk to Gentle AI on its own.
 const root = join(import.meta.dirname, "..");
-const bin = fileURLToPath(new URL("../bin/gentle-shell.mjs", import.meta.url));
+const bin = fileURLToPath(new URL("../bin/evol-driven.mjs", import.meta.url));
 const roots: string[] = [];
 after(() => roots.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
@@ -24,7 +24,7 @@ const shipped = ["bin", "extensions", "lib", "runtime", "scripts"].flatMap((dir)
 
 // Every file that can open a network connection, with the reason it is allowed. A new one fails the test.
 const NETWORK_ALLOWLIST: Record<string, string> = {
-	"bin/gentle-shell.mjs": "update lookups, gated by update-policy (refused while updates are disabled)",
+	"bin/evol-driven.mjs": "update lookups, gated by update-policy (refused while updates are disabled)",
 	"lib/gentle-shell-bundled.ts": "bundled-install release download, only reached by the gated upgrade/setup flows",
 	"runtime/gentle-shell-bundled.mjs": "generated copy of lib/gentle-shell-bundled.ts",
 	"scripts/main-channel.mjs": "release lookup, only reached by the gated update flows",

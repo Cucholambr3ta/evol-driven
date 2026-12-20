@@ -15,7 +15,7 @@ import { shellQuote } from "../lib/gentle-shell-launcher.ts";
 // them: maybeAutoProvisionHome now takes its reasons from setupCheck, the
 // helper `setup --check` reports, and must keep saying the same thing.
 
-const binPath = fileURLToPath(new URL("../bin/gentle-shell.mjs", import.meta.url));
+const binPath = fileURLToPath(new URL("../bin/evol-driven.mjs", import.meta.url));
 const gentlePi = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version as string;
 const roots: string[] = [];
 after(() => roots.forEach((root) => rmSync(root, { recursive: true, force: true })));

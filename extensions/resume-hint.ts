@@ -7,7 +7,7 @@ import {
 	serializeResumeHandoff,
 } from "../lib/gentle-shell-resume-hint.ts";
 
-// Hands the quitting session to bin/gentle-shell.mjs, which prints a
+// Hands the quitting session to bin/evol-driven.mjs, which prints a
 // gentle-shell resume command below pi's "pi --session <id>" exit hint (see
 // lib/gentle-shell-resume-hint.ts). Inert unless the launcher set the env var.
 

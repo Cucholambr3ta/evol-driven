@@ -11,7 +11,7 @@
 //     back to the pinned binary silently.
 //   - Gentle Shell: the exact commit's source tarball, versioned
 //     `<version>-main.<sha12>` and packed without `prepack` (which runs the full
-//     test suite). `prepack` is also what builds Gentle Tower's web app, so the
+//     test suite). `prepack` is also what builds Evol Tower's web app, so the
 //     pack step runs `pnpm run build:tower` itself and refuses a tarball that
 //     lacks `web/tower/dist/index.html`, then installs globally like any local
 //     tarball.
@@ -232,7 +232,7 @@ export async function packMainShell({ commit, ctx, fetch, run, pnpm, fs, platfor
 			throw new MainChannelError("main-shell-pack-failed", "the downloaded source is not the gentle-pi package");
 		}
 		manifest.version = mainVersion(manifest.version, commit);
-		// prepack runs the full test suite and builds Gentle Tower; postinstall (the
+		// prepack runs the full test suite and builds Evol Tower; postinstall (the
 		// native binary) stays. Without prepack, pack would omit web/tower/dist and
 		// `gentle-shell tower` would fail on every main-channel install (Linux
 		// included): the files list ships dist/, but only after build:tower.
@@ -245,11 +245,11 @@ export async function packMainShell({ commit, ctx, fetch, run, pnpm, fs, platfor
 			cwd: source, deadlineMs: deadlines.build, stderrTail: 4096,
 		});
 		if (!succeeded(tower)) {
-			throw new MainChannelError("main-shell-tower-build-failed", "the Gentle Tower web app could not be built for the main package", stderrCause(tower));
+			throw new MainChannelError("main-shell-tower-build-failed", "the Evol Tower web app could not be built for the main package", stderrCause(tower));
 		}
 		const towerIndex = join(source, "web", "tower", "dist", "index.html");
 		if (!(await fs.stat(towerIndex).then((info) => info.isFile(), () => false))) {
-			throw new MainChannelError("main-shell-tower-build-failed", "the Gentle Tower web app build did not produce web/tower/dist/index.html");
+			throw new MainChannelError("main-shell-tower-build-failed", "the Evol Tower web app build did not produce web/tower/dist/index.html");
 		}
 		const pack = await run(pnpm.command, [...pnpm.prefix, "pack", "--pack-destination", packages], { cwd: source, deadlineMs: deadlines.pack });
 		const tgz = join(packages, `gentle-pi-${manifest.version}.tgz`);

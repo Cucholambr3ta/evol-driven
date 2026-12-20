@@ -12,7 +12,7 @@ node scripts/shell-snapshot.mjs --latest-rich --cols 80 --rows 24    # narrow
 ```
 
 - It forks the session into a `/tmp/gentle-eyes.*` scratch dir (`--fork --session-dir`), so the source session is never written.
-- It launches the checkout's own `bin/gentle-shell.mjs` in fullscreen under ttyd and headless Chrome, and prints PNG paths; read them with the image-capable read tool.
+- It launches the checkout's own `bin/evol-driven.mjs` in fullscreen under ttyd and headless Chrome, and prints PNG paths; read them with the image-capable read tool.
 - It strips inherited agent variables (`PI_*`, `GENTLE_PI_*`, `GENTLE_SHELL_*`, `HERDR_*`); without that a shell launched from an agent acts as a child and never mounts the rail.
 - Never type prompts into the captured shell: it inherits the user's permission mode.
 - Remove the scratch dirs it reports when done.

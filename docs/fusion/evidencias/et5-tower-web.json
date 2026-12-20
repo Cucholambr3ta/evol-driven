@@ -1,0 +1,123 @@
+{
+  "origin": "local",
+  "viewports": [
+    "1280x800 light/es",
+    "1280x800 dark/en",
+    "375x812 light/es",
+    "375x812 dark/en"
+  ],
+  "checks": {
+    "offlineNotice": true
+  },
+  "axe": [
+    {
+      "label": "1280x800 light/es building",
+      "violations": []
+    },
+    {
+      "label": "1280x800 light/es room panel",
+      "violations": []
+    },
+    {
+      "label": "1280x800 light/es #intercom",
+      "violations": []
+    },
+    {
+      "label": "1280x800 light/es #library",
+      "violations": []
+    },
+    {
+      "label": "1280x800 light/es #consumption",
+      "violations": []
+    },
+    {
+      "label": "1280x800 light/es tour",
+      "violations": []
+    },
+    {
+      "label": "1280x800 dark/en building",
+      "violations": []
+    },
+    {
+      "label": "1280x800 dark/en room panel",
+      "violations": []
+    },
+    {
+      "label": "1280x800 dark/en #intercom",
+      "violations": []
+    },
+    {
+      "label": "1280x800 dark/en #library",
+      "violations": []
+    },
+    {
+      "label": "1280x800 dark/en #consumption",
+      "violations": []
+    },
+    {
+      "label": "1280x800 dark/en tour",
+      "violations": []
+    },
+    {
+      "label": "375x812 light/es building",
+      "violations": []
+    },
+    {
+      "label": "375x812 light/es room panel",
+      "violations": []
+    },
+    {
+      "label": "375x812 light/es #intercom",
+      "violations": []
+    },
+    {
+      "label": "375x812 light/es #library",
+      "violations": []
+    },
+    {
+      "label": "375x812 light/es #consumption",
+      "violations": []
+    },
+    {
+      "label": "375x812 light/es tour",
+      "violations": []
+    },
+    {
+      "label": "375x812 dark/en building",
+      "violations": []
+    },
+    {
+      "label": "375x812 dark/en room panel",
+      "violations": []
+    },
+    {
+      "label": "375x812 dark/en #intercom",
+      "violations": []
+    },
+    {
+      "label": "375x812 dark/en #library",
+      "violations": []
+    },
+    {
+      "label": "375x812 dark/en #consumption",
+      "violations": []
+    },
+    {
+      "label": "375x812 dark/en tour",
+      "violations": []
+    }
+  ],
+  "http": [
+    "1280x800 light/es: 404 /<token>/api/memory/search?project=demo&q=demo",
+    "1280x800 light/es: 404 /<token>/api/memory/review?project=demo",
+    "1280x800 dark/en: 404 /<token>/api/memory/search?project=demo&q=demo",
+    "1280x800 dark/en: 404 /<token>/api/memory/review?project=demo",
+    "375x812 light/es: 404 /<token>/api/memory/search?project=demo&q=demo",
+    "375x812 light/es: 404 /<token>/api/memory/review?project=demo",
+    "375x812 dark/en: 404 /<token>/api/memory/search?project=demo&q=demo",
+    "375x812 dark/en: 404 /<token>/api/memory/review?project=demo"
+  ],
+  "errors": [],
+  "external": [],
+  "passed": true
+}

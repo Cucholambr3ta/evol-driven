@@ -839,7 +839,7 @@ export async function installVersion({ layout, manifest, lockfile, unverified = 
 		}
 		const shellDirectory = installedPackage(destination, "gentle-pi", shell, "gentle-pi");
 		installedPackage(destination, PI_PACKAGE, pi, "Pi");
-		if (!regular(path.join(shellDirectory, "bin", "gentle-shell.mjs"))) throw new Error("Installed gentle-pi has no launcher entry");
+		if (!regular(path.join(shellDirectory, "bin", "evol-driven.mjs"))) throw new Error("Installed gentle-pi has no launcher entry");
 		replaceAtomically(marker, (temp) => writeFileSync(temp, `${id}\n`, { flag: "wx", mode: 0o600 }));
 		return { id, path: destination, installed: true };
 	} catch (error) {
@@ -1228,7 +1228,7 @@ export async function checkLauncher(layout, { id, shell, pi, platform = layout.p
 	// that runs this version in bundled mode for its --version (exact Pi).
 	const launchEnv = { ...Object.fromEntries(Object.entries(pnpmEnvironment(layout, { platform, env })).filter(([key]) => !/^(?:gentle_|pi_)/i.test(key))),
 		[VERIFY_ENV]: id };
-	const entry = pathFor(platform).join(layout.versions, id, "node_modules", "gentle-pi", "bin", "gentle-shell.mjs");
+	const entry = pathFor(platform).join(layout.versions, id, "node_modules", "gentle-pi", "bin", "evol-driven.mjs");
 	const [command, args] = launcher && platform !== "win32" ? [layout.launcher, ["--version"]] : [layout.node, [entry, "--version"]];
 	const result = await (run ?? runCommand)(command, args, { cwd: layout.root, env: launchEnv, timeout: 120000 });
 	const reported = String(result.stdout ?? "").trim();
@@ -1253,7 +1253,7 @@ export async function rollbackBundled({ layout, home, platform = layout.platform
 }
 
 /** The launcher text: our Node running the current gentle-pi's
- * bin/gentle-shell.mjs, passing every argument and the exit code. Without an
+ * bin/evol-driven.mjs, passing every argument and the exit code. Without an
  * active version it says so and exits 1. The Windows one reads the pointer file
  * with delayed expansion off, so `!`, `%`, `^` or `&` in the prefix path stay
  * literal inside its quotes.
@@ -1261,14 +1261,14 @@ export async function rollbackBundled({ layout, home, platform = layout.platform
 export function launcherText(layout) {
 	if (layout.platform === "win32") {
 		const node = win32.relative(layout.root, layout.node);
-		const entry = "%~dp0..\\versions\\%GENTLE_SHELL_CURRENT%\\node_modules\\gentle-pi\\bin\\gentle-shell.mjs";
+		const entry = "%~dp0..\\versions\\%GENTLE_SHELL_CURRENT%\\node_modules\\gentle-pi\\bin\\evol-driven.mjs";
 		return ["@echo off", `rem ${LAUNCHER_MARK}`, "setlocal DisableDelayedExpansion", 'set "GENTLE_SHELL_CURRENT="',
 			'if exist "%~dp0..\\current" set /p GENTLE_SHELL_CURRENT=<"%~dp0..\\current"', "if not defined GENTLE_SHELL_CURRENT goto missing",
 			`if not exist "${entry}" goto missing`, `"%~dp0..\\${node}" "${entry}" %*`, "exit /b %errorlevel%", ":missing",
 			`>&2 echo ${LAUNCHER_MISSING}`, "exit /b 1", ""].join("\r\n");
 	}
 	const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`;
-	const entry = posix.join(layout.current, "node_modules/gentle-pi/bin/gentle-shell.mjs");
+	const entry = posix.join(layout.current, "node_modules/gentle-pi/bin/evol-driven.mjs");
 	return ["#!/bin/sh", `# ${LAUNCHER_MARK}`, `if [ ! -f ${quote(entry)} ]; then`, `\techo '${LAUNCHER_MISSING}' >&2`, "\texit 1", "fi",
 		`exec ${quote(layout.node)} ${quote(entry)} "$@"`, ""].join("\n");
 }

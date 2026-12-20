@@ -1,4 +1,4 @@
-// Gentle Tower: the bounded, render-ready picture of one Gentle Shell session
+// Evol Tower: the bounded, render-ready picture of one Gentle Shell session
 // that the web tower draws as a floor. Pure: no I/O, no clocks of its own.
 
 export const TOWER_SNAPSHOT_VERSION = 1;

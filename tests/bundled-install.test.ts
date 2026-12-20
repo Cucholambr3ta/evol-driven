@@ -612,7 +612,7 @@ function fakePnpm(versions = manifest) {
 		mkdirSync(join(real, "bin"), { recursive: true });
 		mkdirSync(join(modules, "@earendil-works", "pi-coding-agent"), { recursive: true });
 		writeFileSync(join(real, "package.json"), JSON.stringify({ name: "gentle-pi", version: versions.shell }));
-		writeFileSync(join(real, "bin", "gentle-shell.mjs"), "");
+		writeFileSync(join(real, "bin", "evol-driven.mjs"), "");
 		symlinkSync(real, join(modules, "gentle-pi"));
 		writeFileSync(join(modules, "@earendil-works", "pi-coding-agent", "package.json"), JSON.stringify({ name: "@earendil-works/pi-coding-agent", version: versions.pi }));
 		return { status: 0, stdout: "", stderr: "" };
@@ -843,7 +843,7 @@ posixTest("ensureLauncher writes bin/gentle-shell that execs our Node with the c
 	ensureLauncher(layout);
 	const text = readFileSync(layout.launcher, "utf8");
 	const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
-	const entry = join(layout.current, "node_modules/gentle-pi/bin/gentle-shell.mjs");
+	const entry = join(layout.current, "node_modules/gentle-pi/bin/evol-driven.mjs");
 	assert.equal(text, ["#!/bin/sh", "# gentle-shell bundled launcher (generated; do not edit)", `if [ ! -f ${quote(entry)} ]; then`,
 		"\techo 'gentle-shell: no active Gentle Shell version; run the Gentle Shell installer again.' >&2", "\texit 1", "fi",
 		`exec ${quote(layout.node)} ${quote(entry)} "$@"`, ""].join("\n"));
@@ -854,7 +854,7 @@ posixTest("ensureLauncher writes bin/gentle-shell that execs our Node with the c
 	mkdirSync(posix.dirname(layout.node), { recursive: true });
 	writeFileSync(layout.node, "#!/bin/sh\nprintf '%s|' \"$@\"\nexit 7\n", { mode: 0o700 });
 	mkdirSync(join(layout.versions, "v", "node_modules/gentle-pi/bin"), { recursive: true });
-	writeFileSync(join(layout.versions, "v", "node_modules/gentle-pi/bin/gentle-shell.mjs"), "");
+	writeFileSync(join(layout.versions, "v", "node_modules/gentle-pi/bin/evol-driven.mjs"), "");
 	symlinkSync("versions/v", layout.current);
 	const ran = spawnSync(layout.launcher, ["a b", "$HOME", "'"], { encoding: "utf8" });
 	assert.deepEqual([ran.status, ran.stdout], [7, `${entry}|a b|$HOME|'|`]);
@@ -866,7 +866,7 @@ posixTest("ensureLauncher writes bin/gentle-shell that execs our Node with the c
 test("ensureLauncher text for Windows reads the current pointer file", async () => {
 	const { launcherText } = await import("../scripts/bundled-install.mjs");
 	const layout = prefixLayout({ platform: "win32", env: { LOCALAPPDATA: "C:\\L", USERPROFILE: "C:\\U" }, home: "C:\\U" });
-	const entry = "%~dp0..\\versions\\%GENTLE_SHELL_CURRENT%\\node_modules\\gentle-pi\\bin\\gentle-shell.mjs";
+	const entry = "%~dp0..\\versions\\%GENTLE_SHELL_CURRENT%\\node_modules\\gentle-pi\\bin\\evol-driven.mjs";
 	assert.equal(launcherText(layout), ["@echo off", "rem gentle-shell bundled launcher (generated; do not edit)", "setlocal DisableDelayedExpansion",
 		'set "GENTLE_SHELL_CURRENT="', 'if exist "%~dp0..\\current" set /p GENTLE_SHELL_CURRENT=<"%~dp0..\\current"',
 		"if not defined GENTLE_SHELL_CURRENT goto missing", `if not exist "${entry}" goto missing`,
@@ -1340,7 +1340,7 @@ posixTest("upgradeBundled installs the latest release beside the active one, ver
 	assert.deepEqual(calls.loaded, [releaseModuleFile(layout, "4.2.0-1.0.2")]);
 	const [verify] = calls.verify;
 	assert.equal(verify.command, layout.node);
-	assert.deepEqual(verify.args, [join(layout.versions, "4.2.0-1.0.2", "node_modules", "gentle-pi", "bin", "gentle-shell.mjs"), "--version"]);
+	assert.deepEqual(verify.args, [join(layout.versions, "4.2.0-1.0.2", "node_modules", "gentle-pi", "bin", "evol-driven.mjs"), "--version"]);
 	assert.equal(verify.env.GENTLE_SHELL_PI, undefined);
 	assert.equal(verify.env.PI_CODING_AGENT_DIR, undefined);
 	// The check runs that version in bundled mode, as if current named it (only for --version).

@@ -1,235 +1,244 @@
-// Gentle Tower web app: live floors from Gentle Shell over SSE.
-import "pixi.js/unsafe-eval";
+// evol-driven Tower (ET3): live floors drawn as the Nexus cutaway, seven clickable rooms, selection by sessionId.
 import "./style.css";
-import { floorTop } from "./art";
-import { FLOOR_COLORS, floorState, groupProjects, money, todoProgress } from "./model";
-import { TowerScene, type Pick } from "./scene";
-import { closeIntercom, closeModals, intercomSession, openArtifact, openArtifacts, openLibrary, openNewFloor, openTab, postAction, renderIntercom } from "./panels";
-import { domTarget, Tour, tourDismissed } from "./tour";
-import type { Project, TowerSnapshot, TowerTodo } from "./types";
-
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const scene = new TowerScene();
-let projects: Project[] = [];
-let current = "";
-// Panels follow a session, not a floor number: floors reorder and sessions come and go.
-let selected: Pick | undefined;
-let todoSession: string | undefined;
-let scale = 2;
-
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-const STATE_LABEL = { need: "waiting for you", work: "working", done: "finished" } as const;
-const GLYPH = { need: "?", work: "…", done: "✓" } as const;
-const TODO_COLOR: Record<TowerTodo["status"], string> = { done: "#b4e7c7", in_progress: "#ff76c3", blocked: "#e0c27a", pending: "#3a2a4a", dropped: "#2a2030" };
-
-function project(): Project | undefined {
-	return projects.find((p) => p.cwd === current)
-		?? projects.find((p) => p.sessions.some((s) => floorState(s) === "need"))
-		?? projects[0];
-}
-
-function renderProjects() {
-	const el = $("projects");
-	el.innerHTML = projects.map((p, k) => {
-		const need = p.sessions.filter((s) => floorState(s) === "need").length;
-		return `<button data-cwd="${esc(p.cwd)}" aria-pressed="${p === project()}" title="${esc(p.cwd)} (Alt+${k + 1})"><i style="background:${FLOOR_COLORS[k % FLOOR_COLORS.length]}"></i>${esc(p.id)}<span class="cnt">${p.sessions.length}</span>${need ? '<span class="nd">?</span>' : ""}</button>`;
-	}).join("");
-	el.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { current = b.dataset.cwd!; selected = undefined; todoSession = undefined; render(); }));
-}
-
-function renderFloors(p: Project) {
-	const L = scene.layout; if (!L) return;
-	const el = $("floors");
-	el.innerHTML = p.sessions.map((s, i) => {
-		const st = floorState(s), col = FLOOR_COLORS[i % FLOOR_COLORS.length], prog = todoProgress(s.todos);
-		const crew = s.subagents.map((a) => a.name).join(", ") || "no helpers";
-		const segs = s.todos.filter((t) => t.status !== "dropped").map((t) => `<i class="${t.status}" style="background:${TODO_COLOR[t.status]}"></i>`).join("");
-		const now = prog.now ? `${prog.now.status === "blocked" ? '<b class="warn">blocked:</b>' : "now:"} <b>${esc(prog.now.title)}</b>` : prog.total ? "<b>all done</b>" : "no task list yet";
-		return `<div class="floor" style="top:${(floorTop(L, i) + 50) * scale}px;--c:${col}">
-			<button class="fl px" data-i="${i}" aria-pressed="${selected?.floor === i}"><span class="fkey" style="background:${col}">${i + 1}</span><span class="nm">${esc(s.name)}</span><span class="st ${st}">${GLYPH[st]}</span><span class="sub">${s.basic ? "" : `${money(s.cost.total)} · `}${esc(crew)}</span></button>
-			${s.basic
-				? `<div class="prog px" style="opacity:.6;cursor:default"><span class="now">Details need the tower in this session</span></div>`
-				: `<button class="prog px" data-i="${i}" aria-expanded="${todoSession === s.sessionId}" aria-label="Tasks of floor ${i + 1}: ${prog.done} of ${prog.total} done"><span class="segs">${segs}</span><span class="now">${prog.done}/${prog.total} · ${now}</span></button>`}
-		</div>`;
-	}).join("");
-	el.querySelectorAll<HTMLButtonElement>(".fl").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.i!; select({ kind: "orchestrator", floor: i, session: p.sessions[i] }); }));
-	el.querySelectorAll<HTMLButtonElement>("button.prog").forEach((b) => b.addEventListener("click", () => { const id = p.sessions[+b.dataset.i!]?.sessionId; todoSession = todoSession === id ? undefined : id; render(); }));
-}
-
-function renderTodo(p: Project) {
-	const el = $("todo");
-	const floor = p.sessions.findIndex((x) => x.sessionId === todoSession);
-	if (floor < 0) { todoSession = undefined; el.hidden = true; return; }
-	const s = p.sessions[floor], prog = todoProgress(s.todos);
-	el.hidden = false;
-	el.innerHTML = `<h3><span style="background:${FLOOR_COLORS[floor % FLOOR_COLORS.length]}"></span>${esc(s.name)}<small>${prog.done} of ${prog.total} done</small></h3>`
-		+ (s.todos.length ? `<ol>${s.todos.map((t, k) => `<li class="${t.status}"><span class="ic" style="background:${TODO_COLOR[t.status]}">${t.status === "done" ? "✓" : t.status === "blocked" ? "!" : ""}</span><span>${k + 1}. ${esc(t.title)}</span><span class="st">${t.status.replace("_", " ")}</span>${t.note ? `<span class="meta">${esc(t.note)}</span>` : ""}</li>`).join("")}</ol>` : `<p class="empty">This session has no task list yet.</p>`);
-}
+import { detectLocale, getLocale, setLocale, t, type Locale } from "./i18n.ts";
+import { applyI18n } from "./i18n-dom.ts";
+import { floorState, groupProjects, money, todoProgress, type RoomId } from "./model.ts";
+import { createFloor } from "./nexus/floor.ts";
+import { occupants } from "./nexus/occupants.ts";
+import { ROOM_ORDER } from "./nexus/space.ts";
+import { postAction } from "./api.ts";
+import { h } from "./dom.ts";
+import { dialogOpen } from "./panels/dialog.ts";
+import { openArtifacts } from "./panels/artifacts.ts";
+import { openConsumption } from "./panels/consumption.ts";
+import { openIntercom, refreshIntercom } from "./panels/intercom.ts";
+import { openLibrary } from "./panels/library.ts";
+import { openNewFloor } from "./panels/newfloor.ts";
+import { openTour, tourDismissed } from "./panels/tour.ts";
 
 /** Strictness order. Lowering applies at once; raising is confirmed in that session's terminal. */
 const MODES = ["normal", "auto", "yolo", "super-yolo"];
 let armedStop: string | undefined;
 let stopFailed: string | undefined;
-
-function renderSelection() {
-	const el = $("sel");
-	if (!selected) { el.hidden = true; return; }
-	const s = selected.session, st = floorState(s), floor = selected.floor;
-	el.hidden = false;
-	if (selected.kind === "helper" && selected.helper) {
-		const a = selected.helper, armed = armedStop === a.id, running = a.status === "running" || a.status === "queued" || a.status === "waiting";
-		// A basic floor takes no actions: its helpers are shown, never stopped from here.
-		const stoppable = running && !s.basic;
-		el.innerHTML = `<div><div class="nm">${esc(a.name)} · floor ${floor + 1}</div><div class="meta">${esc(a.status)}${a.lastStep ? ` · ${esc(a.lastStep)}` : ""}${s.basic ? "" : ` · ${money(a.cost)} · ${a.tokens.toLocaleString()} tokens`}${stopFailed === a.id ? ` · <b class="warn">could not ask it to stop</b>` : ""}</div></div>${stoppable ? `<button class="btn ${armed ? "danger" : ""}" id="stop">${armed ? "Click again to stop" : "Stop helper"}</button>` : ""}`;
-		el.querySelector("#stop")?.addEventListener("click", async () => {
-			if (!armed) { armedStop = a.id; renderSelection(); return; }
-			armedStop = undefined;
-			const ok = await postAction({ type: "cancel-helper", sessionId: s.sessionId, helperId: a.id });
-			stopFailed = ok ? undefined : a.id;
-			renderSelection();
-		});
-		return;
-	}
-	if (s.basic) {
-		el.innerHTML = `<div><div class="nm">Floor ${floor + 1} · ${esc(s.name)}</div><div class="meta">${esc(s.project.name)} · Live in Gentle Shell · open details by restarting it with the tower</div></div>`;
-		return;
-	}
-	const prog = todoProgress(s.todos);
-	const ctx = s.context.percent === null ? "context —" : `context ${Math.round(s.context.percent)}%`;
-	const rank = MODES.indexOf(s.permission ?? "");
-	const doorOptions = MODES.filter((m) => m !== s.permission).map((m) => `<option value="${m}">${rank >= 0 && MODES.indexOf(m) < rank ? `lower to ${m}` : `raise to ${m} (confirm in the terminal)`}</option>`).join("");
-	el.innerHTML = `<div><div class="nm">Floor ${floor + 1} · ${esc(s.name)}</div><div class="meta">${s.waiting ? "a question is waiting in the terminal" : STATE_LABEL[st]} · ${prog.done}/${prog.total} tasks${prog.now ? ` · now: ${esc(prog.now.title)}` : ""} · ${money(s.cost.total)} · ${ctx} · ${esc(s.model)}${s.effort ? ` (${esc(s.effort)})` : ""}${s.phase ? ` · ${esc(s.phase)}` : ""}</div></div>
-		<button class="btn primary" id="talk">Talk <kbd>T</kbd></button><button class="btn" id="tasks">Tasks</button><button class="btn" id="arts">Artifacts${s.artifacts?.length ? ` (${s.artifacts.length})` : ""}</button>
-		${s.permission ? `<label class="door">Permissions <select id="door" aria-label="Permissions (raising is confirmed in the terminal)"><option selected>${esc(s.permission)}</option>${doorOptions}</select></label>` : ""}`;
-	el.querySelector("#talk")!.addEventListener("click", () => openIntercom(s.sessionId));
-	el.querySelector("#tasks")!.addEventListener("click", () => { todoSession = s.sessionId; render(); });
-	el.querySelector("#arts")!.addEventListener("click", () => openArtifacts(s));
-	el.querySelector("#door")?.addEventListener("change", async (e) => {
-		const mode = (e.target as HTMLSelectElement).value;
-		if (MODES.includes(mode) && mode !== s.permission) await postAction({ type: "permission", sessionId: s.sessionId, mode });
-	});
-}
-
-function openIntercom(sessionId: string | undefined) {
-	const p = project(); const floor = p ? p.sessions.findIndex((x) => x.sessionId === sessionId) : -1;
-	if (!p || floor < 0 || p.sessions[floor].basic) return;
-	renderIntercom(p.sessions[floor], floor);
-}
-
-function renderLobby(p: Project) {
-	const L = scene.layout; if (!L) return;
-	const review = p.sessions.find((s) => s.review)?.review;
-	const btn = $("review-btn") as HTMLButtonElement;
-	btn.textContent = `Review: ${review ?? "—"}`;
-	btn.setAttribute("aria-pressed", String(review === "on"));
-	btn.disabled = !review;
-}
-
-function select(p: Pick | undefined) { selected = p; renderSelection(); const pr = project(); if (pr) renderFloors(pr); }
-
-function render() {
-	const p = project();
-	$("empty").hidden = !!p;
-	$("stage").hidden = !p;
-	renderProjects();
-	if (!p) return;
-	current = p.cwd;
-	fit();
-	scene.show(p, p.sessions.map((_, i) => FLOOR_COLORS[i % FLOOR_COLORS.length]), p.sessions.some((s) => s.review === "on") || !p.sessions.some((s) => s.review), innerHeight / scale);
-	sizeCanvas();
-	renderFloors(p);
-	renderTodo(p);
-	renderLobby(p);
-	// Re-find each panel's session; a panel whose session left this tower closes.
-	const talking = intercomSession();
-	if (talking) {
-		const floor = p.sessions.findIndex((x) => x.sessionId === talking);
-		if (floor < 0 || p.sessions[floor].basic) closeIntercom(); else renderIntercom(p.sessions[floor], floor);
-	}
-	if (selected) {
-		const floor = p.sessions.findIndex((x) => x.sessionId === selected!.session.sessionId);
-		const s = p.sessions[floor];
-		const helper = selected.helper && s?.subagents.find((a) => a.id === selected!.helper!.id);
-		selected = s ? { ...selected, floor, session: s, helper } : undefined;
-	}
-	renderSelection();
-	tour.place();
-}
-
-// The scene fills the window's width; its sky grows to fill the height, with the building on the ground.
-function fit() { scale = Math.max(1, innerWidth / 720); }
-function sizeCanvas() {
-	const c = scene.app.canvas;
-	c.style.width = `${c.width * scale}px`;
-	c.style.height = `${c.height * scale}px`;
-	document.documentElement.style.setProperty("--floor-w", `${Math.max(170, Math.min(320, 172 * scale - 28))}px`);
-}
-
-// The tour points at live zones; the scene ones are converted from scene units to the page.
-const inScene = (r: ReturnType<typeof scene.roomRect>) => (r ? scene.toClient(r) : undefined);
-const tour = new Tour([
-	{ title: "Floors and their tasks", text: "Each card is a <b>floor</b>: one Gentle Shell session. The bar under it is its <b>task list</b>; click it to see every task and where the work is.", target: domTarget("#floors .floor") },
-	{ title: "The people", text: "The one in the bowler hat is the floor's orchestrator: click it to <b>Talk</b>. Hats are helpers; click one to see what it does or stop it. Hover anything to see what a click does.", target: () => inScene(scene.personRect(0)) },
-	{ title: "The rooms", text: "Rooms are clickable too: the <b>MAP</b> board opens the tasks, <b>ENGRAM</b> the memory library, the <b>LOUNGE</b> and <b>GENTLE AI</b> rooms your tab. Any other room selects the floor: Talk, Tasks and Artifacts.", target: () => inScene(scene.floorRect(0)) },
-	{ title: "The door", text: "The door shows the most permissive floor. Click it to change <b>permissions</b>: lowering applies at once, raising asks in that session's terminal.", target: () => inScene(scene.doorRect()) },
-	{ title: "The club", text: "<b>New floor</b> opens a session, <b>Engram</b> is the library, <b>Your tab</b> is what you spent and <b>Review</b> switches outside review. Press <kbd>?</kbd> or this <b>?</b> button to see the tour again.", target: domTarget("#lobby") },
-]);
 let toured = false;
-const help = document.createElement("button");
-help.id = "help-btn"; help.className = "btn"; help.textContent = "?";
-help.title = "Show the tour (?)"; help.setAttribute("aria-label", "Show the tour of what you can click");
-help.addEventListener("click", () => tour.open());
-$("lobby").appendChild(help);
+import type { Project, TowerSnapshot } from "./types.ts";
 
-function connect() {
-	const es = new EventSource("api/events");
-	es.onmessage = (e) => {
-		$("offline").hidden = true;
-		const data = JSON.parse(e.data) as { sessions: TowerSnapshot[] };
-		projects = groupProjects(data.sessions);
-		render();
-		// First visit: once there is a building to point at, walk through what is clickable.
-		if (!toured && project() && !tourDismissed()) { toured = true; requestAnimationFrame(() => tour.open()); }
-	};
-	let lost: ReturnType<typeof setTimeout> | undefined;
-	es.onopen = () => { clearTimeout(lost); $("offline").hidden = true; };
-	// EventSource reconnects by itself; only say so when it stays down.
-	es.onerror = () => { clearTimeout(lost); lost = setTimeout(() => { if (es.readyState !== EventSource.OPEN) $("offline").hidden = false; }, 4000); };
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const OFFLINE_AFTER_MS = 4000;
+let projects: Project[] = [];
+let current = "";
+let sessions: TowerSnapshot[] = [];
+// Panels follow a session, not a floor number: floors reorder and sessions come and go.
+let selectedId = "";
+let openRoom: RoomId | undefined;
+let focusRoom: RoomId = ROOM_ORDER[0]!;
+const floor = createFloor((room) => selectRoom(room, true), () => { $("asset-error").hidden = false; });
+
+function store(key: string, value?: string): string | null {
+	try {
+		if (value !== undefined) localStorage.setItem(key, value);
+		return localStorage.getItem(key);
+	} catch {
+		return null;
+	}
 }
 
-addEventListener("keydown", (e) => {
-	if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
-	if (tour.isOpen) return;
-	if (e.key === "?" && !e.metaKey && !e.ctrlKey) { e.preventDefault(); tour.open(); return; }
-	if (e.key === "Escape") { if (closeModals()) return; if (!$("intercom").hidden) { closeIntercom(); return; } if (todoSession !== undefined) { todoSession = undefined; render(); } else select(undefined); }
-	if ((e.key === "t" || e.key === "T") && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openIntercom(selected?.session.sessionId ?? project()?.sessions[0]?.sessionId); }
-	if ((e.key === "n" || e.key === "N") && !e.metaKey && !e.ctrlKey) { const p = project(); if (p) { e.preventDefault(); openNewFloor(p); } }
-	if (e.altKey && /^[1-9]$/.test(e.key) && projects[+e.key - 1]) { current = projects[+e.key - 1].cwd; selected = undefined; render(); }
-	const p = project();
-	if ((e.metaKey || e.ctrlKey) && /^[1-9]$/.test(e.key) && p?.sessions[+e.key - 1]) { e.preventDefault(); select({ kind: "orchestrator", floor: +e.key - 1, session: p.sessions[+e.key - 1] }); }
-});
-let resizeTimer: ReturnType<typeof setTimeout> | undefined;
-addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 120); });
+function currentProject(): Project | undefined {
+	return projects.find((p) => p.cwd === current) ?? projects.find((p) => p.sessions.some((s) => floorState(s) === "need")) ?? projects[0];
+}
 
-await scene.mount($("canvas"));
-// A click on an orchestrator talks to it (the hover says so); a helper shows its details.
-scene.onPick = (p) => { select(p); if (p?.kind === "orchestrator" && !p.session.basic) openIntercom(p.session.sessionId); };
-scene.onRoom = (roomId, floor) => {
-	const p = project(); if (!p) return;
-	if (roomId === "engram") return openLibrary(p);
-	if (roomId === "lounge" || roomId === "engine") return openTab(projects);
-	if (roomId === "map") { todoSession = p.sessions[floor]?.sessionId; render(); return; }
-	select({ kind: "orchestrator", floor, session: p.sessions[floor] });
-};
-scene.onDoor = (floor) => { const p = project(); if (!p) return; select({ kind: "orchestrator", floor, session: p.sessions[floor] }); (document.getElementById("door") as HTMLSelectElement | null)?.focus(); };
-scene.onArtifact = (floor, a) => { const p = project(); if (p?.sessions[floor]) void openArtifact(p.sessions[floor], a); };
-$("lib-btn").addEventListener("click", () => { const p = project(); if (p) openLibrary(p); });
-$("newfloor-btn").addEventListener("click", () => { const p = project(); if (p) openNewFloor(p); });
-$("tab-btn").addEventListener("click", () => openTab(projects));
-$("review-btn").addEventListener("click", async () => {
-	const p = project(); const s = p?.sessions.find((x) => x.review); if (!s) return;
-	const next = s.review !== "on";
-	if (!next && !confirm("Turn review mode off for every floor? Outside reviews stop until you turn it back on.")) return;
-	await postAction({ type: "review", sessionId: s.sessionId, enabled: next });
-});
-connect();
+function render(): void {
+	projects = groupProjects(sessions);
+	const project = currentProject();
+	current = project?.cwd ?? "";
+	$("empty").hidden = projects.length > 0;
+	$("stage").hidden = projects.length === 0;
+
+	const nav = $("projects");
+	nav.replaceChildren(...projects.map((p) => {
+		const b = document.createElement("button");
+		b.type = "button";
+		b.textContent = p.id;
+		b.setAttribute("aria-pressed", String(p.cwd === current));
+		b.addEventListener("click", () => { current = p.cwd; render(); });
+		return b;
+	}));
+
+	const list = project?.sessions ?? [];
+	if (!list.some((x) => x.sessionId === selectedId)) selectedId = (list.find((x) => floorState(x) === "need") ?? list[0])?.sessionId ?? "";
+	const session = list.find((x) => x.sessionId === selectedId);
+
+	$("floorbar").replaceChildren(...list.map((x, i) => {
+		const b = document.createElement("button");
+		b.type = "button";
+		b.dataset["state"] = floorState(x);
+		b.setAttribute("aria-pressed", String(x.sessionId === selectedId));
+		b.textContent = `${t("floor", { n: i + 1 })} · ${x.name} · ${t(`state.${floorState(x)}`)}`;
+		b.addEventListener("click", () => { selectedId = x.sessionId; render(); });
+		return b;
+	}));
+
+	if (session && !$("art-frame").contains(floor.root)) $("art-frame").append(floor.root);
+	if (session) floor.update(session);
+	floor.select(openRoom ?? focusRoom);
+	renderRooms(session);
+	renderPanel(session, list.indexOf(session as TowerSnapshot));
+	renderActions(project, session, list.indexOf(session as TowerSnapshot));
+	refreshIntercom(session, list.indexOf(session as TowerSnapshot));
+}
+
+function renderActions(project: Project | undefined, session: TowerSnapshot | undefined, floorNo: number): void {
+	const bar = $("actions");
+	if (!project || !session) { bar.replaceChildren(); return; }
+	const btn = (label: string, fn: () => void, extra: Record<string, string | boolean | undefined> = {}) => { const b = h("button", { type: "button", ...extra }, label); b.addEventListener("click", fn); return b; };
+	const items: Array<Node> = [];
+	if (session.basic) { bar.replaceChildren(h("p", { class: "muted" }, t("basic.note"))); return; }
+	items.push(btn(`${t("action.talk")} (T)`, () => openIntercom(session, floorNo), { class: "primary" }));
+	items.push(btn(`${t("action.artifacts")}${session.artifacts?.length ? ` (${session.artifacts.length})` : ""}`, () => openArtifacts(session)));
+	items.push(btn(t("action.library"), () => openLibrary(project)));
+	items.push(btn(`${t("action.newfloor")} (N)`, () => openNewFloor(project)));
+	items.push(btn(t("action.usage"), () => openConsumption(projects)));
+	const review = project.sessions.find((x) => x.review)?.review;
+	items.push(btn(t("action.review", { state: review ? t(`review.${review}`) : "—" }), async () => {
+		const enabled = review !== "on";
+		for (const x of project.sessions) if (x.review && !x.basic) await postAction({ type: "review", sessionId: x.sessionId, enabled });
+	}, { "aria-pressed": String(review === "on"), disabled: !review }));
+	if (session.permission) {
+		const rank = MODES.indexOf(session.permission);
+		const sel = h("select", { "aria-label": t("perm.label") }, h("option", { selected: true }, session.permission), ...MODES.filter((x) => x !== session.permission).map((x) => h("option", { value: x }, t(rank >= 0 && MODES.indexOf(x) < rank ? "perm.lower" : "perm.raise", { mode: x }))));
+		sel.addEventListener("change", async () => { const mode = sel.value; if (MODES.includes(mode) && mode !== session.permission) await postAction({ type: "permission", sessionId: session.sessionId, mode }); });
+		items.push(h("label", {}, `${t("perm.label")} `, sel));
+	}
+	items.push(btn(`${t("action.help")} (?)`, () => openTour()));
+	bar.replaceChildren(...items);
+}
+
+function selectRoom(room: RoomId, open: boolean): void {
+	focusRoom = room;
+	if (open) openRoom = room;
+	render();
+	if (open) $("room-title").focus({ preventScroll: true });
+}
+
+function closeRoom(): void {
+	const back = openRoom;
+	openRoom = undefined;
+	render();
+	if (back) (document.querySelector(`#roomnav [data-room="${back}"]`) as HTMLElement | null)?.focus({ preventScroll: true });
+}
+
+function renderRooms(session: TowerSnapshot | undefined): void {
+	const people = session ? occupants(session) : [];
+	const hadFocus = (document.activeElement as HTMLElement | null)?.closest("#roomnav") ? (document.activeElement as HTMLElement).dataset["room"] : undefined;
+	$("roomnav").replaceChildren(...ROOM_ORDER.map((room, i) => {
+		const n = people.filter((p) => p.room === room).length;
+		const b = document.createElement("button");
+		b.type = "button";
+		b.dataset["room"] = room;
+		b.setAttribute("aria-pressed", String(room === (openRoom ?? focusRoom)));
+		b.setAttribute("aria-label", `${t("room.open", { room: t(`room.${room}`) })}${n ? ` · ${n}` : ""}`);
+		b.textContent = `${i + 1} · ${t(`room.${room}`)}${n ? ` (${n})` : ""}`;
+		b.addEventListener("click", () => selectRoom(room, true));
+		return b;
+	}));
+	if (hadFocus) (document.querySelector(`#roomnav [data-room="${hadFocus}"]`) as HTMLElement | null)?.focus({ preventScroll: true });
+}
+
+function renderPanel(session: TowerSnapshot | undefined, floorNo: number): void {
+	const panel = $("room-panel");
+	panel.hidden = !session || !openRoom;
+	if (!session || !openRoom) return;
+	$("room-title").textContent = `${t(`room.${openRoom}`)} · ${t("floor", { n: floorNo + 1 })} · ${session.name}`;
+	const here = occupants(session).filter((p) => p.room === openRoom);
+	const body = $("room-body");
+	const h2 = (tag: string, text: string, cls = "") => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; };
+	const ul = document.createElement("ul");
+	for (const p of here) {
+		const li = h2("li", `${t(p.kind === "orchestrator" ? "role.orchestrator" : "role.helper")} · ${p.label}${p.waiting ? ` · ${t("waiting")}` : ""}`);
+		const a = p.kind === "helper" ? session.subagents.find((x) => x.id === p.id) : undefined;
+		if (a) {
+			li.append(` · ${a.status}${a.lastStep ? ` · ${a.lastStep}` : ""}${session.basic ? "" : ` · ${money(a.cost)} · ${t("use.tokens", { n: a.tokens.toLocaleString() })}`}`);
+			if (stopFailed === a.id) li.append(" · ", h("b", { class: "warn" }, t("helper.failed")));
+			const running = a.status === "running" || a.status === "queued" || a.status === "waiting";
+			if (running && !session.basic) {
+				const armed = armedStop === a.id;
+				const stop = h("button", { type: "button", class: armed ? "danger" : undefined }, t(armed ? "helper.confirm" : "helper.stop"));
+				stop.addEventListener("click", async () => {
+					if (!armed) { armedStop = a.id; render(); return; }
+					armedStop = undefined;
+					stopFailed = (await postAction({ type: "cancel-helper", sessionId: session.sessionId, helperId: a.id })) ? undefined : a.id;
+					render();
+				});
+				li.append(" ", stop);
+			}
+		}
+		ul.append(li);
+	}
+	const tasks = document.createElement("ul");
+	for (const task of session.todos.filter((x) => x.status !== "dropped")) tasks.append(h2("li", `${task.title} · ${t(`status.${task.status}`)}`));
+	const progress = todoProgress(session.todos);
+	body.replaceChildren(
+		h2("h3", t("room.here")),
+		here.length ? ul : h2("p", t("room.empty"), "muted"),
+		h2("h3", t("tasks.session")),
+		h2("p", progress.total ? t("tasks", { done: progress.done, total: progress.total }) : t("tasks.none")),
+		tasks,
+		h2("p", t("tasks.scope"), "muted"),
+		h2("p", `${t("cost")} ${money(session.cost.total)}`, "muted"),
+	);
+}
+
+function connect(): void {
+	let offlineTimer: number | undefined;
+	const es = new EventSource("api/events");
+	es.onmessage = (event: MessageEvent<string>) => {
+		window.clearTimeout(offlineTimer);
+		offlineTimer = undefined;
+		$("offline").hidden = true;
+		try {
+			const body = JSON.parse(event.data) as { sessions?: TowerSnapshot[] };
+			sessions = Array.isArray(body.sessions) ? body.sessions : [];
+		} catch {
+			return;
+		}
+		render();
+		if (!toured && projects.length && !tourDismissed()) { toured = true; requestAnimationFrame(() => openTour()); }
+	};
+	es.onerror = () => {
+		// the browser reconnects by itself; only a persistent loss is worth saying
+		if (offlineTimer === undefined) offlineTimer = window.setTimeout(() => { $("offline").hidden = false; }, OFFLINE_AFTER_MS);
+	};
+}
+
+function boot(): void {
+	const languageSelect = $<HTMLSelectElement>("language");
+	const themeSelect = $<HTMLSelectElement>("theme");
+	setLocale(detectLocale(navigator.languages ?? [navigator.language], store("evol-tower-language")));
+	const prefersDark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
+	const theme = store("evol-tower-theme") === "dark" || (store("evol-tower-theme") === null && prefersDark) ? "dark" : "light";
+	document.documentElement.dataset["theme"] = theme;
+	languageSelect.value = getLocale();
+	themeSelect.value = theme;
+	applyI18n();
+	languageSelect.addEventListener("change", () => { setLocale(languageSelect.value as Locale); store("evol-tower-language", languageSelect.value); applyI18n(); render(); });
+	themeSelect.addEventListener("change", () => { document.documentElement.dataset["theme"] = themeSelect.value; store("evol-tower-theme", themeSelect.value); });
+	$("room-close").addEventListener("click", closeRoom);
+	addEventListener("keydown", (e) => {
+		if (/^(INPUT|SELECT|TEXTAREA)$/.test((e.target as HTMLElement).tagName)) return;
+		if (dialogOpen()) return;
+		if (e.key === "?") { e.preventDefault(); openTour(); return; }
+		const list = currentProject()?.sessions ?? [];
+		const cur = list.find((x) => x.sessionId === selectedId);
+		if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "t" || e.key === "T") && cur) { e.preventDefault(); openIntercom(cur, list.indexOf(cur)); return; }
+		if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "n" || e.key === "N")) { const p = currentProject(); if (p) { e.preventDefault(); openNewFloor(p); } return; }
+		if (e.altKey && /^[1-9]$/.test(e.key) && projects[Number(e.key) - 1]) { e.preventDefault(); current = projects[Number(e.key) - 1]!.cwd; selectedId = ""; render(); return; }
+		if ((e.ctrlKey || e.metaKey) && /^[1-9]$/.test(e.key) && list[Number(e.key) - 1]) { e.preventDefault(); selectedId = list[Number(e.key) - 1]!.sessionId; render(); return; }
+		if (e.altKey || e.ctrlKey || e.metaKey) return;
+		if (/^[1-7]$/.test(e.key)) { selectRoom(ROOM_ORDER[Number(e.key) - 1]!, false); (document.querySelector(`#roomnav [data-room="${focusRoom}"]`) as HTMLElement | null)?.focus(); }
+		else if (e.key === "Escape" && openRoom) closeRoom();
+	});
+	render();
+	connect();
+}
+
+boot();

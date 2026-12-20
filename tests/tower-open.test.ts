@@ -15,7 +15,7 @@ function scratch(): string {
 function builtWeb(root: string): string {
 	const web = join(root, "web");
 	mkdirSync(web, { recursive: true });
-	writeFileSync(join(web, "index.html"), "<title>Gentle Tower</title>");
+	writeFileSync(join(web, "index.html"), "<title>Evol Tower</title>");
 	return web;
 }
 const URL_SHAPE = /^http:\/\/127\.0\.0\.1:\d+\/[A-Za-z0-9_-]{32,}\/$/;
@@ -28,7 +28,7 @@ test("openTowerServer refuses a web app that is not built, with the exact messag
 	const root = scratch();
 	const missing = join(root, "missing");
 	await assert.rejects(openTowerServer({ GENTLE_TOWER_HOME: join(root, "hub") }, { webDir: missing, presenceDirs: [] }),
-		{ message: `Gentle Tower: the web app is not built (${missing}). Run: pnpm build:tower` });
+		{ message: `Evol Tower: the web app is not built (${missing}). Run: pnpm build:tower` });
 });
 
 test("openTowerServer serves a built web app on 127.0.0.1 behind a fresh token", async () => {
@@ -39,7 +39,7 @@ test("openTowerServer serves a built web app on 127.0.0.1 behind a fresh token",
 		assert.match(server.url, URL_SHAPE);
 		const page = await fetch(server.url);
 		assert.equal(page.status, 200);
-		assert.match(await page.text(), /Gentle Tower/);
+		assert.match(await page.text(), /Evol Tower/);
 	} finally {
 		await server.close();
 	}
@@ -54,7 +54,7 @@ test("runTower prints the not-built message to stderr and exits 1", async () => 
 	assert.equal(code, 1);
 	assert.deepEqual(out, []);
 	assert.deepEqual(opened, []);
-	assert.equal(err.join(""), `Gentle Tower: the web app is not built (${missing}). Run: pnpm build:tower\n`);
+	assert.equal(err.join(""), `Evol Tower: the web app is not built (${missing}). Run: pnpm build:tower\n`);
 });
 
 test("runTower prints the URL, opens it, serves until stopped, then closes", async () => {
@@ -68,7 +68,7 @@ test("runTower prints the URL, opens it, serves until stopped, then closes", asy
 	assert.deepEqual(err, []);
 	assert.match(url, URL_SHAPE);
 	assert.deepEqual(opened, [url]);
-	assert.equal(out.join(""), `Gentle Tower: ${url}\nPress Ctrl+C to stop.\n`);
+	assert.equal(out.join(""), `Evol Tower: ${url}\nPress Ctrl+C to stop.\n`);
 	await assert.rejects(fetch(url), "the server is closed after stopping");
 });
 
@@ -84,7 +84,7 @@ test("runTower --no-open only prints the URL, and honours a fixed port", async (
 	assert.equal(code, 0);
 	assert.deepEqual(opened, []);
 	assert.ok(url.startsWith(`http://127.0.0.1:${port}/`), url);
-	assert.match(out.join(""), new RegExp(`^Gentle Tower: http://127\\.0\\.0\\.1:${port}/`));
+	assert.match(out.join(""), new RegExp(`^Evol Tower: http://127\\.0\\.0\\.1:${port}/`));
 });
 
 test("runTower --json prints one JSON line with the URL instead of the text lines", async () => {

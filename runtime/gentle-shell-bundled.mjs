@@ -6,7 +6,7 @@ import { dirname, isAbsolute, posix, win32 } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // The launcher in a bundled install (S5, S8): pure decisions over an injected
-// filesystem. bin/gentle-shell.mjs wires them to the real one. A bundled install
+// filesystem. bin/evol-driven.mjs wires them to the real one. A bundled install
 // is `<prefix>/versions/<id>/` with this gentle-pi in its node_modules, marked by
 // scripts/bundled-install.mjs, and `current` naming it; anything else keeps the
 // launcher's ordinary behavior unchanged.

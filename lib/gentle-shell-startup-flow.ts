@@ -21,7 +21,7 @@ export async function resolveStartupRelaunch(input: {
 	}
 	const pkg = join(version, "node_modules", "gentle-pi");
 	const modulePath = realpathSync(join(pkg, "scripts", "bundled-install.mjs"));
-	const entry = realpathSync(join(pkg, "bin", "gentle-shell.mjs"));
+	const entry = realpathSync(join(pkg, "bin", "evol-driven.mjs"));
 	if (!inside(version, modulePath) || !inside(version, entry)) throw new Error("Active launcher escaped its version");
 	const release = await import(pathToFileURL(modulePath).href);
 	const next = release.prefixLayout(input);

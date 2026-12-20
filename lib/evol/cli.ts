@@ -13,6 +13,7 @@ import { changeAgentSwitch, projectAgents } from "./agents/switch.ts";
 import { t } from "./i18n.ts";
 import { recordInterrogation } from "./interrogation.ts";
 import { memoryStatus } from "./memory/sync.ts";
+import { initProject } from "./init.ts";
 import { findProjectRoot } from "./paths.ts";
 import { isPhase } from "./phases.ts";
 import { LIBRARY_COMMANDS, runLibraryCommand } from "./cli-library.ts";
@@ -32,7 +33,8 @@ export interface CliIo {
 }
 
 export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key", "restore-key", "agents"] as const;
-export const READ_COMMANDS = ["status", "doctor", "memoria", ...LIBRARY_COMMANDS] as const;
+// `init` adopts a folder as a project: it creates files and the gate key but never approves or advances anything.
+export const READ_COMMANDS = ["init", "status", "doctor", "memoria", ...LIBRARY_COMMANDS] as const;
 export const isEvolCommand = (name: string | undefined): boolean => name !== undefined && ([...HUMAN_COMMANDS, ...READ_COMMANDS] as string[]).includes(name);
 
 function askHidden(prompt: string): Promise<string> {
@@ -239,6 +241,43 @@ async function doctor(args: string[], io: CliIo): Promise<number> {
 	return report.healthy ? 0 : 1;
 }
 
+function init(args: string[], io: CliIo): number {
+	const valued = new Set(["--name", "--perfil", "--disciplinas", "--modulo", "--lenguaje"]);
+	const modules: string[] = [];
+	const values: Record<string, string> = {};
+	let dir: string | undefined;
+	for (let i = 0; i < args.length; i += 1) {
+		const arg = args[i] as string;
+		if (valued.has(arg)) {
+			const value = args[i + 1];
+			if (value === undefined) throw new UserError("init.missing_value", { option: arg });
+			if (arg === "--modulo") modules.push(value);
+			else values[arg] = value;
+			i += 1;
+		} else if (arg === "--no-memory") values[arg] = "";
+		else if (arg.startsWith("-")) throw new UserError("init.unknown_option", { option: arg });
+		else if (dir === undefined) dir = arg;
+		else throw new UserError("init.unknown_option", { option: arg });
+	}
+	const extra = io.env["EVOL_DRIVEN_CONTROLLER_DIR"] ? { controllerDir: resolve(io.env["EVOL_DRIVEN_CONTROLLER_DIR"]) } : {};
+	const result = initProject({
+		dir: resolve(io.cwd, dir ?? "."),
+		...(values["--name"] === undefined ? {} : { name: values["--name"] }),
+		...(values["--perfil"] === undefined ? {} : { profile: values["--perfil"] }),
+		...(values["--disciplinas"] === undefined ? {} : { disciplines: values["--disciplinas"].split(",").map((id) => id.trim()).filter((id) => id !== "") }),
+		...(modules.length === 0 ? {} : { modules }),
+		...(values["--lenguaje"] === undefined ? {} : { stack: values["--lenguaje"] }),
+		...("--no-memory" in values ? { memory: false } : {}),
+		...extra,
+	});
+	io.out(t("init.done", { name: result.name, root: result.root }));
+	io.out(t("init.created"));
+	io.out(t("init.engram", { project: result.engramProject }));
+	for (const note of result.notes) io.out(`  · ${note}`);
+	io.out(t("init.next"));
+	return 0;
+}
+
 /** Read-only view of the memory mirror. Searching memory happens inside the agent session, never from this CLI. */
 function memoria(io: CliIo): number {
 	const root = findProjectRoot(io.cwd);
@@ -258,7 +297,7 @@ export function evolHelpLines(): string[] {
 		`  ${t("cli.help.human")}`,
 		...["approve", "next", "interrogate", "disciplines", "backup_key", "restore_key"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
 		`  ${t("cli.help.read")}`,
-		...["status", "doctor", "memoria", "agents", "library"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
+		...["init", "status", "doctor", "memoria", "agents", "library"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
 	];
 }
 
@@ -285,6 +324,7 @@ export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): 
 				for (const line of evolHelpLines()) io.out(line);
 				return 0;
 			}
+			case "init": return init(args, io);
 			case "doctor": return await doctor(args, io);
 			case "memoria": return memoria(io);
 			default: {

@@ -145,7 +145,7 @@ function parseDesktopArgs(args          )                                       
 // a version without this module treats `desktop` as a prompt for the model, so
 // `gentle-shell upgrade` only asks a package that ships it to refresh.
 export function supportsDesktop(packageRoot        )          {
-	return existsSync(join(packageRoot, "runtime", "gentle-shell-desktop.mjs")) && existsSync(join(packageRoot, "bin", "gentle-shell.mjs"));
+	return existsSync(join(packageRoot, "runtime", "gentle-shell-desktop.mjs")) && existsSync(join(packageRoot, "bin", "evol-driven.mjs"));
 }
 
 // --- paths -------------------------------------------------------------------

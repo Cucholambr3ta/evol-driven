@@ -8,7 +8,7 @@
 // The clean fix belongs in pi (earendil-works/pi#8048, #9750). Until then,
 // gentle-shell appends its own line below pi's, leaving pi's output as is:
 // extensions/resume-hint.ts writes a ResumeHandoff on session_shutdown, and
-// bin/gentle-shell.mjs prints the planResumeHint line after pi exits.
+// bin/evol-driven.mjs prints the planResumeHint line after pi exits.
 import { basename, dirname, isAbsolute, join, resolve as resolvePath } from "node:path";
 import { shellQuote } from "./gentle-shell-launcher.ts";
 

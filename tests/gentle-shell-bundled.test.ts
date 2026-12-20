@@ -386,7 +386,7 @@ function bundledPrefix(t: TestContext, { pi = "1.2.0", core = true } = {}) {
 	const modules = join(version, "node_modules");
 	const shell = join(modules, ".pnpm", `gentle-pi@${SHELL}`, "node_modules", "gentle-pi");
 	mkdirSync(join(shell, "bin"), { recursive: true });
-	writeFileSync(join(shell, "bin", "gentle-shell.mjs"), readFileSync(join(repository, "bin", "gentle-shell.mjs")));
+	writeFileSync(join(shell, "bin", "evol-driven.mjs"), readFileSync(join(repository, "bin", "evol-driven.mjs")));
 	const guard = join(shell, "bin", "engram-guard");
 	if (existsSync(join(repository, "bin", "engram-guard"))) {
 		copyFileSync(join(repository, "bin", "engram-guard"), guard);
@@ -436,7 +436,7 @@ function bundledPrefix(t: TestContext, { pi = "1.2.0", core = true } = {}) {
 		}`);
 	const hooks = join(base, "engram-hooks.mjs");
 	writeFileSync(hooks, `export async function resolve(specifier, context, next) {
-		if (specifier.endsWith('scripts/bundled-install.mjs') && context.parentURL?.endsWith('/bin/gentle-shell.mjs')) {
+		if (specifier.endsWith('scripts/bundled-install.mjs') && context.parentURL?.endsWith('/bin/evol-driven.mjs')) {
 			return { url: ${JSON.stringify(pathToFileURL(publisher).href)}, shortCircuit: true };
 		}
 		return next(specifier, context);
@@ -470,9 +470,9 @@ function bundledPrefix(t: TestContext, { pi = "1.2.0", core = true } = {}) {
 	const env = { HOME: home, PATH: `${userBin}:/usr/bin:/bin`, GENTLE_SHELL_PI: join(userBin, "pi"), GENTLE_SHELL_NO_AUTO_SETUP: "1",
 		NODE_OPTIONS: `--no-warnings --import=${network} --import=${registerHooks}`, npm_config_registry: "https://npm.example",
 		FIXTURE_SERVE_LOG: serveLog, FIXTURE_ENGRAM_PORT_FILE: portFile };
-	const entry = join(root, "current", "node_modules", "gentle-pi", "bin", "gentle-shell.mjs");
+	const entry = join(root, "current", "node_modules", "gentle-pi", "bin", "evol-driven.mjs");
 	const run = (args: string[], extra: Record<string, string> = {}) => spawnSync(process.execPath, [entry, ...args], { env: { ...env, EVOL_DRIVEN_ALLOW_UPDATES: "1", ...extra }, encoding: "utf8", input: "" });
-	return { root, home, userBin, version, piDir, npmCli, engram, metadata, network, guard, run, env, serves, portFile, entry: join(shell, "bin", "gentle-shell.mjs") };
+	return { root, home, userBin, version, piDir, npmCli, engram, metadata, network, guard, run, env, serves, portFile, entry: join(shell, "bin", "evol-driven.mjs") };
 }
 
 const STORE_ID = "0123456789abcdef0123456789abcdef";

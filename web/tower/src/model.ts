@@ -1,7 +1,8 @@
-// Pure mapping from live snapshots to what the tower shows. No DOM, no Pixi.
-import type { FloorState, Project, TowerChatTurn, TowerSnapshot, TowerSubagent, TowerTodo } from "./types";
+// Pure mapping from live snapshots to what the tower shows. No DOM.
+import type { FloorState, Project, TowerChatTurn, TowerSnapshot, TowerSubagent, TowerTodo } from "./types.ts";
 
-export type RoomId = "map" | "workshop" | "lab" | "review" | "engram" | "engine" | "lounge";
+/** The seven rooms of the Nexus building (ET1, map approved 2026-12-20). */
+export type RoomId = "planeacion" | "taller" | "laboratorio" | "revision" | "biblioteca" | "motor" | "descanso";
 
 export const FLOOR_COLORS = ["#f095c8", "#5ee6e6", "#b4e7c7", "#e0c27a", "#a9c7ee", "#b48cff", "#ffb1dd", "#ff718f"];
 
@@ -43,25 +44,27 @@ export function floorState(s: TowerSnapshot): FloorState {
 	return "work";
 }
 
+/** Inherited ODD phases first; the evol pipeline phases only as an alias, and only when the snapshot carries one (D55). */
 const PHASE_ROOM: Record<string, RoomId> = {
-	authorizing: "map", exploring: "map", researching: "engram", deciding: "map", planning: "map",
-	implementing: "workshop", checking: "lab", closing: "lounge",
+	authorizing: "planeacion", exploring: "planeacion", researching: "biblioteca", deciding: "planeacion", planning: "planeacion",
+	implementing: "taller", checking: "laboratorio", closing: "descanso",
+	briefing: "planeacion", spec: "planeacion", plan: "planeacion", build: "taller", qa: "laboratorio", retro: "descanso",
 };
 
 export function orchestratorRoom(s: TowerSnapshot): RoomId {
 	const state = floorState(s);
-	if (state === "done") return "lounge";
+	if (state === "done") return "descanso";
 	if (s.phase && PHASE_ROOM[s.phase]) return PHASE_ROOM[s.phase];
-	return state === "need" ? "workshop" : "map";
+	return state === "need" ? "taller" : "planeacion";
 }
 
 export function helperRoom(a: TowerSubagent): RoomId {
-	if (a.status !== "running" && a.status !== "queued" && a.status !== "waiting") return "lounge";
-	if (a.role.startsWith("review") || a.role.startsWith("jd-")) return "review";
-	if (a.role === "verify") return "lab";
-	if (a.role === "explore") return /memory|recall|engram/i.test(a.lastStep ?? "") ? "engram" : "map";
-	if (a.role === "worker") return /test/i.test(a.lastStep ?? "") ? "lab" : "workshop";
-	return "workshop";
+	if (a.status !== "running" && a.status !== "queued" && a.status !== "waiting") return "descanso";
+	if (a.role.startsWith("review") || a.role.startsWith("jd-")) return "revision";
+	if (a.role === "verify") return "laboratorio";
+	if (a.role === "explore") return /memory|recall|engram/i.test(a.lastStep ?? "") ? "biblioteca" : "planeacion";
+	if (a.role === "worker") return /test/i.test(a.lastStep ?? "") ? "laboratorio" : "taller";
+	return "taller";
 }
 
 export function money(n: number): string {
@@ -116,4 +119,30 @@ export function settleOutbox(outbox: readonly Outgoing[], chat: readonly TowerCh
 		if (!o.echo) show.push(o);
 	}
 	return { keep, show };
+}
+
+// ---------- consumption (the usage panel) ----------
+export interface Spend {
+	sessions: number;
+	total: number;
+	models: Array<{ model: string; cost: number; tokens: number }>;
+	projects: Array<{ id: string; floors: number; cost: number }>;
+	perSession: Array<{ name: string; project: string; cost: number }>;
+}
+/** What the open sessions cost, by model, project and session. Basic floors have no spend data and are left out of the per-session rows. */
+export function spend(projects: readonly Project[]): Spend {
+	const sessions = projects.flatMap((p) => p.sessions);
+	const byModel = new Map<string, { cost: number; tokens: number }>();
+	for (const s of sessions) for (const m of s.models ?? []) {
+		const v = byModel.get(m.model) ?? { cost: 0, tokens: 0 };
+		v.cost += m.cost; v.tokens += m.tokens;
+		byModel.set(m.model, v);
+	}
+	return {
+		sessions: sessions.length,
+		total: sessions.reduce((a, s) => a + s.cost.total, 0),
+		models: [...byModel].map(([model, v]) => ({ model, ...v })).sort((a, b) => b.cost - a.cost),
+		projects: projects.map((p) => ({ id: p.id, floors: p.sessions.length, cost: p.sessions.reduce((a, s) => a + s.cost.total, 0) })),
+		perSession: sessions.filter((s) => !s.basic).map((s) => ({ name: s.name, project: s.project.name, cost: s.cost.total })),
+	};
 }

@@ -3,7 +3,7 @@ import { CHILD_PACKAGE_INJECTION_ENV, encodeChildPackageInjection, type ChildPac
 import { GENTLE_SHELL_CONFIG_HOME_ENV } from "./gentle-shell-bundled.ts";
 
 // The gentle-shell launcher: pure, side-effect-free functions over injected
-// env/fs/exec. `bin/gentle-shell.mjs` (T2) wires these into the real process,
+// env/fs/exec. `bin/evol-driven.mjs` (T2) wires these into the real process,
 // filesystem and child process so this module stays fully unit-testable.
 
 export type LauncherCommand = "home" | "setup" | "upgrade" | "self-uninstall" | "memory" | "desktop" | "tower";
@@ -265,7 +265,7 @@ function linkDir(env: Record<string, string | undefined>, homedir: string): stri
 // launched from inside a Gentle Shell session sees the outer isolated home as
 // PI_CODING_AGENT_DIR, so `--link` must not re-select it (#2015).
 export const USER_PI_HOME_ENV = "GENTLE_SHELL_USER_PI_HOME";
-// Set by bin/gentle-shell.mjs only when Gentle Shell, not Herdr's Pi bridge,
+// Set by bin/evol-driven.mjs only when Gentle Shell, not Herdr's Pi bridge,
 // owns the pane's Herdr agent reports (extensions/gentle-herdr-agent.ts).
 export const HERDR_REPORTER_ENV = "GENTLE_SHELL_HERDR_REPORTER";
 
@@ -317,7 +317,7 @@ export function standaloneConfigHome(home: ResolvedHome): string | undefined {
 	return basename(dir) === "agent" && basename(parent) === ".gentle-shell" ? join(parent, "gentle-ai") : undefined;
 }
 
-// The filesystem behind migrateStandaloneConfig; bin/gentle-shell.mjs wires the real one.
+// The filesystem behind migrateStandaloneConfig; bin/evol-driven.mjs wires the real one.
 export interface ConfigMigrationFs {
 	// lstat: a symbolic link is "other", never followed.
 	kind: (path: string) => "missing" | "dir" | "file" | "other";
@@ -506,7 +506,7 @@ export function provisionedEntry(config: RawLauncherConfig, homeDir: string): Pr
 // True when `homeDir` has never been provisioned, was provisioned with a
 // gentle-ai pin other than `pin`, or was provisioned against a gentle-pi
 // other than `gentlePiVersion` (the running launcher's own version, from its
-// package.json) — the signal bin/gentle-shell.mjs uses to decide whether a
+// package.json) — the signal bin/evol-driven.mjs uses to decide whether a
 // plain launch should run the setup flow automatically before starting pi.
 // A marker written before gentle-pi version tracking existed has no
 // `gentlePi` field, which never strictly-equals a real version string, so it
@@ -575,7 +575,7 @@ export function describeSetupCheckError(message: string, json: boolean): string 
 // The `setup --check` report: one `gentle-shell.setup-check/v1` JSON line
 // (the home mode only, never its directory) or one readable line. `foreign`
 // is a home automatic setup never touches: a --link home, or one homeIsForeign
-// in bin/gentle-shell.mjs rejects.
+// in bin/evol-driven.mjs rejects.
 export function describeSetupCheck(result: Pick<SetupCheckResult, "needsSetup" | "reasons">, options: { home: ResolvedHome; foreign: boolean; json: boolean }): string {
 	const { home, foreign, json } = options;
 	if (json) {
@@ -714,11 +714,14 @@ export function checkPeerVersionPin(packageJson: PackageJsonPeerShape, peerName:
 	if (typeof pinned !== "string") {
 		return { ok: false, message: `package.json peerDependencies is missing "${peerName}"` };
 	}
-	if (!/^>=\d+\.\d+\.\d+$/.test(pinned)) {
-		return { ok: false, message: `package.json peerDependencies["${peerName}"] ("${pinned}") is not a simple >=x.y.z range` };
+	if (!/^(>=)?\d+\.\d+\.\d+$/.test(pinned)) {
+		return { ok: false, message: `package.json peerDependencies["${peerName}"] ("${pinned}") is not a simple >=x.y.z range or an exact x.y.z release` };
 	}
 	const version = pinned.replace(/^>=/, "");
-	if (version !== minVersion) {
+	// D44: an exact peer is the verified release the launcher's floor may not exceed; a `>=` floor must equal the minimum.
+	const exact = !pinned.startsWith(">=");
+	const mismatch = exact ? !checkPiVersion(version, minVersion).ok : version !== minVersion;
+	if (mismatch) {
 		return { ok: false, message: `MIN_PI_VERSION ("${minVersion}") does not match the pinned peer range ("${pinned}")` };
 	}
 	return { ok: true, pinned };
@@ -800,7 +803,7 @@ export function settingsDeclareGentlePi(settingsText: string | undefined): boole
 // second provider for the same name fails the whole load (see
 // extensions/ask-user-question.ts). Tracked upstream as gentle-ai #4820 and
 // gentle-shell #1277; the gentle-ai fix lands separately, so `gentle-shell
-// setup` (bin/gentle-shell.mjs) must remove it from the provisioned home
+// setup` (bin/evol-driven.mjs) must remove it from the provisioned home
 // itself.
 //
 // gentle-ai's managed Pi stack also always declares npm:gentle-pi itself.
@@ -824,7 +827,7 @@ const POST_INSTALL_REMOVAL_PACKAGES: readonly { readonly name: string; readonly 
 // settings.json itself: a dry run writes nothing, so settings.json
 // afterwards would only reflect whatever pre-existed the run, not what the
 // (skipped) install would have declared. See runPostInstallCleanup in
-// bin/gentle-shell.mjs.
+// bin/evol-driven.mjs.
 export const POST_INSTALL_REMOVAL_SOURCES: readonly string[] = POST_INSTALL_REMOVAL_PACKAGES.map((entry) => entry.source);
 
 // #2143: a Gentle AI with package exclusion (gentle-ai#5503) skips these
@@ -938,7 +941,7 @@ export interface OtherPackageInjectionsInput {
 	// a filesystem stub.
 	isDirectory?: (dir: string) => boolean;
 	// Realpath resolver applied to a settings path entry's resolved
-	// directory before comparing it against `skip`. bin/gentle-shell.mjs's
+	// directory before comparing it against `skip`. bin/evol-driven.mjs's
 	// --package-root take-over passes `skip.dir` as an already-realpath'd
 	// directory; without also realpath'ing the settings entry here, a
 	// settings path entry reaching that same physical directory through a
@@ -995,7 +998,7 @@ export function otherPackageInjections(input: OtherPackageInjectionsInput): Othe
 			const dir = resolvePath(input.agentDir, source);
 			// Compared through realpath on BOTH sides (not the raw resolved
 			// strings): skip.dir may already be a realpath itself
-			// (bin/gentle-shell.mjs's --package-root take-over) or may not be
+			// (bin/evol-driven.mjs's --package-root take-over) or may not be
 			// (a plain settings.json declaration), so only comparing one side
 			// through realpath would break whichever case does not match that
 			// assumption. Realpath'ing both keeps the exact-match case
@@ -1153,7 +1156,7 @@ export interface BuildPiInvocationInput {
 	// The OS home behind userPiHome's conventional ~/.pi/agent fallback.
 	homedir: string;
 	// The directory pi is spawned in, which pi resolves a relative -e path
-	// against. bin/gentle-shell.mjs spawns pi without a cwd, so this is the
+	// against. bin/evol-driven.mjs spawns pi without a cwd, so this is the
 	// launcher's own process.cwd().
 	cwd: string;
 }
@@ -1178,7 +1181,7 @@ export interface PiInvocation {
 //     --package-root forced a takeover regardless of any declaration. This
 //     must win over the next two cases even when there is no declaration to
 //     report, or the plain branch would silently drop --no-extensions and
-//     the other-package injections while bin/gentle-shell.mjs still prints
+//     the other-package injections while bin/evol-driven.mjs still prints
 //     the "taking over" message. `--no-extensions` drops normal
 //     settings-driven extension discovery, so it is replaced by an explicit
 //     `-e <dir>` for every OTHER settings package (skills/prompts/themes
@@ -1299,7 +1302,7 @@ export function quoteForCmdExe(token: string): string {
 const POSIX_SHELL_SPECIAL_CHARS = /[\s"'`\\$&|;<>(){}*?[\]!#~]/;
 
 // POSIX/bash single-quote shell quoting for a copy-pasteable command
-// bin/gentle-shell.mjs prints to stderr (e.g. the setup remediation
+// bin/evol-driven.mjs prints to stderr (e.g. the setup remediation
 // command): wraps a token in single quotes when it is empty or contains
 // whitespace or a shell metacharacter, escaping an embedded single quote as
 // `'\''` (close quote, escaped literal quote, reopen quote) — inside single
@@ -1349,11 +1352,11 @@ function jsonValuesEqual(a: unknown, b: unknown): boolean {
 // Pure JSON merge: restores `field` in `currentText` back to whatever it was
 // in `originalText`, keeping every other field exactly as `currentText` left
 // it, and formatting the result to match `originalText`'s indentation and
-// trailing newline. Used by bin/gentle-shell.mjs's setup flow to restore
+// trailing newline. Used by bin/evol-driven.mjs's setup flow to restore
 // `managed_asset_digest` in the user's shared `~/.gentle-ai/state.json` after
 // the pinned gentle-ai spawn rewrites it (the same shared-file problem
 // persona.json has — see sharedPersonaPath/snapshotFile/restoreFile in
-// bin/gentle-shell.mjs — but state.json also carries fields the pinned
+// bin/evol-driven.mjs — but state.json also carries fields the pinned
 // gentle-ai is supposed to update, like installed_agents, so this restores
 // only the one field instead of the whole file).
 //
@@ -1409,7 +1412,7 @@ export function restoreJsonField(originalText: string, currentText: string, fiel
 // and trailing newline (unlike restoreJsonField above, which matches the
 // *original*'s formatting — here `currentText` is what the other writer just
 // produced, so its own convention is respected instead of imposed on).
-// Used by bin/gentle-shell.mjs's setup flow so a home gentle-shell provisions
+// Used by bin/evol-driven.mjs's setup flow so a home gentle-shell provisions
 // ends up with the maintainer's default theme unless the home (or the user)
 // already had an opinion about it, even when gentle-ai's own managed install
 // writes a *different* default theme into settings.json.
@@ -1531,7 +1534,7 @@ export function helpText(): string {
 		"                   SHA-256 when missing or older) with Gentle Shell's gentle-* mods and",
 		"                   evol-driven layout. Shows the plan and asks first (--yes skips the",
 		"                   question); --status and --uninstall; 'evol-driven desktop --help'.",
-		"  tower            Open the Gentle Tower outside any session: every open Gentle Shell session",
+		"  tower            Open the Evol Tower outside any session: every open Gentle Shell session",
 		"                   as a floor, in your browser. Prints the local URL and serves until Ctrl+C.",
 		"                   --no-open only prints the URL; --port <n> fixes the port (127.0.0.1 only);",
 		"                   --json prints one JSON line with the URL instead, for programs.",

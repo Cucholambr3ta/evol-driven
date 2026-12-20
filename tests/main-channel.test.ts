@@ -154,7 +154,7 @@ test("the Gentle Shell main package is packed from the exact commit without prep
 	} finally { s.cleanup(); }
 });
 
-test("a failed or empty Gentle Tower build refuses to pack the main package", async () => {
+test("a failed or empty Evol Tower build refuses to pack the main package", async () => {
 	const s = sandbox();
 	try {
 		const fetch = async () => ({ ok: true, status: 200, arrayBuffer: async () => new TextEncoder().encode("archive").buffer });

@@ -20,13 +20,13 @@ import { delimiter, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-// Integration tests for the thin bin/gentle-shell.mjs entry: they run the real
+// Integration tests for the thin bin/evol-driven.mjs entry: they run the real
 // file via spawnSync with an isolated HOME and a fake pi script standing in for
 // the real @earendil-works/pi-coding-agent runtime, so the launcher's own logic
 // (already covered at the unit level in tests/gentle-shell-launcher.test.ts)
 // gets exercised end-to-end through real argv, env, and child-process wiring.
 
-const binUrl = new URL("../bin/gentle-shell.mjs", import.meta.url);
+const binUrl = new URL("../bin/evol-driven.mjs", import.meta.url);
 const binPath = fileURLToPath(binUrl);
 const packageRoot = dirname(dirname(binPath));
 
@@ -67,7 +67,7 @@ function standaloneLauncher(t: test.TestContext) {
 	const f = fixture(t);
 	const root = join(f.root, "standalone");
 	mkdirSync(join(root, "bin"), { recursive: true });
-	writeFileSync(join(root, "bin", "gentle-shell.mjs"), readFileSync(binPath));
+	writeFileSync(join(root, "bin", "evol-driven.mjs"), readFileSync(binPath));
 	writeFileSync(join(root, "package.json"), readFileSync(join(packageRoot, "package.json")));
 	for (const dir of ["runtime", "scripts"]) symlinkSync(join(packageRoot, dir), join(root, dir), "junction");
 	const env = {
@@ -75,7 +75,7 @@ function standaloneLauncher(t: test.TestContext) {
 		// Keep executable discovery isolated without making cmd shims unlaunchable.
 		...(process.platform === "win32" ? { ComSpec: process.env.ComSpec, SystemRoot: process.env.SystemRoot } : {}),
 	};
-	return { ...f, root, env, launcher: join(root, "bin", "gentle-shell.mjs") };
+	return { ...f, root, env, launcher: join(root, "bin", "evol-driven.mjs") };
 }
 
 test("a genuinely absent adjacent peer falls back to PATH", (t) => {
@@ -131,7 +131,7 @@ test("malformed adjacent metadata never silently falls back to PATH; env overrid
 });
 
 // The launcher's own gentle-pi version, exactly as `ownPackageVersion()` in
-// bin/gentle-shell.mjs reads it (package.json at packageRoot) — used to
+// bin/evol-driven.mjs reads it (package.json at packageRoot) — used to
 // assert the post-install gentle-pi removal message and the provisioning
 // marker's `gentlePi` field without hardcoding this package's own version.
 function ownGentlePiVersion(): string {
@@ -513,7 +513,7 @@ function writeGentleAiScriptDeclaringConflict(path: string, exitCode = 0) {
 // that also rewrites the provisioned home's own settings.json `theme` field,
 // simulating gentle-ai's managed Pi install writing its own theme into
 // settings.json — the case gentle-shell's own theme-restore logic
-// (bin/gentle-shell.mjs's runSetupFlow, enforceDefaultThemeField) must undo.
+// (bin/evol-driven.mjs's runSetupFlow, enforceDefaultThemeField) must undo.
 function writeGentleAiScriptSettingTheme(path: string, theme: string, exitCode = 0) {
 	writeFileSync(
 		path,

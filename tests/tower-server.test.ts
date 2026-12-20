@@ -18,7 +18,7 @@ function setup() {
 	const hub = join(root, "sessions");
 	const web = join(root, "web");
 	mkdirSync(web);
-	writeFileSync(join(web, "index.html"), "<!doctype html><title>Gentle Tower</title>");
+	writeFileSync(join(web, "index.html"), "<!doctype html><title>Evol Tower</title>");
 	writeFileSync(join(root, "secret.txt"), "do not serve");
 	return { hub, web, root };
 }
@@ -53,7 +53,7 @@ test("binds to localhost and serves the app only with the token", async () => {
 	assert.equal((await get(s.port, "/?t=tok-123")).status, 403);
 	const ok = await get(s.port, "/tok-123/");
 	assert.equal(ok.status, 200);
-	assert.match(ok.body, /Gentle Tower/);
+	assert.match(ok.body, /Evol Tower/);
 	assert.match(ok.type ?? "", /text\/html/);
 });
 

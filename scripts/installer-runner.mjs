@@ -1032,7 +1032,7 @@ export async function runStandardInstall(request, adapters) {
 		...(main ? mainSteps() : []),
 			// The setup commands are the only ones whose stderr tail is requested.
 		["shell-setup", async () => {
-			const result = await adapters.run(adapters.nodePath, [path.join(packageRoot, "bin", "gentle-shell.mjs"), "setup"],
+			const result = await adapters.run(adapters.nodePath, [path.join(packageRoot, "bin", "evol-driven.mjs"), "setup"],
 				{ env: setupEnvironment(child, platform), deadlineMs: deadlines.setup, stderrTail: 4096 });
 			if (succeeded(result)) return true;
 			setupDetail = setupErrorDetail(result?.stderrTail, home, platform);

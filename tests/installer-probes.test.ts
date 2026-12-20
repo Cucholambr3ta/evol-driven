@@ -215,16 +215,16 @@ test("an older Node on the user's PATH is left as it is: the bootstrap's Node is
 	assert.equal((await stale.probes.node()).found, undefined);
 });
 
-test("a user Node 23 below 23.6 is swapped for the bootstrap's Node; 22.19 and 23.6 are reused", async () => {
+test("a user Node below 24 is swapped for the bootstrap's Node; 24.0 and later 24.x are reused", async () => {
 	const withUser = (version: string) => probes({ files: [...userNode.files, ...bootstrapNode.files], realpaths: { ...userNode.realpaths, ...bootstrapNode.realpaths },
 		texts: { ...userNode.texts, ...bootstrapNode.texts }, results: { ...userNode.results, [`${USER_NODE} --version`]: { code: 0, stdout: `v${version}\n` },
 			[`${TOOLS_NODE} --version`]: { code: 0, stdout: "v24.21.0\n" }, [`${TOOLS_NODE} ${USER_NPM_CLI} --version`]: { code: 0, stdout: "10.9.2\n" } } });
-	for (const version of ["23.0.0", "23.5.9"]) {
+	for (const version of ["22.19.0", "23.6.0", "23.99.99"]) {
 		const node = await withUser(version).probes.node();
 		assert.equal(node.version, "24.21.0", version);
 		assert.equal(node.found, version);
 	}
-	for (const version of ["22.19.0", "23.6.0"]) {
+	for (const version of ["24.0.0", "24.5.0"]) {
 		const node = await withUser(version).probes.node();
 		assert.equal(node.version, version);
 		assert.equal(node.persistent, true, version);
@@ -251,10 +251,10 @@ test("the swapped Node records when the found executable is in pnpm's global bin
 			assert.equal(node.foundInGlobalBin, true, platform);
 		}
 		const supported = probes({ platform, env, files: [own, bootstrap], results: {
-			[`${own} --version`]: { code: 0, stdout: "v23.6.0\n" },
+			[`${own} --version`]: { code: 0, stdout: "v24.0.0\n" },
 			[`${bootstrap} --version`]: { code: 0, stdout: "v24.21.0\n" },
 		} });
-		assert.deepEqual(await supported.probes.node(), { available: true, version: "23.6.0", usable: true, persistent: true, npm: false }, platform);
+		assert.deepEqual(await supported.probes.node(), { available: true, version: "24.0.0", usable: true, persistent: true, npm: false }, platform);
 	}
 });
 
@@ -327,8 +327,8 @@ test("a bootstrap-only Node records a global-bin destination even when that bin 
 test("a supported PATH Node is reused without probing another Node at the destination", async () => {
 	const destination = `${BIN}/node`;
 	const h = probes({ env: { HOME, PNPM_HOME, PATH: `${TOOLS}/node/bin:/usr/bin:${BIN}` }, files: [USER_NODE, TOOLS_NODE, destination],
-		results: { [`${USER_NODE} --version`]: { code: 0, stdout: "v23.6.0\n" } } });
-	assert.deepEqual(await h.probes.node(), { available: true, version: "23.6.0", usable: true, persistent: true, npm: false });
+		results: { [`${USER_NODE} --version`]: { code: 0, stdout: "v24.0.0\n" } } });
+	assert.deepEqual(await h.probes.node(), { available: true, version: "24.0.0", usable: true, persistent: true, npm: false });
 	assert.equal(h.calls.some((call) => call.command === destination), false);
 	assert.deepEqual(h.unexpected, []);
 });
@@ -554,12 +554,12 @@ test("Windows: a user's pnpm in $PNPM_HOME\\bin is run through its shim for the 
 test("Windows: a Gentle Shell installed by npm is followed through its shim and attributed to npm", async () => {
 	const shellCmd = `${W_APPDATA_NPM}\\gentle-shell.cmd`;
 	const shellRoot = `${W_NPM_ROOT}\\gentle-pi`;
-	const shellEntry = `${shellRoot}\\bin\\gentle-shell.mjs`;
+	const shellEntry = `${shellRoot}\\bin\\evol-driven.mjs`;
 	const layout = (root = W_NPM_ROOT) => probes({ platform: "win32",
 		env: { LOCALAPPDATA: W_LOCAL, USERPROFILE: "C:\\Users\\u", Path: `${W_TOOLS}\\node;${W_APPDATA_NPM};${W_NODE_DIR}`, PATHEXT: ".COM;.EXE;.BAT;.CMD",
 			GENTLE_BOOTSTRAP_TOOLS: W_TOOLS, GENTLE_INSTALL_PNPM_NODE: W_TOOLS_NODE, GENTLE_INSTALL_PNPM_ENTRY: W_TOOLS_ENTRY },
 		files: [shellCmd, shellEntry, W_NODE, `${W_NODE_DIR}\\npm.cmd`, W_NPM_CLI], dirs: [W_NPM_ROOT, root],
-		texts: { [shellCmd]: cmdShim("node_modules\\gentle-pi\\bin\\gentle-shell.mjs"), [`${W_NODE_DIR}\\npm.cmd`]: nodeNpmCmd,
+		texts: { [shellCmd]: cmdShim("node_modules\\gentle-pi\\bin\\evol-driven.mjs"), [`${W_NODE_DIR}\\npm.cmd`]: nodeNpmCmd,
 			[`${shellRoot}\\package.json`]: JSON.stringify({ name: "gentle-pi", version: "0.9.0" }) },
 		results: { [`${W_TOOLS_NODE} ${W_TOOLS_ENTRY} ${LIST}`]: { code: 0, stdout: "[]" }, [`${W_NODE} ${W_NPM_CLI} root -g`]: { code: 0, stdout: `${root}\r\n` } } });
 	const npm = layout();
@@ -609,7 +609,7 @@ test("Windows: a user's pnpm in $PNPM_HOME\\bin that fails the walk is not run, 
 test("Windows: the folders probe walks every tool found on the user's PATH in one launch and reports only what fails", async () => {
 	const goExe = "C:\\Program Files\\Go\\bin\\go.exe";
 	const shellCmd = `${W_APPDATA_NPM}\\gentle-shell.cmd`;
-	const shellEntry = `${W_NPM_ROOT}\\gentle-pi\\bin\\gentle-shell.mjs`;
+	const shellEntry = `${W_NPM_ROOT}\\gentle-pi\\bin\\evol-driven.mjs`;
 	const launches: string[][] = [];
 	const weak = { check: "parent-acl-mask", at: W_APPDATA_NPM, sid: "S-1-5-21-1-2-3-1002", account: "PC\\other", rights: "0x001301BF" };
 	const layout = (storageMany: (paths: string[]) => unknown) => createProbes({ platform: "win32", env: { LOCALAPPDATA: W_LOCAL, USERPROFILE: "C:\\Users\\u", Path: `${W_TOOLS}\\node;${W_APPDATA_NPM};${W_NODE_DIR};C:\\Program Files\\Go\\bin`,
@@ -618,7 +618,7 @@ test("Windows: the folders probe walks every tool found on the user's PATH in on
 		fs: { isFile: async (path: string) => [`${W_APPDATA_NPM}\\pi.cmd`, W_PI_ENTRY, W_NODE, `${W_NODE_DIR}\\npm.cmd`, W_NPM_CLI, goExe, shellCmd, shellEntry].includes(path),
 			isDirectory: async () => false, exists: async () => false, realpath: async (path: string) => path, writable: async () => false,
 			readText: async (path: string) => ({ [`${W_APPDATA_NPM}\\pi.cmd`]: cmdShim("node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js"),
-				[`${W_NODE_DIR}\\npm.cmd`]: nodeNpmCmd, [shellCmd]: cmdShim("node_modules\\gentle-pi\\bin\\gentle-shell.mjs") } as Record<string, string>)[path] ?? Promise.reject(new Error("ENOENT")) } });
+				[`${W_NODE_DIR}\\npm.cmd`]: nodeNpmCmd, [shellCmd]: cmdShim("node_modules\\gentle-pi\\bin\\evol-driven.mjs") } as Record<string, string>)[path] ?? Promise.reject(new Error("ENOENT")) } });
 	const paths = [W_NODE, `${W_NODE_DIR}\\npm.cmd`, W_NPM_CLI, goExe, `${W_APPDATA_NPM}\\pi.cmd`, W_PI_ENTRY, shellCmd, shellEntry];
 	const probesWith = layout((list) => { launches.push(list); return list.map((path) => (path.startsWith(W_APPDATA_NPM) ? weak : null)); });
 	assert.deepEqual(await probesWith.folders(), { pi: weak, shell: weak });
@@ -891,7 +891,7 @@ const outside = (shellVersion: string, { linked = false, piOutput = "1.2.4\n" } 
 	env: { HOME, PATH: `${TOOLS}/pnpm/bin:/usr/local/bin:/usr/bin` },
 	files: [TOOLS_PNPM, "/usr/local/bin/pi", "/usr/local/bin/gentle-shell", "/usr/local/bin/npm"],
 	dirs: [HOME, NPM_ROOT, "/home/u/work/gentle-pi"],
-	realpaths: { "/usr/local/bin/gentle-shell": `${linked ? "/home/u/work/gentle-pi" : NPM_SHELL}/bin/gentle-shell.mjs` },
+	realpaths: { "/usr/local/bin/gentle-shell": `${linked ? "/home/u/work/gentle-pi" : NPM_SHELL}/bin/evol-driven.mjs` },
 	texts: { [`${linked ? "/home/u/work/gentle-pi" : NPM_SHELL}/package.json`]: JSON.stringify({ name: "gentle-pi", version: shellVersion }) },
 	results: { ...pnpmVersion, "/usr/local/bin/npm root -g": { code: 0, stdout: `${NPM_ROOT}\n` },
 		"/usr/local/bin/pi --version": { code: 0, stdout: piOutput } },
