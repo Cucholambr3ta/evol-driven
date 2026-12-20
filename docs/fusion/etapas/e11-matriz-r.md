@@ -3,7 +3,7 @@
 Fecha: 2026-12-20. Rama `fusion/et-tower-nexus` (CI en `ci/t6-matriz`, sin PR ni merge). **Cierre de E11: lo aprueba la persona.**
 
 Estados: **Cumple** = hay evidencia ejecutada que cubre el requisito; **Parcial** = una parte verificada y otra no; **No verificado** = no se comprobó aquí; **Acto humano** = no se puede automatizar.
-Evidencia de CI: la matriz de tres sistemas (`evol-matriz.yml`, run 50637265170): Ubuntu 660/666, macOS 659/666, Windows 648/666 pruebas pasan, 0 fallos, el resto omitidas con motivo. `ci.yml` (heredado, alineado en T6): `pnpm test` completo, `typecheck`, `check:runtime-modules` y contenido del paquete pasan en Ubuntu; instalador en los tres sistemas.
+Evidencia de CI: la matriz de tres sistemas (`evol-matriz.yml`, run 50637265170): Ubuntu 660/666, macOS 659/666, Windows 648/666 pruebas pasan, 0 fallos, el resto omitidas con motivo. `ci.yml` (heredado, alineado en T6: ramas `ci/**` y `workflow_dispatch`, sin exigir el binario de revisión, E2E empaquetado con el nombre real del paquete): run 50639157585 verde, con `pnpm test` completo, `typecheck`, `check:runtime-modules`, contenido del paquete e instalación empaquetada en Ubuntu, el trabajo de macOS, los dos de Windows y el instalador en los tres. `review-routing-focused-windows` solo corre en pull requests (omitido).
 
 | Req | Estado | Evidencia | Límite / brecha |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Evidencia de CI: la matriz de tres sistemas (`evol-matriz.yml`, run 50637265170)
 | R23 Inyección de instrucciones | Parcial | Evals deterministas (E9), detector de instrucciones, T13 | Corrida con modelo: no verificada |
 | R24 Matriz completa | Cumple | Este documento + `trazabilidad.md` + CI | `trazabilidad.md` (generada en E0) sigue sin evidencia por caso: R25 sin decisión y 10 requisitos sin caso crítico |
 | R25 Presupuestos | Parcial | E6/E8 (topes de prompt y de agentes) | T27 sin prueba con ese nombre; sin decisión asociada |
-| R26 Tarball reproducible | Parcial | `verify-package-files` (en CI), E2E desde el tarball (T5, 2.484 archivos), `test:packed-package` en `ci.yml` | El tarball incluye `tests/` (15 MB) y `docs/` (13 MB): decisión pendiente (F6) |
+| R26 Tarball reproducible | Parcial | `verify-package-files` (en CI), E2E desde el tarball (T5, 2.484 archivos), `test:packed-package` verde en `ci.yml` (la parte del binario local se omite: no hay postinstall, D18) | El tarball incluye `tests/` (15 MB) y `docs/` (13 MB): decisión pendiente (F6) |
 | R27 Cero hallazgos críticos/altos | No verificado | Informes por etapa, `riesgos.md` | Sin barrido final consolidado de seguridad |
 | R28 Publicación bloqueada + auditoría | Acto humano | `private: true`; `publish.yml` solo en el repositorio upstream (T28 en `package-manifest`) | Auditoría final independiente (D36): de terceros |
 
