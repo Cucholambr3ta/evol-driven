@@ -278,3 +278,6 @@ export function makeContext(disciplinas: string[], overrides: Record<string, unk
 	initState(root);
 	return loadContext(root, { controllerDir: tempDir("evol-controller-") });
 }
+
+/** Windows runs a stand-in tool through its interpreter, chosen by extension; elsewhere the shebang decides. */
+export const stubExt = (ext: ".sh" | ".cjs"): string => (process.platform === "win32" ? ext : "");

@@ -61,12 +61,17 @@ export const toolEnvName = (name: ToolName): string => `EVOL_DRIVEN_TOOL_${name.
 
 export function toolPath(name: ToolName, env: NodeJS.ProcessEnv = process.env): string | null {
 	const override = env[toolEnvName(name)];
-	const candidates =
+	const candidates: string[] =
 		override !== undefined
 			? override === ""
 				? []
 				: [override]
 			: (LOCATIONS[name] ?? [name]).flatMap((n) => (isAbsolute(n) ? [n] : (env["PATH"] ?? "").split(delimiter).filter((d) => d !== "").map((d) => join(d, n))));
+	// Windows finds a program by its extension (PATHEXT): `gitleaks` is `gitleaks.exe`
+	if (override === undefined && process.platform === "win32") {
+		const extensions = (env["PATHEXT"] ?? ".EXE").split(";").filter((e) => e.toLowerCase() === ".exe");
+		for (const candidate of [...candidates]) for (const e of extensions) candidates.push(candidate + e.toLowerCase());
+	}
 	for (const candidate of candidates) {
 		try {
 			accessSync(candidate, constants.X_OK);

@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { chmodSync, existsSync, readdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it, makeContext, tempDir, write } from "./evol-e4c-support.ts";
+import { describe, expect, it, makeContext, stubExt, tempDir, write } from "./evol-e4c-support.ts";
 import { parseConfig } from "../lib/evol/config.ts";
 import { approveWithController, ensureProjectKey, snapshotArtifacts } from "../lib/evol/controller.ts";
 import { buildExport } from "../lib/evol/export.ts";
@@ -22,7 +22,7 @@ import { toolPath } from "../lib/evol/tools.ts";
 const realDot = toolPath("dot");
 if (realDot === null) {
   const dir = tempDir("evol-fake-dot-");
-  const bin = join(dir, "dot");
+  const bin = join(dir, "dot" + stubExt(".cjs"));
   writeFileSync(
     bin,
     `#!${process.execPath}

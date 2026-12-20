@@ -1,6 +1,6 @@
 import { chmodSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it, tempDir, write } from "./evol-e4c-support.ts";
+import { describe, expect, it, stubExt, tempDir, write } from "./evol-e4c-support.ts";
 import { safeProjectPath, writeGeneratedFile } from "../lib/evol/files.ts";
 import { minimalEnv, runBounded, runBoundedAsync } from "../lib/evol/process.ts";
 import { INSTALL_HINT, missingMessage, toolEnvName, toolPath, ToolUnavailableError } from "../lib/evol/tools.ts";
@@ -8,7 +8,7 @@ import { t } from "../lib/evol/i18n.ts";
 
 const script = (body: string): string => {
   const dir = tempDir("evol-limits-");
-  const file = join(dir, "tool");
+  const file = join(dir, "tool" + stubExt(".sh"));
   writeFileSync(file, `#!/bin/sh\n${body}\n`);
   chmodSync(file, 0o755);
   return file;

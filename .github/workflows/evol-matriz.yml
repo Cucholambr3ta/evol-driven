@@ -57,6 +57,14 @@ jobs:
           pnpm --version
           echo "platform=$(node -p 'process.platform')"
 
+      # Graphviz is optional (D8): the diagram and report suites use the real one when it is there.
+      - name: Install Graphviz (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install graphviz -y --no-progress
+          "C:\Program Files\Graphviz\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
       - name: Typecheck
         shell: bash
         run: pnpm run typecheck

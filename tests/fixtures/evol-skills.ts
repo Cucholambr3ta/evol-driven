@@ -25,7 +25,7 @@ export function sandbox(t: test.TestContext): { root: string; paths: SkillsPaths
 
 /** A node script standing in for an external tool. */
 function stub(dir: string, name: string, body: string): string {
-	const file = join(dir, name);
+	const file = join(dir, name + (process.platform === "win32" ? ".cjs" : ""));
 	writeFileSync(file, `#!${process.execPath}\n${body}\n`);
 	chmodSync(file, 0o755);
 	return file;

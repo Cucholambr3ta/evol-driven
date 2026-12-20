@@ -1,6 +1,6 @@
 import { chmodSync, existsSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeEach, describe, expect, it, tempDir, write } from "./evol-e4c-support.ts";
+import { beforeEach, describe, expect, it, stubExt, tempDir, write } from "./evol-e4c-support.ts";
 import { loadDisciplines } from "../lib/evol/disciplines.ts";
 import type { Discipline } from "../lib/evol/disciplines.ts";
 import { reviewIgnores } from "../lib/evol/security/ignore.ts";
@@ -20,7 +20,7 @@ const SECRET = "AKIAIOSFODNN7EXAMPLQ";
 
 function stub(name: string, body: string): string {
   const dir = tempDir("evol-sec-tool-");
-  const file = join(dir, name);
+  const file = join(dir, name + stubExt(".sh"));
   writeFileSync(file, `#!/bin/sh\n${body}\n`, { mode: 0o755 });
   chmodSync(file, 0o755);
   return file;

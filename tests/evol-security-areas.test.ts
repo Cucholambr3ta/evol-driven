@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
 import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, afterEach, beforeAll, describe, expect, it, tempDir, write } from "./evol-e4c-support.ts";
+import { afterAll, afterEach, beforeAll, describe, expect, it, stubExt, tempDir, write } from "./evol-e4c-support.ts";
 import { parseConfig } from "../lib/evol/config.ts";
 import { ACTIVE_AREAS, AREAS, DEFAULT_AREAS } from "../lib/evol/security/model.ts";
 import { isLocalHost, runSchemathesis, runTestssl, runZapPassive } from "../lib/evol/security/runners-active.ts";
@@ -37,7 +37,7 @@ afterEach(() => {
 /** A tool stand-in: logs how it was called and runs `body` (`$LOG` is the log file). */
 function stub(env: (typeof OVERRIDES)[number], body: string): { log: () => string[] } {
   const dir = tempDir("evol-secarea-");
-  const file = join(dir, "tool");
+  const file = join(dir, "tool" + stubExt(".sh"));
   const log = join(dir, "calls.log");
   writeFileSync(file, `#!/bin/sh\nLOG="${log}"\nprintf '%s\\n' "$*" >> "$LOG"\n${body}\n`, {
     mode: 0o755,

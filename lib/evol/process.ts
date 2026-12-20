@@ -70,8 +70,21 @@ function options(o: BoundedOptions) {
 	};
 }
 
+/**
+ * Windows cannot execute a script through its first line, and `.cmd` files need a shell, which is never used here.
+ * A tool that is a Node script (`.js`, `.mjs`, `.cjs`) or a POSIX shell script (`.sh`) is therefore run through its
+ * interpreter; every other file is run as it is. Other systems run the file itself.
+ */
+export function launcher(bin: string, args: string[], platform: NodeJS.Platform = process.platform): { bin: string; args: string[] } {
+	if (platform !== "win32") return { bin, args };
+	if (/\.(?:c|m)?js$/i.test(bin)) return { bin: process.execPath, args: [bin, ...args] };
+	if (/\.sh$/i.test(bin)) return { bin: "sh", args: [bin, ...args] };
+	return { bin, args };
+}
+
 /** Runs `bin` with `args` (never through a shell) within the limits of `o`. */
-export function runBounded(bin: string, args: string[], o: BoundedOptions): BoundedResult {
+export function runBounded(program: string, programArgs: string[], o: BoundedOptions): BoundedResult {
+	const { bin, args } = launcher(program, programArgs);
 	const result = spawnSync(bin, args, { ...options(o), stdio: ["ignore", "pipe", "pipe"] });
 	return {
 		status: result.status,
@@ -82,7 +95,8 @@ export function runBounded(bin: string, args: string[], o: BoundedOptions): Boun
 }
 
 /** The same, without blocking: used to ask several tools for their version at once. */
-export function runBoundedAsync(bin: string, args: string[], o: BoundedOptions): Promise<BoundedResult> {
+export function runBoundedAsync(program: string, programArgs: string[], o: BoundedOptions): Promise<BoundedResult> {
+	const { bin, args } = launcher(program, programArgs);
 	return new Promise((resolve) => {
 		const child = execFile(bin, args, options(o), (error, stdout, stderr) => {
 			const e = error as (NodeJS.ErrnoException & { killed?: boolean; signal?: string }) | null;
