@@ -51,8 +51,10 @@ exit 1`;
 const SHELLCHECK_HIT = `case "$1" in --version) printf 'ShellCheck - x\\nversion: 0.11.0\\n'; exit 0;; esac
 echo '[{"file":"scripts/run.sh","line":4,"level":"warning","code":2115,"message":"Use rm -rf \${var:?}"}]'
 exit 1`;
+// MSYS shells print their own idea of $PWD on Windows; there the tool names the file relative to the root, as osv-scanner also may
+const WIN = process.platform === "win32";
 const OSV_VULN = `case "$1" in --version) echo "osv-scanner version: 2.7.0"; exit 0;; esac
-echo '{"results":[{"source":{"path":"'"$PWD"'/package-lock.json"},"packages":[{"package":{"name":"lodash","version":"4.17.15"},"groups":[{"ids":["GHSA-aaaa"],"max_severity":"9.8"},{"ids":["GHSA-bbbb"],"max_severity":"5.3"}],"vulnerabilities":[{"id":"GHSA-aaaa","summary":"Prototype pollution"},{"id":"GHSA-bbbb","summary":"ReDoS"}]}]}]}'
+echo '{"results":[{"source":{"path":"${WIN ? "" : `'"$PWD"'/`}package-lock.json"},"packages":[{"package":{"name":"lodash","version":"4.17.15"},"groups":[{"ids":["GHSA-aaaa"],"max_severity":"9.8"},{"ids":["GHSA-bbbb"],"max_severity":"5.3"}],"vulnerabilities":[{"id":"GHSA-aaaa","summary":"Prototype pollution"},{"id":"GHSA-bbbb","summary":"ReDoS"}]}]}]}'
 exit 1`;
 const OSV_OFFLINE = `case "$1" in --version) echo "osv-scanner version: 2.7.0"; exit 0;; esac
 echo "failed to fetch" >&2
