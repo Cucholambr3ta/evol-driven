@@ -6,7 +6,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve } from "node:pat
 import { withoutBundledNpmCommand } from "./gentle-shell-bundled.mjs";
 import { isolatedDir, launcherConfigPath, parseRawLauncherConfig, provisionedEntry, userPiHome } from "./gentle-shell-launcher.mjs";
 
-// `gentle-shell self-uninstall`: removes what Gentle Shell itself created, then
+// `gentle-shell self-uninstall`: removes what evol-driven itself created, then
 // the gentle-pi package with the package manager that owns it. Everything is
 // planned and printed before anything is removed. Removal follows the
 // installer's safe-deletion model (scripts/installer-downloads.mjs
@@ -14,9 +14,9 @@ import { isolatedDir, launcherConfigPath, parseRawLauncherConfig, provisionedEnt
 // followed or removed, and rmSync never follows links inside a directory.
 // `gentle-shell uninstall <source>` stays pi's own alias for `remove`.
 
-export const SELF_UNINSTALL_USAGE = "usage: gentle-shell self-uninstall [--dry-run] [--yes] [--include-shared]";
+export const SELF_UNINSTALL_USAGE = "usage: evol-driven self-uninstall [--dry-run] [--yes] [--include-shared]";
 
-/** Gentle AI configuration in the config home that Pi without Gentle Shell can share. */
+/** Gentle AI configuration in the config home that Pi without evol-driven can share. */
 export const SHARED_CONFIG_FILES                    = Object.freeze([
 	"profiles.json",
 	"profiles.export.json",
@@ -248,7 +248,7 @@ async function planSelfUninstall(input                    , configHome        , 
 
 	// Every place a removal starts from is checked at its real path, so a symbolic
 	// link (or a symlinked ancestor) never leads it somewhere protected.
-	// Inside a Gentle Shell session PI_CODING_AGENT_DIR is the isolated home itself
+	// Inside a evol-driven session PI_CODING_AGENT_DIR is the isolated home itself
 	// and the user's Pi home travels in GENTLE_SHELL_USER_PI_HOME (see userPiHome).
 	// Only an existing directory other than the isolated home proves that session.
 	const sessionPiHome = env.GENTLE_SHELL_USER_PI_HOME ? canonical(env.GENTLE_SHELL_USER_PI_HOME) : null;
@@ -268,7 +268,7 @@ async function planSelfUninstall(input                    , configHome        , 
 	const defaultConfigHome = canonical(join(homedir, ".pi", "gentle-ai"));
 	// #2201: the standalone launcher keeps the isolated home's config in a
 	// gentle-ai folder next to it (standaloneConfigHome). Next to the default
-	// home it lies inside ~/.gentle-shell and is Gentle Shell's by location;
+	// home it lies inside ~/.gentle-shell and is evol-driven's by location;
 	// next to a GENTLE_SHELL_HOME it may be anyone's, so it is only listed.
 	// When GENTLE_PI_CONFIG_HOME names it, the config home's rules apply instead.
 	const defaultHome = resolve(isolated) === resolve(join(homedir, ".gentle-shell", "agent"));
@@ -290,7 +290,7 @@ async function planSelfUninstall(input                    , configHome        , 
 		},
 		{ who: `The launcher folder ${shellDirectory}`, path: shellDirectory, guards, allowedInsidePi: undefined },
 		...(defaultHome && ownConfigSeparate ? [{
-			who: `Gentle Shell's config folder ${ownConfig}`,
+			who: `evol-driven's config folder ${ownConfig}`,
 			path: ownConfig,
 			guards: [...guards, { path: configHome, label: "the Gentle AI config home", inside: true }],
 			allowedInsidePi: undefined,
@@ -313,7 +313,7 @@ async function planSelfUninstall(input                    , configHome        , 
 	};
 	consider({
 		path: join(configHome, "main"), label: "main-channel builds", kind: "dir",
-		evidence: { made: mainChannelLayout, otherwise: "not Gentle Shell's main-channel layout" },
+		evidence: { made: mainChannelLayout, otherwise: "not evol-driven's main-channel layout" },
 	});
 	consider({ path: join(configHome, "channel.json"), label: "recorded update channel", kind: "file" });
 	const devBinary = join(configHome, "dev-binary.json");
@@ -327,15 +327,15 @@ async function planSelfUninstall(input                    , configHome        , 
 		evidence: { made: pinnedGoOnly, otherwise: `not only the installer's pinned Go (version folders marked ${GO_MARKER})` },
 	});
 
-	// The default isolated home is Gentle Shell's by location; a GENTLE_SHELL_HOME
+	// The default isolated home is evol-driven's by location; a GENTLE_SHELL_HOME
 	// directory only with the launcher's ownership marker or setup record.
 	const owned = defaultHome || inspect(join(isolated, HOME_OWNERSHIP_MARKER), "file") === "ok"
 		|| provisionedEntry(launcherConfig, isolatedReal) !== undefined;
 	if (owned || inspect(isolated, "dir") !== "ok") consider({ path: isolated, label: "isolated home: its sign-ins, chats and settings", kind: "dir" });
-	else plan.kept.push(`${isolated}: not created by Gentle Shell (no ${HOME_OWNERSHIP_MARKER} marker or setup record)`);
-	if (defaultHome && ownConfigSeparate) consider({ path: ownConfig, label: "Gentle Shell's own configuration: profiles, banner and other preferences", kind: "dir" });
+	else plan.kept.push(`${isolated}: not created by evol-driven (no ${HOME_OWNERSHIP_MARKER} marker or setup record)`);
+	if (defaultHome && ownConfigSeparate) consider({ path: ownConfig, label: "evol-driven's own configuration: profiles, banner and other preferences", kind: "dir" });
 	else if (ownConfigSeparate && inspect(ownConfig, "dir") !== "missing") {
-		plan.kept.push(`${ownConfig}: next to GENTLE_SHELL_HOME, so it may not be Gentle Shell's; remove it yourself if it holds only Gentle Shell settings`);
+		plan.kept.push(`${ownConfig}: next to GENTLE_SHELL_HOME, so it may not be evol-driven's; remove it yourself if it holds only evol-driven settings`);
 	}
 	consider({ path: configPath, label: "launcher settings", kind: "file" });
 
@@ -397,8 +397,8 @@ function removeArgv(owner                     )           {
 }
 
 function printPlan(plan      , options                      , interactive         , out                        ) {
-	out("Gentle Shell self-uninstall plan");
-	out("Remove Gentle Shell data:");
+	out("evol-driven self-uninstall plan");
+	out("Remove evol-driven data:");
 	if (plan.pathRefused) out("  (refused, see below)");
 	else if (plan.own.length === 0) out("  (nothing found)");
 	for (const removal of plan.pathRefused ? [] : plan.own) out(`  ${removal.path}  (${removal.label})`);
@@ -497,7 +497,7 @@ async function confirm(
 		return { code: 2 };
 	}
 	try {
-		if (!isYes(await input.ask("Remove Gentle Shell as listed above? [y/N] "))) {
+		if (!isYes(await input.ask("Remove evol-driven as listed above? [y/N] "))) {
 			input.out("Cancelled; nothing was removed.");
 			return { code: 1 };
 		}
@@ -567,7 +567,7 @@ export async function runSelfUninstall(input                    )               
 		removed = false;
 	}
 	if (!removed) {
-		err(`gentle-shell self-uninstall: ${plan.owner.name} could not remove the ${PACKAGE} package. Gentle Shell's data was removed; remove the package yourself with: ${command}`);
+		err(`gentle-shell self-uninstall: ${plan.owner.name} could not remove the ${PACKAGE} package. evol-driven's data was removed; remove the package yourself with: ${command}`);
 		return 1;
 	}
 	try {
@@ -575,14 +575,14 @@ export async function runSelfUninstall(input                    )               
 	} catch {
 		// A leftover empty ~/.gentle-shell is harmless.
 	}
-	out("Gentle Shell was removed.");
+	out("evol-driven was removed.");
 	return 0;
 }
 
 // ---------------------------------------------------------------------------
 // The bundled install (S6, S7): `gentle-shell self-uninstall` from the bundled
 // launcher removes what scripts/bundled-install.mjs wrote in its prefix and the
-// one PATH entry its receipt records. The Gentle Shell home (sessions,
+// one PATH entry its receipt records. The evol-driven home (sessions,
 // sign-ins, extensions) is shared data, kept unless asked. The same planning,
 // confirmation and safe-deletion rules as above apply.
 // ---------------------------------------------------------------------------
@@ -610,13 +610,13 @@ export async function runSelfUninstall(input                    )               
 const BUNDLED_OWN                                                                               = Object.freeze([
 	{ name: "bin", label: "the gentle-shell launcher", kind: "dir" },
 	{ name: "current", label: "the active version", kind: "current" },
-	{ name: "versions", label: "the installed Gentle Shell versions", kind: "dir" },
+	{ name: "versions", label: "the installed evol-driven versions", kind: "dir" },
 	{ name: "versions.history", label: "the version history", kind: "file" },
 	{ name: "runtime", label: "the bundled Node.js, npm, pnpm, Go and Engram", kind: "dir" },
 	{ name: "pnpm", label: "pnpm's store, cache, state and settings", kind: "dir" },
 	{ name: "npm", label: "npm's cache, prefix and settings", kind: "dir" },
 	{ name: "gentle-ai", label: "Gentle AI's state for this install", kind: "dir" },
-	{ name: "config", label: "Gentle Shell's settings for this install (config/gentle-ai)", kind: "dir" },
+	{ name: "config", label: "evol-driven's settings for this install (config/gentle-ai)", kind: "dir" },
 	{ name: "tmp", label: "temporary files", kind: "dir" },
 	{ name: "path-entry.json", label: "the PATH entry receipt", kind: "file" },
 ]);
@@ -710,7 +710,7 @@ function planBundledSelfUninstall(input                           )             
 	plan.notTouched.push({ path: piHome, label: "your Pi home" }, { path: join(homedir, ".pi", "gentle-ai"), label: "Gentle AI's configuration for Pi" },
 		{ path: join(homedir, ".gentle-ai"), label: "Gentle AI's own state" }, { path: join(homedir, ".engram"), label: "Engram's memory" });
 	if (env.GENTLE_SHELL_HOME && !same(canonical(env.GENTLE_SHELL_HOME), canonical(join(shellHome, "agent")))) {
-		plan.notTouched.push({ path: env.GENTLE_SHELL_HOME, label: "the Gentle Shell home GENTLE_SHELL_HOME names" });
+		plan.notTouched.push({ path: env.GENTLE_SHELL_HOME, label: "the evol-driven home GENTLE_SHELL_HOME names" });
 	}
 
 	// Windows: the running node.exe, the .cmd launcher and the marker (last) wait for this process to exit.
@@ -754,7 +754,7 @@ function manualPathEntry(root        , platform        )         {
 
 function printBundledPlan(plan             , input                           , options                      ) {
 	const { out, pathEntry, root } = input;
-	out(`Gentle Shell self-uninstall plan (bundled install in ${root})`);
+	out(`evol-driven self-uninstall plan (bundled install in ${root})`);
 	out("Remove the PATH entry:");
 	out(pathEntry.status === "recorded" ? `  ${pathEntry.description}` : "  (none recorded; see below)");
 	out("Remove the bundled install:");
@@ -765,7 +765,7 @@ function printBundledPlan(plan             , input                           , o
 		const disposition = options.includeShared
 			? "removed (--include-shared)"
 			: options.yes || !input.interactive ? "kept; pass --include-shared to remove it" : "kept unless you accept when asked";
-		out(`Your Gentle Shell home, shared with every Gentle Shell install, ${disposition}:`);
+		out(`Your evol-driven home, shared with every evol-driven install, ${disposition}:`);
 		for (const removal of plan.shared) out(`  ${removal.path}  (${removal.label})`);
 	}
 	if (plan.kept.length > 0) {
@@ -819,7 +819,7 @@ export async function runBundledSelfUninstall(input                           ) 
 		return 0;
 	}
 	const confirmation = await confirm(input, options, plan.shared.length > 0,
-		"Also remove your Gentle Shell home (sign-ins, chats, settings and extensions) listed above? [y/N] ");
+		"Also remove your evol-driven home (sign-ins, chats, settings and extensions) listed above? [y/N] ");
 	if ("code" in confirmation) return confirmation.code;
 
 	// A PATH entry the user changed since the install is kept, and said so at the end.
@@ -882,9 +882,9 @@ export async function runBundledSelfUninstall(input                           ) 
 			err(`gentle-shell self-uninstall: ${error instanceof Error ? error.message : String(error)}; once this command exits, delete ${root} yourself.`);
 			return 1;
 		}
-		out(`Windows cannot remove the running Gentle Shell: ${plan.held.join(", ")} ${plan.held.length === 1 ? "is" : "are"} removed in the background after this command exits.`);
+		out(`Windows cannot remove the running evol-driven: ${plan.held.join(", ")} ${plan.held.length === 1 ? "is" : "are"} removed in the background after this command exits.`);
 	}
 	if (pathKept !== undefined) out(`The PATH entry was kept: ${pathKept}. Remove it yourself if nothing else uses it.`);
-	out("Gentle Shell was removed.");
+	out("evol-driven was removed.");
 	return 0;
 }
