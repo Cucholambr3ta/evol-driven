@@ -310,15 +310,3 @@ test("an explicit GENTLE_PI_CONFIG_HOME still wins: it reaches Pi and no migrati
 	assert.equal(existsSync(w.shellConfig), false);
 });
 
-test("standalone setup gives Gentle AI the config pair and keeps both persona files unchanged", posixOnly, () => {
-	const w = launcherWorld();
-	const gentleAi = join(w.root, "fake-gentle-ai.mjs");
-	writeFakeGentleAi(gentleAi);
-	writeFileSync(join(w.home, ".pi", "gentle-ai", "persona.json"), "{\"mode\":\"neutral\"}");
-	const result = w.run(["setup"], { GENTLE_SHELL_GENTLE_AI_BIN: gentleAi });
-	assert.equal(result.status, 0, result.stderr);
-	const seen = JSON.parse(result.stdout.split("\n").find((line) => line.includes("\"dir\""))!);
-	assert.deepEqual(seen, { dir: w.shellConfig, parent: join(w.home, ".gentle-shell") });
-	assert.equal(readFileSync(join(w.home, ".pi", "gentle-ai", "persona.json"), "utf8"), "{\"mode\":\"neutral\"}");
-	assert.equal(readFileSync(join(w.shellConfig, "persona.json"), "utf8"), "{\"mode\":\"neutral\"}", "the migrated copy is restored too");
-});

@@ -160,6 +160,8 @@ function fixture(t: test.TestContext) {
 		GENTLE_SHELL_HOME: gentleShellHome,
 		GENTLE_SHELL_PI: piScript,
 		GENTLE_SHELL_NO_AUTO_SETUP: "1",
+		// setup installs software, so it needs a yes; these tests run without a terminal (E10/T3).
+		EVOL_DRIVEN_ACCEPT_DOWNLOADS: "1",
 	};
 	// A suite launched from inside a Gentle Shell session inherits the outer
 	// session's recorded user Pi home, which --link now honours first (#2015).
@@ -185,7 +187,28 @@ function writePiScript(path: string, version: string, removeExitCode = 0) {
 			"#!/usr/bin/env node",
 			"const args = process.argv.slice(2);",
 			`if (args.includes("--version")) { console.log(${JSON.stringify(version)}); process.exit(0); }`,
-			"if (args[0] === 'remove') {",
+			// `pi install <source>` records the package in the home's settings.json, as the real Pi does (E10/T3 setup).
+			// A test may stand a behaviour stub in the way (counting runs, failing, hanging, dying by a signal) with
+			// GENTLE_SHELL_GENTLE_AI_BIN: it runs once per install and the package is recorded only when it exits 0.
+			"if (args[0] === 'install') {",
+			"  const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path');",
+			"  const { spawn } = process.getBuiltinModule('node:child_process');",
+			"  const record = () => {",
+			"    const dir = process.env.PI_CODING_AGENT_DIR; const file = path.join(dir, 'settings.json');",
+			"    let settings = {}; try { settings = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}",
+			"    settings.packages = [...(settings.packages ?? []).filter((s) => s !== args[1]), args[1]];",
+			"    fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(file, JSON.stringify(settings));",
+			"  };",
+			"  const stub = process.env.GENTLE_SHELL_GENTLE_AI_BIN;",
+			"  if (!stub) { record(); console.log(JSON.stringify({ args, PI_CODING_AGENT_DIR: process.env.PI_CODING_AGENT_DIR, PATH: process.env.PATH })); process.exit(0); }",
+			"  const child = spawn(stub, ['install', '--agent', 'pi', '--scope', 'global'], { stdio: 'inherit', env: process.env });",
+			"  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => child.kill(signal));",
+			"  child.on('exit', (code, signal) => {",
+			"    if (signal) { for (const name of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.removeAllListeners(name); process.kill(process.pid, signal); return; }",
+			"    if (code === 0) record();",
+			"    process.exit(code ?? 1);",
+			"  });",
+			"} else if (args[0] === 'remove') {",
 			"  console.log(JSON.stringify({",
 			"    args,",
 			"    PI_CODING_AGENT_DIR: process.env.PI_CODING_AGENT_DIR,",
@@ -193,7 +216,7 @@ function writePiScript(path: string, version: string, removeExitCode = 0) {
 			"    PATH: process.env.PATH,",
 			"  }));",
 			`  process.exit(${removeExitCode});`,
-			"}",
+			"} else {",
 			"console.log(JSON.stringify({",
 			"  args,",
 			"  PI_CODING_AGENT_DIR: process.env.PI_CODING_AGENT_DIR,",
@@ -203,6 +226,7 @@ function writePiScript(path: string, version: string, removeExitCode = 0) {
 			"  GENTLE_SHELL_HERDR_REPORTER: process.env.GENTLE_SHELL_HERDR_REPORTER,",
 			"}));",
 			"process.exit(0);",
+			"}",
 			"",
 		].join("\n"),
 	);
@@ -1035,46 +1059,6 @@ test("--version prints three lines", (t) => {
 
 // --- setup subcommand ------------------------------------------------------
 
-test("evol-driven setup provisions the resolved home through the pinned gentle-ai binary", (t) => {
-	const f = fixture(t);
-	assert.equal(existsSync(f.gentleShellHome), false);
-
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScript(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.match(result.stderr, /provisioning/);
-	assert.match(result.stderr, new RegExp(f.gentleShellHome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-
-	const payload = JSON.parse(result.stdout);
-	assert.deepEqual(payload.args, ["install", "--agent", "pi", "--scope", "global"]);
-	assert.equal(payload.PI_CODING_AGENT_DIR, f.gentleShellHome);
-	assert.equal(payload.GENTLE_PI_AGENT_HOME, f.gentleShellHome);
-	// First the temporary `pi` that runs the resolved runtime, then the runtime's own folder.
-	const [launcher, runtimeDir] = payload.PATH.split(delimiter);
-	assert.match(launcher, /gentle-shell-pi-/, payload.PATH);
-	assert.equal(runtimeDir, dirname(f.piScript), payload.PATH);
-
-	// Home resolution runs exactly as a normal run: the isolated home gets
-	// created with its bootstrap TUI setting, same as a plain `gentle-shell`.
-	const settings = JSON.parse(readFileSync(join(f.gentleShellHome, "settings.json"), "utf8"));
-	assert.equal(settings.tuiMode, "fullscreen");
-});
-
-test("evol-driven setup forwards --dry-run to gentle-ai", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScript(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const result = run(env, ["setup", "--dry-run"]);
-	assert.equal(result.status, 0, result.stderr);
-	const payload = JSON.parse(result.stdout);
-	assert.deepEqual(payload.args, ["install", "--agent", "pi", "--scope", "global", "--dry-run"]);
-});
-
 test("evol-driven setup accepts a home selector before it and provisions that home", (t) => {
 	const f = fixture(t);
 	const target = join(f.root, "custom-home");
@@ -1100,6 +1084,11 @@ test("evol-driven setup passes through the gentle-ai exit code", (t) => {
 	const result = run(env, ["setup"]);
 	assert.equal(result.status, 3);
 });
+
+// setup prints its plan and progress on stderr (E10/T3); the MCP-migration tests care only about the warning lines.
+function mcpWarnings(stderr: string): string {
+	return stderr.split("\n").filter((line) => line.startsWith("evol-driven: WARNING")).map((line) => `${line}\n`).join("");
+}
 
 // Windows cannot execute a shebang fixture directly; use the launcher's
 // existing .cmd support without changing the runtime under test.
@@ -1146,9 +1135,8 @@ test("setup MCP migration warns without re-enabling configured servers", async (
 			const result = run({ ...f.env, PI_CODING_AGENT_DIR: target, GENTLE_SHELL_PI: setupMCPExecutable(f.piScript), GENTLE_SHELL_GENTLE_AI_BIN: setupMCPExecutable(installer) }, args);
 			assert.equal(result.status, 0, result.stderr);
 			assert.equal(result.stdout, "installed\n");
-			assert.equal(result.stderr, `evol-driven: provisioning ${target} with the gentle-ai companion packages\n` +
-				`evol-driven: WARNING: Pi built-in MCP is disabled in ${settingsPath}; pi-mcp-adapter is absent or inactive, so servers in ${mcpPath} will not load. If you want these servers enabled, remove -builtin:mcp from extensions in ${settingsPath}, then restart Pi. If MCP is intentionally disabled, keep the setting.\n`);
-			assert.deepEqual(JSON.parse(readFileSync(settingsPath, "utf8")), { ...settings, packages: ["npm:other"] });
+			assert.equal(mcpWarnings(result.stderr), `evol-driven: WARNING: Pi built-in MCP is disabled in ${settingsPath}; pi-mcp-adapter is absent or inactive, so servers in ${mcpPath} will not load. If you want these servers enabled, remove -builtin:mcp from extensions in ${settingsPath}, then restart Pi. If MCP is intentionally disabled, keep the setting.\n`);
+			assert.deepEqual(JSON.parse(readFileSync(settingsPath, "utf8")), { ...settings, packages: ["npm:other", "npm:gentle-engram@0.8.0"] });
 			assert.deepEqual(JSON.parse(readFileSync(npmPath, "utf8")), { dependencies: { other: "1.0.0" } });
 			assert.equal(readFileSync(mcpPath, "utf8"), mcpText);
 		});
@@ -1167,14 +1155,14 @@ test("setup MCP migration keeps enabled, unconfigured and dry-run homes unchange
 			const mcpPath = join(target, "mcp.json");
 			const mcpText = JSON.stringify({ mcpServers: scenario === "unconfigured" ? {} : { context7: { command: "npx" } } });
 			writeFileSync(mcpPath, mcpText);
-			const installer = join(f.root, "fake-gentle-ai.mjs");
-			writeGentleAiScript(installer);
 			const dryRun = scenario === "dry-run";
-			const result = run({ ...f.env, PI_CODING_AGENT_DIR: target, GENTLE_SHELL_PI: setupMCPExecutable(f.piScript), GENTLE_SHELL_GENTLE_AI_BIN: setupMCPExecutable(installer) }, ["--link", "setup", ...(dryRun ? ["--dry-run"] : [])]);
+			const result = run({ ...f.env, PI_CODING_AGENT_DIR: target, GENTLE_SHELL_PI: setupMCPExecutable(f.piScript) }, ["--link", "setup", ...(dryRun ? ["--dry-run"] : [])]);
 			assert.equal(result.status, 0, result.stderr);
-			assert.deepEqual(JSON.parse(result.stdout).args, ["install", "--agent", "pi", "--scope", "global", ...(dryRun ? ["--dry-run"] : [])]);
+			if (dryRun) assert.equal(result.stdout, "", "a dry run spawns nothing");
+			else assert.deepEqual(JSON.parse(result.stdout).args, ["install", "npm:gentle-engram@0.8.0"]);
 			assert.doesNotMatch(result.stderr, /WARNING:|built-in MCP/);
-			assert.equal(readFileSync(settingsPath, "utf8"), settingsText);
+			const original = JSON.parse(settingsText) as { packages: unknown[] };
+			assert.equal(readFileSync(settingsPath, "utf8"), dryRun ? settingsText : JSON.stringify({ ...original, packages: [...original.packages, "npm:gentle-engram@0.8.0"] }));
 			assert.equal(readFileSync(mcpPath, "utf8"), mcpText);
 		});
 	}
@@ -1198,17 +1186,14 @@ test("setup MCP migration warns when adapter resource loading is disabled", asyn
 			const mcpPath = join(target, "mcp.json");
 			const mcpText = '{"mcpServers":{"context7":{"command":"npx"}}}';
 			writeFileSync(mcpPath, mcpText);
-			const installer = join(f.root, "fake-gentle-ai.mjs");
-			writeGentleAiScript(installer);
-			const result = run({ ...f.env, PI_CODING_AGENT_DIR: target, GENTLE_SHELL_PI: setupMCPExecutable(f.piScript), GENTLE_SHELL_GENTLE_AI_BIN: setupMCPExecutable(installer) }, ["--link", "setup"]);
+			const result = run({ ...f.env, PI_CODING_AGENT_DIR: target, GENTLE_SHELL_PI: setupMCPExecutable(f.piScript) }, ["--link", "setup"]);
 			assert.equal(result.status, 0, result.stderr);
-			assert.deepEqual(JSON.parse(result.stdout).args, ["install", "--agent", "pi", "--scope", "global"]);
+			assert.deepEqual(JSON.parse(result.stdout).args, ["install", "npm:gentle-engram@0.8.0"]);
 			const diagnosis = uncertain
 				? "pi-mcp-adapter activity cannot be confirmed from its extension filters, so servers in " + mcpPath + " may not load"
 				: "pi-mcp-adapter is absent or inactive, so servers in " + mcpPath + " will not load";
-			assert.equal(result.stderr, `evol-driven: provisioning ${target} with the gentle-ai companion packages\n` +
-				`evol-driven: WARNING: Pi built-in MCP is disabled in ${settingsPath}; ${diagnosis}. If you want these servers enabled, remove -builtin:mcp from extensions in ${settingsPath}, then restart Pi. If MCP is intentionally disabled, keep the setting.\n`);
-			assert.equal(readFileSync(settingsPath, "utf8"), settingsText);
+			assert.equal(mcpWarnings(result.stderr), `evol-driven: WARNING: Pi built-in MCP is disabled in ${settingsPath}; ${diagnosis}. If you want these servers enabled, remove -builtin:mcp from extensions in ${settingsPath}, then restart Pi. If MCP is intentionally disabled, keep the setting.\n`);
+			assert.deepEqual(JSON.parse(readFileSync(settingsPath, "utf8")), { extensions: ["-builtin:mcp"], packages: [adapter, "npm:gentle-engram@0.8.0"] });
 			assert.equal(readFileSync(mcpPath, "utf8"), mcpText);
 		});
 	}
@@ -1225,81 +1210,6 @@ test("setup MCP migration warns when adapter resource loading is disabled", asyn
 // GENTLE_SHELL_GENTLE_AI_BIN; documented as test/development-only in
 // docs/readme-reference.md.
 
-test("evol-driven setup installs the missing package-local gentle-ai via the installer seam and then continues", (t) => {
-	const f = fixture(t);
-	const missingBinary = join(f.root, "does-not-exist", "gentle-ai");
-	const installerScript = join(f.root, "fake-installer-creates-binary.mjs");
-	writeInstallerScriptThatCreatesTheBinary(installerScript);
-	const env = {
-		...f.env,
-		GENTLE_SHELL_GENTLE_AI_BIN: missingBinary,
-		GENTLE_SHELL_GENTLE_AI_INSTALLER: installerScript,
-		GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0",
-		EVOL_DRIVEN_ACCEPT_DOWNLOADS: "1",
-	};
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.match(result.stderr, /evol-driven: installing the package-local gentle-ai v3\.6\.0/);
-	const payload = JSON.parse(result.stdout);
-	assert.deepEqual(payload.args, ["install", "--agent", "pi", "--scope", "global"]);
-	assert.equal(payload.PI_CODING_AGENT_DIR, f.gentleShellHome);
-	assert.equal(payload.GENTLE_PI_AGENT_HOME, f.gentleShellHome);
-});
-
-test("evol-driven setup exits 1 with an actionable message when the pinned gentle-ai binary is still missing after the installer runs", (t) => {
-	const f = fixture(t);
-	const missingBinary = join(f.root, "does-not-exist", "gentle-ai");
-	const installerScript = join(f.root, "fake-installer-fails.mjs");
-	writeInstallerScriptThatFails(installerScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: missingBinary, GENTLE_SHELL_GENTLE_AI_INSTALLER: installerScript, EVOL_DRIVEN_ACCEPT_DOWNLOADS: "1" };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 1);
-	assert.match(result.stderr, /evol-driven: installing the package-local gentle-ai v.+/);
-	assert.match(result.stderr, /package-local-binary-missing/);
-	assert.match(result.stderr, new RegExp(missingBinary.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-});
-
-test("evol-driven setup skips the self-heal install and exits 1 when GENTLE_PI_SKIP_GENTLE_AI_INSTALL is set", (t) => {
-	const f = fixture(t);
-	const missingBinary = join(f.root, "does-not-exist", "gentle-ai");
-	// This installer would prove itself by creating the binary if it ever ran;
-	// it must not run at all when the skip variable is set.
-	const installerScript = join(f.root, "installer-should-not-run.mjs");
-	writeInstallerScriptThatCreatesTheBinary(installerScript);
-	const env = {
-		...f.env,
-		GENTLE_SHELL_GENTLE_AI_BIN: missingBinary,
-		GENTLE_SHELL_GENTLE_AI_INSTALLER: installerScript,
-		GENTLE_PI_SKIP_GENTLE_AI_INSTALL: "1",
-	};
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 1);
-	assert.match(result.stderr, /package-local-binary-missing/);
-	assert.match(result.stderr, /GENTLE_PI_SKIP_GENTLE_AI_INSTALL/);
-	assert.doesNotMatch(result.stderr, /installing the package-local gentle-ai/);
-	assert.equal(existsSync(missingBinary), false);
-});
-
-test("evol-driven setup downloads nothing without an explicit yes: a non-interactive run names what it would fetch and stops", (t) => {
-	const f = fixture(t);
-	const missingBinary = join(f.root, "does-not-exist", "gentle-ai");
-	// This installer would create the binary if it ever ran; consent is missing, so it must not.
-	const installerScript = join(f.root, "installer-needs-consent.mjs");
-	writeInstallerScriptThatCreatesTheBinary(installerScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: missingBinary, GENTLE_SHELL_GENTLE_AI_INSTALLER: installerScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0" };
-	delete (env as Record<string, string | undefined>).EVOL_DRIVEN_ACCEPT_DOWNLOADS;
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 1);
-	assert.match(result.stderr, /optional gentle-ai v3\.6\.0 binary \(native review; MIT license\)/);
-	assert.match(result.stderr, /github\.com\/Gentleman-Programming\/gentle-ai/);
-	assert.match(result.stderr, /EVOL_DRIVEN_ACCEPT_DOWNLOADS=1/);
-	assert.equal(existsSync(missingBinary), false);
-});
-
 // --- setup subcommand's gentle-ai pin gate (R3/R4 advisory findings) -------
 //
 // `gentle-shell setup` points PI_CODING_AGENT_DIR at the resolved home
@@ -1310,33 +1220,6 @@ test("evol-driven setup downloads nothing without an explicit yes: a non-interac
 // override for the reported pin, next to GENTLE_SHELL_GENTLE_AI_BIN;
 // documented as test/development-only in docs/readme-reference.md.
 
-test("evol-driven setup refuses to run an older-than-3.6.0 pin and spawns nothing", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScript(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.5.0" };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 1);
-	assert.match(result.stderr, /evol-driven: setup needs the package-local gentle-ai v3\.6\.0 or newer \(pinned: 3\.5\.0\); this build cannot provision a home without touching ~\/\.pi\/agent/);
-	// The isolated-home bootstrap runs before command dispatch on every run
-	// (same as a successful setup); the pin gate only refuses to spawn
-	// gentle-ai, so no gentle-ai invocation is recorded on stdout.
-	assert.equal(result.stdout, "");
-});
-
-test("evol-driven setup proceeds when the reported pin is exactly 3.6.0", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScript(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0" };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	const payload = JSON.parse(result.stdout);
-	assert.deepEqual(payload.args, ["install", "--agent", "pi", "--scope", "global"]);
-});
-
 // --- setup subcommand conflict cleanup (gentle-ai #4820 / gentle-shell #1277) ---
 //
 // gentle-ai's managed Pi stack still installs npm:@juicesharp/rpiv-ask-user-question,
@@ -1344,42 +1227,6 @@ test("evol-driven setup proceeds when the reported pin is exactly 3.6.0", (t) =>
 // (Pi refuses two providers for the same tool name). Until the gentle-ai fix
 // lands, `gentle-shell setup` removes the conflicting package itself once it
 // finds gentle-ai declared it in the provisioned home's settings.json.
-
-test("evol-driven setup removes the conflicting ask-user-question package gentle-ai declared", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptDeclaringConflict(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.match(
-		result.stderr,
-		/evol-driven: removing npm:@juicesharp\/rpiv-ask-user-question from .+: gentle-pi ships ask_user_question and Pi refuses two providers \(gentle-ai #4820\)/,
-	);
-
-	const lines = result.stdout.trim().split("\n").filter((line) => line.length > 0);
-	assert.equal(lines.length, 2, result.stdout);
-	assert.deepEqual(JSON.parse(lines[0]).args, ["install", "--agent", "pi", "--scope", "global"]);
-	const removePayload = JSON.parse(lines[1]);
-	assert.deepEqual(removePayload.args, ["remove", "npm:@juicesharp/rpiv-ask-user-question"]);
-	assert.equal(removePayload.PI_CODING_AGENT_DIR, f.gentleShellHome);
-	assert.equal(removePayload.GENTLE_PI_AGENT_HOME, f.gentleShellHome);
-	assert.ok(removePayload.PATH.startsWith(`${dirname(f.piScript)}${delimiter}`), removePayload.PATH);
-});
-
-test("evol-driven setup runs no pi remove when gentle-ai did not declare the conflicting package", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScript(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.doesNotMatch(result.stderr, /removing npm:/);
-	const payload = JSON.parse(result.stdout);
-	assert.deepEqual(payload.args, ["install", "--agent", "pi", "--scope", "global"]);
-});
 
 // --- setup subcommand keeps the home on the launcher's own gentle-pi -------
 //
@@ -1389,198 +1236,6 @@ test("evol-driven setup runs no pi remove when gentle-ai did not declare the con
 // place would let the home drift onto whatever gentle-pi npm last installed
 // (or, worse, onto the published npm package instead of a developer's source
 // checkout) instead of the running launcher's own copy.
-
-test("evol-driven setup removes npm:gentle-pi that gentle-ai declared, naming this launcher's own version", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptDeclaringGentlePi(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.match(
-		result.stderr,
-		new RegExp(
-			`evol-driven: removing npm:gentle-pi from .+: this launcher loads its own gentle-pi ${ownGentlePiVersion().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}, so the home always matches it`,
-		),
-	);
-
-	const lines = result.stdout.trim().split("\n").filter((line) => line.length > 0);
-	assert.equal(lines.length, 2, result.stdout);
-	assert.deepEqual(JSON.parse(lines[0]).args, ["install", "--agent", "pi", "--scope", "global"]);
-	const removePayload = JSON.parse(lines[1]);
-	assert.deepEqual(removePayload.args, ["remove", "npm:gentle-pi"]);
-	assert.equal(removePayload.PI_CODING_AGENT_DIR, f.gentleShellHome);
-	assert.equal(removePayload.GENTLE_PI_AGENT_HOME, f.gentleShellHome);
-	assert.ok(removePayload.PATH.startsWith(`${dirname(f.piScript)}${delimiter}`), removePayload.PATH);
-});
-
-test("evol-driven setup removes both the conflicting rpiv package and npm:gentle-pi, in declaration order", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptDeclaringGentlePi(gentleAiScript, ["npm:@juicesharp/rpiv-ask-user-question@1.2.3"]);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-
-	const lines = result.stdout.trim().split("\n").filter((line) => line.length > 0);
-	assert.equal(lines.length, 3, result.stdout);
-	assert.deepEqual(JSON.parse(lines[0]).args, ["install", "--agent", "pi", "--scope", "global"]);
-	assert.deepEqual(JSON.parse(lines[1]).args, ["remove", "npm:@juicesharp/rpiv-ask-user-question"]);
-	assert.deepEqual(JSON.parse(lines[2]).args, ["remove", "npm:gentle-pi"]);
-});
-
-test("evol-driven setup removes npm:gentle-pi that gentle-ai declared even when gentle-ai exits non-zero", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptDeclaringGentlePi(gentleAiScript, [], 3);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 3);
-	assert.match(
-		result.stderr,
-		new RegExp(
-			`evol-driven: removing npm:gentle-pi from .+: this launcher loads its own gentle-pi ${ownGentlePiVersion().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}, so the home always matches it`,
-		),
-	);
-
-	const lines = result.stdout.trim().split("\n").filter((line) => line.length > 0);
-	assert.equal(lines.length, 2, result.stdout);
-	assert.deepEqual(JSON.parse(lines[0]).args, ["install", "--agent", "pi", "--scope", "global"]);
-	assert.deepEqual(JSON.parse(lines[1]).args, ["remove", "npm:gentle-pi"]);
-});
-
-test("evol-driven setup keeps the gentle-ai exit code when failure-path cleanup cannot read settings.json", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptReplacingSettingsWithDirectory(gentleAiScript, 3);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 3, result.stderr);
-	assert.match(result.stderr, /evol-driven: post-install cleanup failed: EISDIR/);
-	assert.doesNotMatch(result.stderr, /^\s+at /m);
-});
-
-// A --dry-run gentle-ai install writes nothing, so reading settings.json
-// afterwards would only ever report whatever pre-existed the run (e.g. the
-// isolated-home bootstrap this fixture's fake-gentle-ai script never
-// touches), never what the skipped install would have declared. Setup must
-// therefore print the pending-removal message unconditionally, without
-// reading settings.json — proven here with a fresh home that never declares
-// the conflicting package at all.
-test("evol-driven setup --dry-run prints the pending removal unconditionally, without reading settings.json", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScript(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const result = run(env, ["setup", "--dry-run"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.match(
-		result.stderr,
-		/evol-driven: setup would then remove npm:@juicesharp\/rpiv-ask-user-question if the install declares it \(gentle-ai #4820\)/,
-	);
-	assert.match(
-		result.stderr,
-		new RegExp(
-			`evol-driven: setup would then remove npm:gentle-pi if the install declares it: this launcher loads its own gentle-pi ${ownGentlePiVersion().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}, so the home always matches it`,
-		),
-	);
-	assert.doesNotMatch(result.stderr, /evol-driven: removing/);
-
-	const lines = result.stdout.trim().split("\n").filter((line) => line.length > 0);
-	assert.equal(lines.length, 1, result.stdout);
-	assert.deepEqual(JSON.parse(lines[0]).args, ["install", "--agent", "pi", "--scope", "global", "--dry-run"]);
-});
-
-test("a later normal launch injects the launcher's own package root once gentle-pi is removed from settings.json", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptDeclaringGentlePi(gentleAiScript);
-	writePiScriptEditingSettingsOnRemove(f.piScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const setupResult = run(env, ["setup"]);
-	assert.equal(setupResult.status, 0, setupResult.stderr);
-	const settings = JSON.parse(readFileSync(join(f.gentleShellHome, "settings.json"), "utf8"));
-	assert.deepEqual(settings.packages, []);
-
-	const result = run(env, ["--mode", "rpc"]);
-	assert.equal(result.status, 0, result.stderr);
-	const payload = JSON.parse(result.stdout);
-	assert.deepEqual(payload.args, [
-		"-e",
-		packageRoot,
-		"--mode",
-		"rpc",
-	]);
-});
-
-test("evol-driven setup propagates a non-zero pi remove exit code with an actionable message", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptDeclaringConflict(gentleAiScript);
-	const failingPiScript = join(f.root, "fake-pi-remove-fails.mjs");
-	writePiScript(failingPiScript, "1.2.0", 7);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_PI: failingPiScript };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 7);
-	assert.match(
-		result.stderr,
-		/evol-driven: could not remove npm:@juicesharp\/rpiv-ask-user-question; run `evol-driven remove npm:@juicesharp\/rpiv-ask-user-question` before starting/,
-	);
-});
-
-// The remediation message must include whatever home selector setup was run
-// with, so a copy-pasted `gentle-shell remove <source>` doesn't silently
-// fall back to the isolated default and miss the package in the home the
-// user actually set up (gentle-shell #1277 follow-up).
-test("evol-driven setup --home <dir> includes --home <dir> in the failing-removal remediation command", (t) => {
-	const f = fixture(t);
-	const target = join(f.root, "custom-home");
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptDeclaringConflict(gentleAiScript);
-	const failingPiScript = join(f.root, "fake-pi-remove-fails.mjs");
-	writePiScript(failingPiScript, "1.2.0", 7);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_PI: failingPiScript };
-
-	const result = run(env, ["--home", target, "setup"]);
-	assert.equal(result.status, 7);
-	assert.match(
-		result.stderr,
-		new RegExp(
-			`evol-driven: could not remove npm:@juicesharp/rpiv-ask-user-question; run \`evol-driven --home ${target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} remove npm:@juicesharp/rpiv-ask-user-question\` before starting`,
-		),
-	);
-});
-
-// A --home path containing a space (or another shell metacharacter) must be
-// single-quoted in the remediation command, or a copy-pasted
-// `gentle-shell --home <dir> remove <source>` silently splits into extra
-// shell words instead of naming the actual home setup provisioned
-// (gentle-shell #1277 follow-up).
-test("evol-driven setup shell-quotes a --home path containing a space in the failing-removal remediation command", (t) => {
-	const f = fixture(t);
-	const target = join(f.root, "custom home");
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptDeclaringConflict(gentleAiScript);
-	const failingPiScript = join(f.root, "fake-pi-remove-fails.mjs");
-	writePiScript(failingPiScript, "1.2.0", 7);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_PI: failingPiScript };
-
-	const result = run(env, ["--home", target, "setup"]);
-	assert.equal(result.status, 7);
-	assert.match(
-		result.stderr,
-		new RegExp(
-			`evol-driven: could not remove npm:@juicesharp/rpiv-ask-user-question; run \`evol-driven --home '${target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}' remove npm:@juicesharp/rpiv-ask-user-question\` before starting`,
-		),
-	);
-});
 
 // --- persona snapshot/restore -----------------------------------------------
 //
@@ -1593,111 +1248,6 @@ test("evol-driven setup shell-quotes a --home path containing a space in the fai
 function personaPathFor(f: { home: string }) {
 	return join(f.home, ".pi", "gentle-ai", "persona.json");
 }
-
-test("evol-driven setup restores the user's Pi persona file when gentle-ai rewrites it", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingPersona(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const personaPath = personaPathFor(f);
-	mkdirSync(dirname(personaPath), { recursive: true });
-	const originalBytes = JSON.stringify({ mode: "neutral" });
-	writeFileSync(personaPath, originalBytes);
-	chmodSync(personaPath, 0o600);
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.equal(readFileSync(personaPath, "utf8"), originalBytes);
-	assert.equal(statSync(personaPath).mode & 0o777, 0o600);
-	assert.match(
-		result.stderr,
-		new RegExp(
-			`evol-driven: kept your Pi persona unchanged \\(gentle-ai rewrote ${personaPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}; tracked upstream\\)`,
-		),
-	);
-});
-
-test("evol-driven setup removes a Pi persona file gentle-ai created where none existed", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingPersona(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const personaPath = personaPathFor(f);
-	assert.equal(existsSync(personaPath), false);
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.equal(existsSync(personaPath), false);
-	assert.match(result.stderr, /evol-driven: kept your Pi persona unchanged/);
-});
-
-test("evol-driven setup prints no persona notice when gentle-ai leaves the persona file alone", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScript(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const personaPath = personaPathFor(f);
-	mkdirSync(dirname(personaPath), { recursive: true });
-	writeFileSync(personaPath, JSON.stringify({ mode: "neutral" }));
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.doesNotMatch(result.stderr, /kept your Pi persona unchanged/);
-});
-
-test("evol-driven setup restores the persona file even when gentle-ai exits non-zero after rewriting it", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingPersona(gentleAiScript, 3);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const personaPath = personaPathFor(f);
-	mkdirSync(dirname(personaPath), { recursive: true });
-	const originalBytes = JSON.stringify({ mode: "neutral" });
-	writeFileSync(personaPath, originalBytes);
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 3);
-	assert.equal(readFileSync(personaPath, "utf8"), originalBytes);
-	assert.match(result.stderr, /evol-driven: kept your Pi persona unchanged/);
-});
-
-test("evol-driven setup --dry-run also restores the persona file gentle-ai rewrites", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingPersona(gentleAiScript);
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const personaPath = personaPathFor(f);
-	mkdirSync(dirname(personaPath), { recursive: true });
-	const originalBytes = JSON.stringify({ mode: "neutral" });
-	writeFileSync(personaPath, originalBytes);
-
-	const result = run(env, ["setup", "--dry-run"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.equal(readFileSync(personaPath, "utf8"), originalBytes);
-	assert.match(result.stderr, /evol-driven: kept your Pi persona unchanged/);
-});
-
-test("automatic first-run provisioning also restores the persona file gentle-ai rewrites", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingPersona(gentleAiScript);
-	const env = enableAutoProvision({ ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0" });
-
-	const personaPath = personaPathFor(f);
-	mkdirSync(dirname(personaPath), { recursive: true });
-	const originalBytes = JSON.stringify({ mode: "neutral" });
-	writeFileSync(personaPath, originalBytes);
-
-	const result = run(env, []);
-	assert.equal(result.status, 0, result.stderr);
-	assert.equal(readFileSync(personaPath, "utf8"), originalBytes);
-	assert.match(result.stderr, /evol-driven: kept your Pi persona unchanged/);
-});
 
 // --- managed-asset digest snapshot/restore ----------------------------------
 //
@@ -1715,94 +1265,6 @@ test("automatic first-run provisioning also restores the persona file gentle-ai 
 function stateJsonPathFor(f: { home: string }) {
 	return join(f.home, ".gentle-ai", "state.json");
 }
-
-test("evol-driven setup restores managed_asset_digest while keeping other state.json fields as the child left them", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingManagedAssetDigest(gentleAiScript, { digest: "digest-from-pinned-gentle-ai" });
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const statePath = stateJsonPathFor(f);
-	mkdirSync(dirname(statePath), { recursive: true });
-	writeFileSync(statePath, `${JSON.stringify({ managed_asset_digest: "users-own-digest", installed_agents: ["pi"] }, null, 2)}\n`);
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	const state = JSON.parse(readFileSync(statePath, "utf8"));
-	assert.equal(state.managed_asset_digest, "users-own-digest");
-	assert.deepEqual(state.installed_agents, ["pi", "claude"]);
-	assert.match(
-		result.stderr,
-		new RegExp(
-			`evol-driven: kept your Gentle AI managed-asset record unchanged \\(the pinned gentle-ai rewrote ${statePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}; tracked upstream\\)`,
-		),
-	);
-});
-
-test("evol-driven setup prints no managed-asset notice when the digest is unchanged", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingManagedAssetDigest(gentleAiScript, { digest: "same-digest" });
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const statePath = stateJsonPathFor(f);
-	mkdirSync(dirname(statePath), { recursive: true });
-	writeFileSync(statePath, `${JSON.stringify({ managed_asset_digest: "same-digest", installed_agents: ["pi"] }, null, 2)}\n`);
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.doesNotMatch(result.stderr, /kept your Gentle AI managed-asset record unchanged/);
-});
-
-test("evol-driven setup leaves a state.json the pinned gentle-ai created where none existed before", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingManagedAssetDigest(gentleAiScript, { digest: "digest-from-pinned-gentle-ai", create: true });
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const statePath = stateJsonPathFor(f);
-	assert.equal(existsSync(statePath), false);
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	const state = JSON.parse(readFileSync(statePath, "utf8"));
-	assert.equal(state.managed_asset_digest, "digest-from-pinned-gentle-ai");
-	assert.doesNotMatch(result.stderr, /kept your Gentle AI managed-asset record unchanged/);
-});
-
-test("evol-driven setup --dry-run also restores managed_asset_digest gentle-ai rewrites", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingManagedAssetDigest(gentleAiScript, { digest: "digest-from-pinned-gentle-ai" });
-	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript };
-
-	const statePath = stateJsonPathFor(f);
-	mkdirSync(dirname(statePath), { recursive: true });
-	writeFileSync(statePath, `${JSON.stringify({ managed_asset_digest: "users-own-digest", installed_agents: ["pi"] }, null, 2)}\n`);
-
-	const result = run(env, ["setup", "--dry-run"]);
-	assert.equal(result.status, 0, result.stderr);
-	const state = JSON.parse(readFileSync(statePath, "utf8"));
-	assert.equal(state.managed_asset_digest, "users-own-digest");
-	assert.match(result.stderr, /kept your Gentle AI managed-asset record unchanged/);
-});
-
-test("automatic first-run provisioning also restores managed_asset_digest gentle-ai rewrites", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptRewritingManagedAssetDigest(gentleAiScript, { digest: "digest-from-pinned-gentle-ai" });
-	const env = enableAutoProvision({ ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0" });
-
-	const statePath = stateJsonPathFor(f);
-	mkdirSync(dirname(statePath), { recursive: true });
-	writeFileSync(statePath, `${JSON.stringify({ managed_asset_digest: "users-own-digest", installed_agents: ["pi"] }, null, 2)}\n`);
-
-	const result = run(env, []);
-	assert.equal(result.status, 0, result.stderr);
-	const state = JSON.parse(readFileSync(statePath, "utf8"));
-	assert.equal(state.managed_asset_digest, "users-own-digest");
-	assert.match(result.stderr, /kept your Gentle AI managed-asset record unchanged/);
-});
 
 // --- automatic first-run provisioning (S7) ---------------------------------
 //
@@ -1834,7 +1296,7 @@ test("first launch auto-provisions the isolated home, writes the marker, then la
 	const payload = JSON.parse(stdoutLines[0]);
 	assert.deepEqual(payload.args.slice(-4), ["--mode", "rpc", "-p", "hi"]);
 
-	assert.match(result.stderr, /evol-driven: first run in .+: installing the Gentle AI companion packages \(one time; set GENTLE_SHELL_NO_AUTO_SETUP=1 to skip\)/);
+	assert.match(result.stderr, /evol-driven: first run in .+: installing the companion packages \(one time; set GENTLE_SHELL_NO_AUTO_SETUP=1 to skip\)/);
 	assert.match(result.stderr, new RegExp(JSON.stringify({ args: ["install", "--agent", "pi", "--scope", "global"], PI_CODING_AGENT_DIR: f.gentleShellHome }).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 
 	const config = JSON.parse(readFileSync(join(f.home, ".gentle-shell", "config.json"), "utf8"));
@@ -1877,7 +1339,7 @@ test("a changed gentle-ai pin re-runs the flow and updates the marker", (t) => {
 	assert.equal(second.status, 0, second.stderr);
 	assert.match(second.stderr, /evol-driven: gentle-ai pin changed \(3\.6\.0 -> 3\.6\.1\): updating/);
 
-	assert.equal(readFileSync(counterPath, "utf8").trim().split("\n").length, 2);
+	assert.equal(readFileSync(counterPath, "utf8").trim().split("\n").length, 1, "the flow re-ran (the marker moved on) but the pinned package was already installed: setup is idempotent, nothing is installed twice");
 	const config = JSON.parse(readFileSync(join(f.home, ".gentle-shell", "config.json"), "utf8"));
 	const homeKey = realpathSync(f.gentleShellHome);
 	assert.equal(config.provisioned[homeKey].gentleAi, "3.6.1");
@@ -1906,7 +1368,7 @@ test("a marker without a gentlePi field re-runs the flow and backfills it", (t) 
 
 	const second = run(env, []);
 	assert.equal(second.status, 0, second.stderr);
-	assert.equal(readFileSync(counterPath, "utf8").trim().split("\n").length, 2, "gentle-ai must re-run once the marker predates gentlePi tracking");
+	assert.equal(readFileSync(counterPath, "utf8").trim().split("\n").length, 1, "the flow re-ran (the marker moved on) but the pinned package was already installed: setup is idempotent, nothing is installed twice");
 
 	const config = JSON.parse(readFileSync(configPath, "utf8"));
 	assert.equal(config.provisioned[homeKey].gentleAi, "3.6.0");
@@ -1934,7 +1396,7 @@ test("a changed gentle-pi version re-runs the flow and prints the gentle-pi-chan
 	assert.match(second.stderr, new RegExp(`evol-driven: gentle-pi changed \\(0\\.0\\.0-previous-launcher -> ${ownGentlePiVersion().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\): updating`));
 	assert.doesNotMatch(second.stderr, /gentle-ai pin changed/);
 
-	assert.equal(readFileSync(counterPath, "utf8").trim().split("\n").length, 2);
+	assert.equal(readFileSync(counterPath, "utf8").trim().split("\n").length, 1, "the flow re-ran (the marker moved on) but the pinned package was already installed: setup is idempotent, nothing is installed twice");
 	const config = JSON.parse(readFileSync(configPath, "utf8"));
 	assert.equal(config.provisioned[homeKey].gentlePi, ownGentlePiVersion());
 });
@@ -1963,23 +1425,6 @@ test("a failing auto-provision flow warns, still launches pi, and writes no mark
 	}
 });
 
-// The launch that follows still reads the same unreadable settings.json, so
-// only the setup outcome is pinned here: the install's own exit code reaches
-// the ordinary "starting anyway" branch instead of the unexpected-error one.
-test("a failing auto-provision flow keeps the install exit code when failure-path cleanup cannot read settings.json", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptReplacingSettingsWithDirectory(gentleAiScript, 5);
-	const env = enableAutoProvision({ ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0" });
-
-	const result = run(env, ["--mode", "rpc"]);
-	assert.match(
-		result.stderr,
-		/evol-driven: automatic setup failed \(exit 5\); starting anyway and retrying next run\. Run `evol-driven setup` to see the full output\.\nevol-driven: post-install cleanup failed: EISDIR/,
-	);
-	assert.doesNotMatch(result.stderr, /automatic setup failed unexpectedly/);
-});
-
 test("a failing auto-provision flow names the --home selector in its retry remediation", (t) => {
 	const f = fixture(t);
 	const target = join(f.root, "custom-home");
@@ -1993,32 +1438,6 @@ test("a failing auto-provision flow names the --home selector in its retry remed
 		result.stderr,
 		new RegExp(`Run \`evol-driven --home ${target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} setup\` to see the full output\\.`),
 	);
-});
-
-test("a failing auto-provision flow removes declared npm:gentle-pi and injects the local package on continuation", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptDeclaringGentlePi(gentleAiScript, [], 5);
-	writePiScriptEditingSettingsOnRemove(f.piScript);
-	const env = enableAutoProvision({
-		...f.env,
-		GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript,
-		GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0",
-	});
-
-	const result = run(env, ["--mode", "rpc"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.match(
-		result.stderr,
-		/evol-driven: automatic setup failed \(exit 5\); starting anyway and retrying next run\. Run `evol-driven setup` to see the full output\./,
-	);
-	assert.match(result.stderr, /evol-driven: removing npm:gentle-pi/);
-
-	const settings = JSON.parse(readFileSync(join(f.gentleShellHome, "settings.json"), "utf8"));
-	assert.deepEqual(settings.packages, []);
-
-	const payload = JSON.parse(result.stdout);
-	assert.deepEqual(payload.args, ["-e", packageRoot, "--mode", "rpc"]);
 });
 
 test("GENTLE_SHELL_NO_AUTO_SETUP=1 skips auto-provisioning entirely", (t) => {
@@ -2132,41 +1551,6 @@ test("an empty or nonexistent --home is still auto-provisioned", (t) => {
 	const result = run(env, ["--home", target, "--mode", "rpc"]);
 	assert.equal(result.status, 0, result.stderr);
 	assert.equal(readFileSync(counterPath, "utf8").trim().split("\n").length, 1, "a fresh --home must still be auto-provisioned");
-});
-
-// #2106: both installers finish with `gentle-shell setup`; the first launch
-// after it must not install the companion packages again.
-// Gentle AI requires a `pi` on its PATH and runs `pi install npm:gentle-pi`.
-// When gentle-shell runs a Pi that is not itself on PATH (the adjacent
-// package, or GENTLE_SHELL_PI), setup must give Gentle AI that same Pi.
-test("setup gives Gentle AI a `pi` on its PATH that runs the same Pi evol-driven resolved", { skip: process.platform === "win32" }, (t) => {
-	const f = fixture(t);
-	const probe = join(f.root, "pi-from-gentle-ai.txt");
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeFileSync(gentleAiScript, ["#!/usr/bin/env node", "import { spawnSync } from 'node:child_process';", "import { writeFileSync } from 'node:fs';",
-		"const pi = spawnSync('pi', ['--version'], { encoding: 'utf8' });",
-		`writeFileSync(${JSON.stringify(probe)}, JSON.stringify({ status: pi.status, error: pi.error?.code ?? null, stdout: pi.stdout }));`,
-		"process.exit(0);", ""].join("\n"), { mode: 0o755 });
-	// No `pi` anywhere on the user's PATH: only node and the system tools.
-	const temp = join(f.root, "tmp");
-	mkdirSync(temp);
-	const env = { ...f.env, TMPDIR: temp, PATH: [dirname(process.execPath), "/usr/bin", "/bin"].join(":"), GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0" };
-
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.deepEqual(JSON.parse(readFileSync(probe, "utf8")), { status: 0, error: null, stdout: "1.2.0\n" });
-	// The launcher is temporary: nothing is left behind in the temp folder it used.
-	assert.deepEqual(readdirSync(temp), []);
-});
-
-test("setup without a usable temp folder runs as before, without the temporary pi", { skip: process.platform === "win32" }, (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScriptCountingRuns(gentleAiScript, join(f.root, "runs.log"));
-	const env = { ...f.env, TMPDIR: join(f.root, "missing-tmp"), GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0" };
-	const result = run(env, ["setup"]);
-	assert.equal(result.status, 0, result.stderr);
-	assert.doesNotMatch(result.stderr, /mkdtemp|gentle-shell-pi-/);
 });
 
 test("a successful manual setup records the isolated home, so the first launch does not set it up again", (t) => {
@@ -2385,43 +1769,19 @@ test(
 	},
 );
 
-test("a persona snapshot read failure is a non-fatal warning in both manual and automatic modes", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScript(gentleAiScript);
-	// A directory where persona.json should be: readFileSync throws EISDIR
-	// (not ENOENT), the exact non-fatal case snapshotFile must not propagate.
-	const personaPath = personaPathFor(f);
-	mkdirSync(personaPath, { recursive: true });
-
-	const manual = run({ ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript }, ["setup"]);
-	assert.equal(manual.status, 0, manual.stderr);
-	assert.match(manual.stderr, /evol-driven: could not snapshot your Pi persona file/);
-
-	const auto = run(
-		enableAutoProvision({ ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.6.1" }),
-		["--mode", "rpc", "-p", "hi"],
-	);
-	assert.equal(auto.status, 0, auto.stderr);
-	assert.match(auto.stderr, /evol-driven: could not snapshot your Pi persona file/);
-	const payload = JSON.parse(auto.stdout);
-	assert.deepEqual(payload.args.slice(-4), ["--mode", "rpc", "-p", "hi"]);
-});
-
 test("automatic setup failure includes the underlying message on the line after the generic failure line", (t) => {
 	const f = fixture(t);
 	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeGentleAiScript(gentleAiScript);
-	// A pin below MIN_SETUP_GENTLE_AI_VERSION makes runSetupFlow fail early
-	// with a concrete `message`, before ever spawning the stub.
-	const env = enableAutoProvision({ ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript, GENTLE_SHELL_GENTLE_AI_PIN: "3.5.0" });
+	writeGentleAiScript(gentleAiScript, 5);
+	// The install step of the stubbed Pi fails with exit 5: setup reports which package could not be installed.
+	const env = enableAutoProvision({ ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript });
 
 	const result = run(env, ["--mode", "rpc"]);
 	assert.equal(result.status, 0, result.stderr);
 	const lines = result.stderr.trim().split("\n");
 	const failureIndex = lines.findIndex((line) => /evol-driven: automatic setup failed/.test(line));
 	assert.notEqual(failureIndex, -1, result.stderr);
-	assert.match(lines[failureIndex + 1], /evol-driven: setup needs the package-local gentle-ai v3\.6\.0 or newer \(pinned: 3\.5\.0\)/);
+	assert.match(lines[failureIndex + 1], /npm:gentle-engram@0\.8\.0 \([^)]*5\)/, "names the package and the exit code, in either language");
 });
 
 test("a hung child during automatic provisioning is killed after the timeout ceiling, treated as a failure, and pi still launches", (t) => {
@@ -2446,42 +1806,6 @@ test("a hung child during automatic provisioning is killed after the timeout cei
 	// above), not the hardcoded production default: 300ms is not a whole number
 	// of minutes, so it renders in seconds.
 	assert.match(result.stderr, /timed out after 0\.3 seconds/);
-	const payload = JSON.parse(result.stdout);
-	assert.deepEqual(payload.args.slice(-4), ["--mode", "rpc", "-p", "hi"]);
-});
-
-test("a hung 'pi remove' during post-install cleanup is killed after the timeout ceiling and reports it in seconds too", (t) => {
-	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai-declares-conflict.mjs");
-	writeGentleAiScriptDeclaringConflict(gentleAiScript);
-	const hangingPiScript = join(f.root, "fake-pi-hangs-on-remove.mjs");
-	writeFileSync(
-		hangingPiScript,
-		[
-			"#!/usr/bin/env node",
-			"const args = process.argv.slice(2);",
-			'if (args.includes("--version")) { console.log("1.2.0"); process.exit(0); }',
-			"if (args[0] === 'remove') { await new Promise((resolve) => setTimeout(resolve, 60000)); process.exit(0); }",
-			"console.log(JSON.stringify({ args, PI_CODING_AGENT_DIR: process.env.PI_CODING_AGENT_DIR }));",
-			"process.exit(0);",
-			"",
-		].join("\n"),
-	);
-	chmodSync(hangingPiScript, 0o755);
-	const env = enableAutoProvision({
-		...f.env,
-		GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript,
-		GENTLE_SHELL_GENTLE_AI_PIN: "3.6.0",
-		GENTLE_SHELL_PI: hangingPiScript,
-		GENTLE_SHELL_AUTO_SETUP_TIMEOUT_MS: "2000",
-	});
-
-	const started = Date.now();
-	const result = run(env, ["--mode", "rpc", "-p", "hi"]);
-	const elapsed = Date.now() - started;
-	assert.equal(result.status, 0, result.stderr);
-	assert.ok(elapsed < 15000, `expected the hung 'pi remove' to be killed quickly, took ${elapsed}ms`);
-	assert.match(result.stderr, /evol-driven: pi remove npm:@juicesharp\/rpiv-ask-user-question timed out after 2 seconds/);
 	const payload = JSON.parse(result.stdout);
 	assert.deepEqual(payload.args.slice(-4), ["--mode", "rpc", "-p", "hi"]);
 });
@@ -2968,7 +2292,8 @@ test("--link install npm:x with a path-declared conflicting gentle-pi in setting
 
 	const payload = JSON.parse(result.stdout);
 	assert.deepEqual(payload.args, ["install", "npm:x"]);
-	assert.equal(readFileSync(settingsPath, "utf8"), settingsText);
+	// The stubbed Pi records the install itself; the launcher must not have touched the other gentle-pi entry.
+	assert.deepEqual(JSON.parse(readFileSync(settingsPath, "utf8")), { packages: ["npm:some-other", "../other-gentle-pi", "npm:x"] });
 	assert.equal(payload.PI_CODING_AGENT_DIR, piAgentDir);
 });
 
@@ -3647,30 +2972,68 @@ test("on a TTY without colors the evol-driven line has no ANSI styling", { skip:
 	assert.ok(out.endsWith(`${PI_HINT}To resume in evol-driven: evol-driven --link --session abc\r\n`), JSON.stringify(out));
 });
 
-// #2143: a Gentle AI that honors GENTLE_AI_PI_EXCLUDE_PACKAGES (gentle-ai#5503)
-// never declares npm:gentle-pi, so setup neither runs `pi remove` nor prints
-// the contradictory "removing npm:gentle-pi" line.
-test("evol-driven setup asks Gentle AI to skip npm:gentle-pi, so nothing is installed only to be removed", (t) => {
+
+// --- the unified setup through the real executable (E10/T3): Pi installs the pinned packages, no gentle-ai ---
+
+const ENGRAM_PIN = "npm:gentle-engram@0.8.0";
+const setupLog = (home: string) => join(home, "evol-driven-setup.log.jsonl");
+const setupPackages = (home: string): string[] => (existsSync(join(home, "settings.json")) ? (JSON.parse(readFileSync(join(home, "settings.json"), "utf8")).packages ?? []) : []);
+
+test("setup --dry-run shows the plan and installs, writes and spawns nothing", (t) => {
 	const f = fixture(t);
-	const gentleAiScript = join(f.root, "fake-gentle-ai.mjs");
-	writeFileSync(gentleAiScript, [
-		"#!/usr/bin/env node",
-		"import { readFileSync, writeFileSync } from 'node:fs';",
-		"import { join } from 'node:path';",
-		"const excluded = (process.env.GENTLE_AI_PI_EXCLUDE_PACKAGES ?? '').split(',').map((entry) => entry.trim());",
-		"const settingsPath = join(process.env.PI_CODING_AGENT_DIR, 'settings.json');",
-		"const settings = JSON.parse(readFileSync(settingsPath, 'utf8'));",
-		"settings.packages = ['npm:gentle-pi', 'npm:pi-btw'].filter((source) => !excluded.includes(source));",
-		"writeFileSync(settingsPath, JSON.stringify(settings));",
-		"process.stdout.write(JSON.stringify({ args: process.argv.slice(2), excluded: process.env.GENTLE_AI_PI_EXCLUDE_PACKAGES ?? null }) + '\\n');",
-		"",
-	].join("\n"));
-	chmodSync(gentleAiScript, 0o755);
-	const result = run({ ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: gentleAiScript }, ["setup"]);
+	const result = run(f.env, ["setup", "--dry-run"]);
 	assert.equal(result.status, 0, result.stderr);
-	assert.doesNotMatch(result.stderr, /removing npm:gentle-pi/);
-	const lines = result.stdout.trim().split("\n").filter((line) => line.length > 0);
-	assert.equal(lines.length, 1, "no pi remove ran: " + result.stdout);
-	assert.deepEqual(JSON.parse(lines[0]), { args: ["install", "--agent", "pi", "--scope", "global"], excluded: "npm:gentle-pi" });
+	assert.equal(result.stdout, "", "no Pi was spawned");
+	assert.match(result.stderr, new RegExp(ENGRAM_PIN.replaceAll(".", "\\.")));
+	assert.deepEqual(setupPackages(f.gentleShellHome), []);
+	assert.equal(existsSync(setupLog(f.gentleShellHome)), false);
 });
 
+test("setup installs software only with a yes: without a terminal and without the opt-in it exits 3 and installs nothing", (t) => {
+	const f = fixture(t);
+	const result = run({ ...f.env, EVOL_DRIVEN_ACCEPT_DOWNLOADS: "" }, ["setup"]);
+	assert.equal(result.status, 3, result.stderr);
+	assert.match(result.stderr, /EVOL_DRIVEN_ACCEPT_DOWNLOADS=1/);
+	assert.deepEqual(setupPackages(f.gentleShellHome), []);
+	assert.equal(result.stdout, "");
+});
+
+test("setup installs the pinned required package through Pi, logs it, and repeating it changes nothing; no gentle-ai exists anywhere (T20b)", (t) => {
+	const f = fixture(t);
+	const env = { ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: undefined, GENTLE_SHELL_GENTLE_AI_PIN: undefined };
+	const first = run(env, ["setup"]);
+	assert.equal(first.status, 0, first.stderr);
+	const payload = JSON.parse(first.stdout);
+	assert.deepEqual(payload.args, ["install", ENGRAM_PIN]);
+	assert.equal(payload.PI_CODING_AGENT_DIR, f.gentleShellHome);
+	assert.deepEqual(setupPackages(f.gentleShellHome), [ENGRAM_PIN]);
+	const log = readFileSync(setupLog(f.gentleShellHome), "utf8");
+	assert.match(log, /"evento":"paquete","id":"gentle-engram"/);
+	assert.doesNotMatch(log, /gentle-ai/);
+	const second = run(env, ["setup"]);
+	assert.equal(second.status, 0, second.stderr);
+	assert.equal(second.stdout, "", "nothing left to install, so Pi was not spawned again");
+	assert.equal(readFileSync(setupLog(f.gentleShellHome), "utf8"), log, "the change log did not grow");
+});
+
+test("setup --with installs the chosen optional packages after the required one; an unknown id is reported", (t) => {
+	const f = fixture(t);
+	const result = run(f.env, ["setup", "--with", "pi-btw,not-a-package"]);
+	assert.equal(result.status, 0, result.stderr);
+	assert.deepEqual(setupPackages(f.gentleShellHome), [ENGRAM_PIN, "npm:pi-btw@0.11.0"]);
+	assert.match(result.stderr, /not-a-package/);
+});
+
+test("a failing install exits with Pi's code, names the package, and a second run finishes the job", (t) => {
+	const f = fixture(t);
+	const failing = join(f.root, "failing-install.mjs");
+	writeGentleAiScript(failing, 4);
+	const failed = run({ ...f.env, GENTLE_SHELL_GENTLE_AI_BIN: failing }, ["setup"]);
+	assert.equal(failed.status, 4, failed.stderr);
+	assert.deepEqual(setupPackages(f.gentleShellHome), []);
+	assert.equal(existsSync(join(f.gentleShellHome, ".evol-driven-setup.json")), true, "progress is kept for the next run");
+	const again = run(f.env, ["setup"]);
+	assert.equal(again.status, 0, again.stderr);
+	assert.deepEqual(setupPackages(f.gentleShellHome), [ENGRAM_PIN]);
+	assert.equal(existsSync(join(f.gentleShellHome, ".evol-driven-setup.json")), false);
+});

@@ -4,21 +4,20 @@
 import { homedir, userInfo } from "node:os";
 import { resolve } from "node:path";
 import { createInterface } from "node:readline";
-import { writeKeyBackup } from "./backup.ts";
-import { ensureProjectKey } from "./controller.ts";
+import { restoreKeyBackup, writeKeyBackup } from "./backup.ts";
+import { verifyGate } from "./controller.ts";
 import { changeDisciplines } from "./disciplines-change.ts";
 import { NotInteractiveError, UserError } from "./errors.ts";
 import { installAgents } from "./agents/install.ts";
 import { changeAgentSwitch, projectAgents } from "./agents/switch.ts";
 import { t } from "./i18n.ts";
 import { recordInterrogation } from "./interrogation.ts";
-import { checkEngramProject } from "./memory/project.ts";
 import { memoryStatus } from "./memory/sync.ts";
 import { findProjectRoot } from "./paths.ts";
 import { isPhase } from "./phases.ts";
 import { LIBRARY_COMMANDS, runLibraryCommand } from "./cli-library.ts";
 import { advance, approvePhase, controllerOf, loadContext } from "./pipeline.ts";
-import { protectedModeSupport } from "./protected.ts";
+import { defaultProbes, renderReport, reportToJson, runDoctor } from "./doctor.ts";
 import { renderStatus, statusReport } from "./status.ts";
 
 export interface CliIo {
@@ -32,7 +31,7 @@ export interface CliIo {
 	user: string;
 }
 
-export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key", "agents"] as const;
+export const HUMAN_COMMANDS = ["approve", "next", "interrogate", "disciplines", "backup-key", "restore-key", "agents"] as const;
 export const READ_COMMANDS = ["status", "doctor", "memoria", ...LIBRARY_COMMANDS] as const;
 export const isEvolCommand = (name: string | undefined): boolean => name !== undefined && ([...HUMAN_COMMANDS, ...READ_COMMANDS] as string[]).includes(name);
 
@@ -206,39 +205,38 @@ async function backupKey(args: string[], io: CliIo): Promise<number> {
 	requireInteractive(io);
 	if (!args[0]) throw new UserError("cli.usage", { usage: "evol-driven backup-key <destino>" });
 	const ctx = context(io);
-	const controller = controllerOf(ctx);
-	ensureProjectKey(controller);
+	// no key is created here: a copy of a key that is missing would be a copy of nothing (restore-key puts it back)
 	const first = await io.ask(t("backup.passphrase"), { hidden: true });
 	const second = await io.ask(t("backup.passphrase_again"), { hidden: true });
 	if (first !== second) throw new UserError("backup.passphrase_mismatch");
-	writeKeyBackup(controller, resolve(io.cwd, args[0]), first);
+	writeKeyBackup(controllerOf(ctx), resolve(io.cwd, args[0]), first);
 	io.out(t("backup.written", { path: resolve(io.cwd, args[0]) }));
 	return 0;
 }
 
-function doctor(io: CliIo): number {
-	const support = protectedModeSupport();
-	io.out(support.ok ? t("doctor.protected_ok") : t("doctor.protected_unavailable", { reason: t(support.reason as string, support.params ?? {}) }));
-	let healthy = support.ok;
-	const root = findProjectRoot(io.cwd);
-	if (root) {
-		const doctorCtx = loadContext(root);
-		try {
-			const list = projectAgents(doctorCtx);
-			io.out(t("doctor.agents_ok", { count: list.filter((a) => a.activo).length, total: list.length }));
-		} catch (error) {
-			if (!(error instanceof UserError)) throw error;
-			healthy = false;
-			io.out(t("doctor.agents_problem", { problem: error.message }));
-		}
-		const check = checkEngramProject(root, doctorCtx.state.projectId);
-		if (check.ok) io.out(t("doctor.memory_project_ok", { project: check.expected }));
-		else {
-			healthy = false;
-			io.out(t("doctor.memory_project_problem", { problem: t(check.problem as string, { expected: check.expected, actual: check.actual ?? "-" }) }));
-		}
+/** Puts the key back from an encrypted copy, then says whether it opens the project's signed gate log. */
+async function restoreKey(args: string[], io: CliIo): Promise<number> {
+	requireInteractive(io);
+	if (!args[0]) throw new UserError("cli.usage", { usage: "evol-driven restore-key <copia>" });
+	const ctx = context(io);
+	const controller = controllerOf(ctx);
+	const passphrase = await io.ask(t("backup.restore_passphrase"), { hidden: true });
+	restoreKeyBackup(controller, resolve(io.cwd, args[0]), passphrase);
+	io.out(t("backup.restored"));
+	const gate = verifyGate(controller, { readOnly: true });
+	if (gate.ok) {
+		io.out(t("backup.restored_gate_ok", { entries: gate.entries }));
+		return 0;
 	}
-	return healthy ? 0 : 1;
+	io.err(t("backup.restored_gate_failed", { reason: t(gate.reason) }));
+	return 1;
+}
+
+async function doctor(args: string[], io: CliIo): Promise<number> {
+	const report = await runDoctor(defaultProbes(io.cwd, io.env));
+	if (args.includes("--json")) io.out(reportToJson(report));
+	else for (const line of renderReport(report)) io.out(line);
+	return report.healthy ? 0 : 1;
 }
 
 /** Read-only view of the memory mirror. Searching memory happens inside the agent session, never from this CLI. */
@@ -258,7 +256,7 @@ export function evolHelpLines(): string[] {
 	return [
 		t("cli.help.title"),
 		`  ${t("cli.help.human")}`,
-		...["approve", "next", "interrogate", "disciplines", "backup_key"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
+		...["approve", "next", "interrogate", "disciplines", "backup_key", "restore_key"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
 		`  ${t("cli.help.read")}`,
 		...["status", "doctor", "memoria", "agents", "library"].map((key) => `    evol-driven ${t(`cli.help.${key}`)}`),
 	];
@@ -274,6 +272,7 @@ export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): 
 			case "interrogate": return await interrogate(args, io);
 			case "disciplines": return await disciplines(args, io);
 			case "backup-key": return await backupKey(args, io);
+			case "restore-key": return await restoreKey(args, io);
 			case "agents": return await agents(args, io);
 			case "status": {
 				for (const line of renderStatus(statusReport(context(io)))) io.out(line);
@@ -286,7 +285,7 @@ export async function runEvolCommand(argv: string[], io: CliIo = terminalIo()): 
 				for (const line of evolHelpLines()) io.out(line);
 				return 0;
 			}
-			case "doctor": return doctor(io);
+			case "doctor": return await doctor(args, io);
 			case "memoria": return memoria(io);
 			default: {
 				const handled = await runLibraryCommand(command, args, io);

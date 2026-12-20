@@ -4,7 +4,7 @@
 import { randomBytes } from "node:crypto";
 import {
 	appendFileSync, chmodSync, closeSync, copyFileSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync,
-	renameSync, rmSync, writeFileSync,
+	renameSync, rmSync, statSync, writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { GateBlockedError, UserError } from "./errors.mjs";
@@ -77,12 +77,32 @@ export function ensureProjectKey(ctx                   )                        
 	return { created: true, adoptedLegacy: false };
 }
 
-function readKey(ctx                   )         {
+/**
+ * What doctor may say about the gate key without reading its content: where it is and whether other users could read it.
+ * Read-only by construction (stat only).
+ */
+export function keyStatus(ctx                   )                                                                              {
+	const modeOf = (path        )                 => {
+		try {
+			return (statSync(path).mode & 0o077) === 0;
+		} catch {
+			return null;
+		}
+	};
+	if (existsSync(keyFile(ctx))) return { where: "controller", privateMode: modeOf(keyFile(ctx)) };
+	const legacy = join(legacyKeyDir(), `${ctx.projectId}.key`);
+	if (existsSync(legacy)) return { where: "legacy", privateMode: modeOf(legacy) };
+	return { where: "missing", privateMode: null };
+}
+
+/** `readOnly` (used by doctor, E10): an evol 0.5 key is read where it is, never copied into the controller directory. */
+function readKey(ctx                   , readOnly = false)         {
 	if (!existsSync(keyFile(ctx))) {
 		const legacy = join(legacyKeyDir(), `${ctx.projectId}.key`);
 		if (!existsSync(legacy)) {
 			throw new UserError("gate.key_missing", { path: keyFile(ctx) });
 		}
+		if (readOnly) return Buffer.from(readFileSync(legacy, "utf8").trim(), "hex");
 		ensureProjectKey(ctx);
 	}
 	return Buffer.from(readFileSync(keyFile(ctx), "utf8").trim(), "hex");
@@ -145,12 +165,12 @@ export function withLock   (ctx                   , fn         )    {
  * Chain (evol 0.5 format) plus anchor. A log shorter than the anchor, or with another hash at the anchored seq, is a
  * rollback and blocks (T06/T07). A log ahead of the anchor is fine: recover() completes the anchor after a crash.
  */
-export function verifyGate(ctx                   )               {
+export function verifyGate(ctx                   , options                         = {})               {
 	let log             ;
 	let key        ;
 	try {
 		log = readLog(ctx.workspace);
-		key = readKey(ctx);
+		key = readKey(ctx, options.readOnly === true);
 	} catch (error) {
 		if (error instanceof GateBlockedError) return { ok: false, reason: error.reason, params: error.reasonParams                                    };
 		if (error instanceof UserError) return { ok: false, reason: error.code, params: error.params                                    };

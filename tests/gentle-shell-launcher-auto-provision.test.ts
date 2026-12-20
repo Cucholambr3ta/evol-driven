@@ -57,7 +57,7 @@ const firstRunHint = (home: string) => `evol-driven: using a separate home at ${
 const cases: Case[] = [
 	{
 		name: "never provisioned",
-		expect: (_root, home) => [firstRunHint(home), `evol-driven: first run in ${home}: installing the Gentle AI companion packages (one time; set GENTLE_SHELL_NO_AUTO_SETUP=1 to skip)`, failedLine],
+		expect: (_root, home) => [firstRunHint(home), `evol-driven: first run in ${home}: installing the companion packages (one time; set GENTLE_SHELL_NO_AUTO_SETUP=1 to skip)`, failedLine],
 		attempted: true,
 	},
 	{
@@ -145,11 +145,13 @@ for (const c of cases) {
 		const result = spawnSync(process.execPath, [binPath, ...argv], { env, encoding: "utf8", input: "", timeout: 60000 });
 
 		assert.equal(result.status, 0, result.stderr);
-		const lines = result.stderr.split("\n").filter((line) => line.length > 0);
+		const all = result.stderr.split("\n").filter((line) => line.length > 0);
+		// The setup's own plan and progress (E10/T3) sit between the reason and the outcome; the reason lines are what this test pins.
+		const lines = all.filter((line) => !line.startsWith("evol-driven: provisioning") && !line.startsWith("evol-driven: set the default") && !/^\s/.test(line) && !/^(Plan de setup|Setup plan)/.test(line));
 		const expected = c.expect(root, home);
 		assert.deepEqual(lines.slice(0, expected.length), expected);
-		// A failed attempt also prints Gentle AI's missing-binary detail; nothing else follows otherwise.
-		if (c.attempted) assert.ok(lines.some((line) => line.startsWith("package-local-binary-missing: ")), result.stderr);
+		// A failed attempt also names the package Pi could not install (the stub Pi never records it); nothing else follows otherwise.
+		if (c.attempted) assert.ok(lines.some((line) => /npm:gentle-engram@0\.8\.0/.test(line)), result.stderr);
 		else assert.equal(lines.length, expected.length, result.stderr);
 		assert.equal(result.stderr.includes("automatic setup failed"), c.attempted);
 		// Pi is still launched with the prompt after the attempt (or without one).

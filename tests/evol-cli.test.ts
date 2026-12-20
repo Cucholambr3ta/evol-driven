@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { decryptKey, encryptKey } from "../lib/evol/backup.ts";
+import { ensureProjectKey } from "../lib/evol/controller.ts";
 import { runEvolCommand } from "../lib/evol/cli.ts";
 import type { CliIo } from "../lib/evol/cli.ts";
 import { setTranslator } from "../lib/evol/i18n.ts";
@@ -67,6 +68,7 @@ test("next without an approval exits 1 and says why", async (t) => {
 
 test("backup-key writes an encrypted copy that only the passphrase opens, and never overwrites", async (t) => {
 	const { root, controller } = project(t);
+	ensureProjectKey({ stateDir: controller, projectId: loadState(root).projectId, workspace: root });
 	const destination = join(root, "..", `backup-${Date.now()}.json`);
 	t.after(() => rmSync(destination, { force: true }));
 	const run = io(root, controller, ["una frase larga y segura", "una frase larga y segura"]);

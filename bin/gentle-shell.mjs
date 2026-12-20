@@ -45,7 +45,6 @@ import {
 	homeSelectorFlags,
 	isSetupCapablePin,
 	launcherConfigPath,
-	MIN_SETUP_GENTLE_AI_VERSION,
 	missingPiMessage,
 	otherPackageInjections,
 	parseLauncherArgs,
@@ -54,9 +53,6 @@ import {
 	parseRawLauncherConfig,
 	parseSetupCheckArgs,
 	planSpawn,
-	POST_INSTALL_REMOVAL_SOURCES,
-	withLauncherPackagesExcluded,
-	postInstallRemovals,
 	provisionedEntry,
 	migrateStandaloneConfig,
 	recordProvisioned,
@@ -73,6 +69,7 @@ import {
 	HERDR_REPORTER_ENV,
 } from "../runtime/gentle-shell-launcher.mjs";
 import { formatImportPiReport, importPi } from "../runtime/gentle-shell-import-pi.mjs";
+import { runSetup } from "../runtime/evol/setup.mjs";
 import {
 	BUNDLED_VERIFY_ENV,
 	classifyEngramStartup,
@@ -818,16 +815,6 @@ async function handleImportPiCommand(args) {
 	process.exitCode = result.failed ? 1 : 0;
 }
 
-// Test/development-only override for the setup subcommand's gentle-ai
-// executable path. Lets a test point at a stub script (or a deliberately
-// missing path) without touching the real pinned .gentle-ai/v<version>/gentle-ai
-// install this package ships, and without needing to fake its release-asset
-// integrity manifest. Never consulted outside `setup`; see docs/readme-reference.md.
-function resolveSetupGentleAiBinary() {
-	const override = process.env.GENTLE_SHELL_GENTLE_AI_BIN;
-	return override !== undefined && override.length > 0 ? override : gentleAiBinaryPath();
-}
-
 // Test/development-only override for the setup subcommand's reported
 // package-local gentle-ai pin. Lets a test simulate an older or newer pin
 // without changing the real installed .gentle-ai/v<version> bundle. Never
@@ -837,18 +824,6 @@ function resolveSetupGentleAiPin() {
 	return override !== undefined && override.length > 0 ? override : GENTLE_AI_VERSION;
 }
 
-const SKIP_GENTLE_AI_INSTALL_ENV = "GENTLE_PI_SKIP_GENTLE_AI_INSTALL";
-
-// Test/development-only override for the setup subcommand's self-heal
-// installer script path. Lets a test point at a stub installer (one that
-// creates the stub binary, or deliberately doesn't) instead of running the
-// real node scripts/install-gentle-ai.mjs, whose supply-chain integrity
-// checks (and real network download) a test cannot cheaply satisfy. Never
-// consulted outside `setup`; see docs/readme-reference.md.
-function resolveSetupGentleAiInstaller() {
-	const override = process.env.GENTLE_SHELL_GENTLE_AI_INSTALLER;
-	return override !== undefined && override.length > 0 ? override : join(packageRoot, "scripts", "install-gentle-ai.mjs");
-}
 
 // Spawns `command` and resolves once it exits, instead of exiting the
 // process directly: the shared core the manual `setup` subcommand and the
@@ -940,77 +915,6 @@ function formatTimeoutCeiling(ms) {
 const EVOL_SUBCOMMANDS = new Set(["approve", "next", "interrogate", "disciplines", "backup-key", "agents", "status", "doctor", "memoria", "evol", "skills", "mejora", "sprint"]);
 const ACCEPT_DOWNLOADS_ENV = "EVOL_DRIVEN_ACCEPT_DOWNLOADS";
 
-function confirmGentleAiDownload(binaryPath, pinnedVersion) {
-	if (process.env[ACCEPT_DOWNLOADS_ENV] === "1") return { ok: true };
-	const description = [
-		`evol-driven: the optional gentle-ai v${pinnedVersion} binary (native review; MIT license) is not installed at ${binaryPath}.`,
-		"It would be downloaded from github.com/Gentleman-Programming/gentle-ai and verified against pinned sha256 values before use.",
-	].join("\n");
-	if (!process.stdin.isTTY || !process.stderr.isTTY) {
-		return {
-			ok: false,
-			message: `${description}\nNothing was downloaded. Set ${ACCEPT_DOWNLOADS_ENV}=1 to allow it in a non-interactive run.`,
-		};
-	}
-	process.stderr.write(`${description}\nDownload it now? [y/N] `);
-	const buffer = Buffer.alloc(64);
-	let answer = "";
-	try {
-		answer = buffer.toString("utf8", 0, readSync(0, buffer, 0, buffer.length, null)).trim().toLowerCase();
-	} catch {
-		answer = "";
-	}
-	if (answer === "y" || answer === "yes" || answer === "s" || answer === "si" || answer === "sí") return { ok: true };
-	return { ok: false, message: "evol-driven: nothing was downloaded; the gentle-ai binary stays uninstalled and native review stays unavailable." };
-}
-
-// Self-heals a missing package-local gentle-ai binary before the setup flow
-// gives up on it. `npm install -g <tarball>` on a machine whose npm config
-// disables lifecycle scripts (`ignore-scripts=true`, this maintainer's own
-// machine included) never runs the package's own postinstall
-// (scripts/install-gentle-ai.mjs), so .gentle-ai/v<pin>/gentle-ai is missing
-// even though the package itself installed fine. Running that same
-// installer here recovers it: it downloads the pinned, sha256-verified
-// release asset, exactly as postinstall would have. Skipped when
-// GENTLE_PI_SKIP_GENTLE_AI_INSTALL is "1" — the same variable that already
-// controls whether real postinstall provisioning runs (see
-// docs/readme-reference.md) — in which case today's plain missing-binary
-// failure is kept, with the variable named in the message. Returns
-// {ok, exitCode, message} instead of exiting the process, so the caller
-// decides whether to exit (manual setup) or warn and continue (auto mode).
-//
-// Signal-contract note (R2-signal-contract-cleanup-gap): unlike the two
-// children spawnAndWait drives during this flow (the package-local gentle-ai
-// binary in runSetupFlow, and each `pi remove` in removePostInstallSources),
-// this installer runs via a *synchronous* spawnSync with no timeout and no
-// launcher-interrupt tracking. A SIGINT/SIGTERM/SIGHUP reaching the launcher
-// while this specific call is blocking falls back to Node's default signal
-// disposition (the launcher exits immediately) instead of the
-// interrupted-vs-ordinary-failure distinction spawnAndWait's callers get. The
-// installer script itself is small, fast, and non-interactive in practice, so
-// this gap is accepted rather than converting it to the async, timeout-bound
-// spawnAndWait path.
-function ensurePackageLocalGentleAi(binaryPath, pinnedVersion, stdio) {
-	if (existsSync(binaryPath)) return { ok: true };
-	if (process.env[SKIP_GENTLE_AI_INSTALL_ENV] === "1") {
-		return {
-			ok: false,
-			exitCode: 1,
-			message: `${new PackageLocalGentleAiBinaryMissingError(binaryPath).message} (${SKIP_GENTLE_AI_INSTALL_ENV} is set; not installing it automatically)`,
-		};
-	}
-	const consent = confirmGentleAiDownload(binaryPath, pinnedVersion);
-	if (!consent.ok) return { ok: false, exitCode: 1, message: consent.message };
-	process.stderr.write(`evol-driven: installing the package-local gentle-ai v${pinnedVersion}\n`);
-	const installerPath = resolveSetupGentleAiInstaller();
-	const result = spawnSync(process.execPath, [installerPath], { stdio });
-	if (result.error) {
-		return { ok: false, exitCode: 1, message: `Could not run the gentle-ai installer at ${installerPath}: ${result.error.message}` };
-	}
-	if (!existsSync(binaryPath)) return { ok: false, exitCode: 1, message: new PackageLocalGentleAiBinaryMissingError(binaryPath).message };
-	return { ok: true };
-}
-
 // Shared env for the gentle-ai install spawn and the pi remove cleanup spawn
 // below: PI_CODING_AGENT_DIR/GENTLE_PI_AGENT_HOME point both at the resolved
 // home, and the resolved pi runtime's directory is prepended to PATH so
@@ -1035,57 +939,6 @@ function buildSetupEnv(home, runtime, piLauncherDir) {
 	if (configHome === undefined) delete env[GENTLE_SHELL_CONFIG_HOME_ENV];
 	else env[GENTLE_SHELL_CONFIG_HOME_ENV] = configHome;
 	return gentleAiIsolationEnv(env, { packageRoot });
-}
-
-// Gentle AI requires a `pi` on its PATH and runs `pi install npm:gentle-pi`
-// with it. A Pi gentle-shell resolved elsewhere (the adjacent package, run
-// as `node <cli>`, or GENTLE_SHELL_PI) is not that `pi`, so a first launch
-// from a terminal without one failed every time. This writes a private,
-// temporary `pi` that runs exactly the resolved runtime; null when the
-// runtime already is the `pi` on PATH (or for a bundled install, whose
-// setup PATH already starts with the version's node_modules/.bin).
-function writeSetupPiLauncher(runtime) {
-	if (bundledEnv || runtime.kind === "path") return null;
-	let dir;
-	try {
-		dir = mkdtempSync(join(tmpdir(), "gentle-shell-pi-"));
-	} catch {
-		// No usable temp folder: setup runs as it did before, without this `pi`.
-		return null;
-	}
-	if (process.platform === "win32") {
-		// Batch expands % even inside quotes; double it so a path stays literal.
-		const quote = (value) => `"${value.replaceAll("%", "%%")}"`;
-		// A batch runtime needs `call`, or control never returns for `exit /b`.
-		const call = /\.(?:cmd|bat)$/i.test(runtime.command) ? "call " : "";
-		writeFileSync(join(dir, "pi.cmd"), `@echo off\r\n${call}${[runtime.command, ...runtime.args].map(quote).join(" ")} %*\r\nexit /b %errorlevel%\r\n`);
-	} else {
-		const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`;
-		writeFileSync(join(dir, "pi"), `#!/bin/sh\nexec ${[runtime.command, ...runtime.args].map(quote).join(" ")} "$@"\n`, { mode: 0o700 });
-	}
-	return dir;
-}
-
-// The shared Pi persona file gentle-ai writes on every install, regardless
-// of the target home: its own PiPersonaConfigPath always resolves against
-// the OS home, never PI_CODING_AGENT_DIR (gentle-ai internal/components/persona/inject.go),
-// so a `setup` run for any home silently resets whatever persona mode the
-// user already chose back to gentle-ai's default preset unless something
-// snapshots and restores it. See snapshotFile/restoreFile below and
-// docs/readme-reference.md's setup "Known limitation".
-function sharedPersonaPath() {
-	return join(homedir(), ".pi", "gentle-ai", "persona.json");
-}
-
-// The persona files a setup run may rewrite. Bundled (S9) and the standalone
-// isolated home (#2201): its own config folder's, which a Gentle AI with
-// GENTLE_AI_PI_CONFIG_DIR (gentle-ai #5462) writes, and still the user's,
-// which a pinned Gentle AI without it writes; restoring an unchanged file
-// does nothing.
-function setupPersonaPaths(home) {
-	if (bundledInstall) return [join(bundledGentleAiPaths(bundledInstall.root, process.platform).piConfig, "persona.json"), sharedPersonaPath()];
-	const configHome = standaloneConfigHome(home);
-	return configHome === undefined ? [sharedPersonaPath()] : [join(configHome, "persona.json"), sharedPersonaPath()];
 }
 
 // The real filesystem behind migrateStandaloneConfig (#2201).
@@ -1119,69 +972,9 @@ async function ensureBundledEngram() {
 	}
 }
 
-// Records `path`'s current state before a child process that might rewrite
-// it runs: whether it exists, and if so its exact bytes and mode. Returns
-// `{ path, existed: false }` for a missing file so restoreFile below knows
-// to delete rather than rewrite it. Any error other than "does not exist"
-// propagates — a snapshot that silently treats a permissions error as
-// "missing" would then delete a file it never actually read.
-function snapshotFile(path) {
-	try {
-		const bytes = readFileSync(path);
-		const mode = statSync(path).mode & 0o777;
-		return { path, existed: true, bytes, mode };
-	} catch (error) {
-		if (error.code === "ENOENT") return { path, existed: false };
-		throw error;
-	}
-}
-
-// Restores `snapshot` after the child that might have rewritten it exits,
-// but only when its current state actually differs from what was recorded:
-// a changed existing file is rewritten atomically (temp file in the same
-// directory, then renamed, so a crash mid-restore never leaves a partial
-// file) preserving the original mode; a file that did not exist before is
-// removed if the child created one. Returns true when a restore/removal
-// actually happened, so the caller prints exactly one notice.
-function restoreFile(snapshot) {
-	const { path, existed } = snapshot;
-	if (!existed) {
-		if (!existsSync(path)) return false;
-		rmSync(path, { force: true });
-		return true;
-	}
-	let currentBytes;
-	try {
-		currentBytes = readFileSync(path);
-	} catch (error) {
-		if (error.code !== "ENOENT") throw error;
-	}
-	if (currentBytes !== undefined && currentBytes.equals(snapshot.bytes)) return false;
-	mkdirSync(dirname(path), { recursive: true });
-	writeFileAtomically(path, snapshot.bytes, { mode: snapshot.mode });
-	return true;
-}
-
 function basenameOf(path) {
 	const parts = path.split(/[\\/]/);
 	return parts[parts.length - 1];
-}
-
-// gentle-ai records the running binary's managed-asset bundle digest in the
-// shared `~/.gentle-ai/state.json`, field managed_asset_digest (gentle-ai
-// internal/cli/run.go, internal/state/state.go), regardless of which home it
-// was installing into — same shared-file-outside-PI_CODING_AGENT_DIR problem
-// as sharedPersonaPath above. The pinned package-local gentle-ai this setup
-// flow spawns writes its own digest there, so afterward the user's own
-// (unrelated, on-PATH) gentle-ai reports its managed assets as outdated and
-// demands `gentle-ai sync`, even though nothing about the user's install
-// changed. Unlike persona.json, state.json also carries fields the pinned
-// gentle-ai is supposed to update (for example installed_agents), so this
-// restores only the managed_asset_digest field via restoreJsonField
-// (lib/gentle-shell-launcher.ts) instead of snapshotting the whole file. See
-// docs/readme-reference.md's setup "Known limitation".
-function sharedGentleAiStatePath() {
-	return join(homedir(), ".gentle-ai", "state.json");
 }
 
 const MANAGED_ASSET_DIGEST_FIELD = "managed_asset_digest";
@@ -1200,26 +993,6 @@ function readParsableJsonText(path) {
 		return undefined;
 	}
 	return text;
-}
-
-// Restores managed_asset_digest in state.json after the gentle-ai spawn.
-// Deliberately does NOT delete or otherwise touch a state.json the child
-// created where none existed before (unlike restoreFile's whole-file
-// persona.json handling): state.json is the user's own gentle-ai global
-// state file, not something gentle-shell owns end-to-end, so removing one
-// the tool just created would destroy state fields unrelated to this fix —
-// `originalText` is undefined for that case (see readParsableJsonText
-// above), and this returns early without reading or writing anything.
-// Returns true when it actually wrote a restored file, so the caller prints
-// exactly one notice.
-function restoreManagedAssetDigestField(path, originalText) {
-	if (originalText === undefined) return false;
-	const currentText = readJsonIfExists(path);
-	if (currentText === undefined) return false;
-	const restoredText = restoreJsonField(originalText, currentText, MANAGED_ASSET_DIGEST_FIELD);
-	if (restoredText === undefined) return false;
-	writeFileAtomically(path, restoredText);
-	return true;
 }
 
 // Restores the home's own settings.json "theme" field to whatever it was
@@ -1326,141 +1099,72 @@ function ensureBuiltinCodemodeExcluded(settingsPath) {
 	return true;
 }
 
-// Provisions `home` with everything `gentle-ai install --agent pi` installs
-// into a regular Pi, by spawning the package-local pinned gentle-ai binary
-// (never a PATH `gentle-ai`) with PI_CODING_AGENT_DIR/GENTLE_PI_AGENT_HOME set
-// to `home.dir` and the resolved pi runtime's directory prepended to PATH, so
-// gentle-ai's own preflight finds `pi` even when it is bundled or given
-// through GENTLE_SHELL_PI, then removes any conflicting package it declared
-// (see runPostInstallCleanup below). `home` and `runtime` are resolved by
-// the caller exactly as a normal run resolves them (including the
-// isolated/--home bootstrap and the pi version gate). Precondition: the
-// package-local gentle-ai pin must be at least MIN_SETUP_GENTLE_AI_VERSION —
-// the first release that honors PI_CODING_AGENT_DIR here — or this refuses
-// to spawn it, since an older pin would silently provision the caller's real
-// ~/.pi/agent.
-//
-// Returns {ok, exitCode, message?} instead of exiting the process: the
-// manual `setup` subcommand (handleSetupCommand) exits on the result, and
-// the automatic first-run flow (maybeAutoProvisionHome, S7) warns and
-// continues the launch on failure instead. `stdio` is threaded through to
-// both child spawns unchanged (see spawnAndWait and
-// ensurePackageLocalGentleAi above) — "inherit" for a manual `setup`, or
-// `["ignore", 2, 2]` in auto mode so every child's stdout/stderr lands on
-// this launcher's own stderr and its real stdout stays clean for `--mode
-// rpc`/`-p` consumers. `timeoutMs` is threaded into every child this flow
-// spawns (see spawnAndWait's own doc comment) — manual `setup` never passes
-// it, so it never times out; the automatic flow does (S9).
-async function runSetupFlow(home, runtime, { dryRun, stdio, timeoutMs, homeHadContentBeforeBootstrap }) {
-	const pinnedVersion = resolveSetupGentleAiPin();
-	if (!isSetupCapablePin(pinnedVersion)) {
-		return {
-			ok: false,
-			exitCode: 1,
-			message: `evol-driven: setup needs the package-local gentle-ai v${MIN_SETUP_GENTLE_AI_VERSION} or newer (pinned: ${pinnedVersion}); this build cannot provision a home without touching ~/.pi/agent`,
-		};
-	}
 
-	const binaryPath = resolveSetupGentleAiBinary();
-	const ensured = ensurePackageLocalGentleAi(binaryPath, pinnedVersion, stdio);
-	if (!ensured.ok) return ensured;
-
-	process.stderr.write(`evol-driven: provisioning ${home.dir} with the gentle-ai companion packages\n`);
+// `setup` (E10/T3): provisions the resolved home with the product's own pinned list of Pi packages, through Pi
+// itself (`pi install <npm:name@version>`), after showing a plan and getting a yes. No gentle-ai binary is involved.
+// The plan, consent, change log and recovery live in runtime/evol/setup.mjs; this function only supplies the
+// process spawning, the home's environment and the questions. It returns instead of exiting, so the manual
+// subcommand and the opt-in automatic first run (S7) can each decide what to do with the result.
+async function runSetupFlow(home, runtime, { dryRun, stdio, timeoutMs, homeHadContentBeforeBootstrap, interactive = false, withIds = [], acceptDownloads = false }) {
+	process.stderr.write(`evol-driven: provisioning ${home.dir}\n`);
 
 	if (bundledInstall && !dryRun) {
 		const engram = await ensureBundledEngram();
 		if (!engram.ok) return engram;
 	}
-	// The memory decision never skips setup: it only selects the Engram
-	// environment (guard, policy, ENGRAM_URL) setup's children and the
-	// launched Pi get. Gentle AI's `install --agent pi` and `pi-engram init` open
-	// no store. Reclassified now that the verified core may just be published.
 	if (bundledInstall) {
 		bundledMemory = await classifyBundledMemory();
 		bundledEnv = bundledProcessEnv();
 		if (bundledMemory.notice) process.stderr.write(`evol-driven: ${bundledMemory.notice}\n`);
 	}
 
-	const setupArgs = ["install", "--agent", "pi", "--scope", "global", ...(dryRun ? ["--dry-run"] : [])];
-	const piLauncherDir = writeSetupPiLauncher(runtime);
-	// #2143: a Gentle AI with package exclusion never installs the launcher-owned
-	// gentle-pi; an older one ignores this and runPostInstallCleanup removes it.
-	const env = withLauncherPackagesExcluded(buildSetupEnv(home, runtime, piLauncherDir));
-	const personaSnapshots = setupPersonaPaths(home).map((path) => [path, safely("snapshot your Pi persona file", path, undefined, () => snapshotFile(path))]);
-	const statePath = sharedGentleAiStatePath();
-	const originalStateText = safely("read your Gentle AI state file", statePath, undefined, () => readParsableJsonText(statePath));
-	// Theme restore (never for --link — that home is the user's own
-	// pre-existing pi agent home — and never for a --dry-run, which must
-	// write nothing): snapshot the home's own settings.json theme right
-	// before the spawn, so enforceDefaultThemeField can restore it
-	// afterward if gentle-ai's managed install changed it — whether that
-	// theme was the isolated-home bootstrap's own default or the user's own
-	// earlier choice.
+	const env = buildSetupEnv(home, runtime);
 	const trackTheme = !dryRun && home.mode !== "link";
 	const settingsPath = join(home.dir, "settings.json");
 	const originalSettingsText = trackTheme ? safely("read your Pi settings file", settingsPath, undefined, () => readParsableJsonText(settingsPath)) : undefined;
-	let installResult;
+	const line = (text) => process.stderr.write(`${text}\n`);
+	let outcome;
 	try {
-		installResult = await spawnAndWait(binaryPath, setupArgs, env, stdio, timeoutMs);
+		outcome = await runSetup(
+			{ home: home.dir, dryRun, interactive, withIds, acceptDownloads, env: process.env, userHome: homedir(), managed: bundledInstall ? ["gentle-engram"] : [] },
+			{
+				install: async (source) => {
+					const result = await spawnAndWait(runtime.command, [...runtime.args, "install", source], env, stdio, timeoutMs);
+					if (result.timedOut) return { ...result, message: `evol-driven: pi install ${source} timed out after ${formatTimeoutCeiling(timeoutMs)}` };
+					if (result.error) return { ...result, message: `Could not run the pi runtime to install ${source}: ${result.error.message}` };
+					return result;
+				},
+				runTool: (argv) => spawnAndWait(argv[0], argv.slice(1), process.env, stdio, timeoutMs),
+				confirm: (prompt) => askYesNo(prompt),
+				out: line,
+				err: line,
+				now: () => new Date().toISOString(),
+			},
+		);
 	} finally {
-		if (piLauncherDir) rmSync(piLauncherDir, { recursive: true, force: true });
-		for (const [personaPath, personaSnapshot] of personaSnapshots) {
-			if (personaSnapshot !== undefined && safely("restore your Pi persona file", personaPath, false, () => restoreFile(personaSnapshot))) {
-				process.stderr.write(`evol-driven: kept your Pi persona unchanged (gentle-ai rewrote ${personaPath}; tracked upstream)\n`);
-			}
-		}
-		if (safely("restore your Gentle AI managed-asset record", statePath, false, () => restoreManagedAssetDigestField(statePath, originalStateText))) {
-			process.stderr.write(
-				`evol-driven: kept your Gentle AI managed-asset record unchanged (the pinned gentle-ai rewrote ${statePath}; tracked upstream)\n`,
-			);
-		}
-		const themeOutcome = trackTheme ? safely("apply the default Gentle Shell theme", settingsPath, false, () => enforceDefaultThemeField(settingsPath, originalSettingsText)) : false;
-		if (themeOutcome === "forced") {
-			process.stderr.write(`evol-driven: set the default ${DEFAULT_THEME_NAME} theme for ${home.dir} (no theme was set before this run)\n`);
-		} else if (themeOutcome === "restored") {
-			process.stderr.write(`evol-driven: kept your Pi theme unchanged (gentle-ai rewrote ${settingsPath}; tracked upstream)\n`);
-		}
+		const themeOutcome = trackTheme ? safely("apply the default Evol theme", settingsPath, false, () => enforceDefaultThemeField(settingsPath, originalSettingsText)) : false;
+		if (themeOutcome === "forced") line(`evol-driven: set the default ${DEFAULT_THEME_NAME} theme for ${home.dir} (no theme was set before this run)`);
 	}
-	if (installResult.error) {
-		return { ok: false, exitCode: 1, message: `Could not start the gentle-ai binary: ${installResult.error.message}` };
-	}
-	if (!installResult.ok || installResult.timedOut) {
-		// Run post-install cleanup even on failure or timeout so a failed setup
-		// does not leave npm:gentle-pi declared in settings.json, which would make
-		// subsequent launches silently run the published npm package instead of
-		// the launcher's own package (#1647).
-		if (!dryRun && !installResult.interrupted) {
-			// A cleanup that throws (e.g. an unreadable settings.json) must not
-			// replace the install's own failure; it only adds a diagnostic.
-			let cleanupResult;
-			try {
-				cleanupResult = await runPostInstallCleanup(home, runtime, false, stdio, timeoutMs);
-			} catch (error) {
-				cleanupResult = { ok: false, exitCode: 1, message: `evol-driven: post-install cleanup failed: ${error.message}` };
-			}
-			if (cleanupResult.interrupted) return cleanupResult;
-			if (!cleanupResult.ok && cleanupResult.message !== undefined) {
-				const baseMessage = installResult.timedOut
-					? `evol-driven: gentle-ai install timed out after ${formatTimeoutCeiling(timeoutMs)}`
-					: installResult.message;
-				const message = baseMessage ? `${baseMessage}\n${cleanupResult.message}` : cleanupResult.message;
-				return { ok: false, exitCode: installResult.exitCode, message };
-			}
-		}
-		if (installResult.timedOut) {
-			return { ok: false, exitCode: 1, message: `evol-driven: gentle-ai install timed out after ${formatTimeoutCeiling(timeoutMs)}` };
-		}
-		return installResult;
-	}
-
-	const cleanupResult = await runPostInstallCleanup(home, runtime, dryRun, stdio, timeoutMs);
-	if (cleanupResult.ok && !dryRun) {
+	if (!outcome.ok) return { ok: false, exitCode: outcome.exitCode, ...(outcome.message ? { message: outcome.message } : {}), ...(outcome.interrupted ? { interrupted: true } : {}) };
+	if (!dryRun) {
 		warnDisabledMCP(home);
-		// The guard and policy protect memory, so the companion check only warns.
 		const companion = bundledInstall ? await ensureEngramCompanion(home, runtime, stdio, timeoutMs, homeHadContentBeforeBootstrap) : { ok: true };
-		if (!companion.ok) process.stderr.write(`${companion.message}\n`);
+		if (!companion.ok) line(companion.message);
 	}
-	return cleanupResult;
+	return { ok: true, exitCode: 0 };
+}
+
+// A yes/no question on the terminal (read synchronously, like the download confirmation); anything but a yes is a no.
+function askYesNo(prompt) {
+	process.stderr.write(prompt);
+	const buffer = Buffer.alloc(64);
+	let answer = "";
+	try {
+		answer = buffer.toString("utf8", 0, readSync(0, buffer, 0, buffer.length, null)).trim().toLowerCase();
+	} catch {
+		answer = "";
+	}
+	return Promise.resolve(["y", "yes", "s", "si", "sí"].includes(answer));
 }
 
 function mcpAdapterActivity(packages) {
@@ -1512,79 +1216,6 @@ function warnDisabledMCP(home) {
 	}
 }
 
-// The stderr line printed once `source` is actually removed from `home`.
-// npm:gentle-pi names the running launcher's own version, so it is
-// self-evident which copy stays authoritative; every other source keeps its
-// original gentle-ai #4820 wording unchanged.
-function postInstallRemovingMessage(source, home) {
-	if (source === "npm:gentle-pi") {
-		return `evol-driven: removing ${source} from ${home.dir}: this launcher loads its own gentle-pi ${ownPackageVersion()}, so the home always matches it`;
-	}
-	return `evol-driven: removing ${source} from ${home.dir}: gentle-pi ships ask_user_question and Pi refuses two providers (gentle-ai #4820)`;
-}
-
-// The --dry-run stderr line for `source`, printed unconditionally (see
-// runPostInstallCleanup below). Kept byte-identical to the pre-existing
-// rpiv wording; npm:gentle-pi gets its own analogous "would remove" line.
-function postInstallWouldRemoveMessage(source) {
-	if (source === "npm:gentle-pi") {
-		return `evol-driven: setup would then remove ${source} if the install declares it: this launcher loads its own gentle-pi ${ownPackageVersion()}, so the home always matches it`;
-	}
-	return `evol-driven: setup would then remove ${source} if the install declares it (gentle-ai #4820)`;
-}
-
-// Runs once the gentle-ai install spawned by runSetupFlow above has exited
-// 0. gentle-ai's managed Pi stack always declares two packages this launcher
-// must remove from the just-provisioned home itself, unless this is a
-// --dry-run: npm:@juicesharp/rpiv-ask-user-question, which conflicts with
-// gentle-pi's own first-party ask_user_question tool (Pi refuses two
-// providers for the same tool name; gentle-ai #4820, gentle-shell #1277,
-// fix pending upstream), and npm:gentle-pi itself, which must never survive
-// setup — this launcher always loads its own gentle-pi, never the one
-// gentle-ai's stack installs. A --dry-run gentle-ai install writes nothing,
-// so settings.json read afterwards would only report whatever pre-existed
-// the run (e.g. the isolated-home bootstrap), never what the skipped
-// install would have declared; report every known removal source
-// unconditionally instead of reading settings.json at all.
-async function runPostInstallCleanup(home, runtime, dryRun, stdio, timeoutMs) {
-	if (dryRun) {
-		for (const source of POST_INSTALL_REMOVAL_SOURCES) {
-			process.stderr.write(`${postInstallWouldRemoveMessage(source)}\n`);
-		}
-		return { ok: true, exitCode: 0 };
-	}
-	const settingsText = readJsonIfExists(join(home.dir, "settings.json"));
-	const removals = postInstallRemovals(settingsText);
-	if (removals.length === 0) return { ok: true, exitCode: 0 };
-	return removePostInstallSources(removals, 0, home, runtime, stdio, timeoutMs);
-}
-
-// Removes each declared post-install source in turn via the resolved pi
-// runtime itself (never gentle-ai), stopping at the first failure so its
-// exit code and actionable message are not masked by a later removal.
-async function removePostInstallSources(sources, index, home, runtime, stdio, timeoutMs) {
-	if (index >= sources.length) return { ok: true, exitCode: 0 };
-	const source = sources[index];
-	process.stderr.write(`${postInstallRemovingMessage(source, home)}\n`);
-	const env = buildSetupEnv(home, runtime);
-	const result = await spawnAndWait(runtime.command, [...runtime.args, "remove", source], env, stdio, timeoutMs);
-	if (result.timedOut) {
-		return { ok: false, exitCode: 1, message: `evol-driven: pi remove ${source} timed out after ${formatTimeoutCeiling(timeoutMs)}` };
-	}
-	if (result.error) {
-		return { ok: false, exitCode: 1, message: `Could not run the pi runtime to remove ${source}: ${result.error.message}` };
-	}
-	if (!result.ok) {
-		// Only a launcher-forwarded interrupt (R3-002) skips remediation and
-		// bubbles straight up; a signal death the child caused on its own is an
-		// ordinary failure and gets the same remediation message as any other.
-		if (result.interrupted) return result;
-		const remediation = [...homeSelectorFlags(home).map(shellQuote), "remove", source].join(" ");
-		return { ok: false, exitCode: result.exitCode, message: `evol-driven: could not remove ${source}; run \`evol-driven ${remediation}\` before starting` };
-	}
-	return removePostInstallSources(sources, index + 1, home, runtime, stdio, timeoutMs);
-}
-
 // `gentle-shell [home selectors] setup --check [--json]`: whether the resolved
 // home needs setup and why, from the same config marker, pin and gentle-pi
 // version automatic setup compares (setupCheck). Only reads: no bootstrap,
@@ -1623,15 +1254,22 @@ function handleSetupCheck(args, json) {
 // itself would own: never pi's own default home or an unrelated directory.
 async function handleSetupCommand(commandArgs, home, runtime, { homeHadContentBeforeBootstrap }) {
 	let dryRun = false;
-	for (const arg of commandArgs) {
+	let withIds = [];
+	for (let i = 0; i < commandArgs.length; i++) {
+		const arg = commandArgs[i];
 		if (arg === "--dry-run") {
 			dryRun = true;
+			continue;
+		}
+		if (arg === "--with" && commandArgs[i + 1] !== undefined) {
+			withIds = commandArgs[++i].split(",").map((id) => id.trim()).filter((id) => id !== "");
 			continue;
 		}
 		fail(`Unrecognized argument for 'evol-driven setup': ${arg}\nRun 'evol-driven --help' for usage.`, 2);
 	}
 
-	const result = await runSetupFlow(home, runtime, { dryRun, stdio: "inherit", homeHadContentBeforeBootstrap });
+	const interactive = Boolean(process.stdin.isTTY && process.stderr.isTTY);
+	const result = await runSetupFlow(home, runtime, { dryRun, stdio: "inherit", homeHadContentBeforeBootstrap, interactive, withIds, acceptDownloads: process.env[ACCEPT_DOWNLOADS_ENV] === "1" });
 	if (!result.ok && result.message !== undefined) process.stderr.write(`${result.message}\n`);
 	if (result.ok && !dryRun && (home.mode === "isolated" || home.mode === "path")) {
 		const configPath = resolveConfigPath();
@@ -1871,7 +1509,7 @@ async function maybeAutoProvisionHome(home, runtime, { homeHadContentBeforeBoots
 	try {
 		if (previous === undefined) {
 			process.stderr.write(
-				`evol-driven: first run in ${home.dir}: installing the Gentle AI companion packages (one time; set ${AUTO_SETUP_OPT_OUT_ENV}=1 to skip)\n`,
+				`evol-driven: first run in ${home.dir}: installing the companion packages (one time; set ${AUTO_SETUP_OPT_OUT_ENV}=1 to skip)\n`,
 			);
 		} else {
 			// A marker written before gentle-pi version tracking existed (S8)
@@ -1891,7 +1529,7 @@ async function maybeAutoProvisionHome(home, runtime, { homeHadContentBeforeBoots
 			}
 		}
 
-		const result = await runSetupFlow(home, runtime, { dryRun: false, stdio: ["ignore", 2, 2], timeoutMs: resolveAutoSetupTimeoutMs(), homeHadContentBeforeBootstrap });
+		const result = await runSetupFlow(home, runtime, { dryRun: false, stdio: ["ignore", 2, 2], timeoutMs: resolveAutoSetupTimeoutMs(), homeHadContentBeforeBootstrap, acceptDownloads: true });
 		// Abort the whole launch only for a launcher-forwarded interrupt
 		// (R3-002); a child that exited via signal on its own (crash, OOM kill,
 		// external kill) falls through to the ordinary-failure branch below,

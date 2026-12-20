@@ -23,7 +23,7 @@ export const SWITCH_ON = "agente-encendido:";
 
 /** The agents a person switched off through the signed log and did not switch on again. Empty if the log does not verify. */
 export function approvedSwitchOffs(ctx                 )           {
-	if (!verifyGate(controllerOf(ctx)).ok) return [];
+	if (!verifyGate(controllerOf(ctx), { readOnly: true }).ok) return [];
 	const off = new Set        ();
 	for (const entry of readLog(ctx.root)) {
 		if (entry.action !== "config-cambiada" || !entry.anulacion) continue;

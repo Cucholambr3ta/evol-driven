@@ -158,7 +158,7 @@ export function formatFindings(findings: Finding[]): string {
 
 /** The controller's verdict on the signed log, as a translated sentence; empty when it verifies. */
 function gateProblem(ctx: PipelineContext): string {
-	const verified = verifyGate(controllerOf(ctx));
+	const verified = verifyGate(controllerOf(ctx), { readOnly: true });
 	return verified.ok ? "" : t("gate.blocked", { reason: t(verified.reason as string, verified.params ?? {}) });
 }
 

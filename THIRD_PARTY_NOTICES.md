@@ -99,6 +99,7 @@ El texto completo de la licencia Apache-2.0 está en [LICENSES/Apache-2.0.txt](L
 - **gentle-ai** (binario opcional, versión fijada 5.1.0; github.com/Gentleman-Programming/gentle-ai): licencia **MIT**, verificada el 2026-12-05 con la API de GitHub (`LICENSE`). Ya no se descarga en `postinstall`: solo `evol-driven setup`, tras confirmación explícita y con SHA-256 fijado. No se redistribuye en este paquete.
 - **Engram** (servidor de memoria, github.com/Gentleman-Programming/engram): licencia **MIT**, verificada el 2026-12-05. Se instala aparte.
 - **gentle-engram** (paquete npm `gentle-engram`, 0.8.0): licencia **MIT**, verificada el 2026-12-05 con `npm view`.
+- **Paquetes opcionales que `evol-driven setup` puede instalar con tu confirmación** (licencia **MIT**, verificada el 2026-12-19 con `npm view`; no se empaquetan): `pi-web-access` 0.49.0, `pi-btw` 0.11.0, `pi-intercom` 0.19.0, `pi-lens` 4.7.0.
 
 ## Activos
 

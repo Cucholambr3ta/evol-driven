@@ -2,7 +2,7 @@
 // `evol-driven backup-key` (D53): an encrypted copy of the project's gate key. Only a person at a terminal can make it:
 // the passphrase is typed there and never travels through arguments, the environment or the agent.
 import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { UserError } from "./errors.mjs";
 
@@ -50,4 +50,28 @@ export function writeKeyBackup(ctx                   , destination        , pass
 	if (existsSync(destination)) throw new UserError("backup.destination_exists", { path: destination });
 	const backup = encryptKey(readFileSync(keyPath, "utf8").trim(), ctx.projectId, passphrase);
 	writeFileSync(destination, `${JSON.stringify(backup, null, 2)}\n`, { mode: 0o600, flag: "wx" });
+}
+
+/**
+ * Puts a backed-up key back (R22). It never overwrites a key that exists (a person who wants to replace one moves it aside
+ * first), only accepts a copy made for this very project, and checks the decrypted value looks like a gate key before
+ * writing it. Whether the restored key opens the existing gate log is for the caller to verify and report.
+ */
+export function restoreKeyBackup(ctx                   , source        , passphrase        )       {
+	const keyPath = join(ctx.stateDir, "keys", `${ctx.projectId}.key`);
+	if (existsSync(keyPath)) throw new UserError("backup.key_exists", { path: keyPath });
+	let backup           ;
+	try {
+		backup = JSON.parse(readFileSync(source, "utf8"))             ;
+	} catch {
+		throw new UserError("backup.not_a_backup", { path: source });
+	}
+	if (backup.version !== BACKUP_VERSION || backup.kdf !== "scrypt" || typeof backup.projectId !== "string" || typeof backup.data !== "string") throw new UserError("backup.not_a_backup", { path: source });
+	if (backup.projectId !== ctx.projectId) throw new UserError("backup.other_project");
+	const key = decryptKey(backup, passphrase);
+	if (!/^[0-9a-f]{64}$/.test(key)) throw new UserError("backup.not_a_backup", { path: source });
+	mkdirSync(join(ctx.stateDir, "keys"), { recursive: true, mode: 0o700 });
+	const temporary = `${keyPath}.${process.pid}.tmp`;
+	writeFileSync(temporary, key, { mode: 0o600, flag: "wx" });
+	renameSync(temporary, keyPath);
 }

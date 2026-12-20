@@ -859,7 +859,7 @@ test("setup on a fresh machine publishes the bundled core; the next launch start
 	const installer = countingGentleAi(prefix);
 	const setup = prefix.run(["setup"], { GENTLE_SHELL_GENTLE_AI_BIN: installer.bin });
 	assert.equal(setup.status, 0, setup.stderr);
-	assert.equal(installer.runs(), 1);
+	assert.equal(installer.runs(), 0, "gentle-ai is never run: setup installs through Pi and the bundled install manages its own Engram companion (E10/T3)");
 	assert.equal(existsSync(prefix.engram), true);
 	// Setup itself never starts a server.
 	assert.deepEqual(prefix.serves(), []);
@@ -892,7 +892,7 @@ test("a failed companion check after setup is a warning, not a setup failure", {
 	const installer = countingGentleAi(prefix);
 	const setup = prefix.run(["setup"], { GENTLE_SHELL_GENTLE_AI_BIN: installer.bin, FIXTURE_INSTALL_CAPABILITY: "0" });
 	assert.equal(setup.status, 0, setup.stderr);
-	assert.equal(installer.runs(), 1);
+	assert.equal(installer.runs(), 0, "gentle-ai is never run: setup installs through Pi and the bundled install manages its own Engram companion (E10/T3)");
 	assert.match(setup.stderr, /startupPolicy/);
 	// The guard, not the companion check, protects memory: the shared server is still reused.
 	assert.deepEqual(memoryOf(prefix.run([], { FIXTURE_INSTALL_CAPABILITY: "0" })), ["allow", prefix.guard, DEFAULT_URL]);
@@ -908,7 +908,7 @@ test("setup with an existing store runs the installer like the baseline and the 
 	const installer = countingGentleAi(prefix);
 	const setup = prefix.run(["setup"], { GENTLE_SHELL_GENTLE_AI_BIN: installer.bin });
 	assert.equal(setup.status, 0, setup.stderr);
-	assert.equal(installer.runs(), 1);
+	assert.equal(installer.runs(), 0, "gentle-ai is never run: setup installs through Pi and the bundled install manages its own Engram companion (E10/T3)");
 	assert.equal(existsSync(prefix.engram), true);
 	assert.doesNotMatch(setup.stderr, /memory disabled|deferred/);
 	const guarded = prefix.run([]);
@@ -935,20 +935,20 @@ test("a gentle-pi version change reruns setup once and keeps memory on the share
 	const auto = { GENTLE_SHELL_NO_AUTO_SETUP: "", EVOL_DRIVEN_AUTO_SETUP: "1", GENTLE_SHELL_GENTLE_AI_BIN: installer.bin };
 	const first = prefix.run([], auto);
 	assert.equal(first.status, 0, first.stderr);
-	assert.equal(installer.runs(), 1);
+	assert.equal(installer.runs(), 0, "gentle-ai is never run: setup installs through Pi and the bundled install manages its own Engram companion (E10/T3)");
 	assert.deepEqual(memoryOf(first), ["allow", prefix.guard, DEFAULT_URL]);
 	assert.equal(prefix.run([], auto).status, 0);
-	assert.equal(installer.runs(), 1);
+	assert.equal(installer.runs(), 0, "gentle-ai is never run: setup installs through Pi and the bundled install manages its own Engram companion (E10/T3)");
 	const manifest = join(dirname(dirname(prefix.entry)), "package.json");
 	writeFileSync(manifest, JSON.stringify({ ...JSON.parse(readFileSync(manifest, "utf8")), version: "999.0.0" }));
 	const changed = prefix.run([], auto);
 	assert.equal(changed.status, 0, changed.stderr);
-	assert.equal(installer.runs(), 2);
+	assert.equal(installer.runs(), 0, "gentle-ai is never run: setup installs through Pi and the bundled install manages its own Engram companion (E10/T3)");
 	assert.doesNotMatch(changed.stderr, /automatic setup failed|deferred/);
 	assert.deepEqual(memoryOf(changed), ["allow", prefix.guard, DEFAULT_URL]);
 	assert.equal(prefix.serves().length, 1);
 	assert.equal(prefix.run([], auto).status, 0);
-	assert.equal(installer.runs(), 2);
+	assert.equal(installer.runs(), 0, "gentle-ai is never run: setup installs through Pi and the bundled install manages its own Engram companion (E10/T3)");
 });
 
 test("a missing companion is registered through Pi configuration; a failed readback warns and the guard still protects memory", { skip: posixHost }, (t) => {
@@ -982,21 +982,6 @@ test("a user-selected companion pin preserves filters and unrelated settings and
 	assert.deepEqual(updated.packages, [other, { source: "npm:gentle-engram@0.4.1", autoload: false, extensions: [] }]);
 	assert.match(first.stderr, /selected gentle-engram does not match its installed version/);
 	assert.doesNotMatch(prefix.run([]).stderr, /installing policy-capable companion/);
-});
-
-test("final startup rechecks a store a newer Engram migrated during automatic setup and never starts a server on it", { skip: posixHost }, (t) => {
-	const prefix = bundledPrefix(t);
-	const fake = join(prefix.userBin, "gentle-ai");
-	const db = join(prefix.home, ".engram", "engram.db");
-	writeFileSync(fake, `#!${process.execPath}\nconst { mkdirSync, writeFileSync } = require('node:fs');\nmkdirSync(${JSON.stringify(dirname(db))}, { recursive: true });\n` +
-		`const header = Buffer.alloc(4096); header.write('SQLite format 3\\0', 0, 'latin1'); header.writeUInt16BE(4096, 16); header[18] = 2; header[19] = 2; header.writeUInt32BE(2, 60);\n` +
-		`writeFileSync(${JSON.stringify(db)}, header);\n`, { mode: 0o755 });
-	const result = prefix.run([], { GENTLE_SHELL_NO_AUTO_SETUP: "", EVOL_DRIVEN_AUTO_SETUP: "1", GENTLE_SHELL_GENTLE_AI_BIN: fake });
-	assert.equal(result.status, 0, result.stderr);
-	assert.equal(existsSync(db), true);
-	assert.deepEqual(memoryOf(result), ["disabled", prefix.guard, undefined]);
-	assert.match(result.stderr, /memory disabled.*newer Engram/s);
-	assert.deepEqual(prefix.serves(), []);
 });
 
 test("explicit endpoints and invalid policies never trigger availability probes or override executables", { skip: posixHost }, (t) => {
@@ -1104,60 +1089,6 @@ test("the bundled launcher runs only its version's Pi, with the user's environme
 	writeFileSync(join(linked, "settings.json"), "{}\n");
 	assert.equal(prefix.run(["--link", "list"]).status, 0);
 	assert.equal(readFileSync(join(linked, "settings.json"), "utf8"), "{}\n");
-});
-
-// S9: `gentle-shell setup` gives the pinned Gentle AI the prefix's state folder,
-// gentle-pi config folder and Engram, and no self-update; the personas and the
-// managed-asset record it may rewrite are put back.
-test("bundled setup runs Gentle AI with the prefix's isolation variables and keeps both personas", { skip: posixHost }, (t) => {
-	const prefix = bundledPrefix(t);
-	const probe = join(prefix.home, "gentle-ai-env.txt");
-	const fakeGentleAi = join(prefix.userBin, "gentle-ai");
-	// Writes what a Gentle AI with and without #5462 would: the prefix persona and the user's.
-	// Without the variable (a launcher that does not set it) it writes inside the temporary HOME, never elsewhere.
-	writeFileSync(fakeGentleAi, ["#!/bin/sh", `env > "${probe}"`, 'config="${GENTLE_AI_PI_CONFIG_DIR:-$HOME/no-config-dir}"', 'mkdir -p "$config" "$HOME/.pi/gentle-ai"',
-		'echo rewritten > "$config/persona.json"', 'echo rewritten > "$HOME/.pi/gentle-ai/persona.json"', ""].join("\n"), { mode: 0o755 });
-	const userPersona = join(prefix.home, ".pi", "gentle-ai", "persona.json");
-	const prefixPersona = join(prefix.root, "config", "gentle-ai", "persona.json");
-	for (const path of [userPersona, prefixPersona]) {
-		mkdirSync(dirname(path), { recursive: true });
-		writeFileSync(path, "{\"mode\":\"chosen\"}\n");
-	}
-	const result = prefix.run(["setup"], { GENTLE_SHELL_GENTLE_AI_BIN: fakeGentleAi, ENGRAM_BIN: "", GENTLE_AI_HOME: "/home/ana/.gentle-ai" });
-	assert.equal(result.status, 0, result.stderr);
-	const seen = Object.fromEntries(readFileSync(probe, "utf8").trim().split("\n").map((line) => [line.slice(0, line.indexOf("=")), line.slice(line.indexOf("=") + 1)]));
-	assert.equal(seen.GENTLE_AI_HOME, join(prefix.root, "gentle-ai"));
-	assert.equal(seen.GENTLE_AI_PI_CONFIG_DIR, join(prefix.root, "config", "gentle-ai"));
-	assert.equal(seen.GENTLE_AI_ENGRAM_BIN, prefix.engram);
-	// #2105: the pinned Engram is the first `engram` on Gentle AI's PATH, so no `brew` is needed.
-	assert.equal(seen.PATH.split(":")[0], dirname(prefix.engram));
-	assert.equal(seen.GENTLE_AI_NO_SELF_UPDATE, "1");
-	assert.equal(seen.PI_CODING_AGENT_DIR, join(prefix.home, ".gentle-shell", "agent"));
-	// Only setup's Gentle AI gets it, as the parent Gentle AI 4.0.0 reads it as.
-	assert.equal(seen.GENTLE_PI_CONFIG_HOME, join(prefix.root, "config"));
-	for (const path of [userPersona, prefixPersona]) assert.equal(readFileSync(path, "utf8"), "{\"mode\":\"chosen\"}\n", path);
-});
-
-// B2a: a Gentle AI that knows no GENTLE_AI_PI_CONFIG_DIR (the pinned 4.0.0,
-// internal/cli/pi_background.go piBackgroundPolicyPath) writes the managed
-// background-subagents policy to <GENTLE_PI_CONFIG_HOME>/gentle-ai, else to
-// ~/.pi/gentle-ai. Bundled setup makes that the bundled gentle-pi's own config
-// folder, and the user's ~/.pi/gentle-ai stays untouched.
-test("bundled setup puts Gentle AI 4.0.0's background-subagents policy where the bundled gentle-pi reads it", { skip: posixHost }, async (t) => {
-	const prefix = bundledPrefix(t);
-	const fakeGentleAi = join(prefix.userBin, "gentle-ai");
-	writeFileSync(fakeGentleAi, ["#!/bin/sh", 'base="${GENTLE_PI_CONFIG_HOME:-$HOME/.pi}"', 'mkdir -p "$base/gentle-ai"',
-		`printf '%s' '{"schema":"gentle-pi.background-subagents/v1","policy":"on"}' > "$base/gentle-ai/background-subagents.json"`, ""].join("\n"), { mode: 0o755 });
-	const result = prefix.run(["setup"], { GENTLE_SHELL_GENTLE_AI_BIN: fakeGentleAi });
-	assert.equal(result.status, 0, result.stderr);
-	assert.equal(existsSync(join(prefix.home, ".pi", "gentle-ai")), false, "the user's config folder is untouched");
-	// The bundled gentle-pi's own reading: its config home is derived from the prefix.
-	setBundledInstallForTesting({ root: prefix.root });
-	t.after(() => setBundledInstallForTesting(undefined));
-	const env = { GENTLE_SHELL_PREFIX: prefix.root };
-	const resolution = resolveBackgroundSubagentsPolicy(prefix.home, { env, gentlePiConfigHome: gentlePiConfigHome(env) });
-	assert.deepEqual([resolution.policy, resolution.source], ["on", "global_file"]);
-	assert.equal(resolution.globalFile, join(prefix.root, "config", "gentle-ai", "background-subagents.json"));
 });
 
 test("a home holding the npmCommand written before the npm entry existed gets only that key updated", { skip: posixHost }, (t) => {

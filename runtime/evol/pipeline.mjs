@@ -159,7 +159,7 @@ export function formatFindings(findings           )         {
 
 /** The controller's verdict on the signed log, as a translated sentence; empty when it verifies. */
 function gateProblem(ctx                 )         {
-	const verified = verifyGate(controllerOf(ctx));
+	const verified = verifyGate(controllerOf(ctx), { readOnly: true });
 	return verified.ok ? "" : t("gate.blocked", { reason: t(verified.reason          , verified.params ?? {}) });
 }
 

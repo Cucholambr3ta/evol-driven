@@ -34,6 +34,8 @@ const NETWORK_ALLOWLIST: Record<string, string> = {
 	"lib/voice-install.ts": "explicit voice asset install command",
 	"lib/shell-usage.ts": "provider quota queries against the person's own provider accounts",
 	"extensions/gentle-shell.ts": "provider quota queries (same as lib/shell-usage.ts)",
+	"lib/evol/doctor.ts": "doctor reads the Engram server's /compatibility on loopback only; a non-local ENGRAM_URL is never contacted (E10/T2)",
+	"runtime/evol/doctor.mjs": "generated copy of lib/evol/doctor.ts",
 	"lib/tower-server.ts": "local loopback server",
 	"runtime/tower-server.mjs": "generated copy of lib/tower-server.ts",
 	"lib/agents-session-transport.ts": "local unix-socket/loopback transport between sessions",
