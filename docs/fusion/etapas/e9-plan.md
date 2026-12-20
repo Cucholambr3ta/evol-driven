@@ -123,3 +123,6 @@ La persona no quiere que cada usuario nuevo apruebe 64 skills: deben venir inclu
 - **Quién firma:** el lock lo genera el responsable en la publicación (`node scripts/build-skills-catalog-lock.mjs --write`), tras la auditoría con gitleaks/semgrep y la pasada 2; `--check` en la matriz de CI falla si el catálogo cambió sin regenerarlo. **El agente no declara «auditada» ninguna skill:** la auditoría real sigue siendo un acto del responsable antes de publicar (NO VERIFICADO hoy).
 - **Instalación:** `setup` y `skills catalog provision` copian el catálogo a la biblioteca y enlazan las skills aprobadas en el home de Pi; no pisan carpetas de la persona.
 - Pruebas: `tests/evol-skills-factory.test.ts` (7).
+
+### Auditoría de la pasada 1 con herramientas reales (2026-12-20)
+`skills catalog audit` con gitleaks 8.30.1 y semgrep 1.190.0 (instaladas en `~/.local`, gitleaks verificado por checksum): **64 de 64 pasan, 0 avisos, 0 bloqueos**. El lock sigue coincidiendo con el catálogo (no cambió ningún byte). **Pendiente y NO VERIFICADO:** la pasada 2 (lector local con modelo) y la revisión humana antes de publicar; la publicación sigue bloqueada (R28).
