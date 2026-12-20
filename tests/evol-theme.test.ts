@@ -48,7 +48,7 @@ test("the seven brand roles are used as the brand defines them (no invented base
 
 test("text and semantic colors meet WCAG contrast against their backgrounds in both modes", () => {
 	for (const [path, theme] of Object.entries(themes())) {
-		const v = theme.vars as Record<string, string>;
+		const v = (theme as { vars: Record<string, string> }).vars;
 		for (const [fg, bg, min] of CONTRAST_RULES) {
 			const ratio = contrast(v[fg], bg === "bg" ? v.bg : v[bg]);
 			assert.ok(ratio >= min, `${path}: ${fg} on ${bg} is ${ratio.toFixed(2)}, needs ${min}`);
