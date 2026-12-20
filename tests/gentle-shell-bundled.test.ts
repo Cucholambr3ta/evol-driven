@@ -118,7 +118,7 @@ test("bundledPi returns only the Pi the version pins, inside the version folder"
 });
 
 test("bundledPi fails with the version, the pinned Pi and the way to repair it", () => {
-	const repair = /Gentle Shell 4\.1\.0-1\.2\.0 .*Pi 1\.2\.0.*gentle-shell upgrade.*installer/s;
+	const repair = /evol-driven 4\.1\.0-1\.2\.0 .*Pi 1\.2\.0.*gentle-shell upgrade.*installer/s;
 	const mismatch = bundledPi(install, { platform: "linux", fs: fakeFs({ files: piFiles("1.2.0", "1.0.0") }) });
 	assert.equal(mismatch.ok, false);
 	assert.match(messageOf(mismatch), repair);
@@ -1023,8 +1023,8 @@ test("startup offer precedes Pi, not-now preserves config and omit suppresses ju
 	};
 	const skipped = run("999.0.0", "2\r");
 	assert.equal(skipped.status, 0, skipped.stderr);
-	assert.match(skipped.stdout, /Gentle Shell update available/);
-	assert.ok(skipped.stdout.indexOf("Gentle Shell update available") < skipped.stdout.indexOf('"cli":'));
+	assert.match(skipped.stdout, /evol-driven update available/);
+	assert.ok(skipped.stdout.indexOf("evol-driven update available") < skipped.stdout.indexOf('"cli":'));
 	// A not-now choice still records no decision, but the live lookup it paid
 	// for lands in the config as the cache tomorrow's launch reuses.
 	const afterSkipped = JSON.parse(readFileSync(config, "utf8"));
@@ -1040,12 +1040,12 @@ test("startup offer precedes Pi, not-now preserves config and omit suppresses ju
 	assert.equal(afterOmit.skippedStartupRelease, "999.0.0");
 	assert.equal(afterOmit.startupReleaseCheck.latest, "999.0.0");
 	ageCache();
-	assert.doesNotMatch(run("999.0.0", "").stdout, /Gentle Shell update available/);
+	assert.doesNotMatch(run("999.0.0", "").stdout, /evol-driven update available/);
 	ageCache();
-	assert.match(run("999.0.1", "2\r").stdout, /Gentle Shell update available/);
+	assert.match(run("999.0.1", "2\r").stdout, /evol-driven update available/);
 	const command = run("999.0.1", "", ["list"]);
 	assert.equal(command.status, 0, command.stderr);
-	assert.doesNotMatch(command.stdout, /Gentle Shell update available/);
+	assert.doesNotMatch(command.stdout, /evol-driven update available/);
 	assert.deepEqual(JSON.parse(command.stdout.trim().split("\n").at(-1)).args, ["list"]);
 });
 
@@ -1145,7 +1145,7 @@ test("the version check before activation runs that version in bundled mode, nev
 test("the bundled launcher refuses a Pi that is not the pinned one", { skip: posixHost }, (t) => {
 	const result = bundledPrefix(t, { pi: "1.0.0" }).run(["--version"]);
 	assert.equal(result.status, 1);
-	assert.match(result.stderr, new RegExp(`Gentle Shell ${FIXTURE_ID.replaceAll(".", "\\.")} .*gentle-shell upgrade`, "s"));
+	assert.match(result.stderr, new RegExp(`evol-driven ${FIXTURE_ID.replaceAll(".", "\\.")} .*gentle-shell upgrade`, "s"));
 	assert.doesNotMatch(result.stdout, /9\.9\.9/);
 });
 
@@ -1417,12 +1417,12 @@ test("gentle-shell upgrade in a bundled install refuses the main channel and rol
 	assert.match(main.stderr, /release channel only/);
 	const none = prefix.run(["upgrade", "--rollback"]);
 	assert.equal(none.status, 1);
-	assert.match(none.stderr, /No previous Gentle Shell version/);
+	assert.match(none.stderr, /No previous evol-driven version/);
 	assert.equal(readlinkSync(join(prefix.root, "current")), `versions/${FIXTURE_ID}`);
 });
 
 // T6 (S6, S7): the bundled launcher's self-uninstall, end to end through the real bin.
-test("gentle-shell self-uninstall in a bundled install removes the recorded PATH line and the prefix's own folders, and keeps the Gentle Shell home", { skip: posixHost }, (t) => {
+test("gentle-shell self-uninstall in a bundled install removes the recorded PATH line and the prefix's own folders, and keeps the evol-driven home", { skip: posixHost }, (t) => {
 	const prefix = bundledPrefix(t);
 	const zshrc = join(prefix.home, ".zshrc");
 	const line = `export PATH="${join(prefix.root, "bin")}:$PATH" # gentle-shell bundled install`;
@@ -1440,7 +1440,7 @@ test("gentle-shell self-uninstall in a bundled install removes the recorded PATH
 	assert.equal(readFileSync(zshrc, "utf8"), `alias ll='ls -l'\n${line}\n`);
 	const result = prefix.run(["self-uninstall", "--yes"]);
 	assert.equal(result.status, 0, result.stderr);
-	assert.match(result.stdout, /Gentle Shell was removed\./);
+	assert.match(result.stdout, /evol-driven was removed\./);
 	assert.equal(readFileSync(zshrc, "utf8"), "alias ll='ls -l'\n");
 	assert.deepEqual(readdirSync(prefix.root), ["agent"]);
 	assert.equal(readFileSync(join(agent, "auth.json"), "utf8"), "{}");
