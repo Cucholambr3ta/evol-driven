@@ -129,3 +129,6 @@ La persona no quiere que cada usuario nuevo apruebe 64 skills: deben venir inclu
 
 ### Pasada 2 con lector remoto (2026-12-20, D57)
 Lector `nvidia-qwen4` (`qwen/qwen4-35b-a3b`, API de NVIDIA), declarado con `"remoto": true` (https + clave en archivo; el contenido de las skills sale hacia esa API). Autoprueba: fiable. Resultado: **64 de 64 `pass`, pasada 2 hecha, 0 hallazgos**. Límites: un modelo pequeño lector no es una garantía (puede no ver una inyección sutil) y lo audita el mismo equipo que escribió el catálogo; el visto bueno final sigue siendo humano y la auditoría independiente (D36, R28) sigue pendiente. La skill no queda «aprobada por la persona»: el catálogo se aprueba de fábrica por el lock (D56).
+
+### Segunda opinión de la pasada 2 (2026-12-20)
+Segundo lector, otro modelo: `nvidia/nemotron-3.5-super-vl-120b-a12b` (autoprueba fiable). **64 de 64 `pass`, 0 hallazgos**; `chaos` e `iodd` fallaron una vez por lectura y se repitieron bien. Descartados: `nemotron-3-ultra-550b` (marcado DEGRADED por NVIDIA, 400), `nemotron-3.5-lightning-30b` (no detectó la orden dirigida al revisor en la autoprueba) y `nemotron-3.5-decision-8b` (404). Dos modelos distintos coinciden, lo que reduce pero no elimina el riesgo de que ambos pasen por alto algo sutil; la auditoría independiente (D36) sigue pendiente.
