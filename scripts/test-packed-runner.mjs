@@ -677,27 +677,33 @@ async function testHookedPackedRunner() {
 	assert.ok(!abandonAuthorization.includes("evidence_records_present"));
 	// Accept prerelease pins too: a stable-only pattern here was a second,
 	// silent pin that refused the first prerelease version directory.
-	if (!existsSync(join(packageRoot, ".gentle-ai"))) throw new Error("packed postinstall did not create .gentle-ai; npm may have blocked lifecycle scripts — check the consumer allowScripts exact tarball approval and installer output");
-	const versions = readdirSync(join(packageRoot, ".gentle-ai"), { withFileTypes: true }).filter((entry) => entry.isDirectory() && /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z][0-9A-Za-z.]*)?$/.test(entry.name));
-	if (versions.length !== 1) throw new Error("packed install did not contain exactly one package-local Gentle AI version");
-	const executable = join(packageRoot, ".gentle-ai", versions[0].name, process.platform === "win32" ? "gentle-ai.exe" : "gentle-ai");
-	const capabilities = JSON.parse(execFileSync(executable, ["review", "capabilities", "--contract", "gentle-ai.review-integration/v2"], { cwd: installDirectory, encoding: "utf8", env: isolatedEnv }));
-	// Decode with the PACKED consumer's own decoder rather than comparing the
-	// schema string against a list hand-copied into this script. The copy was a
-	// second, silent pin: it accepted only `capabilities/v2`, so the moment the
-	// pinned provider advertised an additive minor this E2E rejected a pairing
-	// that gentle-pi reads correctly, and it would have done so again on the
-	// next minor. Using the shipped decoder makes the assertion what it always
-	// meant to be — the packed consumer can read the packed provider — and it
-	// checks the whole envelope (protocol major/minor, required operations,
-	// gates, projections, advertised schemas, mandatory features, and the
-	// self-reported executable digest) instead of one string.
-	const { decodeReviewCapabilitiesV2 } = await import(pathToFileURL(join(packageRoot, "runtime", "review-integration-v2.mjs")).href);
-	const executableDigest = `sha256:${createHash("sha256").update(readFileSync(executable)).digest("hex")}`;
-	const decoded = decodeReviewCapabilitiesV2(capabilities, executableDigest);
-	if (decoded.contract !== "gentle-ai.review-integration/v2" || decoded.packageVersion !== versions[0].name.slice(1)) throw new Error("package-local Gentle AI returned incompatible capabilities");
-	const packageManifest = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8"));
-		process.stdout.write(`packed package E2E passed (${PACKAGE_NAME} ${packageManifest.version ?? "unknown"}; Gentle AI ${decoded.packageVersion ?? "unknown"})\n`);
+	// The review binary is optional (D18): the package no longer downloads it on install. The part that checks a
+	// package-local binary runs only for a package that still declares a postinstall.
+	const packedManifest = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8"));
+	let decoded = { packageVersion: undefined };
+	if (typeof packedManifest.scripts?.postinstall === "string") {
+		if (!existsSync(join(packageRoot, ".gentle-ai"))) throw new Error("packed postinstall did not create .gentle-ai; npm may have blocked lifecycle scripts — check the consumer allowScripts exact tarball approval and installer output");
+		const versions = readdirSync(join(packageRoot, ".gentle-ai"), { withFileTypes: true }).filter((entry) => entry.isDirectory() && /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z][0-9A-Za-z.]*)?$/.test(entry.name));
+		if (versions.length !== 1) throw new Error("packed install did not contain exactly one package-local Gentle AI version");
+		const executable = join(packageRoot, ".gentle-ai", versions[0].name, process.platform === "win32" ? "gentle-ai.exe" : "gentle-ai");
+		const capabilities = JSON.parse(execFileSync(executable, ["review", "capabilities", "--contract", "gentle-ai.review-integration/v2"], { cwd: installDirectory, encoding: "utf8", env: isolatedEnv }));
+		// Decode with the PACKED consumer's own decoder rather than comparing the
+		// schema string against a list hand-copied into this script. The copy was a
+		// second, silent pin: it accepted only `capabilities/v2`, so the moment the
+		// pinned provider advertised an additive minor this E2E rejected a pairing
+		// that gentle-pi reads correctly, and it would have done so again on the
+		// next minor. Using the shipped decoder makes the assertion what it always
+		// meant to be — the packed consumer can read the packed provider — and it
+		// checks the whole envelope (protocol major/minor, required operations,
+		// gates, projections, advertised schemas, mandatory features, and the
+		// self-reported executable digest) instead of one string.
+		const { decodeReviewCapabilitiesV2 } = await import(pathToFileURL(join(packageRoot, "runtime", "review-integration-v2.mjs")).href);
+		const executableDigest = `sha256:${createHash("sha256").update(readFileSync(executable)).digest("hex")}`;
+		decoded = decodeReviewCapabilitiesV2(capabilities, executableDigest);
+		if (decoded.contract !== "gentle-ai.review-integration/v2" || decoded.packageVersion !== versions[0].name.slice(1)) throw new Error("package-local Gentle AI returned incompatible capabilities");
+	}
+	const packageManifest = packedManifest;
+		process.stdout.write(`packed package E2E passed (${PACKAGE_NAME} ${packageManifest.version ?? "unknown"}; Gentle AI ${decoded.packageVersion ?? "not installed"})\n`);
 	} finally {
 		rmSync(temporary, { recursive: true, force: true });
 	}
