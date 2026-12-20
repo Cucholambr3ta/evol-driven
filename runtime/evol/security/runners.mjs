@@ -235,7 +235,7 @@ const SHELLCHECK       = { tool: "shellcheck", area: "codigo", obligatoria: true
  */
 export function ruleId(id        , root        , dirs          )         {
   const dotted = (d        )         =>
-    d.replace(/^\/+/, "").replaceAll("/", ".").replace(/^\.+/, "");
+    d.replaceAll("\\", "/").replace(/^\/+/, "").replaceAll("/", ".").replace(/^\.+/, "");
   for (const dir of dirs) {
     for (const prefix of [dotted(dir), dotted(relative(root, dir))]) {
       const at = prefix === "" ? -1 : id.indexOf(`${prefix}.`);

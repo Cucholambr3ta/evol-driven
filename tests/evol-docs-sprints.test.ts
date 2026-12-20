@@ -136,7 +136,7 @@ describe("sprints: historias y estado", () => {
     expect(textos(root)).toEqual([]);
   });
 
-  it("un documento que es un enlace simbólico no se lee", () => {
+  it.skipIf(process.platform === "win32")("un documento que es un enlace simbólico no se lee", () => {
     const root = tempDir();
     historia(root, "HU-2", "x");
     write(root, "fuera.md", "- [x] a\n");

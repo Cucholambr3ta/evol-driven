@@ -285,7 +285,7 @@ describe("lo que no debe pasar", () => {
     expect(textos(root).join("\n")).toMatch(/demasiados documentos/);
   });
 
-  it("un nombre de tema hostil sale saneado", () => {
+  it.skipIf(process.platform === "win32")("un nombre de tema hostil sale saneado", () => {
     const root = con({
       [`investigacion/a\u001b[31m${"x".repeat(200)}/audit.md`]: auditoria("E-1"),
     });

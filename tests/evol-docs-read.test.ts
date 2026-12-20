@@ -25,7 +25,7 @@ describe("leerDocumento", () => {
     });
   });
 
-  it("no sigue un enlace simbólico, ni a un archivo de dentro ni a uno de fuera", () => {
+  it.skipIf(process.platform === "win32")("no sigue un enlace simbólico, ni a un archivo de dentro ni a uno de fuera", () => {
     const root = tempDir();
     const fuera = tempDir();
     write(fuera, "secreto.md", "no debe leerse");

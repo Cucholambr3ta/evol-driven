@@ -28,7 +28,7 @@ describe("los mensajes de los comprobadores no citan el contenido de los documen
     expect(salida(root)).not.toContain(CLAVE);
   });
 
-  it("un nombre de archivo con escapes de terminal o saltos de línea sale limpio y acotado", () => {
+  it.skipIf(process.platform === "win32")("un nombre de archivo con escapes de terminal o saltos de línea sale limpio y acotado", () => {
     const root = tempDir();
     write(root, "docs/specs/SPEC.md", "# Spec\n");
     write(root, "docs/proyecto/INDEX.md", "# Índice\n");

@@ -28,7 +28,7 @@ function stub(name: string, body: string): string {
 
 /** A gitleaks stand-in that reports one leak and, like a careless tool, also carries the secret. */
 const GITLEAKS_LEAK = `case "$1" in version) echo 8.99.0; exit 0;; esac
-SRC="$2"; OUT=""
+SRC=$(printf %s "$2" | tr '\\\\' /); OUT=""
 while [ $# -gt 0 ]; do if [ "$1" = "--report-path" ]; then shift; OUT="$1"; fi; shift; done
 echo '[{"RuleID":"aws-access-token","File":"'"$SRC"'/scripts/run.sh","StartLine":2,"Secret":"${SECRET}","Match":"KEY=${SECRET}"}]' > "$OUT"
 exit 2`;
@@ -230,7 +230,7 @@ printf '{"results":[],"errors":[]}'`,
     expect(clean).toContain("Notas a mano que se conservan.");
   });
 
-  it("no sobrescribe un QA_REPORT.md que no puede leer (un enlace simbólico) y lo dice", () => {
+  it.skipIf(process.platform === "win32")("no sobrescribe un QA_REPORT.md que no puede leer (un enlace simbólico) y lo dice", () => {
     const root = project(FULL);
     const outside = tempDir("evol-sec-outside-");
     write(outside, "real.md", "# fuera\n");

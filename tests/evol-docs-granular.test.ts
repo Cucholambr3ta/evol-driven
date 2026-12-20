@@ -231,7 +231,7 @@ describe("comprobarGranular: lo que no debe pasar", () => {
     expect(mensajes(root)).toEqual([expect.stringMatching(/^bloqueo\|.*demasiado grande/)]);
   });
 
-  it("un nombre de archivo hostil sale saneado y truncado", () => {
+  it.skipIf(process.platform === "win32")("un nombre de archivo hostil sale saneado y truncado", () => {
     const hostil = `a\u001b[31m${"x".repeat(200)}\n.md`;
     const root = proyecto({
       [`docs/proyecto/db/${hostil}`]: documento(),

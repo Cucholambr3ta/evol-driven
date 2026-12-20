@@ -61,7 +61,7 @@ test("a skill modified or revoked after approval stops being advertised and its 
 	assert.ok(existsSync(dir), "the library folder is never touched");
 });
 
-test("revoking removes the link too, and a real folder or somebody else's link is left alone", async (t) => {
+test("revoking removes the link too, and a real folder or somebody else's link is left alone", { skip: process.platform === "win32" ? "POSIX permission bits and symlinks" : false }, async (t) => {
 	const { paths, env, root } = await approvedSkill(t);
 	installSkill({ paths, name: "demo-skill", locale: "en", scope: "global", projectRoot: null, env });
 	const skills = join(env["GENTLE_PI_AGENT_HOME"]!, "skills");

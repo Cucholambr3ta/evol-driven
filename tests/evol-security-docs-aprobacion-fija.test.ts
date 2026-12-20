@@ -50,7 +50,7 @@ describe("todo lo que lee un comprobador es un artefacto de su disciplina (CA-15
       const permitidos = new Set([id, "SDD"].flatMap((d) => (registro.get(d)?.artefactos ?? []).flatMap((a) => matchFiles(a.patron, root))));
       expect(leidos.length).toBeGreaterThan(0);
       for (const ruta of leidos) {
-        const rel = relative(root, ruta);
+        const rel = relative(root, ruta).replaceAll("\\", "/");
         expect(permitidos.has(rel), `${id} lee ${rel}, que no es un artefacto suyo`).toBe(true);
       }
     });

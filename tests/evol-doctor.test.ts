@@ -147,7 +147,7 @@ test("each failure is reported with its own state: old Node and Pi, no sandbox a
 	assert.equal(byId(remote, "engram")?.estado, "info");
 });
 
-test("a provider is reported by name only; an open key mode warns; a tampered gate log fails", async (t) => {
+test("a provider is reported by name only; an open key mode warns; a tampered gate log fails", { skip: process.platform === "win32" ? "POSIX permission bits and symlinks" : false }, async (t) => {
 	const f = fixture(t, { key: "controller" });
 	mkdirSync(join(f.home, ".pi", "agent"), { recursive: true });
 	writeFileSync(join(f.home, ".pi", "agent", "settings.json"), JSON.stringify({ defaultProvider: "anthropic", defaultModel: "claude-x", apiKey: "sk-secret-value" }));
