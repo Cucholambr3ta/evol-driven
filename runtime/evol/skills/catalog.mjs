@@ -12,6 +12,7 @@ import { packagedCatalogDir, readFactoryLock } from "./factory.mjs";
 import { installSkill } from "./install.mjs";
 import { listSkills } from "./library.mjs";
 import { readSkill } from "./model.mjs";
+import { resolveApprovedSkills } from "./registry.mjs";
 
 import { readManifest, writeManifest } from "./store.mjs";
 
@@ -104,8 +105,9 @@ export function provisionFactorySkills(opts                                     
 	const result                  = { disponibles: [], omitidas: [] };
 	if (!lock) return result;
 	syncCatalog({ paths: opts.paths, ...(opts.source ? { source: opts.source } : {}) });
+	const resolved = resolveApprovedSkills(opts.paths, opts.locale);
 	for (const id of Object.keys(lock.skills)) {
-		const outcome = installSkill({ paths: opts.paths, name: id, locale: opts.locale, scope: "global", projectRoot: null, ...(opts.env ? { env: opts.env } : {}), ...(opts.home ? { home: opts.home } : {}) });
+		const outcome = installSkill({ resolved, paths: opts.paths, name: id, locale: opts.locale, scope: "global", projectRoot: null, ...(opts.env ? { env: opts.env } : {}), ...(opts.home ? { home: opts.home } : {}) });
 		if (outcome.resultado === "instalada" || outcome.resultado === "sin-cambios" || outcome.resultado === "reemplazada") result.disponibles.push(id);
 		else result.omitidas.push({ id, motivo: outcome.codigo ?? outcome.resultado });
 	}

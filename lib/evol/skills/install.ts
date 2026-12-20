@@ -49,12 +49,14 @@ export interface InstallOptions {
 	replace?: boolean;
 	env?: NodeJS.ProcessEnv;
 	home?: string;
+	/** The standing approvals, when the caller already computed them (installing many skills in a row). */
+	resolved?: ReturnType<typeof resolveApprovedSkills>;
 }
 
 export function installSkill(opts: InstallOptions): InstallOutcome {
 	const folder = skillsFolder(opts.scope, opts.projectRoot, opts.env, opts.home);
 	if (folder === null) return { skill: opts.name, carpeta: "", resultado: "no-aplica", codigo: "skills.install.no_project" };
-	const { loadable, refused } = resolveApprovedSkills(opts.paths, opts.locale);
+	const { loadable, refused } = opts.resolved ?? resolveApprovedSkills(opts.paths, opts.locale);
 	const found = loadable.find((s) => s.id === opts.name);
 	if (!found) {
 		const why = refused.find((r) => r.id === opts.name);

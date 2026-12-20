@@ -11,6 +11,7 @@ import { packagedCatalogDir, readFactoryLock } from "./factory.ts";
 import { installSkill } from "./install.ts";
 import { listSkills } from "./library.ts";
 import { readSkill } from "./model.ts";
+import { resolveApprovedSkills } from "./registry.ts";
 import type { Veredicto } from "./report.ts";
 import { readManifest, writeManifest } from "./store.ts";
 
@@ -103,8 +104,9 @@ export function provisionFactorySkills(opts: { paths: SkillsPaths; locale: Local
 	const result: ProvisionResult = { disponibles: [], omitidas: [] };
 	if (!lock) return result;
 	syncCatalog({ paths: opts.paths, ...(opts.source ? { source: opts.source } : {}) });
+	const resolved = resolveApprovedSkills(opts.paths, opts.locale);
 	for (const id of Object.keys(lock.skills)) {
-		const outcome = installSkill({ paths: opts.paths, name: id, locale: opts.locale, scope: "global", projectRoot: null, ...(opts.env ? { env: opts.env } : {}), ...(opts.home ? { home: opts.home } : {}) });
+		const outcome = installSkill({ resolved, paths: opts.paths, name: id, locale: opts.locale, scope: "global", projectRoot: null, ...(opts.env ? { env: opts.env } : {}), ...(opts.home ? { home: opts.home } : {}) });
 		if (outcome.resultado === "instalada" || outcome.resultado === "sin-cambios" || outcome.resultado === "reemplazada") result.disponibles.push(id);
 		else result.omitidas.push({ id, motivo: outcome.codigo ?? outcome.resultado });
 	}
