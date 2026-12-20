@@ -5,16 +5,17 @@
 // aside, never deleted). Auditing the catalog is pass 1 for every packaged unit: a verdict per unit, no approval.
 import { cpSync, existsSync, mkdirSync, renameSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { auditSkill } from "./audit.mjs";
 
+
+import { packagedCatalogDir, readFactoryLock } from "./factory.mjs";
+import { installSkill } from "./install.mjs";
 import { listSkills } from "./library.mjs";
 import { readSkill } from "./model.mjs";
 
 import { readManifest, writeManifest } from "./store.mjs";
 
-/** `lib/evol/skills/` and `runtime/evol/skills/` are the same depth below the package root. */
-export const packagedCatalogDir = ()         => fileURLToPath(new URL("../../../skills-evol/", import.meta.url));
+export { packagedCatalogDir };
 
 
 
@@ -84,4 +85,29 @@ export function auditCatalog(opts                                         )     
 		});
 	}
 	return { filas, ausentes };
+}
+
+
+
+
+
+
+
+
+/**
+ * Puts the catalog approved at the factory (D56) within reach of a new person: copies the packaged units into the library
+ * (never replacing one that differs) and links the approved ones in the global skills folder of Pi. It approves nothing
+ * by itself: the approval is the lock the package ships, checked against the bytes here. Safe to repeat.
+ */
+export function provisionFactorySkills(opts                                                                                                 )                  {
+	const lock = readFactoryLock(opts.source);
+	const result                  = { disponibles: [], omitidas: [] };
+	if (!lock) return result;
+	syncCatalog({ paths: opts.paths, ...(opts.source ? { source: opts.source } : {}) });
+	for (const id of Object.keys(lock.skills)) {
+		const outcome = installSkill({ paths: opts.paths, name: id, locale: opts.locale, scope: "global", projectRoot: null, ...(opts.env ? { env: opts.env } : {}), ...(opts.home ? { home: opts.home } : {}) });
+		if (outcome.resultado === "instalada" || outcome.resultado === "sin-cambios" || outcome.resultado === "reemplazada") result.disponibles.push(id);
+		else result.omitidas.push({ id, motivo: outcome.codigo ?? outcome.resultado });
+	}
+	return result;
 }

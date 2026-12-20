@@ -27,5 +27,10 @@ export function writeSnapshot(paths: SkillsPaths, entries: Entry[], huella: stri
 
 /** True while the snapshot still has exactly the audited bytes. */
 export function verifySnapshot(skillDir: string, huella: string): boolean {
-	return readSkill(skillDir).huella === huella;
+	try {
+		return readSkill(skillDir).huella === huella;
+	} catch {
+		// no copy yet (or an unreadable one) is not a copy of the audited bytes
+		return false;
+	}
 }

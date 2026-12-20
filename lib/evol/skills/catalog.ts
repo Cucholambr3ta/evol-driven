@@ -4,16 +4,17 @@
 // aside, never deleted). Auditing the catalog is pass 1 for every packaged unit: a verdict per unit, no approval.
 import { cpSync, existsSync, mkdirSync, renameSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { auditSkill } from "./audit.ts";
 import type { SkillsPaths } from "./dirs.ts";
+import type { Locale } from "../../i18n/index.ts";
+import { packagedCatalogDir, readFactoryLock } from "./factory.ts";
+import { installSkill } from "./install.ts";
 import { listSkills } from "./library.ts";
 import { readSkill } from "./model.ts";
 import type { Veredicto } from "./report.ts";
 import { readManifest, writeManifest } from "./store.ts";
 
-/** `lib/evol/skills/` and `runtime/evol/skills/` are the same depth below the package root. */
-export const packagedCatalogDir = (): string => fileURLToPath(new URL("../../../skills-evol/", import.meta.url));
+export { packagedCatalogDir };
 
 export type SyncResult = "copiada" | "sin-cambios" | "diferente" | "reemplazada";
 export interface SyncRow {
@@ -83,4 +84,29 @@ export function auditCatalog(opts: { paths: SkillsPaths; source?: string }): { f
 		});
 	}
 	return { filas, ausentes };
+}
+
+export interface ProvisionResult {
+	/** Skills of the lock that are now linked where Pi reads them (new links and links already there). */
+	disponibles: string[];
+	/** Skills left as they are: the library copy differs from the packaged one, or a folder of the person is in the way. */
+	omitidas: { id: string; motivo: string }[];
+}
+
+/**
+ * Puts the catalog approved at the factory (D56) within reach of a new person: copies the packaged units into the library
+ * (never replacing one that differs) and links the approved ones in the global skills folder of Pi. It approves nothing
+ * by itself: the approval is the lock the package ships, checked against the bytes here. Safe to repeat.
+ */
+export function provisionFactorySkills(opts: { paths: SkillsPaths; locale: Locale; env?: NodeJS.ProcessEnv; home?: string; source?: string }): ProvisionResult {
+	const lock = readFactoryLock(opts.source);
+	const result: ProvisionResult = { disponibles: [], omitidas: [] };
+	if (!lock) return result;
+	syncCatalog({ paths: opts.paths, ...(opts.source ? { source: opts.source } : {}) });
+	for (const id of Object.keys(lock.skills)) {
+		const outcome = installSkill({ paths: opts.paths, name: id, locale: opts.locale, scope: "global", projectRoot: null, ...(opts.env ? { env: opts.env } : {}), ...(opts.home ? { home: opts.home } : {}) });
+		if (outcome.resultado === "instalada" || outcome.resultado === "sin-cambios" || outcome.resultado === "reemplazada") result.disponibles.push(id);
+		else result.omitidas.push({ id, motivo: outcome.codigo ?? outcome.resultado });
+	}
+	return result;
 }

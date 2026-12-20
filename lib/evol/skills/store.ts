@@ -13,6 +13,7 @@ import { firstSchemaProblem } from "../disciplines.ts";
 import { UserError } from "../errors.ts";
 import { sha256 } from "../hash.ts";
 import { approvalsFile, type SkillsPaths } from "./dirs.ts";
+import { FACTORY_APPROVER, factoryApprovals } from "./factory.ts";
 import type { Skill } from "./model.ts";
 import type { Capacidades } from "./report.ts";
 
@@ -111,9 +112,14 @@ const ApprovalSchema = Type.Object({
 	motivo: Type.Optional(Type.String()),
 });
 
-/** The latest record of every skill. A line that does not parse or validate is ignored: it can only ever remove trust. */
-export function readApprovals(paths: SkillsPaths): Map<string, ApprovalRecord> {
-	const latest = new Map<string, ApprovalRecord>();
+/**
+ * The latest record of every skill. The factory approvals of the shipped catalog (D56) come first; the person's own log
+ * overrides them, so a revocation always wins and a newer approval of the person stands. A stale approval of the person
+ * (older than the lock, of other bytes) does not hide the catalog's. A line that does not parse or validate is ignored:
+ * it can only ever remove trust.
+ */
+export function readApprovals(paths: SkillsPaths, catalogDir?: string | null): Map<string, ApprovalRecord> {
+	const latest = catalogDir === null ? new Map<string, ApprovalRecord>() : factoryApprovals(catalogDir);
 	const file = approvalsFile(paths);
 	if (!existsSync(file)) return latest;
 	for (const line of readFileSync(file, "utf8").split("\n")) {
@@ -124,10 +130,17 @@ export function readApprovals(paths: SkillsPaths): Map<string, ApprovalRecord> {
 		} catch {
 			continue;
 		}
-		if (Value.Check(ApprovalSchema, raw)) latest.set((raw as ApprovalRecord).skill, raw as ApprovalRecord);
+		if (!Value.Check(ApprovalSchema, raw)) continue;
+		const record = raw as ApprovalRecord;
+		const factory = latest.get(record.skill);
+		const stale = factory !== undefined && factory.aprobadaPor === FACTORY_APPROVER && record.estado !== "revocada" && record.huella !== factory.huella && record.fecha < factory.fecha;
+		if (!stale) latest.set(record.skill, record);
 	}
 	return latest;
 }
+
+/** Only what the person recorded: the factory approvals of the shipped catalog (D56) are left out. */
+export const readPersonApprovals = (paths: SkillsPaths): Map<string, ApprovalRecord> => readApprovals(paths, null);
 
 export function appendApproval(paths: SkillsPaths, record: ApprovalRecord): void {
 	const file = approvalsFile(paths);

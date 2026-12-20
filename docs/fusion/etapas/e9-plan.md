@@ -113,3 +113,13 @@ Disposición actualizada; quedan 2 filas con decisión pendiente (las dos anteri
 - Pruebas: `tests/evol-skills-catalog-sync.test.ts` (4): copia/idempotencia/sin aprobaciones, unidad distinta intacta y reemplazo con carpeta aparte, auditoría sin herramientas (todo «no auditada», 0 bloqueos), CLI con herramientas limpias y unidad ausente. Regresión: 135 pruebas de skills, i18n, empaquetado y ejecutable; `check:runtime-modules` coincide (164 módulos); `verify-package-files` pasa (520); `typecheck` solo con el error previo.
 
 **Para cerrar el flujo (acciones tuyas):** instalar `gitleaks` y `semgrep` (el instalador puede ofrecerlas, siempre con confirmación), correr `evol-driven skills catalog sync` y `skills catalog audit`, revisar las traducciones de las skills de seguridad y aprobar una a una.
+
+
+## D56 — Catálogo aprobado de fábrica (2026-12-20)
+
+La persona no quiere que cada usuario nuevo apruebe 64 skills: deben venir incluidas desde la instalación.
+- **Mecanismo:** `skills-evol/catalog.lock.json` (huella de contenido + hash de capacidades por skill) viaja en el paquete, cubierto por su integridad (hash npm, SBOM). `lib/evol/skills/factory.ts` lo lee; `readApprovals` lo mezcla como aprobación «catálogo de fábrica (D56)» y el registro de la persona manda encima (una revocación siempre gana).
+- **No se debilita D27:** la aprobación sigue atada a los bytes. Si se edita una skill del catálogo en la biblioteca, su huella ya no coincide → `modificada` → portón normal. Lo que no está en el lock no queda aprobado. La copia auditada de solo lectura se escribe desde el paquete solo si coincide con el lock.
+- **Quién firma:** el lock lo genera el responsable en la publicación (`node scripts/build-skills-catalog-lock.mjs --write`), tras la auditoría con gitleaks/semgrep y la pasada 2; `--check` en la matriz de CI falla si el catálogo cambió sin regenerarlo. **El agente no declara «auditada» ninguna skill:** la auditoría real sigue siendo un acto del responsable antes de publicar (NO VERIFICADO hoy).
+- **Instalación:** `setup` y `skills catalog provision` copian el catálogo a la biblioteca y enlazan las skills aprobadas en el home de Pi; no pisan carpetas de la persona.
+- Pruebas: `tests/evol-skills-factory.test.ts` (7).

@@ -1127,7 +1127,7 @@
 	"skills.catalog.audit_tools": "; missing tools: {tools}",
 	"skills.catalog.audit_summary": "{total} units audited (pass 1): {pass} pass, {warn} warn, {block} block, {noaudit} not audited. None is approved: approval is a human act (skills approve <name>), after pass 2.",
 	"skills.catalog.audit_missing": "Not in the library (run skills catalog sync first): {ids}",
-	"skills.catalog.usage": "Usage: skills catalog <sync|audit> [--reemplazar] [--json]",
+	"skills.catalog.usage": "Usage: skills catalog <sync|audit|provision> [--reemplazar] [--json]",
 	"doctor.node_ok": "Node {version}.",
 	"doctor.node_old": "Node {version} is too old: evol-driven needs Node {min} or newer.",
 	"doctor.pi_ok": "Pi {version}.",
@@ -1213,5 +1213,7 @@
 	"init.module_folder_missing": "The folder of module «{name}» does not exist: {dir}",
 	"init.missing_value": "{option} needs a value.",
 	"init.unknown_option": "Unrecognized option or argument: {option}.",
-	"setup.install_unconfirmed": "Pi finished without an error but did not record {source} in its settings. Another install may be running, or a settings.json lock that expires in about 10 seconds is held: wait and run setup again; what is installed is kept."
+	"setup.install_unconfirmed": "Pi finished without an error but did not record {source} in its settings. Another install may be running, or a settings.json lock that expires in about 10 seconds is held: wait and run setup again; what is installed is kept.",
+	"skills.catalog.provisioned": "{count} catalog skills available: approved at the factory (D56), copied to the library and linked in the Pi home. If you edit one, it goes back to the normal gate.",
+	"skills.catalog.provision_skipped": "{id}: left as it was ({reason})"
 }

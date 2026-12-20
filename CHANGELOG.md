@@ -15,7 +15,7 @@ Fork independiente de gentle-shell (MIT) que integra el framework *evol-driven-s
 - Extensión Pi con 15 herramientas de solo lectura y comandos `/evol-*`; subcomandos `evol-driven approve`, `next`, etc. (E7).
 - Indexador de código, documentación de referencia, informes, diagramas, seguridad, mejora y sprints (E4b–E4d).
 - Memoria en Engram con journal local como fuente de verdad (E5).
-- 35 agentes por disciplina configurables (E8) y catálogo de 64 skills bilingüe, auditado y sin aprobar (E9).
+- 35 agentes por disciplina configurables (E8) y catálogo de 64 skills bilingüe (E9), aprobado de fábrica por un lock de contenido que viaja en el paquete (D56): una persona nueva no aprueba nada a mano; si edita una skill, vuelve al portón normal.
 - `evol-driven init` para adoptar una carpeta como proyecto (configuración, estado en briefing, clave del gate y proyecto Engram).
 - `setup` y `doctor` unificados, `backup-key`/`restore-key`, compatibilidad con proyectos evol 0.5 (E10).
 - Producto bilingüe es/en con i18n (E3); marca Evol (E1) y Tower con diseño Nexus (ET).

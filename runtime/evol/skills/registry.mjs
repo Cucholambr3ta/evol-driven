@@ -6,6 +6,7 @@ import { join } from "node:path";
 
 import { inferCapabilities, dependencyFindings } from "./analyze.mjs";
 import { snapshotBase,                  } from "./dirs.mjs";
+import { materializeFactory } from "./factory.mjs";
 import { gatherFolder, languageOf } from "./inventory.mjs";
 import { listSkills } from "./library.mjs";
 import { variantFolder } from "./model.mjs";
@@ -106,6 +107,9 @@ export function resolveApprovedSkills(paths             , locale        , dir   
 			continue;
 		}
 		const copy = join(snapshotBase(paths, skill.huella), "skill");
+		// a catalog skill (approved at the factory or by the person) gets its audited copy from the package itself, the first
+		// time it is needed; materializeFactory refuses anything that is not exactly the locked bytes
+		if (!verifySnapshot(copy, skill.huella)) materializeFactory(paths, skill);
 		if (!verifySnapshot(copy, skill.huella)) {
 			refused.push({ id: skill.id, estado: "sin-copia" });
 			continue;

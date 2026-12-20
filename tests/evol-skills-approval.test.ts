@@ -15,7 +15,7 @@ import { secondPass } from "../lib/evol/skills/reader/pass2.ts";
 import { readAuditorConfig } from "../lib/evol/skills/reader/config.ts";
 import { selfTest } from "../lib/evol/skills/reader/selftest.ts";
 import { resolveApprovedSkills, skillRegistry, skillState } from "../lib/evol/skills/registry.ts";
-import { readApprovals, readManifest, writeManifest } from "../lib/evol/skills/store.ts";
+import { readApprovals, readPersonApprovals, readManifest, writeManifest } from "../lib/evol/skills/store.ts";
 import { translatorFromEnv } from "../lib/i18n/index.ts";
 import { GOOD_SKILL, installCleanTools, io, sandbox, startFakeReader, writeReaderConfig, writeSkill } from "./fixtures/evol-skills.ts";
 
@@ -80,7 +80,7 @@ test("without a terminal nothing is approved: the CLI refuses with code 3 and th
 	for (const cmd of [["skills", "revoke", "demo-skill", "--motivo", "x y z"], ["skills", "incorporar", "demo-skill"]])
 		assert.equal(await runEvolCommand(cmd, io(root, env, [], false).value), 3, cmd.join(" "));
 	await assert.rejects(approveSkill({ paths, dir: paths.library }, "demo-skill", { approver: "x", name: async () => { throw new NotInteractiveError(); }, warnings: async () => {} }, () => {}), NotInteractiveError);
-	assert.equal(readApprovals(paths).size, 0);
+	assert.equal(readPersonApprovals(paths).size, 0);
 });
 
 test("approving from the CLI needs the skill's name typed; anything else approves nothing", async (t) => {
@@ -88,7 +88,7 @@ test("approving from the CLI needs the skill's name typed; anything else approve
 	const wrong = io(root, env, ["si"]);
 	assert.equal(await runEvolCommand(["skills", "approve", "demo-skill"], wrong.value), 1);
 	assert.match(wrong.err.join("\n"), /does not match/);
-	assert.equal(readApprovals(paths).size, 0);
+	assert.equal(readPersonApprovals(paths).size, 0);
 	const right = io(root, env, ["demo-skill", "I accept the warnings"]);
 	assert.equal(await runEvolCommand(["skills", "approve", "demo-skill"], right.value), 0);
 	assert.match(right.out.join("\n"), /approved/);
@@ -99,7 +99,7 @@ test("a skill that changes while the person is confirming is not approved", asyn
 	const { paths, dir } = await auditedAndTrusted(t);
 	const slow: ApproveConfirm = { approver: "persona", warnings: async () => {}, name: async () => { appendFileSync(join(dir, "SKILL.md"), "\nswapped\n"); } };
 	await assert.rejects(approveSkill({ paths, dir: paths.library }, "demo-skill", slow, () => {}), /changed while you were confirming/);
-	assert.equal(readApprovals(paths).size, 0);
+	assert.equal(readPersonApprovals(paths).size, 0);
 });
 
 test("a blocked, unaudited or unread skill cannot be approved", async (t) => {

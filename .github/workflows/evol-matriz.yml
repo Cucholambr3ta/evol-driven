@@ -73,6 +73,10 @@ jobs:
         shell: bash
         run: pnpm run check:runtime-modules
 
+      - name: Verify skills catalog lock (D56)
+        shell: bash
+        run: node --experimental-strip-types scripts/build-skills-catalog-lock.mjs --check
+
       - name: Verify SBOM
         shell: bash
         run: node scripts/generate-sbom.mjs --check

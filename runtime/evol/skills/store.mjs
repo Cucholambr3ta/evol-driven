@@ -14,6 +14,7 @@ import { firstSchemaProblem } from "../disciplines.mjs";
 import { UserError } from "../errors.mjs";
 import { sha256 } from "../hash.mjs";
 import { approvalsFile,                  } from "./dirs.mjs";
+import { FACTORY_APPROVER, factoryApprovals } from "./factory.mjs";
 
 
 
@@ -112,9 +113,14 @@ const ApprovalSchema = Type.Object({
 	motivo: Type.Optional(Type.String()),
 });
 
-/** The latest record of every skill. A line that does not parse or validate is ignored: it can only ever remove trust. */
-export function readApprovals(paths             )                              {
-	const latest = new Map                        ();
+/**
+ * The latest record of every skill. The factory approvals of the shipped catalog (D56) come first; the person's own log
+ * overrides them, so a revocation always wins and a newer approval of the person stands. A stale approval of the person
+ * (older than the lock, of other bytes) does not hide the catalog's. A line that does not parse or validate is ignored:
+ * it can only ever remove trust.
+ */
+export function readApprovals(paths             , catalogDir                )                              {
+	const latest = catalogDir === null ? new Map                        () : factoryApprovals(catalogDir);
 	const file = approvalsFile(paths);
 	if (!existsSync(file)) return latest;
 	for (const line of readFileSync(file, "utf8").split("\n")) {
@@ -125,10 +131,17 @@ export function readApprovals(paths             )                              {
 		} catch {
 			continue;
 		}
-		if (Value.Check(ApprovalSchema, raw)) latest.set((raw                  ).skill, raw                  );
+		if (!Value.Check(ApprovalSchema, raw)) continue;
+		const record = raw                  ;
+		const factory = latest.get(record.skill);
+		const stale = factory !== undefined && factory.aprobadaPor === FACTORY_APPROVER && record.estado !== "revocada" && record.huella !== factory.huella && record.fecha < factory.fecha;
+		if (!stale) latest.set(record.skill, record);
 	}
 	return latest;
 }
+
+/** Only what the person recorded: the factory approvals of the shipped catalog (D56) are left out. */
+export const readPersonApprovals = (paths             )                              => readApprovals(paths, null);
 
 export function appendApproval(paths             , record                )       {
 	const file = approvalsFile(paths);

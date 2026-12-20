@@ -1147,11 +1147,27 @@ async function runSetupFlow(home, runtime, { dryRun, stdio, timeoutMs, homeHadCo
 	}
 	if (!outcome.ok) return { ok: false, exitCode: outcome.exitCode, ...(outcome.message ? { message: outcome.message } : {}), ...(outcome.interrupted ? { interrupted: true } : {}) };
 	if (!dryRun) {
+		provisionCatalogSkills(home, line);
 		warnDisabledMCP(home);
 		const companion = bundledInstall ? await ensureEngramCompanion(home, runtime, stdio, timeoutMs, homeHadContentBeforeBootstrap) : { ok: true };
 		if (!companion.ok) line(companion.message);
 	}
 	return { ok: true, exitCode: 0 };
+}
+
+// The skills that ship in the package are approved at the factory (D56): setup puts them within reach of a new person.
+// It copies them to the skills library and links them in this home; it approves nothing by itself and never fails setup.
+async function provisionCatalogSkills(home, line) {
+	try {
+		const { provisionFactorySkills } = await import("../runtime/evol/skills/catalog.mjs");
+		const { defaultSkillsPaths } = await import("../runtime/evol/skills/dirs.mjs");
+		const { resolveLocale } = await import("../runtime/i18n/index.mjs");
+		const env = { ...process.env, GENTLE_PI_AGENT_HOME: home.dir };
+		const result = provisionFactorySkills({ paths: defaultSkillsPaths(process.env), locale: resolveLocale(process.env), env });
+		line(`evol-driven: ${result.disponibles.length} catalog skills ready (approved at the factory, D56)${result.omitidas.length > 0 ? `; left as they were: ${result.omitidas.map((o) => o.id).join(", ")}` : ""}`);
+	} catch (error) {
+		line(`evol-driven: could not prepare the catalog skills (${error instanceof Error ? error.message : String(error)}); run 'evol-driven skills catalog provision' to retry`);
+	}
 }
 
 // A yes/no question on the terminal (read synchronously, like the download confirmation); anything but a yes is a no.

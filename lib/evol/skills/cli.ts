@@ -24,7 +24,7 @@ import type { Reader } from "./reader/config.ts";
 import { secondPass } from "./reader/pass2.ts";
 import { selfTest } from "./reader/selftest.ts";
 import { installedSkills, installSkill, uninstallSkill } from "./install.ts";
-import { auditCatalog, syncCatalog } from "./catalog.ts";
+import { auditCatalog, provisionFactorySkills, syncCatalog } from "./catalog.ts";
 import { skillRegistry, skillState } from "./registry.ts";
 import { findingText, toolText, verdictLabel } from "./report.ts";
 import type { AuditReport } from "./report.ts";
@@ -266,6 +266,15 @@ function catalog(io: CliIo, paths: SkillsPaths, sub: string | undefined, v: { js
 			io.out(t("skills.catalog.sync_summary", { dir: paths.library, copied: count("copiada"), same: count("sin-cambios"), different: count("diferente"), replaced: count("reemplazada") }));
 		}
 		return count("diferente") > 0 ? 1 : 0;
+	}
+	if (sub === "provision") {
+		const result = provisionFactorySkills({ paths, locale: resolveLocale(io.env), env: io.env });
+		if (v.json === true) io.out(JSON.stringify(result, null, 2));
+		else {
+			io.out(t("skills.catalog.provisioned", { count: result.disponibles.length }));
+			for (const o of result.omitidas) io.out(t("skills.catalog.provision_skipped", { id: o.id, reason: o.motivo }));
+		}
+		return 0;
 	}
 	if (sub === "audit") {
 		const { filas, ausentes } = auditCatalog({ paths });

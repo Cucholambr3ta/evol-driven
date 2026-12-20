@@ -75,6 +75,7 @@ const sources = [
 	"evol/skills/check",
 	"evol/skills/cli",
 	"evol/skills/dirs",
+	"evol/skills/factory",
 	"evol/skills/install",
 	"evol/skills/inventory",
 	"evol/skills/library",

@@ -40,7 +40,8 @@ test("every manifest entry is package-scoped with phases, license, version and o
 	}
 	assert.ok(!readdirSync(catalog).includes("approvals.jsonl"));
 	const paths = { library: catalog, state: join(root, "no-such-controller"), config: join(root, "no-such-config") };
-	assert.ok(skillRegistry(paths).every((r) => r.estado === "sin-auditar"), "all skills start unaudited: approval is a human act");
+	// D56: the catalog is approved at the factory through the shipped lock (tests/evol-skills-factory.test.ts), not by the manifest
+	assert.ok(skillRegistry(paths).every((r) => r.estado === "aprobada" && r.aprobadaPor === "catálogo de fábrica (D56)"));
 });
 
 test("the skills pass the structural check, and every discipline has its skill", () => {

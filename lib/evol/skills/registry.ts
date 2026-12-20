@@ -5,6 +5,7 @@ import { join } from "node:path";
 import type { Locale } from "../../i18n/index.ts";
 import { inferCapabilities, dependencyFindings } from "./analyze.ts";
 import { snapshotBase, type SkillsPaths } from "./dirs.ts";
+import { materializeFactory } from "./factory.ts";
 import { gatherFolder, languageOf } from "./inventory.ts";
 import { listSkills } from "./library.ts";
 import { variantFolder } from "./model.ts";
@@ -105,6 +106,9 @@ export function resolveApprovedSkills(paths: SkillsPaths, locale: Locale, dir: s
 			continue;
 		}
 		const copy = join(snapshotBase(paths, skill.huella), "skill");
+		// a catalog skill (approved at the factory or by the person) gets its audited copy from the package itself, the first
+		// time it is needed; materializeFactory refuses anything that is not exactly the locked bytes
+		if (!verifySnapshot(copy, skill.huella)) materializeFactory(paths, skill);
 		if (!verifySnapshot(copy, skill.huella)) {
 			refused.push({ id: skill.id, estado: "sin-copia" });
 			continue;

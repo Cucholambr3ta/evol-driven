@@ -7,7 +7,7 @@ import { setTranslator } from "../lib/evol/i18n.ts";
 import { auditCatalog, packagedCatalogDir, syncCatalog } from "../lib/evol/skills/catalog.ts";
 import { listSkills } from "../lib/evol/skills/library.ts";
 import { resolveApprovedSkills, skillRegistry } from "../lib/evol/skills/registry.ts";
-import { readApprovals, readManifest } from "../lib/evol/skills/store.ts";
+import { readApprovals, readPersonApprovals, readManifest } from "../lib/evol/skills/store.ts";
 import { translatorFromEnv } from "../lib/i18n/index.ts";
 import { installCleanTools, io, sandbox } from "./fixtures/evol-skills.ts";
 
@@ -21,9 +21,10 @@ test("syncing copies the 64 packaged units and their manifest entries, is idempo
 	assert.equal(listSkills(paths.library).length, 64);
 	assert.equal(Object.keys(readManifest(paths.library).skills).length, 64);
 	assert.deepEqual(syncCatalog({ paths }).filter((r) => r.resultado !== "sin-cambios"), []);
-	assert.equal(readApprovals(paths).size, 0, "no approval was written");
-	assert.deepEqual(resolveApprovedSkills(paths, "en").loadable, [], "nothing loads until a person approves");
-	assert.ok(skillRegistry(paths).every((r) => r.estado === "sin-auditar"));
+	assert.equal(readPersonApprovals(paths).size, 0, "no approval was written");
+	// D56: the person records nothing; the catalog stands approved only through the lock the package ships
+	assert.equal(resolveApprovedSkills(paths, "en").loadable.length, 64);
+	assert.ok(skillRegistry(paths).every((r) => r.estado === "aprobada" && r.aprobadaPor === "catálogo de fábrica (D56)"));
 });
 
 test("a unit that differs from the packaged one is left alone unless the person asks, and the replaced folder is kept aside", (t) => {
@@ -51,7 +52,7 @@ test("auditing the catalog without the mandatory tools leaves every unit «not a
 	assert.deepEqual(ausentes, []);
 	assert.equal(filas.length, 64);
 	assert.ok(filas.every((f) => f.veredicto === "no-auditada" && f.bloqueos === 0), "tools missing → not audited; the content itself has no blocking finding");
-	assert.equal(readApprovals(paths).size, 0);
+	assert.equal(readPersonApprovals(paths).size, 0);
 });
 
 test("with clean tools the catalog has no blocking finding; the CLI syncs and audits, and a missing unit is reported", async (t) => {

@@ -1127,7 +1127,7 @@
 	"skills.catalog.audit_tools": "; faltan herramientas: {tools}",
 	"skills.catalog.audit_summary": "{total} unidades auditadas (pasada 1): {pass} pasan, {warn} con avisos, {block} bloqueadas, {noaudit} no auditadas. Ninguna está aprobada: aprobar es un acto humano (skills approve <nombre>), tras la pasada 2.",
 	"skills.catalog.audit_missing": "No están en la biblioteca (ejecuta antes skills catalog sync): {ids}",
-	"skills.catalog.usage": "Uso: skills catalog <sync|audit> [--reemplazar] [--json]",
+	"skills.catalog.usage": "Uso: skills catalog <sync|audit|provision> [--reemplazar] [--json]",
 	"doctor.node_ok": "Node {version}.",
 	"doctor.node_old": "Node {version} es demasiado antiguo: evol-driven necesita Node {min} o superior.",
 	"doctor.pi_ok": "Pi {version}.",
@@ -1213,5 +1213,7 @@
 	"init.module_folder_missing": "La carpeta del módulo «{name}» no existe: {dir}",
 	"init.missing_value": "{option} necesita un valor.",
 	"init.unknown_option": "Opción o argumento no reconocido: {option}.",
-	"setup.install_unconfirmed": "Pi terminó sin error pero no registró {source} en su configuración. Puede haber otra instalación en curso o un bloqueo de settings.json que caduca en unos 10 segundos: espera y vuelve a ejecutar setup; lo ya instalado se conserva."
+	"setup.install_unconfirmed": "Pi terminó sin error pero no registró {source} en su configuración. Puede haber otra instalación en curso o un bloqueo de settings.json que caduca en unos 10 segundos: espera y vuelve a ejecutar setup; lo ya instalado se conserva.",
+	"skills.catalog.provisioned": "{count} skills del catálogo disponibles: aprobadas de fábrica (D56), copiadas a la biblioteca y enlazadas en el home de Pi. Si editas una, vuelve al portón normal.",
+	"skills.catalog.provision_skipped": "{id}: se deja como está ({reason})"
 }
