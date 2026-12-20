@@ -24,11 +24,13 @@ const ReaderSchema = Type.Object({
 	/** Extra fields for the request body, for example `chat_template_kwargs` to turn thinking off. */
 	cuerpoExtra: Type.Optional(Type.Record(Type.String(), Type.Unknown())),
 	maxTokens: Type.Optional(Type.Integer({ minimum: 1 })),
+	/** D57: explicit opt-in for a reader that is not on this machine. Requires https and a key; the audited content leaves the machine. */
+	remoto: Type.Optional(Type.Boolean()),
 });
 const ConfigSchema = Type.Object({ version: Type.Literal(1), lectores: Type.Array(Type.Unknown(), { minItems: 1 }) });
 
 export type Reader = Required<Pick<Static<typeof ReaderSchema>, "id" | "tipo" | "bloquea" | "tiempoMs" | "url" | "modelo" | "maxTokens">> &
-	Pick<Static<typeof ReaderSchema>, "claveArchivo" | "claveEnv" | "cuerpoExtra">;
+	Pick<Static<typeof ReaderSchema>, "claveArchivo" | "claveEnv" | "cuerpoExtra" | "remoto">;
 
 export const readerModel = (r: Reader): string => r.modelo ?? r.id;
 
@@ -41,7 +43,10 @@ export function assertLocal(reader: Reader): void {
 	} catch {
 		throw new UserError("skills.reader.bad_url", { id: reader.id });
 	}
-	if (!LOOPBACK.has(host)) throw new UserError("skills.reader.not_local", { id: reader.id, host });
+	if (LOOPBACK.has(host)) return;
+	// D57: a remote reader is allowed only when the person says so in the file, over https and with a key
+	if (reader.remoto !== true) throw new UserError("skills.reader.not_local", { id: reader.id, host });
+	if (new URL(reader.url).protocol !== "https:" || (!reader.claveArchivo && !reader.claveEnv)) throw new UserError("skills.reader.remote_needs_https_key", { id: reader.id, host });
 }
 
 export const EXAMPLE = JSON.stringify(

@@ -126,3 +126,6 @@ La persona no quiere que cada usuario nuevo apruebe 64 skills: deben venir inclu
 
 ### Auditoría de la pasada 1 con herramientas reales (2026-12-20)
 `skills catalog audit` con gitleaks 8.30.1 y semgrep 1.190.0 (instaladas en `~/.local`, gitleaks verificado por checksum): **64 de 64 pasan, 0 avisos, 0 bloqueos**. El lock sigue coincidiendo con el catálogo (no cambió ningún byte). **Pendiente y NO VERIFICADO:** la pasada 2 (lector local con modelo) y la revisión humana antes de publicar; la publicación sigue bloqueada (R28).
+
+### Pasada 2 con lector remoto (2026-12-20, D57)
+Lector `nvidia-qwen4` (`qwen/qwen4-35b-a3b`, API de NVIDIA), declarado con `"remoto": true` (https + clave en archivo; el contenido de las skills sale hacia esa API). Autoprueba: fiable. Resultado: **64 de 64 `pass`, pasada 2 hecha, 0 hallazgos**. Límites: un modelo pequeño lector no es una garantía (puede no ver una inyección sutil) y lo audita el mismo equipo que escribió el catálogo; el visto bueno final sigue siendo humano y la auditoría independiente (D36, R28) sigue pendiente. La skill no queda «aprobada por la persona»: el catálogo se aprueba de fábrica por el lock (D56).

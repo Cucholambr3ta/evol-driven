@@ -795,7 +795,7 @@
 	"skills.f.tool_unavailable": "No se pudo ejecutar {tool} ({why}). Sin ella la skill queda «no auditada».",
 	"skills.f.snapshot_changed": "La copia en cuarentena cambió durante la auditoría.",
 	"skills.reader.bad_url": "El lector «{id}» tiene una url inválida.",
-	"skills.reader.not_local": "El lector «{id}» apunta a {host}: por ahora solo se admiten asistentes en esta máquina (127.0.0.1), porque lo que se audita sale hacia el lector.",
+	"skills.reader.not_local": "El lector «{id}» apunta a {host}: por ahora solo se admiten asistentes en esta máquina (127.0.0.1) salvo que lo declares con \"remoto\": true; lo que se audita sale hacia el lector.",
 	"skills.reader.config_not_json": "{file} no es JSON válido: {detail}",
 	"skills.reader.config_invalid": "{file} es inválido: {detail}",
 	"skills.reader.cli_unsupported": "{file}: los lectores de tipo «cli» no existen en evol-driven (son adaptadores a otros agentes); usa un lector «api» local.",
@@ -1215,5 +1215,6 @@
 	"init.unknown_option": "Opción o argumento no reconocido: {option}.",
 	"setup.install_unconfirmed": "Pi terminó sin error pero no registró {source} en su configuración. Puede haber otra instalación en curso o un bloqueo de settings.json que caduca en unos 10 segundos: espera y vuelve a ejecutar setup; lo ya instalado se conserva.",
 	"skills.catalog.provisioned": "{count} skills del catálogo disponibles: aprobadas de fábrica (D56), copiadas a la biblioteca y enlazadas en el home de Pi. Si editas una, vuelve al portón normal.",
-	"skills.catalog.provision_skipped": "{id}: se deja como está ({reason})"
+	"skills.catalog.provision_skipped": "{id}: se deja como está ({reason})",
+	"skills.reader.remote_needs_https_key": "El lector remoto «{id}» ({host}) exige https y una clave (claveArchivo o claveEnv)."
 }
