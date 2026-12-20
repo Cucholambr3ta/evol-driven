@@ -37,3 +37,6 @@ tmp/
 
 # Scratch directories written by the herdr activity tests
 odd/work/
+
+# node_modules como enlace simbólico (worktrees)
+/node_modules
