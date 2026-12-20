@@ -5,6 +5,7 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -114,8 +115,18 @@ export const done = (
   findings,
 });
 
-export const rel = (root        , path        )         =>
-  isAbsolute(path) ? relative(root, path) : path.replace(/^\.\//, "");
+export const rel = (root        , path        )         => {
+  if (!isAbsolute(path)) return path.replace(/^\.\//, "");
+  const direct = relative(root, path);
+  if (!direct.startsWith("..")) return direct;
+  // A tool may report the real path while the root is spelled through a link (macOS /var -> /private/var).
+  try {
+    const real = relative(realpathSync(root), path);
+    return real.startsWith("..") ? direct : real;
+  } catch {
+    return direct;
+  }
+};
 
 export function json   (raw        )           {
   try {
