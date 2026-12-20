@@ -159,3 +159,19 @@ Hallazgos (ninguno corregido salvo F7; decisiones tuyas):
 - **Defecto hallado de paso.** El ejecutable solo enrutaba una lista fija de subcomandos: `evol-driven restore-key` no figuraba y abría el agente en vez de restaurar la clave. Corregido (`restore-key` e `init` en `EVOL_SUBCOMMANDS`) y una prueba compara esa lista con `HUMAN_COMMANDS`/`READ_COMMANDS` para que no vuelva a divergir.
 - **Pruebas:** `tests/evol-init.test.ts` (6 casos). Reempaquetado: 17.527.304 B, 2.484 archivos, `sha512-Bjz7tgojuCcnyLEhAfdkUgZUYA+cUd/aW+PJFzD3FHdaN277GZmVHpddGJhyEfohNRHG+igJ8iqdC26QDgCZKQ==` (incluye `DEPENDENCIES.md`, `CHANGELOG.md` y `init`); instalación limpia → `init` → `doctor` sin `XX` → `approve` sin terminal exit 3.
 - **Límites:** `init` no instala agentes ni escribe `.prettierignore` (el origen sí); `agents install` sigue siendo un paso aparte. NO VERIFICADO: `init` dentro del sandbox protegido (el controlador está fuera de él).
+
+## T6 (parcial): matriz de 3 SO — 2026-12-20
+
+Autorizada la rama de CI `ci/t6-matriz` (A6) en `origin`. Flujo: `.github/workflows/evol-matriz.yml` (Node 24, pnpm 11.1.1, solo ramas `ci/**` o a mano): `typecheck`, `check:runtime-modules`, `generate-sbom --check` y las 63 suites `tests/evol-*.test.ts`; logs 90 días (D49). Ejecución de referencia: run 50637265170, verde en los tres.
+
+| SO | Pruebas | Pasan | Fallan | Omitidas |
+| --- | --- | --- | --- | --- |
+| Ubuntu | 666 | 660 | 0 | 6 |
+| macOS | 666 | 659 | 0 | 7 |
+| Windows | 666 | 648 | 0 | 18 |
+
+Defectos del producto hallados y corregidos por la matriz: `fsync` con descriptor de solo lectura en Windows (EPERM, controlador del gate); nombres de artefactos firmados con `\` en Windows (ahora siempre `/`); comparación de rutas de skills sin resolver enlaces (macOS `/var`); `ruleId` y rutas de hallazgos con `\`; `doctor` avisaba «modo abierto» de la clave en Windows (no hay bits POSIX: ahora «desconocido»); herramientas externas en Windows (se buscan con `.exe`; los scripts `.js/.mjs/.cjs/.sh` se lanzan por su intérprete, sin shell); comprobación del script principal de `build-evol-agents`. Defectos de proceso: SBOM dependiente de la plataforma (la comprobación tolera la licencia que un SO no puede leer); módulos de `runtime/` deben generarse con Node 24; había versionado por error el enlace `node_modules`.
+
+**Omitidas en Windows (no verificado allí):** las 3 pruebas de terminal real (`approve`/`next` con pty fabricada con herramientas de Linux; en D39 los ciclos protegidos no existen en Windows), bwrap, VectorCraft, informe DOCX/PDF, las herramientas reales (trivy, checkov, syft, schemathesis, zaproxy, testssl, gitleaks), 3 pruebas de enlaces simbólicos (el rechazo de enlaces en lectura de documentos y del QA_REPORT), nombres de archivo con caracteres de control (inválidos en Windows) y el borrado de enlaces de skills revocadas. Los enlaces simbólicos son una propiedad de seguridad: queda **sin verificar en Windows** hasta una prueba propia con enlaces reales.
+
+Pendiente de T6: alinear el `ci.yml` heredado (aún referencia suites del instalador retirado y el binario `gentle-ai`), la matriz R1–R28 y el informe de cierre. El cierre de E11 es tuyo.
