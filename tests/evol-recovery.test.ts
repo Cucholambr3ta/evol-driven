@@ -63,7 +63,7 @@ test("a lost key is restored from the encrypted copy and the signed gate verifie
 	const run = io(p.root, p.controller, [PHRASE]);
 	assert.equal(await runEvolCommand(["restore-key", copy], run.value), 0, run.err.join("\n"));
 	assert.equal(readFileSync(p.keyFile, "utf8"), original, "the very same key came back");
-	assert.equal(statSync(p.keyFile).mode & 0o777, 0o600);
+	if (process.platform !== "win32") assert.equal(statSync(p.keyFile).mode & 0o777, 0o600);
 	assert.match(run.out.join("\n"), /2 entries verified/);
 	assert.equal(verifyGate(p.ctx, { readOnly: true }).ok, true);
 });

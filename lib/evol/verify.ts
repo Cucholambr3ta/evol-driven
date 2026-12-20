@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, globSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import YAML from "yaml";
 import type { Artifact, Discipline, Format } from "./disciplines.ts";
 import { appliesIn, verificationAppliesIn } from "./disciplines.ts";
@@ -74,8 +74,12 @@ export interface VerifyContext {
 /** Files matching `pattern` (relative to `cwd`), never descending into node_modules. */
 export function matchFiles(pattern: string, cwd: string): string[] {
 	if (!existsSync(cwd)) return [];
-	const skip = (entry: string | { name: string }): boolean => (typeof entry === "string" ? entry.split("/").pop() : entry.name) === "node_modules";
-	return globSync(pattern, { cwd, exclude: skip }).filter((rel) => statSync(join(cwd, rel)).isFile()).sort();
+	const skip = (entry: string | { name: string }): boolean => (typeof entry === "string" ? entry.split(/[\\/]/).pop() : entry.name) === "node_modules";
+	// always `/`: these names are signed, and must be the same on every system
+	return globSync(pattern, { cwd, exclude: skip })
+		.filter((rel) => statSync(join(cwd, rel)).isFile())
+		.map((rel) => rel.split(sep).join("/"))
+		.sort();
 }
 
 /**

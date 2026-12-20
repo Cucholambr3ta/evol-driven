@@ -85,7 +85,8 @@ export function ensureProjectKey(ctx                   )                        
 export function keyStatus(ctx                   )                                                                              {
 	const modeOf = (path        )                 => {
 		try {
-			return (statSync(path).mode & 0o077) === 0;
+			// Windows has no POSIX permission bits (access follows the folder's ACL): unknown, not "open"
+			return process.platform === "win32" ? null : (statSync(path).mode & 0o077) === 0;
 		} catch {
 			return null;
 		}

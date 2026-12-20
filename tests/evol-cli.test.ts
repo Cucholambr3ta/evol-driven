@@ -73,7 +73,8 @@ test("backup-key writes an encrypted copy that only the passphrase opens, and ne
 	t.after(() => rmSync(destination, { force: true }));
 	const run = io(root, controller, ["una frase larga y segura", "una frase larga y segura"]);
 	assert.equal(await runEvolCommand(["backup-key", destination], run.value), 0);
-	assert.equal(statSync(destination).mode & 0o777, 0o600);
+	// Windows has no POSIX permission bits
+	if (process.platform !== "win32") assert.equal(statSync(destination).mode & 0o777, 0o600);
 	const backup = JSON.parse(readFileSync(destination, "utf8"));
 	assert.doesNotMatch(readFileSync(destination, "utf8"), /una frase/);
 	assert.equal(decryptKey(backup, "una frase larga y segura").length, 64);

@@ -47,7 +47,7 @@ function files(dir: string, base = dir): string[] {
 }
 
 const fingerprint = (root: string): Record<string, string> =>
-	Object.fromEntries(files(root).filter((f) => !f.startsWith(".evol/codegraph")).sort().map((f) => [f, createHash("sha256").update(readFileSync(join(root, f))).digest("hex")]));
+	Object.fromEntries(files(root).filter((f) => !f.replaceAll("\\", "/").startsWith(".evol/codegraph")).sort().map((f) => [f, createHash("sha256").update(readFileSync(join(root, f))).digest("hex")]));
 
 test("running every tool leaves state, signed log, configuration and sources untouched; the only thing written is the rebuildable graph cache", async (t) => {
 	isolatedKnowledge(t);

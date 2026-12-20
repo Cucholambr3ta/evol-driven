@@ -1,13 +1,14 @@
 // The external tools the audit leans on (D8): optional by nature, detected at run time, never installed here. If one
 // that is required (gitleaks, semgrep) is missing or fails, the skill is «no auditada»: an audit that could not run
 // must never read as an approval. Tests point each tool to a stub with EVOL_DRIVEN_TOOL_<NAME> (empty = not installed).
-import { spawnSync } from "node:child_process";
+import { spawnSync as spawnDirect } from "node:child_process";
 import type { SpawnSyncReturns } from "node:child_process";
 import { accessSync, constants, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, isAbsolute, join, relative, resolve } from "node:path";
 import type { Params } from "../../i18n/index.ts";
 import { packageRoot } from "../paths.ts";
+import { launcher } from "../process.ts";
 import type { Ecosystem } from "./analyze.ts";
 import type { Entry } from "./inventory.ts";
 import { finding } from "./report.ts";
@@ -26,16 +27,24 @@ export const INSTALL_HINT: Record<ToolName, string> = {
 	guarddog: "https://github.com/DataDog/guarddog",
 };
 
+/** `spawnSync` through the launcher: on Windows a stand-in or tool that is a script runs through its interpreter. */
+const spawnSync = ((bin: string, args: string[], options: object) => {
+	const l = launcher(bin, args);
+	return spawnDirect(l.bin, l.args, options);
+}) as typeof spawnDirect;
+
 const envName = (name: string): string => `EVOL_DRIVEN_TOOL_${name.toUpperCase().replaceAll("-", "_")}`;
 
 export function toolPath(name: ToolName, env: NodeJS.ProcessEnv = process.env): string | null {
 	const override = env[envName(name)];
-	const candidates =
+	const candidates: string[] =
 		override !== undefined
 			? override === ""
 				? []
 				: [override]
 			: (env["PATH"] ?? "").split(delimiter).map((d) => join(d, name));
+	// Windows finds a program by its extension: `gitleaks` is `gitleaks.exe`
+	if (override === undefined && process.platform === "win32") for (const c of [...candidates]) candidates.push(`${c}.exe`);
 	for (const candidate of candidates) {
 		try {
 			accessSync(candidate, constants.X_OK);

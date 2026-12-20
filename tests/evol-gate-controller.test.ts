@@ -3,6 +3,7 @@ import { spawn } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import test from "node:test";
 import { setTranslator } from "../lib/evol/i18n.ts";
 import { translatorFromEnv } from "../lib/i18n/index.ts";
@@ -80,7 +81,7 @@ test("T05: an artifact changed after the snapshot no longer matches what was sig
 
 test("T08: six concurrent approvals produce six valid entries, no corruption", async (t) => {
 	const ctx = project(t);
-	const code = `import("${join(import.meta.dirname, "../lib/evol/controller.ts")}").then(m=>m.approveWithController(${JSON.stringify(ctx)},{phase:"briefing",approver:"p",artifacts:{}}))`;
+	const code = `import(${JSON.stringify(pathToFileURL(join(import.meta.dirname, "../lib/evol/controller.ts")).href)}).then(m=>m.approveWithController(${JSON.stringify(ctx)},{phase:"briefing",approver:"p",artifacts:{}}))`;
 	const children = Array.from({ length: 6 }, () => new Promise<number | null>((resolve) => {
 		spawn(process.execPath, ["--experimental-strip-types", "-e", code], { stdio: "ignore" }).on("exit", resolve);
 	}));

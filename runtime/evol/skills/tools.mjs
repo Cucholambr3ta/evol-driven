@@ -2,13 +2,14 @@
 // The external tools the audit leans on (D8): optional by nature, detected at run time, never installed here. If one
 // that is required (gitleaks, semgrep) is missing or fails, the skill is «no auditada»: an audit that could not run
 // must never read as an approval. Tests point each tool to a stub with EVOL_DRIVEN_TOOL_<NAME> (empty = not installed).
-import { spawnSync } from "node:child_process";
+import { spawnSync as spawnDirect } from "node:child_process";
 
 import { accessSync, constants, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, isAbsolute, join, relative, resolve } from "node:path";
 
 import { packageRoot } from "../paths.mjs";
+import { launcher } from "../process.mjs";
 
 
 import { finding } from "./report.mjs";
@@ -27,16 +28,24 @@ export const INSTALL_HINT                           = {
 	guarddog: "https://github.com/DataDog/guarddog",
 };
 
+/** `spawnSync` through the launcher: on Windows a stand-in or tool that is a script runs through its interpreter. */
+const spawnSync = ((bin        , args          , options        ) => {
+	const l = launcher(bin, args);
+	return spawnDirect(l.bin, l.args, options);
+})                      ;
+
 const envName = (name        )         => `EVOL_DRIVEN_TOOL_${name.toUpperCase().replaceAll("-", "_")}`;
 
 export function toolPath(name          , env                    = process.env)                {
 	const override = env[envName(name)];
-	const candidates =
+	const candidates           =
 		override !== undefined
 			? override === ""
 				? []
 				: [override]
 			: (env["PATH"] ?? "").split(delimiter).map((d) => join(d, name));
+	// Windows finds a program by its extension: `gitleaks` is `gitleaks.exe`
+	if (override === undefined && process.platform === "win32") for (const c of [...candidates]) candidates.push(`${c}.exe`);
 	for (const candidate of candidates) {
 		try {
 			accessSync(candidate, constants.X_OK);

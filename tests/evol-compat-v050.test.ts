@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import test from "node:test";
 import { defaultProbes, runDoctor } from "../lib/evol/doctor.ts";
 import type { DoctorProbes } from "../lib/evol/doctor.ts";
@@ -174,8 +174,8 @@ test("doctor warns, never fails, about what does not migrate: memory.wing and th
 });
 
 test("key location: EVOL_CONFIG_DIR wins, then XDG_CONFIG_HOME, then ~/.config; the product's own folder is never the 0.5 one", () => {
-	assert.equal(legacyKeyDir({ EVOL_CONFIG_DIR: "/a", XDG_CONFIG_HOME: "/b" }), join("/a", "keys"));
-	assert.equal(legacyKeyDir({ XDG_CONFIG_HOME: "/b" }), join("/b", "evol", "keys"));
+	assert.equal(legacyKeyDir({ EVOL_CONFIG_DIR: resolve("/a"), XDG_CONFIG_HOME: resolve("/b") }), join(resolve("/a"), "keys"));
+	assert.equal(legacyKeyDir({ XDG_CONFIG_HOME: resolve("/b") }), join(resolve("/b"), "evol", "keys"));
 	assert.ok(legacyKeyDir({}).endsWith(join(".config", "evol", "keys")));
 });
 

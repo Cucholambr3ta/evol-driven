@@ -7,7 +7,7 @@
 // agents are installed for that project, not here.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { generateAgents } from "../lib/evol/agents/generate.ts";
 import { loadDisciplines } from "../lib/evol/disciplines.ts";
 import { translatorFromEnv } from "../lib/i18n/index.ts";
@@ -38,7 +38,7 @@ function onDisk() {
 }
 
 const mode = process.argv.includes("--write") ? "write" : process.argv.includes("--check") ? "check" : undefined;
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
 	if (!mode) {
 		console.error("usage: build-evol-agents.mjs --write | --check");
 		process.exit(2);
