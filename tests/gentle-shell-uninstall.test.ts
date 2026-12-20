@@ -25,7 +25,7 @@ function write(path: string, text = "{}\n") {
 	writeFileSync(path, text);
 }
 
-/** A sandboxed $HOME holding a full Gentle Shell installation; the real home is never touched. */
+/** A sandboxed $HOME holding a full evol-driven installation; the real home is never touched. */
 function world() {
 	const root = realpathSync(mkdtempSync(join(tmpdir(), "self-uninstall-")));
 	const home = join(root, "home");
@@ -93,7 +93,7 @@ function untouched(w: World) {
 	assert.deepEqual(w.calls, []);
 }
 
-/** The indented lines of one plan section, such as "Remove Gentle Shell data:". */
+/** The indented lines of one plan section, such as "Remove evol-driven data:". */
 function section(out: string[], heading: string): string[] {
 	const start = out.findIndex((line) => line.startsWith(heading));
 	if (start < 0) return [];
@@ -107,7 +107,7 @@ async function refused(w: World, env: Record<string, string>, reason: RegExp) {
 	assert.match(w.err.join("\n"), reason, JSON.stringify(env));
 	assert.match(w.err.join("\n"), /Nothing was removed\./);
 	assert.deepEqual(w.calls, []);
-	assert.deepEqual(section(w.out, "Remove Gentle Shell data:"), ["  (refused, see below)"]);
+	assert.deepEqual(section(w.out, "Remove evol-driven data:"), ["  (refused, see below)"]);
 }
 
 test("unknown self-uninstall arguments are a usage error that removes nothing", async () => {
@@ -115,7 +115,7 @@ test("unknown self-uninstall arguments are a usage error that removes nothing", 
 		const w = world();
 		try {
 			assert.equal(await w.uninstall(args), 2);
-			assert.match(w.err.join("\n"), /usage: gentle-shell self-uninstall \[--dry-run\] \[--yes\] \[--include-shared\]/);
+			assert.match(w.err.join("\n"), /usage: evol-driven self-uninstall \[--dry-run\] \[--yes\] \[--include-shared\]/);
 			untouched(w);
 		} finally { w.cleanup(); }
 	}
@@ -146,7 +146,7 @@ test("without a terminal and without --yes it prints the plan and exits 2", asyn
 	} finally { w.cleanup(); }
 });
 
-test("--yes removes Gentle Shell's own data, then the package, then the empty ~/.gentle-shell, keeping shared configuration", async () => {
+test("--yes removes evol-driven's own data, then the package, then the empty ~/.gentle-shell, keeping shared configuration", async () => {
 	const w = world();
 	try {
 		assert.equal(await w.uninstall(["--yes"]), 0);
@@ -159,7 +159,7 @@ test("--yes removes Gentle Shell's own data, then the package, then the empty ~/
 		for (const name of ["profiles.json", "persona.json", "unknown.json"]) assert.equal(existsSync(join(w.config, name)), true, name);
 		assert.equal(existsSync(join(w.piHome, "settings.json")), true);
 		assert.deepEqual(w.questions, []);
-		assert.match(w.out.join("\n"), /Gentle Shell was removed\./);
+		assert.match(w.out.join("\n"), /evol-driven was removed\./);
 	} finally { w.cleanup(); }
 });
 
@@ -194,7 +194,7 @@ test("POSIX: the package manager runs as it was found, with no prefix", async ()
 	} finally { w.cleanup(); }
 });
 
-test("inside a Gentle Shell session the isolated home in PI_CODING_AGENT_DIR is not the user's Pi home", async () => {
+test("inside a evol-driven session the isolated home in PI_CODING_AGENT_DIR is not the user's Pi home", async () => {
 	const w = world();
 	try {
 		assert.equal(await w.uninstall(["--yes"], { env: { PI_CODING_AGENT_DIR: w.isolated, GENTLE_SHELL_USER_PI_HOME: w.piHome } }), 0, w.err.join("\n"));
@@ -236,7 +236,7 @@ test("--yes --include-shared also removes exactly the shared Gentle AI configura
 	} finally { w.cleanup(); }
 });
 
-test("the shared files are the Gentle AI configuration Gentle Shell writes", () => {
+test("the shared files are the Gentle AI configuration evol-driven writes", () => {
 	assert.deepEqual([...SHARED_CONFIG_FILES].sort(), [
 		"background-subagents.json", "banner.json", "builtin-codemode-optout.json", "double-esc-cancel.json",
 		"persona.json", "profiles.export.json", "profiles.json", "runtime-guardrails.json",
@@ -351,14 +351,14 @@ test("GENTLE_SHELL_HOME and GENTLE_PI_CONFIG_HOME select what is removed", async
 	} finally { w.cleanup(); }
 });
 
-test("a GENTLE_SHELL_HOME without Gentle Shell's ownership evidence is kept", async () => {
+test("a GENTLE_SHELL_HOME without evol-driven's ownership evidence is kept", async () => {
 	const w = world();
 	try {
 		const custom = join(w.root, "projects");
 		write(join(custom, "notes.txt"), "mine");
 		assert.equal(await w.uninstall(["--yes"], { env: { GENTLE_SHELL_HOME: custom } }), 0);
 		assert.equal(readFileSync(join(custom, "notes.txt"), "utf8"), "mine");
-		assert.match(w.out.join("\n"), /projects: not created by Gentle Shell/);
+		assert.match(w.out.join("\n"), /projects: not created by evol-driven/);
 	} finally { w.cleanup(); }
 });
 
@@ -541,20 +541,20 @@ test("a custom --home home that overlaps what would be removed is refused", asyn
 	} finally { w.cleanup(); }
 });
 
-test("main/ outside Gentle Shell's known layout is listed as not touched", async () => {
+test("main/ outside evol-driven's known layout is listed as not touched", async () => {
 	for (const extra of [join("myproject", "src.txt"), join("gentle-ai", "not-a-commit", "gentle-ai"), join("gentle-ai", SHA, "notes.txt"), join("packages", "notes.txt")]) {
 		const w = world();
 		try {
 			write(join(w.paths.main, extra), "mine");
 			assert.equal(await w.uninstall(["--yes"]), 0, extra);
 			assert.equal(readFileSync(join(w.paths.main, extra), "utf8"), "mine", extra);
-			assert.ok(section(w.out, "Kept:").some((line) => line.includes(`${w.paths.main}: not Gentle Shell's main-channel layout`)), extra);
+			assert.ok(section(w.out, "Kept:").some((line) => line.includes(`${w.paths.main}: not evol-driven's main-channel layout`)), extra);
 			assert.equal(existsSync(w.paths.channel), false);
 		} finally { w.cleanup(); }
 	}
 });
 
-test("main/ in Gentle Shell's known layout is removed", async () => {
+test("main/ in evol-driven's known layout is removed", async () => {
 	const w = world();
 	try {
 		write(join(w.paths.main, "packages", "gentle-pi-4.1.0-main.1f9d5e6423e3.tgz"), "tgz");
@@ -665,7 +665,7 @@ test("a failed removal stops before the package is removed", { skip: process.pla
 });
 
 // T6 (S6, S7): self-uninstall run from the bundled launcher removes the prefix's
-// own folders and exactly the PATH entry its receipt records; the Gentle Shell
+// own folders and exactly the PATH entry its receipt records; the evol-driven
 // home is shared data. POSIX fixtures use the real `current` symlink; the
 // Windows ones simulate the platform with real temporary paths.
 const BUNDLED_ID = "4.1.0-1.1.0";
@@ -773,7 +773,7 @@ test("bundled: --dry-run lists the PATH entry, the prefix's own folders, the sha
 		const removed = section(w.out, "Remove the bundled install:").join("\n");
 		for (const path of w.own) assert.ok(removed.includes(path), path);
 		assert.ok(removed.includes(`${w.prefix} itself`));
-		const shared = section(w.out, "Your Gentle Shell home").join("\n");
+		const shared = section(w.out, "Your evol-driven home").join("\n");
 		for (const path of Object.values(w.shared)) assert.ok(shared.includes(path), path);
 		const never = section(w.out, "Not touched:").join("\n");
 		for (const name of [join(".pi", "agent"), ".gentle-ai", ".engram"]) assert.ok(never.includes(join(w.home, name)), name);
@@ -791,11 +791,11 @@ test("bundled: --yes removes the PATH entry first, then the prefix's own folders
 		for (const path of [...w.kept, w.shared.config, join(w.shared.agent, "auth.json")]) assert.equal(existsSync(path), true, path);
 		assert.deepEqual(readdirSync(w.prefix).sort(), ["agent", "config.json"]);
 		assert.deepEqual(w.deferred, []);
-		assert.match(w.out.join("\n"), /Gentle Shell was removed\./);
+		assert.match(w.out.join("\n"), /evol-driven was removed\./);
 	} finally { w.cleanup(); }
 });
 
-test("bundled: --yes --include-shared also removes the Gentle Shell home, then the empty prefix, and nothing of the user's", posixOnly, async () => {
+test("bundled: --yes --include-shared also removes the evol-driven home, then the empty prefix, and nothing of the user's", posixOnly, async () => {
 	const w = bundledWorld();
 	try {
 		assert.equal(await w.uninstall(["--yes", "--include-shared"]), 0, w.err.join("\n"));
@@ -849,7 +849,7 @@ test("bundled: a PATH entry the user changed is kept, and the final message name
 		assert.equal(await w.uninstall(["--yes"], { pathEntry: "edited" }), 0, w.err.join("\n"));
 		const tail = w.out.slice(-2);
 		assert.match(tail[0], /The PATH entry was kept: .*\.zshrc still holds export PATH="\$PATH:.*# gentle-shell bundled install/);
-		assert.match(tail[1], /Gentle Shell was removed\./);
+		assert.match(tail[1], /evol-driven was removed\./);
 		assert.deepEqual(w.ownLeft(), []);
 	} finally { w.cleanup(); }
 });
@@ -902,7 +902,7 @@ test("bundled: a prefix that is not the real ~/.gentle-shell, or a Windows prefi
 	}
 });
 
-test("bundled: a Pi home inside the prefix is protected, except the session's own Gentle Shell home", posixOnly, async () => {
+test("bundled: a Pi home inside the prefix is protected, except the session's own evol-driven home", posixOnly, async () => {
 	const w = bundledWorld();
 	try {
 		assert.equal(await w.uninstall(["--yes", "--include-shared"], { env: { PI_CODING_AGENT_DIR: w.shared.agent } }), 1);
@@ -972,7 +972,7 @@ test("bundled on Windows: the user Path entry goes first, the running node.exe, 
 		assert.deepEqual(readdirSync(nodeDir), ["node.exe"]);
 		assert.deepEqual(readdirSync(join(w.prefix, "bin")), ["gentle-shell.cmd"]);
 		assert.match(w.out.join("\n"), /after this command exits/);
-		// The Gentle Shell home lives outside the prefix on Windows and stays.
+		// The evol-driven home lives outside the prefix on Windows and stays.
 		assert.equal(existsSync(join(w.shared.agent, "auth.json")), true);
 	} finally { w.cleanup(); }
 });
@@ -1037,14 +1037,14 @@ test("bundled: --include-shared removes the home with its settings, so no npmCom
 });
 
 // #2201: the standalone isolated home keeps its config in ~/.gentle-shell/gentle-ai.
-test("Gentle Shell's own config folder next to the isolated home is removed; the shared config home keeps its rule", async () => {
+test("evol-driven's own config folder next to the isolated home is removed; the shared config home keeps its rule", async () => {
 	const w = world();
 	try {
 		const own = join(w.shell, "gentle-ai");
 		write(join(own, "profiles.json"));
 		write(join(own, "persona.json"));
 		assert.equal(await w.uninstall(["--dry-run"]), 0);
-		assert.ok(section(w.out, "Remove Gentle Shell data:").some((line) => line.includes(own)), w.out.join("\n"));
+		assert.ok(section(w.out, "Remove evol-driven data:").some((line) => line.includes(own)), w.out.join("\n"));
 		assert.equal(await w.uninstall(["--yes"]), 0);
 		assert.equal(existsSync(own), false);
 		assert.equal(existsSync(w.shell), false);
@@ -1052,7 +1052,7 @@ test("Gentle Shell's own config folder next to the isolated home is removed; the
 	} finally { w.cleanup(); }
 });
 
-test("the gentle-ai folder next to a custom GENTLE_SHELL_HOME is kept: it may not be Gentle Shell's", async () => {
+test("the gentle-ai folder next to a custom GENTLE_SHELL_HOME is kept: it may not be evol-driven's", async () => {
 	const w = world();
 	try {
 		const custom = join(w.root, "elsewhere", "agent");

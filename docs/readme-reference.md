@@ -1,5 +1,7 @@
 # README technical reference
 
+> **evol-driven** is based on gentle-shell (MIT). This reference is inherited from that project and is being moved to the Evol brand gradually: commands, flags and behavior described for the launcher are those of `evol-driven`; internal names such as `GENTLE_*` variables and `~/.gentle-shell` paths are kept until their own migration. For the evol flow (phases, gate, agents, skills) read [docs/evol](evol/flujo.en.md). Sections about retired channels (`upgrade`, `desktop`, `self-uninstall` of the old installer) describe inherited behavior and are not part of 0.1.0.
+
 This reference preserves detailed installation, configuration, ODD, runtime, and contributor material previously carried by the README. Start with the [README](../README.md) for the product overview; use this document when you need operational detail. Historical compatibility and authority passages remain reference material, not newly endorsed operator instructions.
 
 
@@ -101,7 +103,7 @@ controls titles in these files; existing Herdr behavior is unchanged.
 
 ## Desktop session snapshot
 
-Interactive top-level Gentle Shell sessions also keep a bounded JSON snapshot of
+Interactive top-level evol-driven sessions also keep a bounded JSON snapshot of
 everything the terminal UI shows (model, profile, context, cost, plan usage,
 permission mode, todo, changes, subagents, jobs, review, stats, activity and the
 open question) under `<agentDir>/desktop/sessions/<sessionId>.json`, for the
@@ -127,12 +129,12 @@ title, prefixed with `◐`. No phase, working/verifying label or tool fallback i
 used; prompts, tool arguments, output and Todo notes never supply text. Missing,
 invalid or empty active titles clear the display. Children, RPC/print modes and
 missing Herdr/socket contexts do not publish. The packaged extension loads through
-`gentle-shell`, including its isolated home; loading does not change your config.
+`evol-driven`, including its isolated home; loading does not change your config.
 
 Herdr 0.8.2/protocol 20 needs **two separate rows**, not a newline inside a token:
 add `['$summary'], ['$summary2']` to the Agents sidebar rows in your config.
 Inside a Herdr pane, `/gentle:doctor` shows whether publishing is active and this
-read-only setup hint; Gentle Shell never edits Herdr config. Configure the Herdr
+read-only setup hint; evol-driven never edits Herdr config. Configure the Herdr
 client that displays the session (also over SSH), then reload or restart Herdr.
 The first row is `◐ title`; the extension prefixes the optional continuation with
 two spaces, though Herdr may normalize leading whitespace.
@@ -156,8 +158,8 @@ Source `gentle:activity` owns only `summary`/`summary2`, not lifecycle. Updates 
 latest-only, serialized and best-effort offline, with a 30-second TTL refreshed every
 10 seconds while active. Each report clears an unused second row; idle, session
 changes and shutdown clear both. TTL expiry covers abrupt exits. The pane's lifecycle
-reporter (Gentle Shell's own, or Herdr's managed bridge; see [Herdr lifecycle bridge](#herdr-lifecycle-bridge))
-remains lifecycle authority, and summaries carry its agent label (`gentle-shell` or `pi`). Reports invoke `HERDR_BIN_PATH` when supplied,
+reporter (evol-driven's own, or Herdr's managed bridge; see [Herdr lifecycle bridge](#herdr-lifecycle-bridge))
+remains lifecycle authority, and summaries carry its agent label (`evol-driven` or `pi`). Reports invoke `HERDR_BIN_PATH` when supplied,
 otherwise `herdr` from `PATH`, without a shell.
 
 ## Navigation
@@ -192,13 +194,13 @@ otherwise `herdr` from `PATH`, without a shell.
 
 ## TPS notifications
 
-Gentle Shell and the `gentle-pi` Pi package automatically load the TPS extension; no separate installation or command is needed. In UI-enabled sessions it shows an informational notification such as `TPS 410.0 tok/s. out 1,025, in 1,750, cache r/w 4,100/50, total 6,925, 2.5s` at the end of a run.
+evol-driven and the `evol-driven` Pi package automatically load the TPS extension; no separate installation or command is needed. In UI-enabled sessions it shows an informational notification such as `TPS 410.0 tok/s. out 1,025, in 1,750, cache r/w 4,100/50, total 6,925, 2.5s` at the end of a run.
 
 The notification sums the reported usage of assistant messages in that run. TPS is output tokens divided by elapsed wall time from `agent_start` to `agent_end`, including tool execution and waits within the run; it is not model-only streaming speed. Automatic retries and queued follow-ups can start separate runs and produce separate notifications. Runs without a start, positive elapsed time, positive output, or a UI do not produce a notification.
 
-An old manually installed `tps.ts` (for example, `.pi/extensions/tps.ts`) may produce duplicate notifications alongside the bundled extension. Disable or remove that manual copy yourself if you do not want both; Gentle Shell does not delete it.
+An old manually installed `tps.ts` (for example, `.pi/extensions/tps.ts`) may produce duplicate notifications alongside the bundled extension. Disable or remove that manual copy yourself if you do not want both; evol-driven does not delete it.
 
-The notification can be turned off in `/gentle:customize` under **Notifications**, with the `TPS usage notification` rows: the preference persists in the gentle-pi config home as `tps.json` (schema `gentle-pi.tps/v1`, `enabled` boolean, default enabled) and applies from the next agent run without a reload. A missing, malformed or unreadable file keeps notifying, and an explicit toggle in the card replaces a malformed file.
+The notification can be turned off in `/gentle:customize` under **Notifications**, with the `TPS usage notification` rows: the preference persists in the evol-driven config home as `tps.json` (schema `gentle-pi.tps/v1`, `enabled` boolean, default enabled) and applies from the next agent run without a reload. A missing, malformed or unreadable file keeps notifying, and an explicit toggle in the card replaces a malformed file.
 
 ## Audio notifications
 
@@ -228,43 +230,43 @@ Callers own keyboard policy, theme state, and business actions.
 
 **Bash UI tradeoff:** `quiet-tools` leaves Bash execution and UI to Pi, preserving configured `shellPath` and shell prefixes. Bash no longer uses Gentle's quiet cards or direct-command lifecycle renderer; the six other quiet tool cards and codemode remain unchanged.
 
-**Migration note:** Do not enable `pi-tool-cards` and `quiet-tools` together: Pi rejects duplicate `read`, `edit`, and `write` registrations. Disable or remove the standalone package during migration; gentle-pi does not change those package registrations or delete that repository. The global fullscreen setting described below is a separate install-time change.
+**Migration note:** Do not enable `pi-tool-cards` and `quiet-tools` together: Pi rejects duplicate `read`, `edit`, and `write` registrations. Disable or remove the standalone package during migration; evol-driven does not change those package registrations or delete that repository. The global fullscreen setting described below is a separate install-time change.
 
 ## Install
 
 Two paths reach the same package. Path A stays standalone; Path B installs into an existing pi.
 
-### Path A: standalone `gentle-shell` (recommended, no pi changes)
+### Path A: standalone `evol-driven` (recommended, no pi changes)
 
 ```bash
-npm i -g gentle-pi
+npm i -g evol-driven
 
 # Own home, never touches your pi install
-gentle-shell
+evol-driven
 
 # Reuse your pi sign-ins, models and chats instead
-gentle-shell --link
+evol-driven --link
 ```
 
-`gentle-shell` alone starts in its own home, `~/.gentle-shell/agent`, with its own settings in `~/.gentle-shell/gentle-ai` ([config home](#config-home)). `gentle-shell --link` reuses `~/.pi/agent` as-is. Run `gentle-shell home link` to make `--link` the default, or `gentle-shell home import-pi` to copy your pi sign-ins into the separate home instead ([`home` subcommand](#home-subcommand-and-gentle-shellconfigjson)). Full flags, env vars, and modes: [gentle-shell launcher](#gentle-shell-launcher).
+`evol-driven` alone starts in its own home, `~/.gentle-shell/agent`, with its own settings in `~/.gentle-shell/gentle-ai` ([config home](#config-home)). `evol-driven --link` reuses `~/.pi/agent` as-is. Run `evol-driven home link` to make `--link` the default, or `evol-driven home import-pi` to copy your pi sign-ins into the separate home instead ([`home` subcommand](#home-subcommand-and-gentle-shellconfigjson)). Full flags, env vars, and modes: [evol-driven launcher](#gentle-shell-launcher).
 
 ### Path B: inside an existing pi
 
 ```bash
-pi install npm:gentle-pi
+pi install npm:evol-driven
 ```
 
-This installs the current npm release from the `latest` dist-tag. For a reproducible pin, use `pi install npm:gentle-pi@<version>` with a published version. Restart Pi after installation, then run `gentle-ai sync`. Check the [published releases](https://github.com/Gentleman-Programming/gentle-shell/releases) for version-specific runtime and provider-contract pairing.
+This installs the current npm release from the `latest` dist-tag. For a reproducible pin, use `pi install npm:evol-driven@<version>` with a published version. Restart Pi after installation, then run `gentle-ai sync`. Check the [published releases](https://github.com/Gentleman-Programming/gentle-shell/releases) for version-specific runtime and provider-contract pairing.
 
 ### Source checkout
 
-This checkout declares `gentle-pi` `5.1.0` in [`package.json`](../package.json), with a package-local Gentle AI `v5.1.0` pin. Checkout metadata alone is not proof of npm publication; verify the registry version and its release workflow.
+This checkout declares `evol-driven` `5.1.0` in [`package.json`](../package.json), with a package-local Gentle AI `v5.1.0` pin. Checkout metadata alone is not proof of npm publication; verify the registry version and its release workflow.
 
 ### Pi compatibility
 
-The current package requires Pi 1.2.0 or newer and Node 24 or newer (D7). Development tests resolve Pi through the open `>=1.0.0` development range. The private Vim editor adapter admits only the audited Pi `0.99.1`, `0.99.2`, `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`, `1.4.0`, `1.5.0`, `1.5.1`, `1.5.2`, `1.6.0`, `1.6.1`, `1.7.0`, and `1.8.0` releases; any other release keeps ordinary prompt editing until its editor is audited. Use the latest Pi release; gentle-pi does not update your installed Pi automatically. Children, including any `GENTLE_PI_AGENTS_PI` override, must emit `agent_settled`: `agent_end` records a run's output but is not completion because retries or queued continuations may follow.
+The current package requires Pi 1.2.0 or newer and Node 24 or newer (D7). Development tests resolve Pi through the open `>=1.0.0` development range. The private Vim editor adapter admits only the audited Pi `0.99.1`, `0.99.2`, `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`, `1.4.0`, `1.5.0`, `1.5.1`, `1.5.2`, `1.6.0`, `1.6.1`, `1.7.0`, and `1.8.0` releases; any other release keeps ordinary prompt editing until its editor is audited. Use the latest Pi release; evol-driven does not update your installed Pi automatically. Children, including any `GENTLE_PI_AGENTS_PI` override, must emit `agent_settled`: `agent_end` records a run's output but is not completion because retries or queued continuations may follow.
 
-The [`v2.6.0` release](https://github.com/Gentleman-Programming/gentle-shell/releases/tag/v2.6.0) added persistent registered worktrees and grouped `/gentle:changes` views; fuller workspace interaction details are in the [Gentle Shell reference](gentle-shell.md). It also adds named atomic `/gentle:profiles`, native review intended-untracked selection and provider continuations, and opt-in custom ask responses. Pi recognizes its global Git-managed package path; subsystems install with explicit recovery guidance when npm lifecycle work was skipped. Windows keeps child consoles hidden and fixes ownership mode; Gentle Todo keeps the next pending task visible when collapsed.
+The [`v2.6.0` release](https://github.com/Gentleman-Programming/gentle-shell/releases/tag/v2.6.0) added persistent registered worktrees and grouped `/gentle:changes` views; fuller workspace interaction details are in the [evol-driven reference](gentle-shell.md). It also adds named atomic `/gentle:profiles`, native review intended-untracked selection and provider continuations, and opt-in custom ask responses. Pi recognizes its global Git-managed package path; subsystems install with explicit recovery guidance when npm lifecycle work was skipped. Windows keeps child consoles hidden and fixes ownership mode; Gentle Todo keeps the next pending task visible when collapsed.
 
 ### Install-time fullscreen
 
@@ -278,25 +280,25 @@ Malformed/nonobject JSON, symlink/nonregular settings, unsafe paths, or a busy s
 
 The primary prompt waits up to 3000 ms for native RDD status. On machines with slow process startup, set `GENTLE_PI_RDD_STATUS_TIMEOUT_MS` to a positive decimal integer from 1 to 10000 to choose a bounded wait; missing, malformed or out-of-range values keep the 3000 ms default. The limit includes waiting for an already-running startup status read and does not retry it after the deadline. A timeout means status is unavailable, not that RDD is off: the host keeps a last-known on status or renders unknown. Failed reads retain the existing 30-second memo to avoid repeated process launches. This setting does not change native review deadlines, consent or authorization.
 
-Native RDD was introduced in `gentle-pi` `v0.15.0` on 2026-07-10 with bounded review transactions. Current releases include native RDD; use the [installation guidance above](#path-b-inside-an-existing-pi) for the current npm release or an explicit version pin. The introduction version is historical context, not a separate stable/unstable release line.
+Native RDD was introduced in `evol-driven` `v0.15.0` on 2026-07-10 with bounded review transactions. Current releases include native RDD; use the [installation guidance above](#path-b-inside-an-existing-pi) for the current npm release or an explicit version pin. The introduction version is historical context, not a separate stable/unstable release line.
 
 RDD is optional and on by default (since Gentle AI v4.0.0). Open `/gentle:rdd` to inspect the effective mode and deciding source, then explicitly select a repository or machine-wide action. The RDD entry in `/gentle:customize` shows the state checked when the card opened; explicitly applying it closes Customize and opens the same selector with fresh status. Highlighting the entry does not change RDD. Cancelling leaves both unchanged. Repository enable clears a clone-local off but cannot override machine-wide off; machine-wide enable does not clear a clone-local off. `/gentle:review-mode status|enable|disable` retains its existing clone-local behavior. These controls neither grant provider review consent nor change permission modes. The `.git/gentle-ai/candidate-views` parent must sit on a filesystem that honors private POSIX modes (or equivalent Windows ACLs); WSL DrvFS mounts without metadata can reject START before lineage creation.
 
-The source checkout's RDD integration installs Gentle AI only into its private `.gentle-ai/` directory. Darwin and Linux use pinned release assets with asset and executable SHA-256 verification (signed archives for source pin `v5.1.0`; raw prerelease binaries only under a prerelease pin). Windows x64 and arm64 build the exact `v5.1.0` source tag from the `/v5` Go module with a local Go 1.25.10+ toolchain, a sealed Go environment, `GOTOOLCHAIN=local`, and `GOSUMDB=sum.golang.org`; it does not download Go automatically (the [installation wizard](install-wizard.md#pinned-go) can put its own pinned Go first on PATH for that build). Go runs in a short private directory under the system temp directory, never inside the package, because a deep pnpm store path pushes Go's working directories past MAX_PATH; a failed build prints its whole cause chain with the failing command's output tail. Windows provenance is Go-toolchain plus SumDB evidence and postinstall tamper detection, **not** Authenticode or protection against a malicious joint binary-and-manifest replacement. Package-private locks coordinate cooperative concurrent or crashed installers; their tombstones fail closed. A malicious same-user process with write access to package-private `node_modules` is outside that protocol because it can already replace package code, binary, or manifest, and portable Node has no pathname-delete CAS. It never uses `PATH` or a global `gentle-ai` installation. For development or offline installs only, set `GENTLE_PI_SKIP_GENTLE_AI_INSTALL=1`; native review operations then fail closed with an actionable `package-local-binary-missing` error. To recover explicitly, if `GENTLE_PI_SKIP_GENTLE_AI_INSTALL` is set, remove or unset it before changing to the installed `gentle-pi` package directory. Then run `node scripts/install-gentle-ai.mjs`. This invokes the package-owned installer without relying on a global binary or npm configuration change. A missing binary can result from skipped lifecycle scripts, but does not prove that lifecycle scripts were disabled.
+The source checkout's RDD integration installs Gentle AI only into its private `.gentle-ai/` directory. Darwin and Linux use pinned release assets with asset and executable SHA-256 verification (signed archives for source pin `v5.1.0`; raw prerelease binaries only under a prerelease pin). Windows x64 and arm64 build the exact `v5.1.0` source tag from the `/v5` Go module with a local Go 1.25.10+ toolchain, a sealed Go environment, `GOTOOLCHAIN=local`, and `GOSUMDB=sum.golang.org`; it does not download Go automatically (the [installation wizard](install-wizard.md#pinned-go) can put its own pinned Go first on PATH for that build). Go runs in a short private directory under the system temp directory, never inside the package, because a deep pnpm store path pushes Go's working directories past MAX_PATH; a failed build prints its whole cause chain with the failing command's output tail. Windows provenance is Go-toolchain plus SumDB evidence and postinstall tamper detection, **not** Authenticode or protection against a malicious joint binary-and-manifest replacement. Package-private locks coordinate cooperative concurrent or crashed installers; their tombstones fail closed. A malicious same-user process with write access to package-private `node_modules` is outside that protocol because it can already replace package code, binary, or manifest, and portable Node has no pathname-delete CAS. It never uses `PATH` or a global `gentle-ai` installation. For development or offline installs only, set `GENTLE_PI_SKIP_GENTLE_AI_INSTALL=1`; native review operations then fail closed with an actionable `package-local-binary-missing` error. To recover explicitly, if `GENTLE_PI_SKIP_GENTLE_AI_INSTALL` is set, remove or unset it before changing to the installed `evol-driven` package directory. Then run `node scripts/install-gentle-ai.mjs`. This invokes the package-owned installer without relying on a global binary or npm configuration change. A missing binary can result from skipped lifecycle scripts, but does not prove that lifecycle scripts were disabled.
 
-Recommended companion packages, into the standalone `gentle-shell` home:
+Recommended companion packages, into the standalone `evol-driven` home:
 
 ```bash
-gentle-shell install npm:pi-intercom
-gentle-shell install npm:gentle-engram
-gentle-shell install npm:pi-web-access
-gentle-shell install npm:pi-lens
-gentle-shell install npm:@juicesharp/rpiv-ask-user-question
+evol-driven install npm:pi-intercom
+evol-driven install npm:gentle-engram
+evol-driven install npm:pi-web-access
+evol-driven install npm:pi-lens
+evol-driven install npm:@juicesharp/rpiv-ask-user-question
 ```
 
-`--link` before the subcommand (for example `gentle-shell --link install npm:pi-intercom`) targets `~/.pi/agent` instead of the isolated home.
+`--link` before the subcommand (for example `evol-driven --link install npm:pi-intercom`) targets `~/.pi/agent` instead of the isolated home.
 
-Or, when `gentle-pi` is installed inside an existing pi:
+Or, when `evol-driven` is installed inside an existing pi:
 
 ```bash
 pi install npm:pi-intercom
@@ -312,7 +314,7 @@ Then start Pi in a project:
 pi
 ```
 
-`gentle-pi` installs delegation and review agents at startup. Substantial ODD work tracks progress in a project feature document; no separate workflow setup is required.
+`evol-driven` installs delegation and review agents at startup. Substantial ODD work tracks progress in a project feature document; no separate workflow setup is required.
 
 ### Base references for review
 
@@ -331,39 +333,39 @@ An orphan branch with commits and no parent has no branch point to name as `base
 - Create an empty root commit to open the branch: `git commit --allow-empty -m "chore: open the feature branch"`. The next commit can then use that root commit as its `baseRef`.
 - Omit `baseRef` while the branch is still unborn (no commits yet); the review uses Git's empty tree as the base automatically.
 
-## gentle-shell launcher
+## evol-driven launcher
 
-`gentle-shell` (installed by `npm i -g gentle-pi`, exposed as the package's `bin`) opens pi with the Gentle Shell package loaded, without installing it into your pi agent or touching its `settings.json`. It is a thin `bin/evol-driven.mjs` wrapper around the pure, unit-tested `lib/gentle-shell-launcher.ts` (built to `runtime/gentle-shell-launcher.mjs`); the wrapper owns process, filesystem, and child-process wiring only.
+`evol-driven` (installed by `npm i -g evol-driven`, exposed as the package's `bin`) opens pi with the evol-driven package loaded, without installing it into your pi agent or touching its `settings.json`. It is a thin `bin/evol-driven.mjs` wrapper around the pure, unit-tested `lib/gentle-shell-launcher.ts` (built to `runtime/gentle-shell-launcher.mjs`); the wrapper owns process, filesystem, and child-process wiring only.
 
 ```bash
-gentle-shell [options] [-- pi-args...]
-gentle-shell home [link|isolated|<path>]
-gentle-shell [home selectors] setup [--dry-run]
-gentle-shell upgrade [--channel release|main]
-gentle-shell upgrade --rollback
-gentle-shell update [pi|self|--self|--all] [--latest]
-gentle-shell self-uninstall [--dry-run] [--yes] [--include-shared]
-gentle-shell desktop [--yes] [--no-open] | --status | --uninstall
+evol-driven [options] [-- pi-args...]
+evol-driven home [link|isolated|<path>]
+evol-driven [home selectors] setup [--dry-run]
+evol-driven upgrade [--channel release|main]
+evol-driven upgrade --rollback
+evol-driven update [pi|self|--self|--all] [--latest]
+evol-driven self-uninstall [--dry-run] [--yes] [--include-shared]
+evol-driven desktop [--yes] [--no-open] | --status | --uninstall
 ```
 
 ### Flags
 
 | Flag | Effect |
 | --- | --- |
-| `--link` | Home is your own pi home: `GENTLE_SHELL_USER_PI_HOME` when a Gentle Shell session recorded it (so `--link` run from inside an isolated session reaches your original pi, not the isolated home), otherwise `PI_CODING_AGENT_DIR` or `~/.pi/agent`. Reuses your existing pi sign-ins, models, and chats; never writes to its `settings.json`. |
+| `--link` | Home is your own pi home: `GENTLE_SHELL_USER_PI_HOME` when a evol-driven session recorded it (so `--link` run from inside an isolated session reaches your original pi, not the isolated home), otherwise `PI_CODING_AGENT_DIR` or `~/.pi/agent`. Reuses your existing pi sign-ins, models, and chats; never writes to its `settings.json`. |
 | `--isolated` | Home is `GENTLE_SHELL_HOME` or `~/.gentle-shell/agent`, with its own settings in `~/.gentle-shell/gentle-ai` ([config home](#config-home)); a custom `GENTLE_SHELL_HOME` outside a `.gentle-shell` folder keeps `~/.pi/gentle-ai`. No credential seeding. Default when nothing else is configured. |
 | `--home <path>` | Home is the given directory. |
-| `--package-root <dir>` | Force this directory as the gentle-pi package to load, taking over from any conflicting package the target `settings.json` already declares (see "Loading the package" below). |
+| `--package-root <dir>` | Force this directory as the evol-driven package to load, taking over from any conflicting package the target `settings.json` already declares (see "Loading the package" below). |
 | `--help`, `-h` | Print usage (flags, commands, env vars) and exit 0. |
-| `--version` | Print `gentle-shell <version>`, `pi <version>`, and `home <mode> <dir>`, then exit 0. |
+| `--version` | Print `evol-driven <version>`, `pi <version>`, and `home <mode> <dir>`, then exit 0. |
 | `--version --json` | Print the same facts as one JSON line for programs, then exit 0: `{"schema":"gentle-shell.version/v1","gentleShell":"<version>","pi":"<version>"\|null,"home":{"mode":"link"\|"isolated"\|"path","dir":"<dir>"}}`. `pi` is `null` when Pi is installed but its version could not be read; with no Pi installed at all, it fails like `--version`, with the missing-Pi message on stderr and exit 1. `--json` belongs to the launcher only together with `--version` and no other Pi argument; anywhere else (including after `--`) it is forwarded to Pi. |
-| `--` | Everything after is forwarded to pi verbatim, even text that looks like a `gentle-shell` flag. |
+| `--` | Everything after is forwarded to pi verbatim, even text that looks like a `evol-driven` flag. |
 
-`--link`, `--isolated`, and `--home` are mutually exclusive; combining two is a usage error, as is `--home` or `--home=` with an empty value. Effective-home precedence: an explicit flag wins, then the persisted `home` subcommand choice, then the `--isolated` default. Every argument gentle-shell does not recognize — `--mode rpc`, `-p "..."`, etc. — is forwarded to pi unchanged.
+`--link`, `--isolated`, and `--home` are mutually exclusive; combining two is a usage error, as is `--home` or `--home=` with an empty value. Effective-home precedence: an explicit flag wins, then the persisted `home` subcommand choice, then the `--isolated` default. Every argument evol-driven does not recognize — `--mode rpc`, `-p "..."`, etc. — is forwarded to pi unchanged.
 
 ### Config home
 
-Gentle Shell keeps its settings (profiles, models, banner, vim, permission mode
+evol-driven keeps its settings (profiles, models, banner, vim, permission mode
 and the other `/gentle:*` preferences) in one config home. Every reader uses the
 same rule, in this order:
 
@@ -374,10 +376,10 @@ same rule, in this order:
    launcher tells Pi through `GENTLE_SHELL_CONFIG_HOME`.
 4. Otherwise `~/.pi/gentle-ai`: `--link`, a custom `--home <path>`, a custom
    `GENTLE_SHELL_HOME` outside a `.gentle-shell` folder (its parent may be any
-   folder, such as your home, so Gentle Shell never claims a `gentle-ai` folder
-   there), and gentle-pi installed inside Pi (Path B).
+   folder, such as your home, so evol-driven never claims a `gentle-ai` folder
+   there), and evol-driven installed inside Pi (Path B).
 
-So a standalone install and a Pi install with gentle-pi no longer share one
+So a standalone install and a Pi install with evol-driven no longer share one
 store. Wherever this document names `~/.pi/gentle-ai` for a user setting, the
 isolated home uses `~/.gentle-shell/gentle-ai` instead.
 
@@ -391,9 +393,9 @@ continues. Once the folder exists, nothing is copied again. With an explicit
 
 **Files that stay in `~/.pi/gentle-ai`.** The main channel's install-level state
 (`channel.json`, `dev-binary.json`, `main/` and `tools/go`) is written by the
-installer and `gentle-shell upgrade`, outside any session, so it keeps
+installer and `evol-driven upgrade`, outside any session, so it keeps
 `GENTLE_PI_CONFIG_HOME` or `~/.pi/gentle-ai` for every home and is not copied.
-Gentle AI runs that Gentle Shell starts from the isolated home get the same
+Gentle AI runs that evol-driven starts from the isolated home get the same
 folder the bundled way (`GENTLE_AI_PI_CONFIG_DIR`, plus `GENTLE_PI_CONFIG_HOME`
 set to its parent for Gentle AI 4.0.0). A Gentle AI release that ignores both
 still writes `persona.json` to `~/.pi/gentle-ai`, so `setup` restores both
@@ -401,9 +403,9 @@ persona files.
 
 ### `home` subcommand and `~/.gentle-shell/config.json`
 
-`gentle-shell home` alone prints the effective mode and directory (`<mode> <dir>`) without persisting anything. `gentle-shell home link`, `gentle-shell home isolated`, or `gentle-shell home <path>` persists that choice to `~/.gentle-shell/config.json` as `{"home": "link" | "isolated" | "<path>"}`, so a later plain `gentle-shell` picks it up; a flag on a given invocation still overrides the persisted config without rewriting it.
+`evol-driven home` alone prints the effective mode and directory (`<mode> <dir>`) without persisting anything. `evol-driven home link`, `evol-driven home isolated`, or `evol-driven home <path>` persists that choice to `~/.gentle-shell/config.json` as `{"home": "link" | "isolated" | "<path>"}`, so a later plain `evol-driven` picks it up; a flag on a given invocation still overrides the persisted config without rewriting it.
 
-`gentle-shell [--isolated | --home <path>] home import-pi [--dry-run]` copies your pi sign-ins into a separate home instead of sharing them with `--link`. The source is your own pi home, resolved like `--link` (`GENTLE_SHELL_USER_PI_HOME`, then `PI_CODING_AGENT_DIR`, then `~/.pi/agent`); the target is the resolved home (a flag, then the persisted choice, then the isolated default). It copies only:
+`evol-driven [--isolated | --home <path>] home import-pi [--dry-run]` copies your pi sign-ins into a separate home instead of sharing them with `--link`. The source is your own pi home, resolved like `--link` (`GENTLE_SHELL_USER_PI_HOME`, then `PI_CODING_AGENT_DIR`, then `~/.pi/agent`); the target is the resolved home (a flag, then the persisted choice, then the isolated default). It copies only:
 
 - `auth.json`, written with mode `0600`, and `mcp.json`, with its source mode, each only when the target has no such file;
 - `defaultProvider`, `defaultModel` and `defaultThinkingLevel` from the source `settings.json`, each only when the target `settings.json` lacks that key. Every other target key stays as it was; the file is rewritten atomically, and only when a key is added.
@@ -414,21 +416,21 @@ Tradeoff: `--link` shares one credential store with pi; `import-pi` duplicates i
 
 ### Managing packages
 
-`gentle-shell install npm:<pkg>`, `gentle-shell remove ...`, `gentle-shell list`, `gentle-shell update ...`, `gentle-shell config`, and `gentle-shell auth ...` run pi's own commands against the resolved home — the `--isolated` home by default, or your own pi home with `--link`. A launcher flag before the subcommand (`--link`, `--isolated`, `--home <path>`) still selects which home the subcommand runs against. Running `gentle-shell install npm:gentle-pi` inside the isolated home is unnecessary: the launcher already loads the Gentle Shell package itself (see "Loading the package" below).
+`evol-driven install npm:<pkg>`, `evol-driven remove ...`, `evol-driven list`, `evol-driven update ...`, `evol-driven config`, and `evol-driven auth ...` run pi's own commands against the resolved home — the `--isolated` home by default, or your own pi home with `--link`. A launcher flag before the subcommand (`--link`, `--isolated`, `--home <path>`) still selects which home the subcommand runs against. Running `evol-driven install npm:evol-driven` inside the isolated home is unnecessary: the launcher already loads the evol-driven package itself (see "Loading the package" below).
 
-`gentle-shell list` and extension updates follow that same home selection. `gentle-shell update --extensions-only` preserves Pi's extension-only command; `--extensions`, package targets, and model updates also stay with Pi. In a bundled Shell-owned home, `gentle-shell update --extensions` also updates the unversioned Shell-managed `gentle-engram` Pi package. Pi's normal startup package-update notice lists it when newer; opening Shell does not install that update. The native Engram executable is separate.
+`evol-driven list` and extension updates follow that same home selection. `evol-driven update --extensions-only` preserves Pi's extension-only command; `--extensions`, package targets, and model updates also stay with Pi. In a bundled Shell-owned home, `evol-driven update --extensions` also updates the unversioned Shell-managed `gentle-engram` Pi package. Pi's normal startup package-update notice lists it when newer; opening Shell does not install that update. The native Engram executable is separate.
 
-`gentle-shell update` updates the selected Pi through its verified npm or pnpm global owner, avoiding Pi's self-update refusal for pnpm v11 linked stores. Ownership requires successful global listing JSON, an exact canonical listed package-root/CLI match, and binding to the selected runtime. An adjacent peer (the launcher's `bundled` runtime) is supplied by the exact listed `gentle-pi` package: that Shell package is reinstalled at its current version so the manager re-resolves the peer (a main-channel `<version>-main.<sha12>` Shell, which is never published, from the tarball `gentle-shell upgrade --channel main` packed under `<config home>/main/packages/` (an absolute `GENTLE_PI_CONFIG_HOME`, else `~/.pi/gentle-ai`; a relative override is refused), refusing without installation when it is missing and naming `gentle-shell upgrade --channel release` then `--channel main` as the rebuild path), and a separate global Pi is never the target, because updating it leaves the peer a Shell install runs unchanged. A `PATH` or `GENTLE_SHELL_PI` runtime is supplied only by its own listed global Pi package; when that executable is a package-manager shim (pnpm's POSIX shim, a `.cmd`), Shell follows the single `dist/bundle/cli.js` it names, relative to the shim's directory, and refuses shims naming none or several. Pi and Shell are never installed together in a comma group, and unrelated packages are never reinstalled. Merely residing under `PNPM_HOME` proves nothing. Adjacent peers resolve where the package manager places them: nested under the Shell package (npm), beside it in pnpm's linked store, or in the global group's own `node_modules`. Linked Pi entries remain rejected. A source-linked Shell instead updates its exact checkout's local Pi, without replacing its global link: single-project Git roots only, an npm/pnpm `packageManager` declaration (pnpm at least that version; npm exact) and matching available version, a direct registry Pi range, and one matching lockfile are required. Multi-project/ancestor workspaces and conflicting lockfiles refuse before installation. Root-only pnpm configuration is retained after read-only manager queries prove a sole root project; updates do not ignore or rewrite its security policy. The named update disables lifecycle scripts and range changes, but may update Pi's transitive lockfile graph. pnpm updates additionally require that the actual old global group contains only the target top-level package: aggregated listings may contain other, separate groups, but shared groups are rejected because pnpm can remove the whole old group. Unknown, malformed, failed, or ambiguous ownership refuses before installation; update unsupported layouts with their supplying package manager.
+`evol-driven update` updates the selected Pi through its verified npm or pnpm global owner, avoiding Pi's self-update refusal for pnpm v11 linked stores. Ownership requires successful global listing JSON, an exact canonical listed package-root/CLI match, and binding to the selected runtime. An adjacent peer (the launcher's `bundled` runtime) is supplied by the exact listed `evol-driven` package: that Shell package is reinstalled at its current version so the manager re-resolves the peer (a main-channel `<version>-main.<sha12>` Shell, which is never published, from the tarball `evol-driven upgrade --channel main` packed under `<config home>/main/packages/` (an absolute `GENTLE_PI_CONFIG_HOME`, else `~/.pi/gentle-ai`; a relative override is refused), refusing without installation when it is missing and naming `evol-driven upgrade --channel release` then `--channel main` as the rebuild path), and a separate global Pi is never the target, because updating it leaves the peer a Shell install runs unchanged. A `PATH` or `GENTLE_SHELL_PI` runtime is supplied only by its own listed global Pi package; when that executable is a package-manager shim (pnpm's POSIX shim, a `.cmd`), Shell follows the single `dist/bundle/cli.js` it names, relative to the shim's directory, and refuses shims naming none or several. Pi and Shell are never installed together in a comma group, and unrelated packages are never reinstalled. Merely residing under `PNPM_HOME` proves nothing. Adjacent peers resolve where the package manager places them: nested under the Shell package (npm), beside it in pnpm's linked store, or in the global group's own `node_modules`. Linked Pi entries remain rejected. A source-linked Shell instead updates its exact checkout's local Pi, without replacing its global link: single-project Git roots only, an npm/pnpm `packageManager` declaration (pnpm at least that version; npm exact) and matching available version, a direct registry Pi range, and one matching lockfile are required. Multi-project/ancestor workspaces and conflicting lockfiles refuse before installation. Root-only pnpm configuration is retained after read-only manager queries prove a sole root project; updates do not ignore or rewrite its security policy. The named update disables lifecycle scripts and range changes, but may update Pi's transitive lockfile graph. pnpm updates additionally require that the actual old global group contains only the target top-level package: aggregated listings may contain other, separate groups, but shared groups are rejected because pnpm can remove the whole old group. Unknown, malformed, failed, or ambiguous ownership refuses before installation; update unsupported layouts with their supplying package manager.
 
 Before installing, Shell resolves Pi's `latest` registry tag and rejects anything other than an exact stable version. A source update also moves the Shell's directly declared `@earendil-works` packages (such as `pi-ai` and `pi-tui`) to the exact versions the selected Pi pins, for pnpm and npm (npm also reads the published manifests), without changing manifest ranges. For a pnpm update it reads that version's published `dependencies`, and those of each `@earendil-works/*` package it pins to an exact stable version, transitively (at most 32 packages). It temporarily adds only Pi and those exactly pinned packages to the effective `minimumReleaseAgeExclude` list: they are published with Pi, so pnpm's strict release-age mode could not otherwise approve them under `--no-save`. Because pnpm applies only the first exclusion naming a package, a new version joins that package's existing entry as one union (`name@1.0.0 || 1.5.2`); a bare name already covers every version. Other existing exclusions pass through unchanged, and the age policy stays in force for other packages, including ranged or third-party dependencies. If a manifest cannot be verified, the closure exceeds its bound, or an existing entry for one of those packages is not an exact-version union, nothing is installed. It does not change configuration files. A source update may select a Pi outside the declared range without changing the manifest; a later ordinary install can restore that range. npm's source `--no-save` update also leaves its lockfile unchanged.
 
-After installing, Shell reads the supplied Pi version back, naming the previous version when it changed; a different readable version is reported as an error instead of being called latest. Global listings, manager version probes and global installations run from the system temporary directory, so a project's `packageManager` pin in the current directory never changes which pnpm answers. A verified source update runs from the checkout and rechecks the Shell link, unchanged manifest, pnpm configuration and adjacent Pi there instead of reading a separate global Pi. When the version cannot be read back, the output says so and points at `gentle-shell --version`.
+After installing, Shell reads the supplied Pi version back, naming the previous version when it changed; a different readable version is reported as an error instead of being called latest. Global listings, manager version probes and global installations run from the system temporary directory, so a project's `packageManager` pin in the current directory never changes which pnpm answers. A verified source update runs from the checkout and rechecks the Shell link, unchanged manifest, pnpm configuration and adjacent Pi there instead of reading a separate global Pi. When the version cannot be read back, the output says so and points at `evol-driven --version`.
 
-Prefix-bundled `gentle-shell update` selects the newest published stable Pi without the release's verified lockfile; `--latest` is an alias (see [`upgrade`](#upgrade-subcommand-and-channels)). Outside a bundled install `--latest` is also an alias for the managed update. `update --all` forwards extension updates after the Pi attempt, and reports a Pi failure even if extensions succeed. Explicit extension pins remain pinned. Managed Pi self updates reject `--force`; ownership refusals stop without mutation.
+Prefix-bundled `evol-driven update` selects the newest published stable Pi without the release's verified lockfile; `--latest` is an alias (see [`upgrade`](#upgrade-subcommand-and-channels)). Outside a bundled install `--latest` is also an alias for the managed update. `update --all` forwards extension updates after the Pi attempt, and reports a Pi failure even if extensions succeed. Explicit extension pins remain pinned. Managed Pi self updates reject `--force`; ownership refusals stop without mutation.
 
 ### `setup` subcommand
 
-**Bundled Engram safety:** Shell shares the global Engram server on `127.0.0.1:7437`, like other agents' hooks. A running server is reused only through Engram's exact `GET /compatibility` ready contract; when nothing listens, Shell starts the checksum-pinned Engram core — as a first-class daemon (`engram run -d`) from 3.7.0 on, so `engram ps/stop/logs/restart` manage it, falling back to a detached `engram serve` on older cores or a failed daemon handoff (Engram's default port and `~/.engram`, no update check, no GitHub tokens) and waits for that same contract within a bounded start budget, so you never start the server yourself. An existing store does not disable memory by itself, whoever created it; only a database header from a newer Engram schema keeps Shell from starting its older core on it. Anything else (a server that does not verify, a token-protected or unknown server, a start that fails or never reports ready) disables memory for that launch with an explanation of the missing safety evidence and backup precautions (matching versions or updating alone do not prove compatibility); Shell never stops or replaces a listening server. Shell always points `ENGRAM_BIN` at its own guard (`bin/engram-guard`), which fails before any store access for every gentle-engram from 0.4.1 on, whichever Pi route loaded it, so memory reaches the store only through the verified server's `ENGRAM_URL`. No compatibility is inferred from versions. An explicit `ENGRAM_BIN` or `ENGRAM_URL` is never replaced and bypasses the guard. Shell also publishes a verified runtime-contract digest for each pinned core and warns, without blocking, when the installed companion's contract differs from the pinned core's or from the digest the running server answers, so an incompatible pair is named instead of surfacing only as blocked memory; after `gentle-shell update --extensions` the replaced companion is re-verified the same way. Shell verifies the selected companion's `engram.startupPolicy: 1`; a failed check is reported and Shell still starts. In a Shell-owned home, the old `npm:gentle-engram@0.4.2` registration is migrated to unversioned `npm:gentle-engram` through Pi's package manager without installing an update. Linked/foreign homes and other pinned or local selections are preserved. See [bundled startup safety](bundled-install.md#engram-startup-safety) for the full rules and known limits.
+**Bundled Engram safety:** Shell shares the global Engram server on `127.0.0.1:7437`, like other agents' hooks. A running server is reused only through Engram's exact `GET /compatibility` ready contract; when nothing listens, Shell starts the checksum-pinned Engram core — as a first-class daemon (`engram run -d`) from 3.7.0 on, so `engram ps/stop/logs/restart` manage it, falling back to a detached `engram serve` on older cores or a failed daemon handoff (Engram's default port and `~/.engram`, no update check, no GitHub tokens) and waits for that same contract within a bounded start budget, so you never start the server yourself. An existing store does not disable memory by itself, whoever created it; only a database header from a newer Engram schema keeps Shell from starting its older core on it. Anything else (a server that does not verify, a token-protected or unknown server, a start that fails or never reports ready) disables memory for that launch with an explanation of the missing safety evidence and backup precautions (matching versions or updating alone do not prove compatibility); Shell never stops or replaces a listening server. Shell always points `ENGRAM_BIN` at its own guard (`bin/engram-guard`), which fails before any store access for every gentle-engram from 0.4.1 on, whichever Pi route loaded it, so memory reaches the store only through the verified server's `ENGRAM_URL`. No compatibility is inferred from versions. An explicit `ENGRAM_BIN` or `ENGRAM_URL` is never replaced and bypasses the guard. Shell also publishes a verified runtime-contract digest for each pinned core and warns, without blocking, when the installed companion's contract differs from the pinned core's or from the digest the running server answers, so an incompatible pair is named instead of surfacing only as blocked memory; after `evol-driven update --extensions` the replaced companion is re-verified the same way. Shell verifies the selected companion's `engram.startupPolicy: 1`; a failed check is reported and Shell still starts. In a Shell-owned home, the old `npm:gentle-engram@0.4.2` registration is migrated to unversioned `npm:gentle-engram` through Pi's package manager without installing an update. Linked/foreign homes and other pinned or local selections are preserved. See [bundled startup safety](bundled-install.md#engram-startup-safety) for the full rules and known limits.
 
 The memory decision never skips or fails bundled setup: it publishes the verified core and runs Gentle AI, then only selects the Engram environment (the guard as `ENGRAM_BIN`, plus `ENGRAM_URL` when memory is allowed) for setup children and the launched Pi. `--dry-run` installs nothing. Non-bundled setup keeps the existing behavior described below.
 
@@ -446,25 +448,25 @@ Every version is exact and its MIT license was checked with `npm view`; nothing 
 - **Change log and recovery.** Each install is appended to `<home>/evol-driven-setup.log.jsonl`; `<home>/.evol-driven-setup.json` says where an interrupted run stopped and disappears on success. Running `setup` again installs only what `settings.json` does not list, and a run with nothing missing writes nothing. An install whose Pi exit code is 0 but that is absent from `settings.json` counts as failed.
 - **Audit tools.** In a terminal, setup may also offer the tools the skill audit needs and that install into your own folder (`semgrep` through `uv tool install`, never with administrator rights), each behind its own yes; `gitleaks` is only described.
 
-**Checking whether a home needs setup**: `gentle-shell [home selectors] setup --check` reports whether the resolved home needs `setup` and why, from the same `~/.gentle-shell/config.json` provisioning record, gentle-ai pin and gentle-pi version that automatic first-run setup compares. It only reads: it runs before the home bootstrap, the startup update check and Pi resolution, so it creates no home, writes no config, downloads nothing and needs no Pi. It accepts only `--json`; any other argument exits 2. It exits 0 when the home is set up and 1 when it needs setup, printing one line (`gentle-shell: <dir> is set up`, or ``gentle-shell: <dir> needs setup (<reasons>); run `gentle-shell [selectors] setup` ``). With `--json` it prints one JSON line in both cases instead, without the home directory:
+**Checking whether a home needs setup**: `evol-driven [home selectors] setup --check` reports whether the resolved home needs `setup` and why, from the same `~/.gentle-shell/config.json` provisioning record, gentle-ai pin and evol-driven version that automatic first-run setup compares. It only reads: it runs before the home bootstrap, the startup update check and Pi resolution, so it creates no home, writes no config, downloads nothing and needs no Pi. It accepts only `--json`; any other argument exits 2. It exits 0 when the home is set up and 1 when it needs setup, printing one line (`evol-driven: <dir> is set up`, or ``evol-driven: <dir> needs setup (<reasons>); run `evol-driven [selectors] setup` ``). With `--json` it prints one JSON line in both cases instead, without the home directory:
 
 ```json
 {"schema":"gentle-shell.setup-check/v1","needsSetup":true,"home":{"mode":"isolated"},"reasons":["never-provisioned"],"foreign":false}
 ```
 
-`reasons` is empty when set up, `["never-provisioned"]` when the home has no record, and otherwise names `"gentle-ai-changed"` and/or `"gentle-pi-changed"` (a record from before gentle-pi tracking counts as `"gentle-pi-changed"`). `foreign` is `true` for a home automatic setup never touches: every `--link` home, and a `--home` that is Pi's own default agent home or a directory with content Gentle Shell did not create; only a manual `setup` provisions it. A `--link` home is also never recorded, even after a manual `setup`, so it always reports `never-provisioned`; treat a foreign home as managed by the user. A client should parse the JSON line rather than rely on exit 1 alone: exit 1 only says setup is needed, while `reasons` and `foreign` say why and whether automatic setup will ever do it.
+`reasons` is empty when set up, `["never-provisioned"]` when the home has no record, and otherwise names `"gentle-ai-changed"` and/or `"gentle-pi-changed"` (a record from before evol-driven tracking counts as `"gentle-pi-changed"`). `foreign` is `true` for a home automatic setup never touches: every `--link` home, and a `--home` that is Pi's own default agent home or a directory with content evol-driven did not create; only a manual `setup` provisions it. A `--link` home is also never recorded, even after a manual `setup`, so it always reports `never-provisioned`; treat a foreign home as managed by the user. A client should parse the JSON line rather than rely on exit 1 alone: exit 1 only says setup is needed, while `reasons` and `foreign` say why and whether automatic setup will ever do it.
 
-When the launcher config or the home cannot be read (for example `config.json` is unreadable or is a directory), `setup --check` exits 3 and reports why without any path: with `--json`, one line `{"schema":"gentle-shell.setup-check/v1","error":"could not read the launcher config or home (EISDIR)"}` on stdout; otherwise `gentle-shell setup --check: <message>` on stderr. A `config.json` that is not valid JSON is not an error: like every launch, the check treats it as having no record.
+When the launcher config or the home cannot be read (for example `config.json` is unreadable or is a directory), `setup --check` exits 3 and reports why without any path: with `--json`, one line `{"schema":"gentle-shell.setup-check/v1","error":"could not read the launcher config or home (EISDIR)"}` on stdout; otherwise `evol-driven setup --check: <message>` on stderr. A `config.json` that is not valid JSON is not an error: like every launch, the check treats it as having no record.
 
-The check compares the running copy's gentle-ai pin and gentle-pi version, the same ones automatic setup in that copy compares. In a bundled install a launch only continues in another copy after you accept an update at the interactive startup prompt (which never appears for a command such as `setup --check`); that new copy then compares its own pin and version on its first launch, so a check run before such an update describes the copy you had.
+The check compares the running copy's gentle-ai pin and evol-driven version, the same ones automatic setup in that copy compares. In a bundled install a launch only continues in another copy after you accept an update at the interactive startup prompt (which never appears for a command such as `setup --check`); that new copy then compares its own pin and version on its first launch, so a check run before such an update describes the copy you had.
 
-**Configuring MCP servers**: `gentle-shell mcp <command>` runs Pi's own `mcp` command against the resolved home, so a standalone install configures MCP without a separate `pi` command. For example, `gentle-shell mcp add <name> -- <command> [args...]` adds a stdio server, `gentle-shell mcp add <name> --url <url>` adds a remote one, and `gentle-shell mcp list` shows what the home's `mcp.json` defines. Restart Gentle Shell to load new servers.
+**Configuring MCP servers**: `evol-driven mcp <command>` runs Pi's own `mcp` command against the resolved home, so a standalone install configures MCP without a separate `pi` command. For example, `evol-driven mcp add <name> -- <command> [args...]` adds a stdio server, `evol-driven mcp add <name> --url <url>` adds a remote one, and `evol-driven mcp list` shows what the home's `mcp.json` defines. Restart evol-driven to load new servers.
 
-`gentle-shell mcp list --json` is forwarded to Pi unchanged and prints Pi's own JSON listing, not a Gentle Shell format. It includes each server's transport details (its URL, or its command and arguments) and its config source path, and it connects to every enabled server to report its state, exiting 1 when one fails. A desktop client that only needs names, transports and enabled state should prefer the in-session `mcp` store over this command.
+`evol-driven mcp list --json` is forwarded to Pi unchanged and prints Pi's own JSON listing, not a evol-driven format. It includes each server's transport details (its URL, or its command and arguments) and its config source path, and it connects to every enabled server to report its state, exiting 1 when one fails. A desktop client that only needs names, transports and enabled state should prefer the in-session `mcp` store over this command.
 
 **MCP connection status for extensions**: [Observe native MCP status](mcp-status.md) documents the sanitized snapshot/event API, feature detection on older Pi builds, and the isolated maintainer integration check. Configured counts and registered tools are not connectivity evidence.
 
-**MCP migration**: Pi >= 0.99.0 provides built-in MCP; gentle-ai retires `pi-mcp-adapter` instead of installing it. After successful setup and package cleanup, Gentle Shell warns on stderr if `settings.json` still contains `"-builtin:mcp"`, `mcp.json` defines servers, and no active adapter remains. The warning names both files and the entry to remove. Setup never removes that entry or edits `mcp.json`: disabling MCP may be intentional. To enable those servers, remove only `"-builtin:mcp"` from `extensions` in the named `settings.json`, preserve other entries, and restart Pi. A declaration with `autoload: false` and no enabling extension patterns, an empty `extensions` list, or an ordinary `extensions: ["!**"]` filter without force-includes is inactive. Other nonempty filters require matching actual package resources, so setup reports uncertain adapter activity instead of silently treating the adapter as active. This read-only check also runs after automatic provisioning, but not during `--dry-run`. Errors encountered by the diagnostic produce an inspection warning without changing a successful setup's exit code; existing install and cleanup failures still propagate normally.
+**MCP migration**: Pi >= 0.99.0 provides built-in MCP; gentle-ai retires `pi-mcp-adapter` instead of installing it. After successful setup and package cleanup, evol-driven warns on stderr if `settings.json` still contains `"-builtin:mcp"`, `mcp.json` defines servers, and no active adapter remains. The warning names both files and the entry to remove. Setup never removes that entry or edits `mcp.json`: disabling MCP may be intentional. To enable those servers, remove only `"-builtin:mcp"` from `extensions` in the named `settings.json`, preserve other entries, and restart Pi. A declaration with `autoload: false` and no enabling extension patterns, an empty `extensions` list, or an ordinary `extensions: ["!**"]` filter without force-includes is inactive. Other nonempty filters require matching actual package resources, so setup reports uncertain adapter activity instead of silently treating the adapter as active. This read-only check also runs after automatic provisioning, but not during `--dry-run`. Errors encountered by the diagnostic produce an inspection warning without changing a successful setup's exit code; existing install and cleanup failures still propagate normally.
 
 **MCP check**: Pi >= 0.99.0 provides built-in MCP. After a successful setup, evol-driven warns on stderr if `settings.json` disables built-in MCP (`-builtin:mcp`) while `mcp.json` configures servers and `pi-mcp-adapter` is absent or inactive; it never re-enables anything.
 
@@ -473,12 +475,12 @@ The check compares the running copy's gentle-ai pin and gentle-pi version, the s
 ### pi runtime resolution
 
 1. `GENTLE_SHELL_PI` — path to a pi executable, when set to a non-empty value.
-2. The bundled `@earendil-works/pi-coding-agent` resolved next to gentle-pi (`dist/bundle/cli.js`, run with the current `node`), when installed as its optional peer dependency.
+2. The bundled `@earendil-works/pi-coding-agent` resolved next to evol-driven (`dist/bundle/cli.js`, run with the current `node`), when installed as its optional peer dependency.
 3. `pi` on `PATH`.
 
 Adjacent resolution uses Pi's public ESM entry, then verifies the canonical package root, package name and declared `pi` bin. Only a genuinely absent optional peer permits PATH fallback; an invalid installed package fails rather than silently selecting another runtime. Pi AI and TUI are optional `"*"` host peers, not runtime dependencies, so managed extensions use the host's classes and registries. The launcher still gates the actual runtime version before home bootstrap. This is a one-time baseline upgrade, not an auto-updater.
 
-If none resolve, `gentle-shell` exits 1 naming all three options. Once a runtime is found, its `pi --version` must be at least `1.2.0` (the coding-agent peer minimum): an older version exits 1 naming the found and required versions, and unparsable `--version` output exits 1 naming the required minimum.
+If none resolve, `evol-driven` exits 1 naming all three options. Once a runtime is found, its `pi --version` must be at least `1.2.0` (the coding-agent peer minimum): an older version exits 1 naming the found and required versions, and unparsable `--version` output exits 1 naming the required minimum.
 
 ### Environment variables
 
@@ -487,8 +489,8 @@ If none resolve, `gentle-shell` exits 1 naming all three options. Once a runtime
 | `GENTLE_SHELL_PI` | Overrides pi runtime resolution (see above). |
 | `GENTLE_SHELL_HOME` | Overrides the isolated home directory (default `~/.gentle-shell/agent`). |
 | `PI_CODING_AGENT_DIR` | Read to resolve the `--link` home when `GENTLE_SHELL_USER_PI_HOME` is unset; also set on the pi child process to the effective home. |
-| `GENTLE_SHELL_USER_PI_HOME` | Set on the pi child process to your own pi home (recorded before isolating). Read back first to resolve the `--link` home and by `/gentle:stats`, so a nested `gentle-shell` keeps pointing at your original pi. |
-| `GENTLE_PI_AGENT_HOME` | Set on the pi child process to the effective home; gentle-pi's own home resolution reads it back. |
+| `GENTLE_SHELL_USER_PI_HOME` | Set on the pi child process to your own pi home (recorded before isolating). Read back first to resolve the `--link` home and by `/gentle:stats`, so a nested `evol-driven` keeps pointing at your original pi. |
+| `GENTLE_PI_AGENT_HOME` | Set on the pi child process to the effective home; evol-driven's own home resolution reads it back. |
 | `GENTLE_SHELL_CONFIG_HOME` | Set on the pi child process only for the isolated home, to its config folder ([config home](#config-home)); removed for `--link`, `--home` and bundled launches. |
 | `GENTLE_PI_CONFIG_HOME` | Your own override of the config home for every mode except a bundled install; outranks the isolated home's folder. |
 | `EVOL_DRIVEN_ACCEPT_DOWNLOADS` | Set to `1` to let a non-interactive `evol-driven setup` install its required packages through Pi. Without it, a terminal run asks `[y/N]` after showing the plan, and a non-interactive run installs nothing and exits 3. |
@@ -499,14 +501,14 @@ If none resolve, `gentle-shell` exits 1 naming all three options. Once a runtime
 
 ### Loading the package
 
-Unless the target home's `settings.json` already declares gentle-pi, every invocation injects `-e <package root> --theme <root>/themes --skill <root>/skills --prompt-template <root>/prompts` ahead of the forwarded arguments, so the Gentle Shell extensions, themes, skills, and prompt templates load without a separate `pi install`. Every mode — `--link`, `--isolated`, and `--home <path>` — consults the home's own `settings.json` for a declaration; an isolated or `--home` home only ever carries one by running `gentle-shell setup` (see above), which installs `npm:gentle-pi` into it, or by hand-editing `settings.json`. A home without any declaration always gets the plain injection — except when the forwarded arguments start with one of pi's own subcommands (`install`, `remove`, `uninstall`, `update`, `list`, `config`, `auth`): pi dispatches those on `argv[0]` before it parses any flags, so the injection — and any take-over below — is skipped entirely and pi sees the bare subcommand, e.g. `gentle-shell install npm:x` runs exactly `pi install npm:x`. A subcommand never triggers a take-over, even against a home whose settings declare a conflicting gentle-pi; see "Managing packages" above.
+Unless the target home's `settings.json` already declares evol-driven, every invocation injects `-e <package root> --theme <root>/themes --skill <root>/skills --prompt-template <root>/prompts` ahead of the forwarded arguments, so the evol-driven extensions, themes, skills, and prompt templates load without a separate `pi install`. Every mode — `--link`, `--isolated`, and `--home <path>` — consults the home's own `settings.json` for a declaration; an isolated or `--home` home only ever carries one by running `evol-driven setup` (see above), which installs `npm:evol-driven` into it, or by hand-editing `settings.json`. A home without any declaration always gets the plain injection — except when the forwarded arguments start with one of pi's own subcommands (`install`, `remove`, `uninstall`, `update`, `list`, `config`, `auth`): pi dispatches those on `argv[0]` before it parses any flags, so the injection — and any take-over below — is skipped entirely and pi sees the bare subcommand, e.g. `evol-driven install npm:x` runs exactly `pi install npm:x`. A subcommand never triggers a take-over, even against a home whose settings declare a conflicting evol-driven; see "Managing packages" above.
 
-A declaration is recognized either as `npm:gentle-pi[@version]` in the `packages` array, or as a local path package (string or `{"source": "..."}` entry, relative or absolute) whose own `package.json` names it `"gentle-pi"` — the shape produced when gentle-pi is developed from a checkout and referenced by path in `settings.json` instead of installed via `pi install npm:gentle-pi`.
+A declaration is recognized either as `npm:evol-driven[@version]` in the `packages` array, or as a local path package (string or `{"source": "..."}` entry, relative or absolute) whose own `package.json` names it `"evol-driven"` — the shape produced when evol-driven is developed from a checkout and referenced by path in `settings.json` instead of installed via `pi install npm:evol-driven`.
 
 - **A pi subcommand as the first forwarded argument**: no injection and no take-over at all, regardless of any declaration — pi must see the bare subcommand as `argv[0]`.
-- **npm declaration matching this launcher's own install**: no injection — pi already loads gentle-pi from the declared package.
+- **npm declaration matching this launcher's own install**: no injection — pi already loads evol-driven from the declared package.
 - **No declaration at all, or a path declaration that resolves (after `realpath`) to this launcher's own package root**: the same plain injection as above.
-- **A declaration that resolves to a *different* gentle-pi** (a different checkout declared by path, for example) **— take-over**: `gentle-shell` prints `taking over gentle-pi from <declared source> for this run (settings unchanged; its skills, prompts, and themes still load alongside this launcher's)` to stderr, then runs pi with `--no-extensions` followed by an explicit `-e <dir>` for every *other* package already in settings (npm entries resolve to `<agent dir>/npm/node_modules/<name>`; path entries resolve relative to the settings file), then loose extension entries for `<agent dir>/extensions` and the project-local `<cwd>/.pi/extensions` (each candidate directory only consulted when it already exists), and finally its own `-e <package root> --theme ... --skill ... --prompt-template ...`. `settings.json` itself is never modified, and every `-e` path — including the launcher's own package root — is injected at most once even if it would otherwise repeat.
+- **A declaration that resolves to a *different* evol-driven** (a different checkout declared by path, for example) **— take-over**: `evol-driven` prints `taking over evol-driven from <declared source> for this run (settings unchanged; its skills, prompts, and themes still load alongside this launcher's)` to stderr, then runs pi with `--no-extensions` followed by an explicit `-e <dir>` for every *other* package already in settings (npm entries resolve to `<agent dir>/npm/node_modules/<name>`; path entries resolve relative to the settings file), then loose extension entries for `<agent dir>/extensions` and the project-local `<cwd>/.pi/extensions` (each candidate directory only consulted when it already exists), and finally its own `-e <package root> --theme ... --skill ... --prompt-template ...`. `settings.json` itself is never modified, and every `-e` path — including the launcher's own package root — is injected at most once even if it would otherwise repeat.
 
   A declared *other* package whose resolved directory does not actually exist (a hand-edited `settings.json`, a failed or interrupted `pi install`, or an npm store laid out anywhere other than `<agent dir>/npm/node_modules`) is skipped with a stderr warning naming the source and the resolved path, instead of being handed to pi as an unresolvable `-e` that would fail the whole launch with "Cannot find module".
 
@@ -515,14 +517,14 @@ A declaration is recognized either as `npm:gentle-pi[@version]` in the `packages
   A git-sourced other package is skipped with a stderr warning, since its install directory cannot be derived without pi's own package manager; an object entry with `extensions` or `autoload` filters is still included but warned about, because the take-over cannot honor those filters for extension discovery — that package's skills, prompts, and themes still load normally through settings discovery, which `--no-extensions` does not affect.
 
   **Known limitation**: the take-over never removes the original declaration from `settings.json`, so its skills, prompt templates, and themes are still discovered alongside this launcher's own — only its extensions are replaced by `--no-extensions` plus the injected `-e` flags above.
-- **`--package-root <dir>`**: forces a take-over using `<dir>` as the package root, even when settings already declare a matching `npm:gentle-pi`, or when there is no declaration at all. Use it to test a different gentle-pi checkout against a home whose settings already point at another one. Has no effect when the forwarded arguments start with a pi subcommand, since a subcommand skips the take-over entirely. This *forcing* behavior — a take-over with no matching declaration required — is only ever reached for `--link`: with `--isolated` or `--home <path>`, `--package-root` still changes which directory is injected, but on its own it goes through the same plain injection as "no declaration at all" above — no `--no-extensions`, and no other-package or loose-extension re-injection. A settings.json declaration in an isolated or `--home` home (one `gentle-shell setup` installed, or a hand-edited path entry) still triggers its own take-over there exactly as it would for `--link`, independent of `--package-root`. When that declaration is present and the home is not `--link`, `--package-root` has no effect at all — `gentle-shell` prints one stderr warning naming both the home and the ignored directory instead of silently dropping the flag. `--package-root` must also name an existing directory; a missing or non-directory path fails fast with a clear error instead of launching pi with unresolvable flags.
+- **`--package-root <dir>`**: forces a take-over using `<dir>` as the package root, even when settings already declare a matching `npm:evol-driven`, or when there is no declaration at all. Use it to test a different evol-driven checkout against a home whose settings already point at another one. Has no effect when the forwarded arguments start with a pi subcommand, since a subcommand skips the take-over entirely. This *forcing* behavior — a take-over with no matching declaration required — is only ever reached for `--link`: with `--isolated` or `--home <path>`, `--package-root` still changes which directory is injected, but on its own it goes through the same plain injection as "no declaration at all" above — no `--no-extensions`, and no other-package or loose-extension re-injection. A settings.json declaration in an isolated or `--home` home (one `evol-driven setup` installed, or a hand-edited path entry) still triggers its own take-over there exactly as it would for `--link`, independent of `--package-root`. When that declaration is present and the home is not `--link`, `--package-root` has no effect at all — `evol-driven` prints one stderr warning naming both the home and the ignored directory instead of silently dropping the flag. `--package-root` must also name an existing directory; a missing or non-directory path fails fast with a clear error instead of launching pi with unresolvable flags.
 
-This take-over exists because two gentle-pi copies loaded at once — the declared one plus this launcher's own injection — register the same tools and extensions twice, which pi reports as tool conflicts (for example `Tool ask_user_choice conflicts with ...`).
+This take-over exists because two evol-driven copies loaded at once — the declared one plus this launcher's own injection — register the same tools and extensions twice, which pi reports as tool conflicts (for example `Tool ask_user_choice conflicts with ...`).
 
 ### `upgrade` subcommand and channels
 
 **Availability:** this subcommand was added on main in commit `96ff045a8`.
-No published `gentle-pi` release through v4.0.0 contains it; a minimum supported
+No published `evol-driven` release through v4.0.0 contains it; a minimum supported
 release version has not been published yet. Package version alone is not enough:
 a main build with the change can still be based on version 4.0.0. Older launchers
 forward `upgrade` to Pi as an ordinary argument, opening a session with it as the
@@ -534,7 +536,7 @@ Use the installer from a fresh main checkout rather than invoking the old launch
 
 ```bash
 git clone --branch main https://github.com/Gentleman-Programming/gentle-shell.git
-cd gentle-shell
+cd evol-driven
 
 # macOS and Linux
 sh scripts/bootstrap.sh
@@ -543,8 +545,8 @@ sh scripts/bootstrap.sh
 scripts\bootstrap.cmd
 ```
 
-Use a new checkout directory if `gentle-shell` already exists. The bootstrap
-opens the browser installation wizard; it detects the installed Gentle Shell
+Use a new checkout directory if `evol-driven` already exists. The bootstrap
+opens the browser installation wizard; it detects the installed evol-driven
 and shows the update plan before you confirm. Choose **Latest release** to stay
 on stable, or **Latest main** to install the command from main. Updating to the
 current release does not add `upgrade`; switching back to it from main also
@@ -553,27 +555,27 @@ without it. If the installer cannot attribute the existing installation to npm
 or pnpm (for example, an `npm link` checkout), it leaves that installation
 untouched and explains why.
 
-Do not substitute `gentle-shell update`: that updates the selected Pi owner,
-not this Gentle Shell channel upgrade/bootstrap operation.
+Do not substitute `evol-driven update`: that updates the selected Pi owner,
+not this evol-driven channel upgrade/bootstrap operation.
 
 #### Behavior on supporting builds
 
-`gentle-shell upgrade` updates Gentle Shell along its channel, recorded in
+`evol-driven upgrade` updates evol-driven along its channel, recorded in
 `channel.json` under `GENTLE_PI_CONFIG_HOME` (default `~/.pi/gentle-ai`); no record
 means **release**. It runs before any Pi runtime check, since it may replace this
 package.
 
-- **release**: installs the latest `gentle-pi` from the npm registry with the
-  package manager that owns this installation (`pnpm add -g … --allow-build=gentle-pi`
+- **release**: installs the latest `evol-driven` from the npm registry with the
+  package manager that owns this installation (`pnpm add -g … --allow-build=evol-driven`
   under PNPM_HOME, otherwise `npm install -g …`). Already current: it says so and
   changes nothing.
 - **Pi with pnpm**: pnpm 11 installs each global add as its own group, and it may
-  give `gentle-pi` a newer Pi as an adjacent peer than the one the installer
-  pins; Gentle Shell runs that adjacent Pi when it meets the minimum. Pi and
-  Gentle Shell stay in separate groups, so Pi's own `pi update` never removes
-  Gentle Shell.
+  give `evol-driven` a newer Pi as an adjacent peer than the one the installer
+  pins; evol-driven runs that adjacent Pi when it meets the minimum. Pi and
+  evol-driven stay in separate groups, so Pi's own `pi update` never removes
+  evol-driven.
 - **main**: builds Gentle AI from the latest `main` commit with Go and installs
-  Gentle Shell packed from the latest `main` commit (`<version>-main.<sha12>`),
+  evol-driven packed from the latest `main` commit (`<version>-main.<sha12>`),
   rebuilding only what moved since the recorded commits. The Gentle AI build is
   used through the dev-binary override. Needs pnpm on PATH. Gentle AI builds with
   your Go when it reports a stable version that meets the minimum (1.25.10);
@@ -591,7 +593,7 @@ package.
 - **Bundled install** (the web installer's own Node, pnpm and Pi): `upgrade`
   follows the release channel only and refuses `--channel main`. It installs the
   latest release beside the active version, checks that the new launcher reports
-  exactly that release's Gentle Shell and Pi, and only then switches `current`,
+  exactly that release's evol-driven and Pi, and only then switches `current`,
   keeping two versions. An already current release changes nothing, and a failure
   leaves `current` untouched. `--rollback` switches back to the previous kept
   version. Details: [Bundled install](bundled-install.md#gentle-shell-upgrade-in-a-bundled-install).
@@ -599,14 +601,14 @@ package.
   publishes the bundled distribution, a global pnpm or npm installation moves to
   the bundled one. `upgrade` explains the move, installs the bundled prefix and
   checks its launcher. Then it asks once whether to remove the old global
-  `gentle-pi` with its own manager (default No; without a terminal it only prints
+  `evol-driven` with its own manager (default No; without a terminal it only prints
   the command). If the move fails, it names the step and why, leaves the global
   package as it is, and updates it the usual way for that run. Your Pi and
   `~/.gentle-shell/agent` are not touched. An `npm link`
   is named and keeps the path above. Details:
   [Migration](bundled-install.md#migration-from-a-global-install).
 
-`gentle-shell update` updates the selected Pi; package updates reach Pi in the
+`evol-driven update` updates the selected Pi; package updates reach Pi in the
 resolved home. In a bundled install, self-update forms (no target, `--self`,
 `self`, `pi`, `--all`, or `self`/`pi` with `--extensions`) select the newest
 published stable Pi. `--latest` is an alias. The command warns that features
@@ -618,14 +620,14 @@ release's lockfile to it. `--all` still forwards extensions on Pi failure and
 returns nonzero; explicit extension pins remain pinned. Source-linked updates
 remain constrained by the checkout's declared Pi range.
 In a bundled install Pi and the agent's commands keep your own environment;
-Pi installs packages with Gentle Shell's npm through the `npmCommand` setting
+Pi installs packages with evol-driven's npm through the `npmCommand` setting
 of its own home. Details: [Bundled install](bundled-install.md#launcher-in-a-bundled-install).
 ### `self-uninstall` subcommand
 
-`gentle-shell self-uninstall` prints its plan, asks, then removes Gentle Shell's
+`evol-driven self-uninstall` prints its plan, asks, then removes evol-driven's
 own data (`main/`, `channel.json`, its own `dev-binary.json` and `tools/go` under
 the config home, the isolated home and `~/.gentle-shell/config.json`), then the
-`gentle-pi` package with the package manager that owns it, then `~/.gentle-shell`
+`evol-driven` package with the package manager that owns it, then `~/.gentle-shell`
 when empty. Like `upgrade`, it runs before any Pi runtime check.
 
 - `--dry-run` only prints the plan; `--yes` skips the question (required without
@@ -637,49 +639,49 @@ when empty. Like `upgrade`, it runs before any Pi runtime check.
 - An installation neither pnpm nor npm owns (an `npm link`, for example) is
   refused before anything is removed.
 - From the bundled launcher it removes the bundled install instead: the PATH
-  entry its receipt records, then the prefix's own folders; your Gentle Shell
+  entry its receipt records, then the prefix's own folders; your evol-driven
   home stays unless you accept or pass `--include-shared`. Details:
   [Bundled install](bundled-install.md#self-uninstall).
 
-`gentle-shell uninstall <source>` stays Pi's own alias for `remove`. Details,
-refusals and exit codes: [Removing Gentle Shell](gentle-shell-uninstall.md).
+`evol-driven uninstall <source>` stays Pi's own alias for `remove`. Details,
+refusals and exit codes: [Removing evol-driven](gentle-shell-uninstall.md).
 
 ### `desktop` subcommand
 
-`gentle-shell desktop` installs and opens Gentle Shell Desktop: Herdr app
+`evol-driven desktop` installs and opens Gentle Shell Desktop: Herdr app
 (0.1.15 or newer, unchanged; a missing or older one gets the pinned 0.1.15,
 checked against its SHA-256) with the package's `herdr/` mods, layout and
 shortcuts. It prints its plan and asks first (`--yes` skips the question);
 `--no-open` installs only, `--status` reports, `--uninstall` removes only what
 it installed and puts back what was there before. Like `upgrade`, it runs before
-any Pi runtime check, and `gentle-shell upgrade` refreshes it when it was
+any Pi runtime check, and `evol-driven upgrade` refreshes it when it was
 installed. Guide: [Gentle Shell Desktop](gentle-shell-desktop.md).
 
 ### First run in an isolated or custom home
 
-The first time `gentle-shell` resolves to an isolated or `--home <path>` home that does not already exist, it creates the directory, writes `"tuiMode": "fullscreen"` and, unless the home's `settings.json` already declares one, `"theme": "Gentleman-Cute"` into its `settings.json`, writes a small ownership marker file at `<home>/.gentle-shell-home` (a one-line JSON object naming the `gentle-pi` version that created it), and prints one hint to stderr pointing at `--link` (and at `gentle-shell home import-pi` when your pi home has an `auth.json`). A `--link` home is never bootstrapped this way — it is assumed to already exist as your pi agent home. Later runs against the same home skip the write and the hint. The default theme is also re-applied after automatic or manual setup if gentle-ai's own managed install wrote a different theme into a home that had none before that run; a home (or `--link`) that already declares its own theme is never touched.
+The first time `evol-driven` resolves to an isolated or `--home <path>` home that does not already exist, it creates the directory, writes `"tuiMode": "fullscreen"` and, unless the home's `settings.json` already declares one, `"theme": "Gentleman-Cute"` into its `settings.json`, writes a small ownership marker file at `<home>/.gentle-shell-home` (a one-line JSON object naming the `evol-driven` version that created it), and prints one hint to stderr pointing at `--link` (and at `evol-driven home import-pi` when your pi home has an `auth.json`). A `--link` home is never bootstrapped this way — it is assumed to already exist as your pi agent home. Later runs against the same home skip the write and the hint. The default theme is also re-applied after automatic or manual setup if gentle-ai's own managed install wrote a different theme into a home that had none before that run; a home (or `--link`) that already declares its own theme is never touched.
 
-Right after that bootstrap, and on every later launch, a plain `gentle-shell` against an isolated or `--home <path>` home (never `--link`, and never a pi subcommand like `gentle-shell install/remove/list/...`) also runs the same flow as `gentle-shell setup` automatically before starting pi, so you never have to know `setup` exists. It runs when the home has never been provisioned, was provisioned with a gentle-ai pin different from the package-local pin this `gentle-pi` ships — for example after upgrading `gentle-pi` to a version pinned to a newer gentle-ai — or was provisioned by a different `gentle-pi` version than the one now running — for example after `npm i -g gentle-pi` upgrades the launcher itself, so the home re-syncs to match it. A completed run is recorded as `provisioned: {"<realpath of the home>": {"gentleAi": "<pin>", "gentlePi": "<running gentle-pi version>", "at": "<ISO timestamp>"}}` in the launcher's config.json (`~/.gentle-shell/config.json` by default, or `GENTLE_SHELL_CONFIG` when overridden — see "Environment variables" above), preserving every other key already in that file (including the persisted `home` mode and any other home's marker). A marker written before this `gentlePi` field existed always counts as needing provisioning too, so the very next launch backfills it.
+Right after that bootstrap, and on every later launch, a plain `evol-driven` against an isolated or `--home <path>` home (never `--link`, and never a pi subcommand like `evol-driven install/remove/list/...`) also runs the same flow as `evol-driven setup` automatically before starting pi, so you never have to know `setup` exists. It runs when the home has never been provisioned, was provisioned with a gentle-ai pin different from the package-local pin this `evol-driven` ships — for example after upgrading `evol-driven` to a version pinned to a newer gentle-ai — or was provisioned by a different `evol-driven` version than the one now running — for example after `npm i -g evol-driven` upgrades the launcher itself, so the home re-syncs to match it. A completed run is recorded as `provisioned: {"<realpath of the home>": {"gentleAi": "<pin>", "gentlePi": "<running evol-driven version>", "at": "<ISO timestamp>"}}` in the launcher's config.json (`~/.gentle-shell/config.json` by default, or `GENTLE_SHELL_CONFIG` when overridden — see "Environment variables" above), preserving every other key already in that file (including the persisted `home` mode and any other home's marker). A marker written before this `gentlePi` field existed always counts as needing provisioning too, so the very next launch backfills it.
 
-Every child process the flow spawns (the gentle-ai installer self-heal, the package-local gentle-ai binary, and the `pi remove` post-install cleanup) has its stdout routed to this launcher's own stderr, together with the flow's own notices, so a headless consumer's stdout — `gentle-shell --mode rpc` or `gentle-shell -p "..."` — stays exactly what it always was: pi's own output, nothing else. The first time it runs in a home you see `gentle-shell: first run in <home>: installing the Gentle AI companion packages (one time; set GENTLE_SHELL_NO_AUTO_SETUP=1 to skip)`; on a gentle-ai pin change you see `gentle-shell: gentle-ai pin changed (<old> -> <new>): updating <home>`; on a gentle-pi version change you see `gentle-shell: gentle-pi changed (<old> -> <new>): updating <home>`; when both changed at once, one line names both.
+Every child process the flow spawns (the gentle-ai installer self-heal, the package-local gentle-ai binary, and the `pi remove` post-install cleanup) has its stdout routed to this launcher's own stderr, together with the flow's own notices, so a headless consumer's stdout — `evol-driven --mode rpc` or `evol-driven -p "..."` — stays exactly what it always was: pi's own output, nothing else. The first time it runs in a home you see `evol-driven: first run in <home>: installing the Gentle AI companion packages (one time; set GENTLE_SHELL_NO_AUTO_SETUP=1 to skip)`; on a gentle-ai pin change you see `evol-driven: gentle-ai pin changed (<old> -> <new>): updating <home>`; on a evol-driven version change you see `evol-driven: evol-driven changed (<old> -> <new>): updating <home>`; when both changed at once, one line names both.
 
-Automatic provisioning only ever touches a home `gentle-shell` itself owns: the dedicated isolated home, a `--home <path>` (or persisted `home <path>`) that is new or already empty, one carrying the `.gentle-shell-home` ownership marker the bootstrap above wrote (so a `--home` directory whose *first* auto-provision attempt failed — leaving only the bootstrapped `settings.json` and marker behind — is still retried on the next launch instead of being mistaken for a foreign, pre-existing directory), or one this same config marker already recorded as provisioned before (so a later gentle-ai/gentle-pi re-sync still runs). A `--home` that already has content and neither marker — for example pointing at an existing, unrelated directory — is left alone, with one stderr hint (`` gentle-shell: <dir> already has content and was not set up by gentle-shell; run `gentle-shell <home flags> setup` to provision it ``) instead of a silent skip; pointing it at pi's own default agent home is refused the same way even when that directory is empty. `gentle-shell setup` run manually still works against any home — that is explicit intent, not automatic provisioning. A successful manual `setup` (not `--dry-run`) records the same marker, but only for a home automatic provisioning would own by the rules above, so the first launch after the installers' own `setup` does not install the packages again; pi's own default agent home and an unrelated directory are never recorded, and so are never provisioned automatically later.
+Automatic provisioning only ever touches a home `evol-driven` itself owns: the dedicated isolated home, a `--home <path>` (or persisted `home <path>`) that is new or already empty, one carrying the `.gentle-shell-home` ownership marker the bootstrap above wrote (so a `--home` directory whose *first* auto-provision attempt failed — leaving only the bootstrapped `settings.json` and marker behind — is still retried on the next launch instead of being mistaken for a foreign, pre-existing directory), or one this same config marker already recorded as provisioned before (so a later gentle-ai/gentle-pi re-sync still runs). A `--home` that already has content and neither marker — for example pointing at an existing, unrelated directory — is left alone, with one stderr hint (`` evol-driven: <dir> already has content and was not set up by evol-driven; run `evol-driven <home flags> setup` to provision it ``) instead of a silent skip; pointing it at pi's own default agent home is refused the same way even when that directory is empty. `evol-driven setup` run manually still works against any home — that is explicit intent, not automatic provisioning. A successful manual `setup` (not `--dry-run`) records the same marker, but only for a home automatic provisioning would own by the rules above, so the first launch after the installers' own `setup` does not install the packages again; pi's own default agent home and an unrelated directory are never recorded, and so are never provisioned automatically later.
 
-A failed flow (a non-zero gentle-ai or pi exit, a pin gate refusal, a self-heal that still can't find the binary, or a gentle-ai/`pi remove` child that runs past its timeout ceiling — 15 minutes by default — and gets killed) never blocks the launch: `gentle-shell` prints `` gentle-shell: automatic setup failed (exit <n>); starting anyway and retrying next run. Run `gentle-shell <home flags> setup` to see the full output. ``, followed by the underlying reason on the next line when one is known (a timeout's reason names the *effective* ceiling that fired — `` timed out after 15 minutes `` by default, or in seconds for a shorter override), writes no marker, and starts pi with today's plain injection (the home has no `npm:gentle-pi` declaration to skip it for). The next launch against the same home retries automatically. Manual `setup` never has that ceiling. A spawned child dying by a signal on its own — a crash, an OOM kill, an external `kill`, anything gentle-shell itself did not ask for — is just another failure reported the same way; pi still launches. Only an interrupt actually reaching `gentle-shell` itself (Ctrl-C, or SIGTERM/SIGHUP delivered to the launcher process) is different: it forwards that signal to whichever child is running, kills it, and exits `gentle-shell` itself immediately with the matching signal exit code, without starting pi — you asked the process to stop, not to fall back. This launcher-interrupt tracking covers the package-local gentle-ai install and each `pi remove` cleanup step (both driven through the same async spawn helper); the installer self-heal step that recovers a missing package-local gentle-ai binary runs synchronously and does not carry the same tracking — an interrupt reaching the launcher during that narrow step falls back to Node's default signal handling instead. An otherwise-unexpected failure anywhere in the flow itself (for example an unwritable config.json directory) is also never fatal: it is reported the same way and the launch continues.
+A failed flow (a non-zero gentle-ai or pi exit, a pin gate refusal, a self-heal that still can't find the binary, or a gentle-ai/`pi remove` child that runs past its timeout ceiling — 15 minutes by default — and gets killed) never blocks the launch: `evol-driven` prints `` evol-driven: automatic setup failed (exit <n>); starting anyway and retrying next run. Run `evol-driven <home flags> setup` to see the full output. ``, followed by the underlying reason on the next line when one is known (a timeout's reason names the *effective* ceiling that fired — `` timed out after 15 minutes `` by default, or in seconds for a shorter override), writes no marker, and starts pi with today's plain injection (the home has no `npm:evol-driven` declaration to skip it for). The next launch against the same home retries automatically. Manual `setup` never has that ceiling. A spawned child dying by a signal on its own — a crash, an OOM kill, an external `kill`, anything evol-driven itself did not ask for — is just another failure reported the same way; pi still launches. Only an interrupt actually reaching `evol-driven` itself (Ctrl-C, or SIGTERM/SIGHUP delivered to the launcher process) is different: it forwards that signal to whichever child is running, kills it, and exits `evol-driven` itself immediately with the matching signal exit code, without starting pi — you asked the process to stop, not to fall back. This launcher-interrupt tracking covers the package-local gentle-ai install and each `pi remove` cleanup step (both driven through the same async spawn helper); the installer self-heal step that recovers a missing package-local gentle-ai binary runs synchronously and does not carry the same tracking — an interrupt reaching the launcher during that narrow step falls back to Node's default signal handling instead. An otherwise-unexpected failure anywhere in the flow itself (for example an unwritable config.json directory) is also never fatal: it is reported the same way and the launch continues.
 
-Concurrent first runs against the same home are serialized with an exclusive lock file at `<home>/.gentle-shell-setup.lock`: a second `gentle-shell` process started while the first is still provisioning skips auto-provisioning for that run instead of racing gentle-ai's own installer, with one stderr notice. A lock older than 15 minutes is treated as stale — left over from a run that crashed or was killed before it could clean up — and is removed (after re-confirming it is still stale right before removal, so a lock a concurrent process just refreshed is never deleted out from under it) so provisioning can proceed. The lock is always removed once the flow finishes, successfully or not.
+Concurrent first runs against the same home are serialized with an exclusive lock file at `<home>/.gentle-shell-setup.lock`: a second `evol-driven` process started while the first is still provisioning skips auto-provisioning for that run instead of racing gentle-ai's own installer, with one stderr notice. A lock older than 15 minutes is treated as stale — left over from a run that crashed or was killed before it could clean up — and is removed (after re-confirming it is still stale right before removal, so a lock a concurrent process just refreshed is never deleted out from under it) so provisioning can proceed. The lock is always removed once the flow finishes, successfully or not.
 
-Set `GENTLE_SHELL_NO_AUTO_SETUP=1` to skip automatic provisioning entirely and keep today's plain-injection behavior on every launch; `gentle-shell setup` (see above) still works as a manual, explicit step. `--link` is never auto-provisioned — it reuses your existing pi agent home as-is, credentials included.
+Set `GENTLE_SHELL_NO_AUTO_SETUP=1` to skip automatic provisioning entirely and keep today's plain-injection behavior on every launch; `evol-driven setup` (see above) still works as a manual, explicit step. `--link` is never auto-provisioned — it reuses your existing pi agent home as-is, credentials included.
 
-**Known limitation**: like `gentle-shell setup`, automatic provisioning never copies credentials into the home it provisions — a freshly auto-provisioned isolated or `--home` home still needs its own `/login` (or equivalent) inside pi.
+**Known limitation**: like `evol-driven setup`, automatic provisioning never copies credentials into the home it provisions — a freshly auto-provisioned isolated or `--home` home still needs its own `/login` (or equivalent) inside pi.
 
 ### Windows shims
 
-On win32, when the resolved pi command ends in `.cmd` or `.bat` — the shape an npm-installed `pi` or a `GENTLE_SHELL_PI` override commonly takes — `gentle-shell` runs it through `cmd.exe` as one quoted command line instead of spawning it directly, because current Node releases refuse to spawn a batch file without `shell: true`. This applies to both the version probe and the real launch.
+On win32, when the resolved pi command ends in `.cmd` or `.bat` — the shape an npm-installed `pi` or a `GENTLE_SHELL_PI` override commonly takes — `evol-driven` runs it through `cmd.exe` as one quoted command line instead of spawning it directly, because current Node releases refuse to spawn a batch file without `shell: true`. This applies to both the version probe and the real launch.
 
 ### Postinstall fullscreen guard
 
-gentle-pi's postinstall only writes the global `tuiMode: fullscreen` setting when the running package directory is a pi-managed install: under an `npm/node_modules` segment, or the exact `git/github.com/Gentleman-Programming` Git layout. `npm i -g gentle-pi`, a development checkout, and other layouts are recognized and skipped, logging `gentle-pi skipped enabling fullscreen in global Pi settings: <dir> is not a pi-managed install (npm install -g, a git checkout, and npx all land here).`
+evol-driven's postinstall only writes the global `tuiMode: fullscreen` setting when the running package directory is a pi-managed install: under an `npm/node_modules` segment, or the exact `git/github.com/Gentleman-Programming` Git layout. `npm i -g evol-driven`, a development checkout, and other layouts are recognized and skipped, logging `evol-driven skipped enabling fullscreen in global Pi settings: <dir> is not a pi-managed install (npm install -g, a git checkout, and npx all land here).`
 
 ### Interactive RPC hosts
 
@@ -687,21 +689,21 @@ Setting `GENTLE_SHELL_INTERACTIVE_HOST=1` on a `pi --mode rpc` process turns on 
 
 ### Herdr lifecycle bridge
 
-For an interactive isolated-home launch inside Herdr, Gentle Shell reports its own agent identity: Herdr lists the pane as `gentle-shell`, while plain Pi sessions keep Herdr's managed Pi integration and still show as `pi`. Herdr's managed `extensions/herdr-agent-state.ts` bridge always reports `agent: "pi"`, so `gentle-shell` no longer loads it from the incoming `PI_CODING_AGENT_DIR` or `~/.pi/agent`. Instead it sets `GENTLE_SHELL_HERDR_REPORTER=1`, and the bundled `gentle-herdr-agent` extension sends the same lifecycle reports (session, `working`, `blocked`, `idle`) with source and agent `gentle-shell`, following Herdr's custom-agent contract. Herdr's Pi integration does not need to be installed. The activity summary (`gentle:activity`) uses the same agent label.
+For an interactive isolated-home launch inside Herdr, evol-driven reports its own agent identity: Herdr lists the pane as `evol-driven`, while plain Pi sessions keep Herdr's managed Pi integration and still show as `pi`. Herdr's managed `extensions/herdr-agent-state.ts` bridge always reports `agent: "pi"`, so `evol-driven` no longer loads it from the incoming `PI_CODING_AGENT_DIR` or `~/.pi/agent`. Instead it sets `GENTLE_SHELL_HERDR_REPORTER=1`, and the bundled `gentle-herdr-agent` extension sends the same lifecycle reports (session, `working`, `blocked`, `idle`) with source and agent `evol-driven`, following Herdr's custom-agent contract. Herdr's Pi integration does not need to be installed. The activity summary (`gentle:activity`) uses the same agent label.
 
-Exactly one reporter owns a pane, because Herdr rejects a second source once a session has an owner. When the selected Gentle Shell home already contains the bridge, Pi discovers it anyway: the launcher declares that canonical file as before, does not enable its own reporter, and the pane shows as `pi`. An explicit `-e` that resolves to the bridge is treated the same way. A home whose `settings.json` declares its own `gentle-pi` loads that installed copy instead of this package, and the copy may predate the reporter, so that launch keeps loading the managed bridge exactly as before. Nothing is installed into Herdr, and the launcher never copies the bridge or rewrites home configuration.
+Exactly one reporter owns a pane, because Herdr rejects a second source once a session has an owner. When the selected evol-driven home already contains the bridge, Pi discovers it anyway: the launcher declares that canonical file as before, does not enable its own reporter, and the pane shows as `pi`. An explicit `-e` that resolves to the bridge is treated the same way. A home whose `settings.json` declares its own `evol-driven` loads that installed copy instead of this package, and the copy may predate the reporter, so that launch keeps loading the managed bridge exactly as before. Nothing is installed into Herdr, and the launcher never copies the bridge or rewrites home configuration.
 
-Tradeoffs of a custom agent name on Herdr 0.9.3: Herdr keeps no session reference for a custom agent, so it cannot restore a Gentle Shell pane after a Herdr server restart (Pi panes are restored as Pi sessions). Custom resume commands require Herdr 0.10.0 or later and are not reported yet. Herdr operations that need a known agent kind, such as `agent.prompt`, may not apply to `gentle-shell` panes.
+Tradeoffs of a custom agent name on Herdr 0.9.3: Herdr keeps no session reference for a custom agent, so it cannot restore a evol-driven pane after a Herdr server restart (Pi panes are restored as Pi sessions). Custom resume commands require Herdr 0.10.0 or later and are not reported yet. Herdr operations that need a known agent kind, such as `agent.prompt`, may not apply to `evol-driven` panes.
 
-The Gentle Shell reporter requires `HERDR_ENV=1`, a nonempty `HERDR_PANE_ID`, an existing Unix socket at `HERDR_SOCKET_PATH`, and terminal stdin/stdout. It is skipped for `--no-extensions`/`-ne`, print/JSON/RPC modes (including interactive RPC hosts), export/model listing, package commands, and Gentle Agents children; the launcher also removes an inherited `GENTLE_SHELL_HERDR_REPORTER` there. `--mode text` still permits an interactive TUI. Linked and explicit custom homes keep their own resource policy, so they keep whatever Herdr integration that home discovers and show as `pi`. User-supplied extension paths remain unchanged, including under `--no-extensions`.
+The evol-driven reporter requires `HERDR_ENV=1`, a nonempty `HERDR_PANE_ID`, an existing Unix socket at `HERDR_SOCKET_PATH`, and terminal stdin/stdout. It is skipped for `--no-extensions`/`-ne`, print/JSON/RPC modes (including interactive RPC hosts), export/model listing, package commands, and Gentle Agents children; the launcher also removes an inherited `GENTLE_SHELL_HERDR_REPORTER` there. `--mode text` still permits an interactive TUI. Linked and explicit custom homes keep their own resource policy, so they keep whatever Herdr integration that home discovers and show as `pi`. User-supplied extension paths remain unchanged, including under `--no-extensions`.
 
 ### Herdr native working detection
 
-Outside Herdr, the petal prompt frame replaces Pi's standard loader row. Inside a Herdr pane (`HERDR_ENV=1`, root sessions only), Gentle Shell keeps Pi's native `⠋ Working...` row visible, because Herdr's native Pi manifest detects activity from that row and otherwise reports idle during real runs. Pi shows the row only while the agent is working, so no local `pi.toml` override is needed.
+Outside Herdr, the petal prompt frame replaces Pi's standard loader row. Inside a Herdr pane (`HERDR_ENV=1`, root sessions only), evol-driven keeps Pi's native `⠋ Working...` row visible, because Herdr's native Pi manifest detects activity from that row and otherwise reports idle during real runs. Pi shows the row only while the agent is working, so no local `pi.toml` override is needed.
 
 ### Herdr blocker events
 
-The Gentle AI adapter projects native `gentle-pi:ask-user-question:blocked`, legacy `rpiv:ask-user:blocked`, choice blockers, guarded confirmations, and every `gentle_review` authorization dialog (review consent and maintenance approvals, labeled `Review authorization awaiting input`) into one balanced `herdr:blocked` interval. It emits one activation when blocking begins and one release after the last source clears, retaining the initial generic label without relabel pulses. Native and legacy questionnaires are tracked independently; duplicate or malformed source events are ignored. Questionnaire answers, prompts, and commands are not included in the projection. This adapter emits local events; transport availability is a separate concern.
+The Gentle AI adapter projects native `evol-driven:ask-user-question:blocked`, legacy `rpiv:ask-user:blocked`, choice blockers, guarded confirmations, and every `gentle_review` authorization dialog (review consent and maintenance approvals, labeled `Review authorization awaiting input`) into one balanced `herdr:blocked` interval. It emits one activation when blocking begins and one release after the last source clears, retaining the initial generic label without relabel pulses. Native and legacy questionnaires are tracked independently; duplicate or malformed source events are ignored. Questionnaire answers, prompts, and commands are not included in the projection. This adapter emits local events; transport availability is a separate concern.
 
 ## Diagnose STATUS timing without retrying it
 
@@ -750,7 +752,7 @@ Typical flow:
 
 ## Core workflow
 
-1. **Install and inspect.** Install `gentle-pi`, open Pi in the target repository, then run `/gentle:status` or `/gentle:doctor`.
+1. **Install and inspect.** Install `evol-driven`, open Pi in the target repository, then run `/gentle:status` or `/gentle:doctor`.
 2. **Use ODD.** Explore and clarify proportionately; track large work in one feature document with a full Engram recovery copy.
 3. **Build with evidence.** One focused writer implements authorized scope using the forwarded TDD mode/source/runner. Enabled TDD requires observed RED → GREEN → REFACTOR; disabled still runs functional checks. Test presence is not activation.
 4. **Use runtime-owned RDD only when enabled by the user.** Gentle AI supplies any runtime-specific review instructions; this package does not recreate a lifecycle in documentation or prompts.
@@ -760,7 +762,7 @@ Typical flow:
 
 ## How the harness decides what to do
 
-`gentle-pi` routes through the smallest safe workflow:
+`evol-driven` routes through the smallest safe workflow:
 
 | Request shape                                                               | Harness                      |
 | --------------------------------------------------------------------------- | ---------------------------- |
@@ -772,7 +774,7 @@ Size and uncertainty can call for scoped exploration or delegation within ODD. T
 
 ### gentle-ai managed blocks in context files
 
-A context file such as a gentle-ai managed `~/AGENTS.md` can carry another orchestrator's policy. While Gentle Shell injects its own orchestrator prompt, the primary session drops the orchestrator-only managed blocks (the set listed in `lib/child-context-files.ts`) from the loaded context files, as delegated children already do. When the primary runs without Gentle Shell's orchestrator prompt, nothing is dropped.
+A context file such as a gentle-ai managed `~/AGENTS.md` can carry another orchestrator's policy. While evol-driven injects its own orchestrator prompt, the primary session drops the orchestrator-only managed blocks (the set listed in `lib/child-context-files.ts`) from the loaded context files, as delegated children already do. When the primary runs without evol-driven's orchestrator prompt, nothing is dropped.
 
 The `engram-protocol` managed block is dropped the same way, on the primary session and in delegated children, because gentle-engram injects its own memory protocol every turn. Only the injected context loses it: every file on disk keeps the block byte-for-byte, so a runtime that reads the same file as a workspace file and carries no runtime-injected protocol (OpenClaw) still gets it.
 
@@ -780,7 +782,7 @@ Text outside managed markers, other managed blocks, and kept blocks nested insid
 
 ### Delegation triggers
 
-`gentle-pi` keeps the parent session thin and delegates at the narrowest useful point. When the Pi Subagents extension is installed, the preferred runtime is the `subagent_*` tool family because it runs the user's configured project/global subagent definitions and preserves history/background behavior. With the background policy on, delegations default to background mode: the terminal stays free and each result comes back as a message that starts a new turn; task mode is the bounded print-mode alternative and also supports delegations that must ask the user something mid-flight. Background work requires a live interactive/RPC parent; `subagent_run` and `subagent_continue` reject background mode in the single-shot modes `pi -p` and `pi --mode json`, which exit before a later result can be received. If those tools are unavailable, the parent falls back to Pi's native `Agent` tool in the current runtime; it must never fall back to an external pane, terminal, session, window, or remote worker. If no in-runtime mechanism is available, the parent stops and tells the user.
+`evol-driven` keeps the parent session thin and delegates at the narrowest useful point. When the Pi Subagents extension is installed, the preferred runtime is the `subagent_*` tool family because it runs the user's configured project/global subagent definitions and preserves history/background behavior. With the background policy on, delegations default to background mode: the terminal stays free and each result comes back as a message that starts a new turn; task mode is the bounded print-mode alternative and also supports delegations that must ask the user something mid-flight. Background work requires a live interactive/RPC parent; `subagent_run` and `subagent_continue` reject background mode in the single-shot modes `pi -p` and `pi --mode json`, which exit before a later result can be received. If those tools are unavailable, the parent falls back to Pi's native `Agent` tool in the current runtime; it must never fall back to an external pane, terminal, session, window, or remote worker. If no in-runtime mechanism is available, the parent stops and tells the user.
 
 | Trigger                                                                                                                     | Required behavior                                                             |
 | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -821,7 +823,7 @@ The context backstop is measured, not estimated. Pi's `getContextUsage()` report
 
 At primary session start the runtime creates a private `gpXXXXXX` directory under the inherited temp directory and points the Pi process's `TMPDIR` (also `TMP` and `TEMP` on Windows) at it, spelled as the inherited value joined with that name, never its real path, so tools that honor `TMPDIR` and each subagent's own scratch directory stay under it. Delegated children never create a primary session scratch.
 
-On macOS, when a session has a private scratch and `PATH` contains `/usr/bin` (trailing slashes are accepted), Gentle Shell makes its `mktemp` adapter available immediately before the stock executable unless it already comes first. If the caller placed the adapter **after** `/usr/bin`, the session adds a temporary entry before `/usr/bin` without moving the inherited entry. Reload and shutdown remove only the session's insertion.
+On macOS, when a session has a private scratch and `PATH` contains `/usr/bin` (trailing slashes are accepted), evol-driven makes its `mktemp` adapter available immediately before the stock executable unless it already comes first. If the caller placed the adapter **after** `/usr/bin`, the session adds a temporary entry before `/usr/bin` without moving the inherited entry. Reload and shutdown remove only the session's insertion.
 
 In Pi's non-login Bash and scripts that inherit this lookup order, `mktemp -d` uses the current absolute `TMPDIR` if it is a writable directory. If `TMPDIR` is unset, relative, missing, or not writable, the adapter uses `GENTLE_PI_MKTEMP_SCRATCH`, which the session exports to child processes. This points to the session’s original private scratch (the child’s own scratch for a delegated agent). Explicit templates and other options keep their BSD behavior. No entry is inserted without a recognized `/usr/bin` or if the adapter's package path contains `:`. A custom `mktemp` earlier on `PATH`, a shell that resets `PATH`, or a direct `/usr/bin/mktemp` can bypass the adapter. In those cases, with `TMPDIR` set to the absolute private scratch, use `mktemp -d "$TMPDIR/tmp.XXXXXXXXXX"` explicitly. The shared Darwin temp directory does not gain any read exemption.
 
@@ -863,9 +865,9 @@ The former compact controller classified documentation/comment/formatting-only c
 
 ### Review authority architecture (reference only)
 
-Gentle AI dynamically supplies runtime-specific RDD instructions. `gentle-pi` does not define an RDD lifecycle, command route, approval path, recovery sequence, or fallback. The historical compact-controller material below documents architecture and compatibility boundaries only; it is not an operator instruction.
+Gentle AI dynamically supplies runtime-specific RDD instructions. `evol-driven` does not define an RDD lifecycle, command route, approval path, recovery sequence, or fallback. The historical compact-controller material below documents architecture and compatibility boundaries only; it is not an operator instruction.
 
-Concretely: `gentle-pi` mirrors the Gentle AI provider contract bundle's `orchestration/pi.md` locally (`contracts/review-provider-contract-mirror/`, verified against the mirror lock's recorded SHA-256 before injection) and injects that mirrored text into the primary session's system prompt at session start. Gentle AI does not write anything into Pi's system prompt; when the mirrored contract is absent, unreadable, or fails digest verification, `gentle-pi` invents no fallback lifecycle.
+Concretely: `evol-driven` mirrors the Gentle AI provider contract bundle's `orchestration/pi.md` locally (`contracts/review-provider-contract-mirror/`, verified against the mirror lock's recorded SHA-256 before injection) and injects that mirrored text into the primary session's system prompt at session start. Gentle AI does not write anything into Pi's system prompt; when the mirrored contract is absent, unreadable, or fails digest verification, `evol-driven` invents no fallback lifecycle.
 
 ```mermaid
 flowchart TD
@@ -900,7 +902,7 @@ VALIDATE is informational. Commit, push, PR, and release commands follow ordinar
 
 For the source checkout, native contract pairing is exact: this adapter resolves only the integrity-verified package-local Gentle AI v5.1.0 executable, independently hashes it, then negotiates `gentle-ai.review-integration/v2` outside the repository. Capabilities are cached by that executable digest. Every START, target status, FINALIZE, and validate request passes the same contract identifier. Negotiated envelopes decode exactly against the vendored schemas; `recover` routes only the provider-selected `action_disposition`, and optional additions require a future compatible schema/minor that the provider explicitly advertises and the consumer negotiates.
 
-Contract `/v2` replaces the Base64 `candidate_diff` reviewer transport of `/v1` with immutable `base_tree`/`candidate_tree` plus an ordered `changed_path_manifest` and never an inline patch. `gentle-pi` negotiates `/v2` only, with no dual-lane fallback; the cutover landed as one atomic commit against gentle-ai v2.2.2 (tracked by the `migrate-review-integration-v2` change), and the `/v1` schemas stay packaged because the `/v2` schemas `$ref` into their fragments. This provider contract version is unrelated to Pi's own internal "compact-v2" review-authority naming used below — the shared digit is coincidental, not a version pairing.
+Contract `/v2` replaces the Base64 `candidate_diff` reviewer transport of `/v1` with immutable `base_tree`/`candidate_tree` plus an ordered `changed_path_manifest` and never an inline patch. `evol-driven` negotiates `/v2` only, with no dual-lane fallback; the cutover landed as one atomic commit against gentle-ai v2.2.2 (tracked by the `migrate-review-integration-v2` change), and the `/v1` schemas stay packaged because the `/v2` schemas `$ref` into their fragments. This provider contract version is unrelated to Pi's own internal "compact-v2" review-authority naming used below — the shared digit is coincidental, not a version pairing.
 
 Target status owns `current_target`, `unrelated`, `ambiguous`, and `corrupted` applicability and returns one native action. Pi does not reconstruct ordinary authority from provider-private files or choose a lineage from repository-wide history. Restart recovery rebuilds only the derived candidate view from the native Git/content projection, including intended-untracked paths, symlinks, and immutable gitlink identities. Native failure envelopes retain their exact mutation outcome, replayability, required inputs, request digest, and next action. After an unknown or lost mutating result, Pi calls target status before any replay decision and returns only the provider-declared action.
 
@@ -974,7 +976,7 @@ Native review mode and the two candidate choices remain provider-owned lifecycle
 
 The host grant is held only in a schema-checked `globalThis[Symbol.for(...)]` WeakMap registry keyed by session and canonical Git common-directory digest. It is never written through session entries, settings, environment variables, or the old asked latch. A package-owned Gentle Agents child can request one bounded parent-owned stdio authorization for its own validated pending ordinary START; it sends only that target's canonical repository digest, and the parent rechecks the live task, digest, and current parent session grant before the child replays its exact provider grant locally. No candidate bytes, provider vectors, paths, local child grant, or delivery authority crosses that channel. External or legacy `pi-subagents` launchers do not receive this channel and remain unsupported. Headless/RPC/unsupported UI, external processes, model prose, tool arguments, cancellation, identity drift, malformed identity, and uncertain native results cannot create or consume the grant. Native workspace binding remains canonical and target-specific; session-wide consent never authorizes an unselected target or an unrelated repository. The grant conveys no review verdict, forecast/cost approval, acknowledgement, maintenance, delivery, or cross-repository authority. When the host cannot resolve the choice, `gentle_review` returns the original unresolved two-choice provider envelope unchanged for the normal lossless relay. SessionManager binding isolates simultaneous SDK sessions; Pi does not claim universal same-process agent-principal isolation because the SDK exposes no principal identity.
 
-When RDD is on and an agent loop ends with an unreviewed candidate that the native assessment reports `review_due` (high risk), `gentle-pi` sends one read-only reminder pointing the agent back to `gentle_review {"operation":"inspect"}` before it reports completion. A candidate the assessment reports not due (medium or passive, already covered by verify) earns no reminder; an assessment that cannot answer keeps it. This nudge is idempotent (at most once per target identity per session), never fires for a headless session or a subagent's own loop, and never runs START or answers consent itself. Pi treats a child `agent_end` as a latest-answer update, not completion: queued retry, compaction, follow-up, required verification, and legitimate post-correction verification remain live until `agent_settled`. It does not claim ready or RDD-ready first, but this ordering rule does not impose a universal full-suite requirement or turn a receipt into a delivery gate. At session start, `gentle-pi` records the current target identity as a baseline, so a candidate that already existed before the session began (the user's own prior work, not this session's output) never draws the reminder.
+When RDD is on and an agent loop ends with an unreviewed candidate that the native assessment reports `review_due` (high risk), `evol-driven` sends one read-only reminder pointing the agent back to `gentle_review {"operation":"inspect"}` before it reports completion. A candidate the assessment reports not due (medium or passive, already covered by verify) earns no reminder; an assessment that cannot answer keeps it. This nudge is idempotent (at most once per target identity per session), never fires for a headless session or a subagent's own loop, and never runs START or answers consent itself. Pi treats a child `agent_end` as a latest-answer update, not completion: queued retry, compaction, follow-up, required verification, and legitimate post-correction verification remain live until `agent_settled`. It does not claim ready or RDD-ready first, but this ordering rule does not impose a universal full-suite requirement or turn a receipt into a delivery gate. At session start, `evol-driven` records the current target identity as a baseline, so a candidate that already existed before the session began (the user's own prior work, not this session's output) never draws the reminder.
 
 While RDD is not off, the parent runs an ordinary native review with `gentle_review_run`: one call follows the provider-issued transitions from assess to the acknowledged approval. It returns `closed` after the verified acknowledgement, or stops with `not-due`, `assessment-unavailable`, `request-context-requires-fresh-review`, `consent-required`, `input-required` (a correction plan; with its findings and the review's non-blocking findings when the provider reports the non-blocking ones), `selection-required` (an intended-untracked selection; resume with `resume_input`), `stopped` (an escalated review: with its non-blocking findings), `handoff` (maintenance or another unsupported operation), `repeated-capture`, `forecast` (not displayed), `binding-drift` (lineage or target drift), `transition-limit`, `cancelled` (after an approved closure, with its findings) or `blocked` (an error). Single review operations remain for what its result hands back, for a review the user explicitly asks for after `not-due`, and for ASSESS after a delegated writer. `GENTLE_PI_EXPERIMENTAL_REVIEW_COORDINATOR=0` opts out; see [ordinary review in one call](review-coordinator.md).
 
@@ -990,11 +992,11 @@ The Pi host relay bounds each in-process reviewer completion, including authenti
 
 For iterable SDK reviewer streams, the host also allows 120 seconds for the first non-empty text, thinking, or tool-call delta and 120 seconds of inactivity after content begins. Set `GENTLE_PI_REVIEW_RELAY_FIRST_OUTPUT_TIMEOUT_MS` and `GENTLE_PI_REVIEW_RELAY_IDLE_TIMEOUT_MS` to positive decimal milliseconds (at most 2,147,483,647) to override them; invalid values use the defaults. Thinking deltas count as activity, lifecycle-only events and empty deltas do not, and neither limit extends the total deadline. Progress updates show the reviewer routing key, phase and elapsed time every five seconds without revealing response content. Promise-only compatibility completions retain the total bound and cannot report observed stream activity. Timeout diagnostics distinguish `first-output` from `stream-idle`, retain the effective reviewer model and report the relevant stream limit. On any deadline or cancellation, no partial result is submitted and no automatic retry or provider fallback occurs; a non-cooperative provider may continue internally, but its late result cannot resume this run.
 
-Adversarial review roles (the refuter and the targeted validator) are never Pi-authored: the provider renders self-contained `review.capture-refuter` / `review.capture-validation` vectors and Go runs its own locked-down `pi` process on them. Package agent assets remain a package-managed isolated installation. Project and user overrides may shadow a package asset; `gentle-pi` preserves those definitions and does not claim their effective permissions are package-compliant.
+Adversarial review roles (the refuter and the targeted validator) are never Pi-authored: the provider renders self-contained `review.capture-refuter` / `review.capture-validation` vectors and Go runs its own locked-down `pi` process on them. Package agent assets remain a package-managed isolated installation. Project and user overrides may shadow a package asset; `evol-driven` preserves those definitions and does not claim their effective permissions are package-compliant.
 
 ## Package-managed agents and optional research
 
-At startup, `gentle-pi` installs and refreshes only hash-proven delegation and review agents. User-edited files and project overrides remain untouched. Refresh a selected owner explicitly when needed:
+At startup, `evol-driven` installs and refreshes only hash-proven delegation and review agents. User-edited files and project overrides remain untouched. Refresh a selected owner explicitly when needed:
 
 ```text
 /gentle:install-delegation --force
@@ -1005,7 +1007,7 @@ Saved model routing is applied separately; these installation commands do not ch
 
 ## Skill registry
 
-`gentle-pi` keeps a local registry at:
+`evol-driven` keeps a local registry at:
 
 ```text
 .atl/skill-registry.md
@@ -1073,7 +1075,7 @@ Behavior:
 
 Skill discovery is a guardrail, not a workflow router: it helps Pi load the right skill without forcing extra ceremony.
 
-`gentle-pi` also ships package-owned `gentle-ai-skill-creator` and `gentle-ai-skill-improver` skills plus the `/skill-creation` prompt for creating or updating project skills. Both skills use `docs/skill-style-guide.md` as their normative style contract. The workflow checks for duplicates, keeps `SKILL.md` concise, uses one-line trigger-rich frontmatter, and reminds maintainers to refresh the registry after skill changes.
+`evol-driven` also ships package-owned `gentle-ai-skill-creator` and `gentle-ai-skill-improver` skills plus the `/skill-creation` prompt for creating or updating project skills. Both skills use `docs/skill-style-guide.md` as their normative style contract. The workflow checks for duplicates, keeps `SKILL.md` concise, uses one-line trigger-rich frontmatter, and reminds maintainers to refresh the registry after skill changes.
 
 Packaged skills include `gentle-ui-design` for web and product interface guidance, `cognitive-doc-design`, `comment-writer`, `gentle-ai-judgment-day`, `gentle-ai-skill-creator`, `gentle-ai-skill-improver`, and the other delivery/review skills under `skills/`.
 
@@ -1321,7 +1323,7 @@ The section reaches only sessions that write or verify code:
 - the primary session gets the writer section, when its profile has the option on and its orchestrator mode is `organic` (a full delegation orchestrator does not write); the mode that counts is the session's effective mode, so `GENTLE_PI_ORCHESTRATOR_MODE` decides it when set;
 - `gentle-ai-worker` and `jd-fix-agent` children get the writer section, and `gentle-ai-verify` children get the verifier section, when the launching session's profile has the option on, whatever its mode. The launcher passes this in `GENTLE_PI_CONTROLLED_ENGINEERING` as `writer` or `verify`; any other value gives no section.
 
-Explore, review and every other agent never receive it. A child launched by hand with only the curated child extensions (without the Gentle Shell package) does not receive the section either; the normal Gentle Shell launch does. The option is read on every prompt build and every launch, so a profile switch applies on the next turn. It is stored in the same `workflow` entry as the mode, as `"controlledEngineering": true` beside `orchestratorMode`; off is never written, so a profile that does not enable it serializes exactly as before and gets exactly today's prompt. Only exactly `true` turns it on; any other value reads as off and drops nothing, so the entry keeps its orchestrator mode.
+Explore, review and every other agent never receive it. A child launched by hand with only the curated child extensions (without the evol-driven package) does not receive the section either; the normal evol-driven launch does. The option is read on every prompt build and every launch, so a profile switch applies on the next turn. It is stored in the same `workflow` entry as the mode, as `"controlledEngineering": true` beside `orchestratorMode`; off is never written, so a profile that does not enable it serializes exactly as before and gets exactly today's prompt. Only exactly `true` turns it on; any other value reads as off and drops nothing, so the entry keeps its orchestrator mode.
 
 ### Model fallback chains
 
@@ -1465,11 +1467,11 @@ Startup installs and refreshes delegation and review assets. Status and doctor i
 
 ### Native cache warming (Pi 0.86.1+)
 
-To allow warming while the parent waits for background results, explicitly set `"cacheWarming": "idle"` in Pi's `settings.json` (user scope: `~/.pi/agent/settings.json`, or project scope: `.pi/settings.json`). Gentle Shell never changes this setting. Native `"streaming"` mode stops when the agent settles: no idle decision is offered for this hook to override. `"off"` remains an opt-out.
+To allow warming while the parent waits for background results, explicitly set `"cacheWarming": "idle"` in Pi's `settings.json` (user scope: `~/.pi/agent/settings.json`, or project scope: `.pi/settings.json`). evol-driven never changes this setting. Native `"streaming"` mode stops when the agent settles: no idle decision is offered for this hook to override. `"off"` remains an opt-out.
 
-Pi owns provider cache-lifetime eligibility, safe replay, scheduling, and the fixed 30-minute idle / one-hour streaming horizons. Unknown provider lifetimes do not get inferred. Real provider requests replace Pi's schedule; Gentle Shell adds no timer or maintenance message. Refresh usage stays outside model context. Warming is best-effort, not a guarantee of a future cache hit.
+Pi owns provider cache-lifetime eligibility, safe replay, scheduling, and the fixed 30-minute idle / one-hour streaming horizons. Unknown provider lifetimes do not get inferred. Real provider requests replace Pi's schedule; evol-driven adds no timer or maintenance message. Refresh usage stays outside model context. Warming is best-effort, not a guarantee of a future cache hit.
 
-Ordinary idle decisions retain Pi's 15% continuation assumption. When the active parent owns queued or running background tasks, Gentle Shell treats continuation probability as 1, but still requires estimated cache-miss savings minus refresh cost to be at least $0.05. Restored, foreign-session, foreground, waiting-for-input, and finished tasks do not strengthen that decision. This only overrides candidates Pi actually offers; it never starts, inspects, polls, steers, or duplicates children.
+Ordinary idle decisions retain Pi's 15% continuation assumption. When the active parent owns queued or running background tasks, evol-driven treats continuation probability as 1, but still requires estimated cache-miss savings minus refresh cost to be at least $0.05. Restored, foreign-session, foreground, waiting-for-input, and finished tasks do not strengthen that decision. This only overrides candidates Pi actually offers; it never starts, inspects, polls, steers, or duplicates children.
 
 Completion remains push-driven through `gentle-agents.result`. Retain the task ID, end the parent turn when independent work is done, and never sleep or periodically poll status/results to maintain cache or detect completion. Status inspection is for a concrete orchestration decision, not a heartbeat.
 
@@ -1592,7 +1594,7 @@ Use it when you want skills available normally but do not want Gentle AI to refr
 
 ## Memory
 
-`gentle-pi` does **not** provide persistent memory by itself.
+`evol-driven` does **not** provide persistent memory by itself.
 
 For memory, install the companion package:
 
@@ -1648,7 +1650,7 @@ Static and dynamic network checks are in `tests/network-policy.test.ts`.
 | `docs/skill-style-guide.md`    | Normative style guide used by the packaged skill creation/improvement skills.                              |
 | `docs/native-authority-architecture.md` | Post-U8 ownership boundary, reproducible slimming metrics, Windows evidence, exact #191 seam, and the `review-integration/v1`→`v2` migration status, including the "compact-v2" naming disambiguation.     |
 | `docs/review-integration.md`   | Negotiated provider/consumer contract and the current Gentle Pi adoption boundary.                         |
-| `herdr/`                       | Gentle Shell Desktop for Herdr app: the `gentle-*` mods, the `gentle-shell` layout, `keys.json` shortcuts, the gallery brief `RECIPE.md` and `preview.png`. Installed by `gentle-shell desktop` ([guide](gentle-shell-desktop.md)). |
+| `herdr/`                       | Gentle Shell Desktop for Herdr app: the `gentle-*` mods, the `evol-driven` layout, `keys.json` shortcuts, the gallery brief `RECIPE.md` and `preview.png`. Installed by `evol-driven desktop` ([guide](gentle-shell-desktop.md)). |
 
 ## Development
 
@@ -1693,11 +1695,11 @@ gh workflow run publish.yml \
   --ref main \
   -f tag="${tag}"
 gh run watch <run-id> --repo Gentleman-Programming/gentle-shell --exit-status
-npm view gentle-pi@<version> version --registry=https://registry.npmjs.org/
-npm dist-tag ls gentle-pi --registry=https://registry.npmjs.org/
+npm view evol-driven@<version> version --registry=https://registry.npmjs.org/
+npm dist-tag ls evol-driven --registry=https://registry.npmjs.org/
 ```
 
-Do not run `npm publish` locally for `gentle-pi`. Dispatch the trusted workflow definition only from protected default `main` and provide its sole `tag` input. The workflow requires an exact annotated `vSemVer` tag whose peeled commit, current remote `main`, dispatch/main workflow commit, checkout, and `package.json` version are identical. It rechecks remote tag and `main` immediately before publishing through OIDC with provenance and environment protection; an advanced `main` requires a new release version, never a moved tag.
+Do not run `npm publish` locally for `evol-driven`. Dispatch the trusted workflow definition only from protected default `main` and provide its sole `tag` input. The workflow requires an exact annotated `vSemVer` tag whose peeled commit, current remote `main`, dispatch/main workflow commit, checkout, and `package.json` version are identical. It rechecks remote tag and `main` immediately before publishing through OIDC with provenance and environment protection; an advanced `main` requires a new release version, never a moved tag.
 
 ## Principles
 

@@ -362,7 +362,7 @@ test("package manifest ships the package-local Gentle AI installer but runs no l
 
 	for (const hook of ["preinstall", "install", "postinstall", "prepare"]) assert.equal(packageJson.scripts?.[hook], undefined, `${hook} must not run on install`);
 	assert.match(reference, /run `node scripts\/install-gentle-ai\.mjs`/, "missing-binary recovery documentation must name the installer entrypoint");
-	assert.match(reference, /installed `gentle-pi` package directory/, "recovery documentation must name the package working directory");
+	assert.match(reference, /installed `evol-driven` package directory/, "recovery documentation must name the package working directory");
 	assert.match(reference, /if `GENTLE_PI_SKIP_GENTLE_AI_INSTALL` is set, remove or unset it before/i, "recovery documentation must prevent the installer skip from repeating");
 	assert.ok(packageJson.files?.includes("scripts/"));
 	assert.match(verifier, /"scripts\/install-gentle-ai\.mjs"/);

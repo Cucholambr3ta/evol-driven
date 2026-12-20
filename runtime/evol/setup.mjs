@@ -250,7 +250,8 @@ export async function runSetup(options              , deps           )          
 		const confirmed = result.ok && installedSources(options.home).includes(step.source);
 		logEntry(options.home, { evento: "paquete", id: step.id, source: step.source, antes: step.estado, resultado: confirmed ? "instalado" : "fallo", codigo: result.exitCode, ...(result.timedOut ? { timedOut: true } : {}) }, deps.now());
 		if (!confirmed) {
-			const message = result.message ?? failMessage("setup.install_failed", { source: step.source, code: result.exitCode });
+			// exit 0 with nothing recorded is not «exit code 0»: Pi did not write the package (often its settings lock)
+			const message = result.message ?? (result.ok ? t("setup.install_unconfirmed", { source: step.source }) : failMessage("setup.install_failed", { source: step.source, code: result.exitCode }));
 			// Optional packages never stop the rest; a required one does, and the progress file stays for the next run.
 			if (step.necesidad === "obligatoria" || result.interrupted) return { ok: false, exitCode: result.exitCode || 1, installed, failed: step.id, declined, message, ...(result.interrupted ? { interrupted: true } : {}) };
 			deps.err(message);

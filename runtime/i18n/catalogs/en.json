@@ -1212,5 +1212,6 @@
 	"init.bad_module": "--modulo «{spec}» is not valid. Format: name=path[:ID,ID,...]",
 	"init.module_folder_missing": "The folder of module «{name}» does not exist: {dir}",
 	"init.missing_value": "{option} needs a value.",
-	"init.unknown_option": "Unrecognized option or argument: {option}."
+	"init.unknown_option": "Unrecognized option or argument: {option}.",
+	"setup.install_unconfirmed": "Pi finished without an error but did not record {source} in its settings. Another install may be running, or a settings.json lock that expires in about 10 seconds is held: wait and run setup again; what is installed is kept."
 }

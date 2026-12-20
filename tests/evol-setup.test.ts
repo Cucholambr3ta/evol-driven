@@ -171,7 +171,10 @@ test("a required failure stops and is recoverable; an optional failure does not 
 	assert.deepEqual(failing.calls, [ENGRAM], "stopped at the required one");
 	assert.equal(existsSync(join(s.home, SETUP_PROGRESS)), true);
 	const silent = fakePi(s.home, () => "silent");
-	assert.equal((await runSetup(s.options(), silent)).ok, false, "ok exit code but settings.json does not list it");
+	const unconfirmed = await runSetup(s.options(), silent);
+	assert.equal(unconfirmed.ok, false, "ok exit code but settings.json does not list it");
+	assert.match(unconfirmed.message ?? "", /finished without an error but did not record/, "exit 0 is not reported as «exit code 0»");
+	assert.doesNotMatch(unconfirmed.message ?? "", /exit code 0/);
 	const flaky = fakePi(s.home, (source) => (source.includes("pi-btw") ? { ok: false, exitCode: 1 } : { ok: true, exitCode: 0 }));
 	const outcome = await runSetup(s.options({ withIds: ["pi-btw", "pi-lens"] }), flaky);
 	assert.equal(outcome.ok, true);

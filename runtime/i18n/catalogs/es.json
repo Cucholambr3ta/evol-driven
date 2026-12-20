@@ -1212,5 +1212,6 @@
 	"init.bad_module": "--modulo «{spec}» no es válido. Formato: nombre=ruta[:ID,ID,...]",
 	"init.module_folder_missing": "La carpeta del módulo «{name}» no existe: {dir}",
 	"init.missing_value": "{option} necesita un valor.",
-	"init.unknown_option": "Opción o argumento no reconocido: {option}."
+	"init.unknown_option": "Opción o argumento no reconocido: {option}.",
+	"setup.install_unconfirmed": "Pi terminó sin error pero no registró {source} en su configuración. Puede haber otra instalación en curso o un bloqueo de settings.json que caduca en unos 10 segundos: espera y vuelve a ejecutar setup; lo ya instalado se conserva."
 }
