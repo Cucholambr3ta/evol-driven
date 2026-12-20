@@ -61,10 +61,20 @@ export function buildSbom(root = ROOT) {
 	};
 }
 
+// Licenses are read from installed copies, and platform binaries (optional dependencies) are installed
+// only on their own OS. The check therefore ignores a license that one side could not read
+// (NOASSERTION); every other field, and any two licenses that are both known, must be identical.
+export function sbomMatches(committed, current) {
+	const strip = (bom) => ({ ...bom, components: bom.components.map(({ licenses, ...rest }) => rest) });
+	if (JSON.stringify(strip(committed)) !== JSON.stringify(strip(current))) return false;
+	const known = (c) => c.licenses?.[0]?.license?.id;
+	return committed.components.every((c, i) => !known(c) || !known(current.components[i]) || known(c) === known(current.components[i]));
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const text = `${JSON.stringify(buildSbom(), null, 2)}\n`;
 	if (process.argv.includes("--check")) {
-		if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== text) { console.error("SBOM is out of date: run node scripts/generate-sbom.mjs"); process.exit(1); }
+		if (!existsSync(OUT) || !sbomMatches(JSON.parse(readFileSync(OUT, "utf8")), JSON.parse(text))) { console.error("SBOM is out of date: run node scripts/generate-sbom.mjs"); process.exit(1); }
 		console.log("SBOM matches package.json and pnpm-lock.yaml");
 	} else { writeFileSync(OUT, text); console.log(`SBOM written (${JSON.parse(text).components.length} components)`); }
 }

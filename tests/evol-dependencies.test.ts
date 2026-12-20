@@ -51,3 +51,13 @@ test("deps: the packaged files include the dependency inventory, the changelog a
 	for (const name of ["DEPENDENCIES.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md"]) assert.ok(pkg.files.includes(name), name);
 	assert.ok(pkg.files.includes("docs/") || pkg.files.some((f: string) => "docs/fusion/evidencias/sbom.cdx.json".startsWith(f)));
 });
+
+test("the SBOM check tolerates a license one platform cannot read, and nothing else", async () => {
+	const { sbomMatches } = await import("../scripts/generate-sbom.mjs");
+	const bom = (license: string | null, hash = "aa") => ({ bomFormat: "CycloneDX", components: [{ name: "x", hashes: [{ content: hash }], licenses: [{ license: license ? { id: license } : { name: "NOASSERTION" } }] }] });
+	assert.equal(sbomMatches(bom("MIT"), bom("MIT")), true);
+	assert.equal(sbomMatches(bom(null), bom("MIT")), true);
+	assert.equal(sbomMatches(bom("MIT"), bom(null)), true);
+	assert.equal(sbomMatches(bom("MIT"), bom("ISC")), false);
+	assert.equal(sbomMatches(bom("MIT"), bom("MIT", "bb")), false);
+});
