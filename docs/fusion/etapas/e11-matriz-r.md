@@ -32,7 +32,7 @@ Evidencia de CI: la matriz de tres sistemas (`evol-matriz.yml`, run 50637265170)
 | R23 Inyección de instrucciones | Parcial | Evals deterministas (E9), detector de instrucciones, T13 | Corrida con modelo: no verificada |
 | R24 Matriz completa | Cumple | Este documento + `trazabilidad.md` + CI | `trazabilidad.md` (generada en E0) sigue sin evidencia por caso: R25 sin decisión y 10 requisitos sin caso crítico |
 | R25 Presupuestos | Parcial | E6/E8 (topes de prompt y de agentes) | T27 sin prueba con ese nombre; sin decisión asociada |
-| R26 Tarball reproducible | Parcial | `verify-package-files` (en CI), E2E desde el tarball (T5, 2.484 archivos), `test:packed-package` verde en `ci.yml` (la parte del binario local se omite: no hay postinstall, D18) | El tarball incluye `tests/` (15 MB) y `docs/` (13 MB): decisión pendiente (F6) |
+| R26 Tarball reproducible | Parcial | `verify-package-files` (en CI), E2E desde el tarball (T5, 2.484 archivos), `test:packed-package` verde en `ci.yml` (la parte del binario local se omite: no hay postinstall, D18) | F6 cerrado (2026-12-20): el tarball ya no incluye `tests/` ni `docs/` (4,8 MB comprimidos, 1.515 archivos); los enlaces de los README a `docs/` apuntan al repositorio |
 | R27 Cero hallazgos críticos/altos | No verificado | Informes por etapa, `riesgos.md` | Sin barrido final consolidado de seguridad |
 | R28 Publicación bloqueada + auditoría | Acto humano | `private: true`; `publish.yml` solo en el repositorio upstream (T28 en `package-manifest`) | Auditoría final independiente (D36): de terceros |
 
@@ -40,7 +40,7 @@ Evidencia de CI: la matriz de tres sistemas (`evol-matriz.yml`, run 50637265170)
 
 - **F4:** mensaje engañoso («código de salida 0») al reintentar `setup` justo tras interrumpirlo (el bloqueo de `settings.json.lock` de Pi dura ~10 s).
 - **F5:** textos heredados («Gentle Shell», `gentle-ai`, `~/.gentle-shell`) en el desinstalador propio.
-- **F6:** el tarball publica `tests/` y `docs/`; decidir si se excluyen (no se encontró evasión en `lib/` ni `bin/`).
+- **F6 (cerrado):** `tests/` y `docs/` salen del campo `files`; el verificador ya no exige esos archivos. Ningún código en `lib/`, `bin/` ni `extensions/` los lee en ejecución; `test:packed-package` pasa.
 - **Windows:** enlaces simbólicos (rechazo al leer documentos y `QA_REPORT.md`, borrado de enlaces de skills revocadas) sin verificar en ese sistema.
 - **Inestabilidad bajo carga (E11):** 8 pruebas heredadas que pasan aisladas (ver `e11-plan.md` §D).
 

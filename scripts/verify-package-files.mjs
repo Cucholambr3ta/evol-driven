@@ -51,8 +51,6 @@ export const requiredPaths = [
   "assets/sounds/error.wav",
   "assets/sounds/attention.wav",
   "assets/sounds/LICENSE.md",
-  "docs/sound-notifications.md",
-  "docs/sound-notifications-proposal.md",
   "extensions/gentle-voice.ts",
   "lib/voice-artifacts.ts",
   "lib/voice-command.ts",
@@ -63,7 +61,6 @@ export const requiredPaths = [
   // The dictation worker is spawned by path, never imported, so nothing else
   // would notice it missing from the packed tarball.
   "scripts/voice-worker.cjs",
-  "docs/voice.md",
   "extensions/gentle-design.ts",
   "lib/gentle-design.ts",
   // The design canvas server reads its page and scripts from assets/ by path.
@@ -109,10 +106,6 @@ export const requiredPaths = [
   "assets/migrations/managed-assets-v0.14.json",
   "assets/support/strict-tdd.md",
   "assets/support/strict-tdd-verify.md",
-  "docs/delegated-verification.md",
-  "docs/native-authority-architecture.md",
-  "docs/skill-style-guide.md",
-  "docs/review-integration.md",
   "extensions/gentle-ai.ts",
   "extensions/resume-hint.ts",
   "extensions/session-scratch.ts",
@@ -394,15 +387,6 @@ export const requiredPaths = [
   "scripts/install-tui-mode-setting.mjs",
   "scripts/prepare-verifier.mjs",
   "scripts/mirror-provider-contract.mjs",
-  "tests/fixtures/native-review-cli/v2.1.3/start.json",
-  "tests/fixtures/provider-contract-bundle/v1.1.0/README.md",
-  "tests/fixtures/provider-contract-bundle/v1.1.0/manifest.json",
-  "tests/fixtures/provider-contract-bundle/v1.1.0/schemas/lens.schema.json",
-  "tests/fixtures/provider-contract-bundle/v1.1.0/schemas/refuter.schema.json",
-  "tests/fixtures/provider-contract-bundle/v1.1.0/schemas/targeted-validator.schema.json",
-  "tests/fixtures/provider-contract-bundle/v1.1.0/vectors/lens.json",
-  "tests/fixtures/provider-contract-bundle/v1.1.0/vectors/refuter.json",
-  "tests/fixtures/provider-contract-bundle/v1.1.0/vectors/targeted-validator.json",
   // Provider contract mirror (gentle-pi#311 P1/P2). Presence is enforced here;
   // exact bytes are pinned by the lock-driven scripts/check-provider-contract.mjs
   // drift check, which runs in the same pnpm test flow.
@@ -520,7 +504,6 @@ const contractHashes = {
   "contracts/review-integration/v2/schemas/repair.schema.json": "98a85fd45a8ae7f6211ffeeb3f9c478fa1dd1c17f385751f15f2111e6c3ab167",
   "contracts/review-integration/v2/schemas/start.schema.json": "2991e3fcca672d9257d61b6a336fb34e58b15a8e03f8a09a7adf892cae6a8085",
   "contracts/review-integration/v2/schemas/status.schema.json": "c4dcc736cfc6300560a3c4262d2d982368529d5c49d58d499552a3b0beef9212",
-  "docs/review-integration.md": "9b60fa2775129c468f7eb3510905014553cee5f3cbcb78a608f08baf8bbd7336",
 };
 
 requiredPaths.push(...Object.keys(contractHashes));
@@ -542,8 +525,7 @@ function listFilesRecursively(directory) {
 }
 
 // Walks `contracts/` on disk and reconciles it against `contractHashes`
-// (restricted to `contracts/**` keys — `docs/review-integration.md` is a
-// byte-pinned contract artifact but lives outside this walk root). Reports
+// (restricted to `contracts/**` keys). Reports
 // the two drift directions separately so a new unlisted file and a stale
 // hash-map entry are both visible.
 //

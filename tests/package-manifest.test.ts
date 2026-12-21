@@ -250,7 +250,8 @@ test("package verification names the native review runtime boundary and packaged
 	assert.match(verifier, /"lib\/native-review-cli\.ts"/, "package verification must require the native review adapter from the packaged runtime");
 	assert.match(verifier, /"runtime\/native-review-cli\.mjs"/, "package verification must require the generated native review adapter");
 	assert.match(verifier, /build-runtime-modules\.mjs.*--check/s, "package verification must reject generated-runtime drift");
-	assert.match(verifier, /"tests\/fixtures\/native-review-cli\/v2\.1\.3\/start\.json"/, "package verification must retain the pinned native decoder fixture");
+	// F6: fixtures live under tests/, which the tarball no longer ships, so the verifier must not require them.
+	assert.doesNotMatch(verifier, /"tests\//, "package verification must not require files from tests/");
 	assert.match(
 		readFileSync(join(PACKAGE_ROOT, "extensions", "gentle-ai.ts"), "utf8"),
 		/createNativeReviewCli\(\)/,
@@ -1055,13 +1056,14 @@ test("packed tarball excludes retired workflow paths while source retains legacy
 		});
 		const [packed] = parseNpmPackResult(output);
 		assert.ok(packed?.files?.length, "npm pack must return a nonempty tar manifest");
-		assert.ok(packed.files.some(file => file.path === "tests/package-manifest.test.ts"), "other tests remain packed");
+		// F6: the tarball ships neither the test suite nor the docs folder (the repository keeps both).
+		assert.deepEqual(packed.files.filter(file => file.path.startsWith("tests/") || file.path.startsWith("docs/")).map(file => file.path), []);
 		for (const path of [
 			"extensions/gentle-notifications.ts",
 			"lib/notification-audio.ts", "lib/notification-customize.ts", "lib/notification-events.ts", "lib/notification-policy.ts",
 			"lib/notification-scheduler.ts", "lib/notification-service.ts", "lib/notification-ui.ts",
 			"assets/sounds/success.wav", "assets/sounds/error.wav", "assets/sounds/attention.wav",
-			"assets/sounds/LICENSE.md", "docs/sound-notifications.md", "docs/sound-notifications-proposal.md",
+			"assets/sounds/LICENSE.md",
 			"lib/notification-pulse-protocol.ts", "lib/notification-pulse-client.ts", "lib/notification-pulse-stream.ts",
 			"lib/notification-audio-native.ts", "lib/notification-pulse-worker.ts",
 			"lib/notification-audio-windows.ts",

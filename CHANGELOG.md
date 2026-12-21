@@ -27,6 +27,7 @@ Fork independiente de gentle-shell (MIT) que integra el framework *evol-driven-s
 ### Eliminado
 - Instalador web y su empaquetado; adaptadores a otros IDE, GitNexus, MemPalace, servidor MCP `evol` y release/update
   firmado propio (D1, D7).
+- `tests/` y `docs/` ya no van en el tarball (F6): de ~28 MB sin comprimir sobra casi todo; el paquete queda en 4,8 MB comprimidos. La documentación vive en el repositorio.
 
 ### Conocido / sin verificar
 - Prueba extremo a extremo con Pi, npm y Engram reales y CI de tres sistemas: pendientes (T5, T6).
